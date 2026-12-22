@@ -622,7 +622,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.1</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -948,7 +948,7 @@ li.hidden{display:none}
   </div>
 </section>
 
-<div class="foot wrap">AEGIS <b id="footVer" style="color:var(--gold)">v1.8.0</b> · <a href="#" id="footWhatsNew">What's new</a> · ISC2-aligned learning system · progress saves on this device</div>
+<div class="foot wrap">AEGIS <b id="footVer" style="color:var(--gold)">v1.8.1</b> · <a href="#" id="footWhatsNew">What's new</a> · ISC2-aligned learning system · progress saves on this device</div>
 </main>
 
 <div class="lesson-overlay" id="termOverlay">
@@ -1024,8 +1024,14 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.8.1';
 const CHANGELOG=[
+ {v:'1.8.1',date:'Dec 2026',items:[
+   '<b>A gate attempt now keeps its hints and its timer.</b> Closing and reopening a gate, or reloading the page, used to reset both, so a skill gate could be cleared after a hint or past its time limit. Reopening now picks up the same attempt and says so; a new one starts after you submit.',
+   'Two Domain 1 review questions no longer count as recalled if you tick every option. AEGIS asks you to untick what does not belong, and records nothing until you do.',
+   'Updating AEGIS no longer deletes the offline copies of other apps on the same site.',
+   'Your progress, schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.8.0',date:'Nov 2026',items:[
    '<b>Five new ARC objectives across Domains 2–5, each gated by a Range trainer.</b> Incident response (put the response in order), least privilege (provision the analyst), subnetting (a timed skill gate), phishing (classify twelve messages) and logging &amp; SIEM (investigate in a SOC terminal, then report your findings). Turn on ARC learning mode under Progress and look for <b>ARC ›</b> on those objectives.',
    '<b>The Range is unchanged and still free to play.</b> The gates borrow the trainers’ scenarios as fixed question sets; the free-play trainers keep their own scoring and their “cleared ✓”.',
@@ -1407,6 +1413,24 @@ function arcFsm(id) {
 }
 function arcModule(id) { return ARC.modules.find(m => m.id === id); }
 
+/* v1.8.1: hints and the clock belong to the ATTEMPT, not to the open screen.
+   They used to reset whenever a module opened, so closing and reopening a gate
+   washed off a hint or an expired timer and defeated the fluency guard (§5.2).
+   Saved per module, so a reload keeps them too. An attempt starts when its gate
+   is first shown and ends only when it is submitted (arcSubmitGate). */
+function arcGateAttempt(id) {
+  const a = arcCfg(); a.attempts = a.attempts || {};
+  const cur = a.attempts[id], resumed = !!cur && Number.isFinite(cur.startedAt);
+  if (!resumed) { a.attempts[id] = { hints: 0, startedAt: Date.now() }; save(); }
+  ARC_UI.hintsUsed = a.attempts[id].hints || 0;
+  ARC_UI.startedAt = a.attempts[id].startedAt;
+  return resumed;
+}
+function arcRevealHint(id) {
+  arcCfg().attempts[id].hints = ++ARC_UI.hintsUsed;
+  save();
+}
+
 /* Every transition funnels through here so the log and the engine cannot drift. */
 function arcStep(id, event) {
   const m = arcModule(id);
@@ -1530,6 +1554,7 @@ function arcSubmitGate() {
     calibration_error: cal.calibration_error, calibration_alert: cal.alert,
     state_after: after.state,
   });
+  if (arcCfg().attempts) delete arcCfg().attempts[m.id];   // submitted: the next showing is a new attempt
   save();
 
   ARC_UI.feedbackShown = true;
@@ -1546,6 +1571,13 @@ function arcDrillFor(id) {
 function arcSubmitDrill(id, drill, draft) {
   const a = arcCfg();
   const submission = arcBuildSubmission(drill, draft);
+  // v1.8.1: ticking every option finds every right answer without recalling any
+  // of them, yet F1 can still land above the q >= 3 "recalled" line. Refused
+  // here, not in arcValidateSubmission: at a gate, over-ticking is a real failed attempt.
+  const dvp = drill.validation_payload;
+  if (dvp.accuracy_metric === 'set_f1' && (dvp.distractors || []).length &&
+      new Set(submission.selected).size === dvp.correct_set.length + dvp.distractors.length)
+    return { error: 'You ticked every option. Some of them do not belong, so untick those before submitting.' };
   const guarded = arcScoreGuarded(drill, submission);
   if (guarded.error) return { error: guarded.error };
   const scored = guarded.scored;
@@ -3493,8 +3525,7 @@ const CONF_LABELS={1:'Guessing',2:'Shaky',3:'Fairly sure',4:'Confident',5:'Certa
 function openArcModule(id){
   ARC_UI.moduleId=id; ARC_UI.module=arcModule(id);
   ARC_UI.draft=null; ARC_UI.draftFor=null; ARC_UI.confidence=null; ARC_UI.confidenceAt=null;
-  ARC_UI.feedbackShown=false; ARC_UI.result=null; ARC_UI.hintsUsed=0; ARC_UI.revealed=false;
-  ARC_UI.startedAt=Date.now();
+  ARC_UI.feedbackShown=false; ARC_UI.result=null; ARC_UI.revealed=false;
   $('#arcOverlay').classList.add('show'); document.body.style.overflow='hidden';
   renderArc();
 }
@@ -3624,19 +3655,23 @@ function renderArc(){
     $('#arcRead').onclick=()=>{
       const expected=words/200*60000;               // ~200 wpm
       arcStep(id,{type:'CHUNK_DONE',reading_ratio:(Date.now()-t0)/expected});
-      ARC_UI.startedAt=Date.now();renderArc();};
+      renderArc();};
     return;
   }
   if(s.state==='PHASE_2_GATE'||s.state==='NEEDS_RECALIBRATION'){
     const gate=m.gate;
     if(!ARC_UI.feedbackShown){
       arcDraftSite('gate:'+id);
+      const resumed=arcGateAttempt(id), hintHTML=h=>`<div class="arc-hint">${escHtml(h)}</div>`;
+      const mins=Math.floor((Date.now()-ARC_UI.startedAt)/60000), late=Date.now()-ARC_UI.startedAt>gate.expected_duration_s*1000;
+      const resumeNote=!resumed?'':`<div class="arc-note" id="arcResumed"><b>Picking up the same attempt.</b> It started ${mins<1?'less than a minute':mins<120?`${mins} minute${mins===1?'':'s'}`:`${Math.floor(mins/60)} hours`} ago with ${ARC_UI.hintsUsed} hint${ARC_UI.hintsUsed===1?'':'s'} shown, and both still count. ${m.profile==='SKILL'&&(late||ARC_UI.hintsUsed)?'It can no longer clear this skill gate. Submit it to start a fresh one.':'A new attempt starts after you submit this one.'}</div>`;
       c.innerHTML=head+`<div class="arc-phase">Phase 2 · Gate${s.gate_attempts?` · attempt ${s.gate_attempts+1}`:''}</div>
         <div class="q-text" style="font-size:16px">${escHtml(gate.prompt)}</div>
         ${m.profile==='SKILL'?`<div class="arc-note arc-skill" id="arcSkillRule"><b>Skill gate.</b> It clears only with all ${gate.pass_threshold.item_count} right, no hint revealed, and within ${Math.round(gate.expected_duration_s/60)} minutes of starting.</div>`:''}
+        ${resumeNote}
         ${gate.workspace==='soc-terminal'?`<div class="terminal arc-term" id="arcTerm"><div class="term-bar"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><span class="title">analyst@aegis-soc: ~ · workspace</span></div><div class="term-body" id="arcTermBody" tabindex="0"></div></div>`:''}
         <div id="arcWidget">${arcGateWidget(gate)}</div>
-        ${(gate.hints||[]).length?`<div class="arc-hints"><button class="btn ghost sm" id="arcHint">${m.profile==='SKILL'?'Show a hint (this attempt then cannot clear a skill gate)':'Show a hint (costs scheduling quality)'}</button><div id="arcHintBody"></div></div>`:''}
+        ${(gate.hints||[]).length?`<div class="arc-hints"><button class="btn ghost sm" id="arcHint">${m.profile==='SKILL'?'Show a hint (this attempt then cannot clear a skill gate)':'Show a hint (costs scheduling quality)'}</button><div id="arcHintBody">${gate.hints.slice(0,ARC_UI.hintsUsed).map(hintHTML).join('')}</div></div>`:''}
         <div class="arc-conf" id="arcConf"><div class="arc-conf-q">Before you see the answer — how confident are you?</div>
           <div class="arc-conf-row">${[1,2,3,4,5].map(v=>`<button class="btn ghost sm" data-conf="${v}">${v} · ${CONF_LABELS[v]}</button>`).join('')}</div></div>
         <div class="arc-foot"><span class="muted mono" style="font-size:11px" id="arcReady"></span><button class="btn" id="arcSubmit" disabled>Submit</button></div>`;
@@ -3657,8 +3692,9 @@ function renderArc(){
         c.querySelectorAll('[data-conf]').forEach(x=>x.classList.toggle('on',x===b));refresh();});
       const hb=$('#arcHint');
       if(hb)hb.onclick=()=>{const h=(gate.hints||[])[ARC_UI.hintsUsed];if(!h)return;
-        ARC_UI.hintsUsed++;$('#arcHintBody').innerHTML+=`<div class="arc-hint">${escHtml(h)}</div>`;
-        if(ARC_UI.hintsUsed>=(gate.hints||[]).length)hb.disabled=true;};
+        arcRevealHint(id);$('#arcHintBody').innerHTML+=hintHTML(h);
+        if(ARC_UI.hintsUsed>=gate.hints.length)hb.disabled=true;};
+      if(hb&&ARC_UI.hintsUsed>=gate.hints.length)hb.disabled=true;
       $('#arcSubmit').onclick=()=>{const r=arcSubmitGate();if(r.error){$('#arcReady').textContent=r.error;return;}renderArc();};
       refresh();
       return;
@@ -3683,7 +3719,7 @@ function renderArc(){
       ${r.cal.alert==='OVERCONFIDENCE'?`<div class="arc-alert over"><b>Illusion of competence detected.</b> You said ${CONF_LABELS[r.cal===null?3:ARC_UI.confidence].toLowerCase()} and the answer did not hold up. That gap is the single most useful signal here — it is exactly what re-reading hides from you.</div>`:''}
       ${r.cal.alert==='UNDERCONFIDENCE'?`<div class="arc-alert under"><b>You knew that better than you thought.</b> Worth noticing: under-confidence makes people re-study things they already have.</div>`:''}
       <div class="arc-foot"><button class="btn" id="arcNext">Continue →</button></div>`;
-    $('#arcNext').onclick=()=>{ARC_UI.feedbackShown=false;ARC_UI.draft=null;ARC_UI.draftFor=null;ARC_UI.confidence=null;ARC_UI.result=null;ARC_UI.hintsUsed=0;ARC_UI.startedAt=Date.now();renderArc();};
+    $('#arcNext').onclick=()=>{ARC_UI.feedbackShown=false;ARC_UI.draft=null;ARC_UI.draftFor=null;ARC_UI.confidence=null;ARC_UI.result=null;renderArc();};
     return;
   }
   if(s.state==='PHASE_3_SYNTHESIS'){

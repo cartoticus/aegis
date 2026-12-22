@@ -21,7 +21,7 @@ import { join } from 'node:path';
 
 const REPO = join(import.meta.dirname, '..');
 const SRC = readFileSync(join(REPO, 'index.html'), 'utf8');
-const LOOP = 'verification/verify-arc-loop.mjs', UI = 'verification/verify-mobile-ui.mjs', STEPA = 'verification/verify-step-a.mjs', P2S = 'verification/verify-phase2.mjs';
+const LOOP = 'verification/verify-arc-loop.mjs', UI = 'verification/verify-mobile-ui.mjs', STEPA = 'verification/verify-step-a.mjs', P2S = 'verification/verify-phase2.mjs', ISS = 'verification/verify-engine-issues.mjs';
 const LP_MOD = 'modules/d3-01-least-privilege.arc-module.json';
 
 // The last release that shipped the reorder bug. Pinned, so this fault keeps
@@ -119,6 +119,19 @@ const FAULTS = [
   ['U1',  'long phishing addresses no longer wrap',  UI, sub('.arc-item .ai-txt{min-width:0;overflow-wrap:anywhere}', '')],
   ['U2',  'gate terminal input can overflow',        UI, sub('.arc-term .term-input{min-width:0;width:100%;font-size:16px}', '.arc-term .term-input{min-width:240px;font-size:16px}')],
   ['U3',  'labelled finding slots squeezed beside long labels', UI, sub('.arc-slots.labelled .arc-slot{flex-direction:column;align-items:stretch;gap:5px}', '.arc-slots.labelled .arc-slot span{width:200px}')],
+  // ── v1.8.1 · gate attempts, shared-origin caches, select-all drills (issues suite) ──
+  ['E1a', 'reopening a gate resets hints and clock', ISS, sub('resumed = !!cur && Number.isFinite(cur.startedAt);', 'resumed = false;')],
+  ['E1b', 'a revealed hint is not saved',            ISS, sub('arcCfg().attempts[id].hints = ++ARC_UI.hintsUsed;', '++ARC_UI.hintsUsed;')],
+  ['E1c', 'the clock restarts on reopening',         ISS, sub('ARC_UI.startedAt = a.attempts[id].startedAt;', 'ARC_UI.startedAt = Date.now();')],
+  ['E1d', 'submitting does not end the attempt',     ISS, sub('if (arcCfg().attempts) delete arcCfg().attempts[m.id];', '')],
+  ['E1e', 'attempts shared across modules',          ISS, both(sub('const cur = a.attempts[id],', "id = 'any'; const cur = a.attempts[id],"), sub('arcCfg().attempts[id].hints =', 'arcCfg().attempts.any.hints ='))],
+  ['E1f', 'resumed hints not shown again',           ISS, sub('gate.hints.slice(0,ARC_UI.hintsUsed)', 'gate.hints.slice(0,0)')],
+  ['E2a', 'activation deletes other apps\' caches',  ISS, sub("k.startsWith('aegis-') && ", ''), 'sw.js'],
+  ['E2b', 'activation keeps old AEGIS caches',       ISS, sub("k.startsWith('aegis-') && k !== CACHE", 'false'), 'sw.js'],
+  ['E2c', 'prefix matched anywhere in the key',      ISS, sub("k.startsWith('aegis-')", "k.includes('aegis-')"), 'sw.js'],
+  ['E3a', 'select-all drill accepted',               ISS, sub("if (dvp.accuracy_metric === 'set_f1' &&", 'if (0 &&')],
+  ['E3b', 'CIA drill threshold ignores wrong picks', ISS, sub('"ratio": 1.0', '"min_correct": 3, "item_count": 4'), 'modules/d1-00-cia-triad.arc-module.json'],
+  ['E3c', 'control drill threshold ignores wrong picks', ISS, sub('"ratio": 1.0', '"min_correct": 3, "item_count": 4'), 'modules/d1-02-control-types.arc-module.json'],
 ];
 
 const only = process.argv.slice(2);

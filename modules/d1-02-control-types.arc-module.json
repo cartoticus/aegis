@@ -109,8 +109,7 @@
       "interval_tier": "APPLICATION",
       "expected_duration_s": 75,
       "pass_threshold": {
-        "min_correct": 3,
-        "item_count": 4
+        "ratio": 1.0
       },
       "prompt": "A new branch office is opening. Select every safeguard on the plan that is an ADMINISTRATIVE control.",
       "validation_payload": {

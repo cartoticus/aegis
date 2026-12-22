@@ -1,6 +1,6 @@
 /* AEGIS service worker — network-first app shell so the newest version
    always loads when online; cached copies are used only offline. */
-const CACHE = 'aegis-v1.8.0';
+const CACHE = 'aegis-v1.8.1';
 
 /* Must-have shell — and ONLY what is genuinely must-have. If either of these
    fails the install SHOULD fail, because an app that cannot boot offline is not
@@ -57,9 +57,11 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
+  // Cache Storage is shared by every app on this origin (cartoticus.github.io),
+  // so evict only our own old releases. Every AEGIS cache is named "aegis-v…".
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('aegis-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

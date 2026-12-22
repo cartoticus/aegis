@@ -1,0 +1,244 @@
+/**
+ * v1.8.1 — three ways credit or data could go wrong around the engine:
+ *   E1  a gate attempt keeps its hints and its clock across close / reopen / reload
+ *   E2  an AEGIS update deletes only AEGIS caches (the origin is shared)
+ *   E3  ticking every option on a Domain 1 review drill is not recall
+ *
+ * Everything goes through the real DOM and a real service worker. Time is moved
+ * with Playwright's clock, never by writing to ARC_UI, because the point of E1
+ * is that the app itself has to remember when the attempt began.
+ */
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
+
+const ROOT = process.env.APP_ROOT || import.meta.dirname + '/../';
+const PORT = Number(process.env.PORT_BASE || 8841);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
+const server = createServer((req, res) => {
+  const n = req.url.split('?')[0].replace(/^\//, '') || 'index.html';
+  if (n === 'blank.html') { res.writeHead(200, { 'Content-Type': 'text/html' }); return res.end('<!doctype html><title>blank</title>'); }
+  let b; try { b = readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
+  res.writeHead(200, { 'Content-Type': TYPES[n.slice(n.lastIndexOf('.'))] || 'application/octet-stream' });
+  res.end(b);
+}).listen(PORT);
+const BASE = `http://127.0.0.1:${PORT}/`;
+
+let pass = 0, fail = 0; const fails = [], errors = [];
+const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d ? ` — ${d}` : '')); } };
+
+const SUB = 'isc2.cc.d4.subnetting', CIA = 'isc2.cc.d1.cia-triad', CTRL = 'isc2.cc.d1.control-types';
+const browser = await chromium.launch();
+
+async function open({ clock = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  ctx.setDefaultTimeout(5000);
+  if (clock) await ctx.clock.install();
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(BASE + 'index.html');
+  await ready(page);
+  return { ctx, page };
+}
+const ready = page => page.evaluate(async () => {
+  state.lastSeenVersion = APP_VERSION; closeWhatsNew(); document.querySelector('#explainer')?.classList.remove('show');
+  state.lastWelcomeSeen = today(); arcCfg().enabled = true; save();
+  await loadArcCorpus();
+  while (ARC.status === 'loading') await new Promise(f => setTimeout(f, 20));   // boot() may have started it
+  render();
+});
+/* Learner state as v1.8.0 would have saved it: no attempt record at all. */
+const seed = (page, fsm) => page.evaluate(fsm => {
+  const a = arcCfg(); a.fsm = {}; a.cards = {}; a.log = []; delete a.attempts;
+  for (const [id, st] of Object.entries({ 'isc2.cc.d1.cia-triad': 'MASTERED', ...fsm })) a.fsm[id] = { ...ARC.engine.initialState('LOCKED'), state: st };
+  save();
+}, fsm);
+const openMod = (page, id) => page.evaluate(id => openArcModule(id), id);
+const st = (page, id) => page.evaluate(id => arcCfg().fsm[id].state, id);
+const lastGate = (page, id) => page.evaluate(id => arcCfg().log.filter(e => e.module_id === id && e.site === 'gate').at(-1), id);
+const hints = page => page.locator('#arcHintBody .arc-hint').count();
+
+/* Fill the gate correctly from its own spec, record confidence, submit. */
+async function answerRight(page) {
+  const vp = await page.evaluate(() => ARC_UI.module.gate.validation_payload);
+  if (vp.accuracy_metric === 'correct_slot_ratio')
+    for (let i = 0; i < vp.accept.length; i++) await page.fill(`#arcWidget .arc-in[data-slot="${i}"]`, vp.accept[i][0]);
+  else {
+    const where = Object.fromEntries(Object.entries(vp.buckets).flatMap(([b, xs]) => xs.map(x => [x, b])));
+    const rows = page.locator('#arcWidget .arc-item');
+    for (let i = 0; i < await rows.count(); i++)
+      await rows.nth(i).locator('select').selectOption(where[(await rows.nth(i).locator('.ai-txt').innerText()).trim()]);
+  }
+  await page.click('#arcConf [data-conf="4"]');
+  await page.click('#arcSubmit');
+}
+const WAYS = {
+  'close and reopen': async (page, id) => { await page.evaluate(() => closeArc()); await openMod(page, id); },
+  'page reload': async (page, id) => { await page.reload(); await ready(page); await openMod(page, id); },
+};
+
+/* ══ E1. The attempt owns its hints and its clock ═══════════════════════════ */
+async function e1() {
+  for (const [way, leave] of Object.entries(WAYS)) {
+    const { ctx, page } = await open({ clock: true });
+    // hint
+    await seed(page, { [SUB]: 'PHASE_2_GATE' });
+    await openMod(page, SUB);
+    ok(`E1 ${way}: a first opening shows no resume note`, await page.locator('#arcResumed').count() === 0);
+    await page.click('#arcHint');
+    ok(`E1 ${way}: a hint is on screen (precondition)`, await hints(page) === 1);
+    const first = await page.locator('#arcHintBody .arc-hint').first().innerText();
+    await leave(page, SUB);
+    ok(`E1 ${way}: the revealed hint is still shown`, await hints(page) === 1 && await page.locator('#arcHintBody .arc-hint').first().innerText() === first);
+    ok(`E1 ${way}: the screen says the attempt was resumed`, /1 hint/.test(await page.locator('#arcResumed').innerText().catch(() => '')));
+    await answerRight(page);
+    let l = await lastGate(page, SUB);
+    ok(`E1 ${way}: right answers were scored (precondition)`, l?.raw_accuracy === 1, JSON.stringify(l));
+    ok(`E1 ${way}: a hinted skill gate does not clear`, await st(page, SUB) === 'PHASE_2_GATE', await st(page, SUB));
+    ok(`E1 ${way}: the log records the hint`, l?.hints_used === 1, JSON.stringify(l));
+    // time
+    await seed(page, { [SUB]: 'PHASE_2_GATE' });
+    await page.evaluate(() => closeArc()); await openMod(page, SUB);
+    const E = await page.evaluate(() => ARC_UI.module.gate.expected_duration_s);
+    await ctx.clock.fastForward((E + 30) * 1000);
+    await leave(page, SUB);
+    await answerRight(page);
+    l = await lastGate(page, SUB);
+    ok(`E1 ${way}: an over-time skill gate does not clear`, await st(page, SUB) === 'PHASE_2_GATE', await st(page, SUB));
+    ok(`E1 ${way}: latency runs from the first opening`, l?.latency_ms >= (E + 30) * 1000, JSON.stringify(l));
+    ok(`E1 ${way}: … and no hint is charged`, l?.hints_used === 0);
+    await ctx.close();
+  }
+
+  // Submission ends the attempt: the next one is clean, whether the learner
+  // presses Continue or closes on the result screen.
+  for (const [how, next] of Object.entries({
+    'Continue': page => page.click('#arcNext'),
+    'closing the result': async page => { await page.evaluate(() => closeArc()); await openMod(page, SUB); },
+  })) {
+    const { ctx, page } = await open({ clock: true });
+    await seed(page, { [SUB]: 'PHASE_2_GATE' });
+    await openMod(page, SUB);
+    await page.click('#arcHint');
+    await ctx.clock.fastForward(600_000);
+    await answerRight(page);
+    ok(`E1 after ${how}: the assisted attempt failed (precondition)`, await st(page, SUB) === 'PHASE_2_GATE');
+    await next(page);
+    ok(`E1 after ${how}: the new attempt starts with no hints shown`, await hints(page) === 0);
+    await answerRight(page);
+    ok(`E1 after ${how}: an unaided new attempt clears`, await st(page, SUB) === 'PHASE_3_SYNTHESIS', JSON.stringify(await lastGate(page, SUB)));
+    await ctx.close();
+  }
+
+  // CONCEPT gates may be cleared with a hint, but q must still pay for it; and
+  // one module's hint is never charged to another.
+  const { ctx, page } = await open({ clock: true });
+  await seed(page, { [CIA]: 'PHASE_2_GATE', [SUB]: 'PHASE_2_GATE' });
+  await openMod(page, CIA);
+  await page.click('#arcHint');
+  await page.evaluate(() => closeArc());
+  await openMod(page, SUB);
+  ok('E1 per module: another module opens with no hints', await hints(page) === 0);
+  await answerRight(page);
+  ok('E1 per module: … and clears unaided', await st(page, SUB) === 'PHASE_3_SYNTHESIS', await st(page, SUB));
+  await page.evaluate(() => closeArc());
+  await openMod(page, CIA);
+  const total = await page.evaluate(() => ARC_UI.module.gate.hints.length);
+  const [h1, h2] = await page.evaluate(() => ARC_UI.module.gate.hints);
+  if (total > 1) {
+    await page.click('#arcHint');
+    const shown = await page.$$eval('#arcHintBody .arc-hint', xs => xs.map(x => x.textContent));
+    ok('E1 concept: the next hint follows the resumed one', shown.join('|') === [h1, h2].join('|'), shown.join('|'));
+  }
+  ok('E1 concept: the hint button is spent once all are shown', await page.locator('#arcHint').isDisabled());
+  await answerRight(page);
+  const l = await lastGate(page, CIA);
+  ok('E1 concept: q is reduced by every hint across the reopen', l?.hints_used === total && l.computed_q <= 5 - total, JSON.stringify(l));
+  await ctx.close();
+}
+
+/* ══ E2. Activation evicts old AEGIS caches and nothing else ════════════════ */
+async function e2() {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  await page.goto(BASE + 'blank.html');
+  await page.evaluate(async () => {
+    for (const k of ['aegis-v1.1.0', 'aegis-v1.8.0-old', 'volta-test', 'my-aegis-notes'])
+      await (await caches.open(k)).put('./probe', new Response(k));
+  });
+  await page.goto(BASE + 'index.html');
+  const keys = await page.evaluate(async () => {
+    const r = await navigator.serviceWorker.ready;
+    for (let i = 0; i < 100 && r.active.state !== 'activated'; i++) await new Promise(f => setTimeout(f, 50));
+    return caches.keys();
+  });
+  const current = readFileSync(ROOT + 'sw.js', 'utf8').match(/CACHE = '([^']+)'/)[1];
+  ok('E2: the current cache exists (precondition: the worker activated)', keys.includes(current), keys.join(', '));
+  ok('E2: old AEGIS caches are deleted', !keys.includes('aegis-v1.1.0') && !keys.includes('aegis-v1.8.0-old'), keys.join(', '));
+  ok('E2: volta-test survives activation', keys.includes('volta-test'), keys.join(', '));
+  ok('E2: a key that only contains "aegis-" survives too', keys.includes('my-aegis-notes'), keys.join(', '));
+  const body = await page.evaluate(async () => (await (await (await caches.open('volta-test')).match('./probe'))?.text()));
+  ok('E2: … with its contents', body === 'volta-test', String(body));
+  await ctx.close();
+}
+
+/* ══ E3. Ticking everything is not recall ═══════════════════════════════════ */
+async function e3() {
+  const { ctx, page } = await open();
+  for (const id of [CIA, CTRL]) {
+    const short = id.split('.').pop();
+    const start = async () => {
+      await seed(page, { [id]: 'PHASE_4_SPACED_QUEUE' });
+      await page.evaluate(id => {   // a 10-day interval, due an hour ago → the APPLICATION drill
+        const c = fsrsNew(new Date()), t = Date.now() - 3600e3;
+        c.due = new Date(t).toISOString(); c.last_review = new Date(t - 10 * 864e5).toISOString();
+        arcCfg().cards[id] = c; save(); closeArc(); openArcModule(id);
+      }, id);
+    };
+    const snap = () => page.evaluate(id => JSON.stringify([arcCfg().fsm[id], arcCfg().cards[id], arcCfg().log]), id);
+    const drill = await page.evaluate(id => arcModule(id).drills.find(d => d.type === 'CONSTRUCT_SET'), id);
+    const { correct_set: right, distractors: bad } = drill.validation_payload;
+    const tick = async xs => { for (const x of xs) await page.locator(`#arcWidget [data-pick="${x}"]`).check(); };
+    const verdict = () => page.locator('#arcContent .scn-feedback').innerText().catch(() => '');
+
+    await start();
+    ok(`E3 ${short}: the select-all drill is the one on screen (precondition)`, await page.locator('#arcWidget [data-pick]').count() === right.length + bad.length);
+    const before = await snap();
+    await tick([...right, ...bad]);
+    await page.click('#arcDrill');
+    ok(`E3 ${short}: ticking everything is not "Recalled"`, await page.locator('#arcContent .scn-feedback').count() === 0);
+    ok(`E3 ${short}: … nothing is recorded: state, schedule and log unchanged`, await snap() === before);
+    ok(`E3 ${short}: … and the screen says why`, /every option/i.test(await page.locator('.arc-refuse').innerText().catch(() => '')));
+    // the same screen still takes a real answer
+    if (await page.locator('#arcDrill').count()) {
+      for (const x of bad) await page.locator(`#arcWidget [data-pick="${x}"]`).uncheck();
+      await page.click('#arcDrill');
+      ok(`E3 ${short}: the right set is then recalled`, /recalled/i.test(await verdict()), await verdict());
+    }
+    const good = await page.evaluate(() => arcCfg().log.at(-1));
+    ok(`E3 ${short}: … and logged as passed`, good?.passed === true && good.computed_q === 5, JSON.stringify(good));
+
+    await start();
+    await tick(bad);
+    await page.click('#arcDrill');
+    ok(`E3 ${short}: only wrong options lapses`, /lapsed/i.test(await verdict()), await verdict());
+
+    // the threshold half, independent of the refusal
+    const p = await page.evaluate(d => { const vp = d.validation_payload;
+      return ARC.engine.isPassed(ARC.engine.scoreAccuracy('set_f1', { selected: [...vp.correct_set, ...vp.distractors], correct_set: vp.correct_set }), d.pass_threshold); }, drill);
+    ok(`E3 ${short}: ticking everything does not meet the pass threshold`, p === false);
+  }
+  await ctx.close();
+}
+
+for (const [n, f] of Object.entries({ E1: e1, E2: e2, E3: e3 })) {
+  if (process.env.ONLY && process.env.ONLY !== n) continue;
+  try { await f(); } catch (e) { fail++; fails.push(`${n} EXCEPTION: ${e.message.split('\n')[0]}`); }
+}
+ok('no page errors', errors.length === 0, errors.join(' | '));
+await browser.close(); server.close();
+console.log('\nEngine issues (v1.8.1) — attempt continuity, cache eviction, select-all drills');
+console.log('─'.repeat(58));
+console.log(`  ${pass} checks passed, ${fail} failed`);
+if (fail) { fails.forEach(f => console.log('  ✗ ' + f)); process.exit(1); }
+console.log('  PASS\n');

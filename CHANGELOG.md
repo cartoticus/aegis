@@ -2,6 +2,13 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.8.1 — Dec 2026
+
+- **A gate attempt now keeps its hints and its timer.** Closing and reopening a gate, or reloading the page, used to reset both, so a skill gate could be cleared after a hint or past its time limit. Reopening now picks up the same attempt and says so; a new one starts after you submit.
+- Two Domain 1 review questions no longer count as recalled if you tick every option. AEGIS asks you to untick what does not belong, and records nothing until you do.
+- Updating AEGIS no longer deletes the offline copies of other apps on the same site.
+- Your progress, schedule and cleared gates are unchanged.
+
 ## v1.8.0 — Nov 2026
 
 - **Five new ARC objectives across Domains 2–5, each gated by a Range trainer.** Incident response (put the response in order), least privilege (provision the analyst), subnetting (a timed skill gate), phishing (classify twelve messages) and logging & SIEM (investigate in a SOC terminal, then report your findings). Turn on ARC learning mode under Progress and look for **ARC ›** on those objectives.

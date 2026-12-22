@@ -102,8 +102,7 @@
       "interval_tier": "APPLICATION",
       "expected_duration_s": 60,
       "pass_threshold": {
-        "min_correct": 3,
-        "item_count": 4
+        "ratio": 1.0
       },
       "prompt": "A hospital must keep patient records reachable through any disruption — outage, attack or accident. Select every control below that primarily protects AVAILABILITY.",
       "validation_payload": {
