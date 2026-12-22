@@ -2,7 +2,7 @@
 
 ![AEGIS](docs/screenshot.png)
 
-![Version](https://img.shields.io/badge/version-1.8.1-E8B04B)
+![Version](https://img.shields.io/badge/version-1.8.2-E8B04B)
 ![PWA](https://img.shields.io/badge/PWA-installable-E8B04B)
 ![Works offline](https://img.shields.io/badge/works-offline-4FD7C9)
 ![No build](https://img.shields.io/badge/build-none-5BD6A0)
@@ -100,7 +100,7 @@ the suite is built on: **an assertion only counts if it fails when the thing it 
 aegis/
 ├─ index.html               ← the app (inline CSS + vanilla JS)
 ├─ sw.js                    ← service worker (network-first shell, cached modules)
-├─ arc-core.mjs             ← ARC v4.3.0 engine, unmodified
+├─ arc-core.mjs             ← ARC v4.3.1 reference engine
 ├─ modules/                 ← ARC content: index.json + one *.arc-module.json per objective
 ├─ manifest.webmanifest     ← PWA metadata
 ├─ outline-versions.json    ← maintained list of current exam outlines (see below)

@@ -1,16 +1,20 @@
 /**
- * v1.8.1 — three ways credit or data could go wrong around the engine:
+ * v1.8.1 — ways credit or data could go wrong around the engine:
  *   E1  a gate attempt keeps its hints and its clock across close / reopen / reload
  *   E2  an AEGIS update deletes only AEGIS caches (the origin is shared)
  *   E3  ticking every option on a Domain 1 review drill is not recall
+ *   E4  (v1.8.2, ARC 4.3.1) a content update never creates credit
  *
- * Everything goes through the real DOM and a real service worker. Time is moved
+ * E1-E3 go through the real DOM and a real service worker. Time is moved
  * with Playwright's clock, never by writing to ARC_UI, because the point of E1
  * is that the app itself has to remember when the attempt began.
  */
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
 
 const ROOT = process.env.APP_ROOT || import.meta.dirname + '/../';
 const PORT = Number(process.env.PORT_BASE || 8841);
@@ -231,13 +235,80 @@ async function e3() {
   await ctx.close();
 }
 
-for (const [n, f] of Object.entries({ E1: e1, E2: e2, E3: e3 })) {
+/* ══ E4. Spec row 18: REVIEW reschedules earned credit, never creates it ════ */
+async function e4() {
+  const A = await import(pathToFileURL(resolve(ROOT, 'arc-core.mjs')).href);
+  const NOW = 1_800_000_000_000, H = 3600_000;
+  const miss = { type: 'GATE_SUBMIT', passed: false }, hit = { type: 'GATE_SUBMIT', passed: true, fluency_cleared: true };
+  // Every state is REACHED from LOCKED by real events (§3.8), never assigned.
+  const toGate = [{ type: 'PREREQ_RESOLVED' }, { type: 'PREQUESTION_DONE' }, { type: 'CHUNK_DONE' }];
+  const toQueue = [...toGate, hit, { type: 'REFLECTION_DONE' }, { type: 'CLOCK_TICK', now: NOW + 25 * H }];
+  const PATHS = {
+    LOCKED: [], PHASE_0_PREQUESTION: toGate.slice(0, 1), PHASE_1_CHUNK: toGate.slice(0, 2), PHASE_2_GATE: [...toGate, miss],
+    PHASE_3_SYNTHESIS: [...toGate, hit], CONSOLIDATION_PENDING: [...toGate, hit, { type: 'REFLECTION_DONE' }],
+    PHASE_4_SPACED_QUEUE: [...toQueue, { type: 'DRILL', q: 5, next_interval_days: 12 }],
+    NEEDS_RECALIBRATION: [...toQueue, { type: 'DRILL', q: 1 }],
+    MASTERED: [...toQueue, { type: 'DRILL', q: 5, next_interval_days: 90 }],
+  };
+  const MOVES = ['PHASE_4_SPACED_QUEUE', 'MASTERED'];
+  ok('E4: every engine state is covered', A.STATES.every(s => s in PATHS) && Object.keys(PATHS).length === A.STATES.length);
+
+  for (const profile of ['CONCEPT', 'SKILL']) {
+    const ctx = { profile, now: NOW, has_prequestion: true };
+    const cvc = (s, p) => A.step(s, { type: 'CONTENT_VERSION_CHANGE', ...(p ? { invalidation_policy: p } : {}) }, ctx);
+    for (const [name, path] of Object.entries(PATHS)) {
+      const s = A.run(profile, 'LOCKED', path, ctx), L = `E4 ${profile} ${name}`;
+      ok(`${L}: reached (precondition)`, s.state === name, s.state);
+      const was = JSON.stringify(s);
+      for (const p of ['REVIEW', undefined]) {        // REVIEW is also the default
+        const n = cvc(s, p), P = p || 'default';
+        if (MOVES.includes(name)) {
+          ok(`${L} ${P}: back to Phase 4 at Day 1`, n.state === 'PHASE_4_SPACED_QUEUE' && n.interval_days === 1, JSON.stringify(n));
+          ok(`${L} ${P}: previously_mastered only if it was mastered`, n.previously_mastered === (name === 'MASTERED'), String(n.previously_mastered));
+        } else ok(`${L} ${P}: nothing changes`, JSON.stringify(n) === was, JSON.stringify(n));
+      }
+      ok(`${L} PRESERVE: nothing changes`, JSON.stringify(cvc(s, 'PRESERVE')) === was);
+      ok(`${L} INVALIDATE: back to LOCKED`, cvc(s, 'INVALIDATE').state === 'LOCKED');
+      ok(`${L}: the input state is never mutated`, JSON.stringify(s) === was);
+      // the actual harm: good reviews alone must not reach MASTERED without a gate
+      if (!MOVES.includes(name)) {
+        let k = cvc(s, 'REVIEW');
+        for (const d of [1, 5, 20, 90]) k = A.step(k, { type: 'DRILL', q: 5, next_interval_days: d }, ctx);
+        ok(`${L}: an update plus good reviews does not reach MASTERED`, k.state !== 'MASTERED', k.state);
+      }
+    }
+    const lapsed = A.run(profile, 'LOCKED', [...PATHS.NEEDS_RECALIBRATION, hit], ctx);
+    ok(`E4 ${profile}: has_lapsed survives REVIEW`, lapsed.has_lapsed === true && cvc(lapsed, 'REVIEW').has_lapsed === true);
+  }
+
+  // Nothing else moved: every other (state, event) agrees with the 4.3.0 engine.
+  let old = null;
+  try { old = await import('data:text/javascript;base64,' + execFileSync('git', ['-C', join(import.meta.dirname, '..'), 'show', '6db604e:arc-core.mjs']).toString('base64')); } catch {}
+  ok('E4: the 4.3.0 engine is available to compare with (needs full history)', old?.SPEC_VERSION === '4.3.0');
+  if (old) {
+    const evs = [...toGate, hit, miss, { type: 'REFLECTION_DONE' }, { type: 'CLOCK_TICK', now: NOW }, { type: 'CLOCK_TICK', now: NOW + 25 * H },
+      { type: 'DRILL', q: 5, next_interval_days: 12 }, { type: 'DRILL', q: 5, next_interval_days: 90 }, { type: 'DRILL', q: 1 },
+      { type: 'CONTENT_VERSION_CHANGE', invalidation_policy: 'PRESERVE' }, { type: 'CONTENT_VERSION_CHANGE', invalidation_policy: 'INVALIDATE' }];
+    const diff = [];
+    for (const profile of ['CONCEPT', 'SKILL']) for (const [name, path] of Object.entries(PATHS)) for (const ev of evs) {
+      const ctx = { profile, now: NOW, has_prequestion: true }, s = A.run(profile, 'LOCKED', path, ctx);
+      if (JSON.stringify(A.step(s, ev, ctx)) !== JSON.stringify(old.step(s, ev, ctx))) diff.push(`${profile} ${name} ${ev.type}`);
+    }
+    ok('E4: every other transition matches ARC 4.3.0', diff.length === 0, diff.join(', '));
+  }
+  // §12.9: one version across the engine, the manifest and the module schema
+  const man = JSON.parse(readFileSync(ROOT + 'modules/index.json', 'utf8')).spec_version;
+  const sch = JSON.parse(readFileSync(new URL('./schema/arc-module.schema.json', import.meta.url), 'utf8')).$id;
+  ok('E4: engine, manifest and schema declare one ARC version', man === A.SPEC_VERSION && sch.includes(`/${A.SPEC_VERSION}/`), [A.SPEC_VERSION, man, sch].join(' '));
+}
+
+for (const [n, f] of Object.entries({ E1: e1, E2: e2, E3: e3, E4: e4 })) {
   if (process.env.ONLY && process.env.ONLY !== n) continue;
   try { await f(); } catch (e) { fail++; fails.push(`${n} EXCEPTION: ${e.message.split('\n')[0]}`); }
 }
 ok('no page errors', errors.length === 0, errors.join(' | '));
 await browser.close(); server.close();
-console.log('\nEngine issues (v1.8.1) — attempt continuity, cache eviction, select-all drills');
+console.log('\nEngine issues — attempt continuity, cache eviction, select-all drills, content updates');
 console.log('─'.repeat(58));
 console.log(`  ${pass} checks passed, ${fail} failed`);
 if (fail) { fails.forEach(f => console.log('  ✗ ' + f)); process.exit(1); }

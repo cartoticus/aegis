@@ -1,5 +1,5 @@
 /**
- * ARC v4.3.0 — Reference Engine (ARC-Core)
+ * ARC v4.3.1 — Reference Engine (ARC-Core)
  *
  * PURE LIBRARY. No side effects on import, no process.exit, no I/O.
  * (v4.0.1 shipped these functions inside the test runner, which executed the
@@ -11,7 +11,7 @@
  * below is asserted by the conformance runner.
  */
 
-export const SPEC_VERSION = "4.3.0";
+export const SPEC_VERSION = "4.3.1";
 
 /* ══════════════════════════ §4.6 — Determinism ═════════════════════════ */
 
@@ -307,7 +307,7 @@ export function step(s, event, ctx = {}) {
       n.lapses++;
       n.repetitions = 0;
       n.has_lapsed = true;
-      if (wasMastered) n.previously_mastered = true;    // §3.6: ONLY on exit from MASTERED
+      if (wasMastered) n.previously_mastered = true;    // §3.6: only on exit from MASTERED (also row 18, REVIEW)
       n.state = "NEEDS_RECALIBRATION";
       return n;
     }
@@ -339,7 +339,11 @@ export function step(s, event, ctx = {}) {
           z.state = "LOCKED";
           return z;
         }
-        // REVIEW: back into the queue at Day 1, mastery history retained.
+        // REVIEW reschedules credit that was EARNED; it never creates any. Before
+        // 4.3.1 it forced every state into the queue, so even a LOCKED module
+        // could reach MASTERED on reviews alone, with no gate ever passed.
+        if (s.state !== "PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;
+        if (s.state === "MASTERED") n.previously_mastered = true;   // §3.6: it is leaving MASTERED
         n.state = "PHASE_4_SPACED_QUEUE";
         n.interval_days = 1;
         n.gate_attempts = 0;

@@ -82,7 +82,7 @@ await withPage(async (page, reqs, errors) => {
     states: ARC.engine.STATES.length,
     corpusErrs: ARC.engine.validateCorpus(ARC.modules).length,
   }));
-  ok('happy: real engine loaded', eng.spec === '4.3.0' && eng.states === 9, JSON.stringify(eng));
+  ok('happy: real engine loaded', eng.spec === '4.3.1' && eng.states === 9, JSON.stringify(eng));
   ok('happy: corpus validates in the browser', eng.corpusErrs === 0, String(eng.corpusErrs));
 });
 

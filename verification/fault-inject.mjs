@@ -132,6 +132,11 @@ const FAULTS = [
   ['E3a', 'select-all drill accepted',               ISS, sub("if (dvp.accuracy_metric === 'set_f1' &&", 'if (0 &&')],
   ['E3b', 'CIA drill threshold ignores wrong picks', ISS, sub('"ratio": 1.0', '"min_correct": 3, "item_count": 4'), 'modules/d1-00-cia-triad.arc-module.json'],
   ['E3c', 'control drill threshold ignores wrong picks', ISS, sub('"ratio": 1.0', '"min_correct": 3, "item_count": 4'), 'modules/d1-02-control-types.arc-module.json'],
+  // ── v1.8.2 · ARC 4.3.1, spec row 18 (issues suite §E4) ──
+  ['E4a', 'REVIEW moves any state into the queue',   ISS, sub('if (s.state !== "PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;', ''), 'arc-core.mjs'],
+  ['E4b', 'REVIEW forgets a module was mastered',    ISS, sub('if (s.state === "MASTERED") n.previously_mastered = true;   //', '//'), 'arc-core.mjs'],
+  ['E4c', 'REVIEW skips the re-take gate',           ISS, sub('&& s.state !== "MASTERED") return s;', '&& s.state !== "MASTERED" && s.state !== "NEEDS_RECALIBRATION") return s;'), 'arc-core.mjs'],
+  ['E4d', 'REVIEW no longer reschedules a mastered module', ISS, sub('"PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;', '"PHASE_4_SPACED_QUEUE") return s;'), 'arc-core.mjs'],
 ];
 
 const only = process.argv.slice(2);

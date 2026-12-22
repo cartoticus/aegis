@@ -2,6 +2,11 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.8.2 — Dec 2026
+
+- Learning engine updated to **ARC 4.3.1**. When a lesson is revised in future, the engine can bring back a module you have already earned for review, but it can never move you past a gate you have not cleared.
+- Nothing changes in how AEGIS works today, and your progress is unchanged.
+
 ## v1.8.1 — Dec 2026
 
 - **A gate attempt now keeps its hints and its timer.** Closing and reopening a gate, or reloading the page, used to reset both, so a skill gate could be cleared after a hint or past its time limit. Reopening now picks up the same attempt and says so; a new one starts after you submit.

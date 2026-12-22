@@ -622,7 +622,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.1</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.2</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -948,7 +948,7 @@ li.hidden{display:none}
   </div>
 </section>
 
-<div class="foot wrap">AEGIS <b id="footVer" style="color:var(--gold)">v1.8.1</b> · <a href="#" id="footWhatsNew">What's new</a> · ISC2-aligned learning system · progress saves on this device</div>
+<div class="foot wrap">AEGIS <b id="footVer" style="color:var(--gold)">v1.8.2</b> · <a href="#" id="footWhatsNew">What's new</a> · ISC2-aligned learning system · progress saves on this device</div>
 </main>
 
 <div class="lesson-overlay" id="termOverlay">
@@ -1024,8 +1024,12 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.8.2';
 const CHANGELOG=[
+ {v:'1.8.2',date:'Dec 2026',items:[
+   'Learning engine updated to <b>ARC 4.3.1</b>. When a lesson is revised in future, the engine can bring back a module you have already earned for review, but it can never move you past a gate you have not cleared.',
+   'Nothing changes in how AEGIS works today, and your progress is unchanged.',
+ ]},
  {v:'1.8.1',date:'Dec 2026',items:[
    '<b>A gate attempt now keeps its hints and its timer.</b> Closing and reopening a gate, or reloading the page, used to reset both, so a skill gate could be cleared after a hint or past its time limit. Reopening now picks up the same attempt and says so; a new one starts after you submit.',
    'Two Domain 1 review questions no longer count as recalled if you tick every option. AEGIS asks you to untick what does not belong, and records nothing until you do.',
