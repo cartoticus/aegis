@@ -4,7 +4,7 @@
 
 Items marked ⚑ were flagged by both cooperative classifiers and kept under a *verified* override — the module reading decides the case, and the tool checks the quote is really there. They are the dogfood watch-list.
 
-**Threshold rules.** Sorting / selection / ordering: `min_correct = item_count − 1` (one slip forgiven). `FREE_RECALL`: `n − 2` — producing from memory tolerates more misses than picking from a list. `d1_4` is the documented exception at perfect order.
+**Threshold rules.** Sorting / selection / ordering: `min_correct = item_count − 1` (one slip forgiven). `FREE_RECALL`: `n − 2` — producing from memory tolerates more misses than picking from a list. `d1_4` is the documented exception at perfect order. Since v1.8.1 the two `CONSTRUCT_SET` drills (`cia-triad`, `control-types`) use `ratio: 1.0`, because `min_correct` ignores wrong picks.
 
 ---
 
