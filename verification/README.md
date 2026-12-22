@@ -5,7 +5,7 @@ No build step — AEGIS is static files. These only test.
 ```bash
 npm install          # playwright, dev-only
 npm test             # lockstep + FSRS oracle + four Playwright/content suites
-npm run test:content # modules: schema · ARC semantics V1-V13 · live scoring
+npm run test:content # modules: schema · ARC semantics V1-V15 · live scoring
 npm run test:seam    # fetched modules + service worker, incl. offline
 npm run test:loop    # the 5-phase loop, all six modules to MASTERED
 npm run test:stepa   # v1.7.0 meters, Today card, explainer, overdue gate, consolidation exits
@@ -23,13 +23,14 @@ npm run test:faults  # fault injection: revert each fix, require a suite to fail
 | suite | proves |
 |---|---|
 | `verify-version.mjs` | `APP_VERSION`, header badge, CHANGELOG head, `sw.js` CACHE and `package.json` all agree |
+| `verify-arc-release.mjs` | (v1.8.3) the files in `arc/` are an unedited ARC release, the FSRS-6 code inlined in `index.html` is that release's copy, and every version label agrees |
 | `arc-module-probe.mjs` | every module is schema-valid, ARC-legal, **and actually scorable** |
 | `verify-module-seam.mjs` | the corpus loads, degrades and survives offline |
 | `verify-arc-loop.mjs` | the gate gates, consolidation can't be rushed, confidence precedes feedback; §D3 (v1.7.1) keeps the risk gate's step 4 identical everywhere and submits a right and a wrong order through the real DOM |
 | `verify-fsrs-oracle.mjs` | the FSRS-6 code sliced out of `index.html` matches the reference implementation |
 | `verify-step-a.mjs` | the Domain-1 meters count honestly, the Today card is throttled and ranked, the explainer owns the first open, the overdue gate blocks at the locked thresholds (and only new material), the consolidation screen has exits. Toggle off = v1.6.1 dashboard byte-for-byte (needs history: commit `5a2e98d`). §S9 (v1.7.1): ARC on opens on Command, ARC off on Domains, and a same-day reload shows no second Today card |
 | `verify-phase2.mjs` | (v1.8.0) the five Phase 2 modules run the full loop through the real DOM with a wrong and a right gate submission each; IR reorder right/reversed; subnet SKILL fluency (in time + unhinted passes, over-time / hinted / one wrong slot fail); SOC gate scores findings never commands, gate terminal writes no `drills.terminal`, free-play SOC Terminal still clears; least-privilege extra grant fails; phishing half-classified is refused; Domain 2–5 never move a Domain 1 meter; Today card / exits / overdue gate see every module; ARC off = v1.7.1 Domains, Range and Command byte-for-byte (needs history: commit `00f6414`) |
-| `verify-engine-issues.mjs` | (v1.8.1) a gate attempt keeps its hints and clock across close, reopen and reload, and only submitting ends it; activating a new service worker deletes old `aegis-` caches and leaves other apps' caches on the shared origin; ticking every option on the two Domain 1 select-all drills is refused and records nothing; §E4 (v1.8.2, ARC 4.3.1): a content update never creates credit, checked from every state reached by real events, and every other transition matches the 4.3.0 engine (needs history: commit `6db604e`) |
+| `verify-engine-issues.mjs` | (v1.8.1) a gate attempt keeps its hints and clock across close, reopen and reload, and only submitting ends it; activating a new service worker deletes old `aegis-` caches and leaves other apps' caches on the shared origin; ticking every option on the two Domain 1 select-all drills is refused and records nothing; §E4 (v1.8.2, ARC 4.3.1): a content update never creates credit, checked from every state reached by real events, and every other transition matches the 4.3.0 engine (needs history: commit `6db604e`); §E5 (v1.8.3, ARC 4.4.0): set results count what was ticked, ticking everything never clears a set gate, and module overrides reach the engine |
 | `verify-mobile-ui.mjs` | tooltips behave on touch and mouse; objective rows, the header and the Step A cards/explainer fit every width from 300px to 1280px; §6 (v1.8.0) sweeps all five Phase 2 gates and the SOC gate terminal, including a focused finding with the keyboard up |
 | `verify-rollback.mjs` | reverting to the previous release loses no learner data |
 | `phase2-audit.mjs` | (tool, not a suite) builds the answer-key-free blind task for the Phase 2 banks and scores reviewers' answers by the unanimity rule; record in `docs/ITEM-AUDIT-v1.8.0.md` |

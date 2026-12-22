@@ -28,7 +28,7 @@ const server = createServer((req, res) => {
   const send = (code, body, type) => { res.writeHead(code, { 'Content-Type': type || 'text/plain' }); res.end(body); };
 
   if (fault.manifest404 && name === 'modules/index.json') return send(404, 'not found');
-  if (fault.engine404 && name === 'arc-core.mjs') return send(404, 'not found');
+  if (fault.engine404 && name === 'arc/engine/arc-core.mjs') return send(404, 'not found');
   if (fault.module404 && name === 'modules/' + fault.module404) return send(404, 'not found');
   if (fault.corrupt && name === 'modules/' + fault.corrupt) {
     const good = readFileSync(ROOT + name, 'utf8');
@@ -82,7 +82,7 @@ await withPage(async (page, reqs, errors) => {
     states: ARC.engine.STATES.length,
     corpusErrs: ARC.engine.validateCorpus(ARC.modules).length,
   }));
-  ok('happy: real engine loaded', eng.spec === '4.3.1' && eng.states === 9, JSON.stringify(eng));
+  ok('happy: real engine loaded', eng.spec === '4.4.0' && eng.states === 9, JSON.stringify(eng));
   ok('happy: corpus validates in the browser', eng.corpusErrs === 0, String(eng.corpusErrs));
 });
 
@@ -93,7 +93,7 @@ if (section(2)) {
 await withPage(async (page, reqs) => {
   await page.goto(URL);
   await page.waitForTimeout(300);
-  const arcReqs = reqs.filter(u => u.startsWith('modules/') || u === 'arc-core.mjs');
+  const arcReqs = reqs.filter(u => u.startsWith('modules/') || u === 'arc/engine/arc-core.mjs');
   ok('classic boot fetches no ARC assets', arcReqs.length === 0, arcReqs.join(', '));
 });
 

@@ -2,6 +2,11 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.8.3 — Dec 2026
+
+- Learning engine updated to **ARC 4.4.0**. On questions that ask you to pick a set, a wrong pick now cancels a right one when the engine decides a pass, so ticking everything can never clear a gate. No AEGIS gate could be cleared that way; this closes it for future ones.
+- Your progress, schedule and cleared gates are unchanged.
+
 ## v1.8.2 — Dec 2026
 
 - Learning engine updated to **ARC 4.3.1**. When a lesson is revised in future, the engine can bring back a module you have already earned for review, but it can never move you past a gate you have not cleared.

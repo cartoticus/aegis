@@ -4,6 +4,7 @@
  *   E2  an AEGIS update deletes only AEGIS caches (the origin is shared)
  *   E3  ticking every option on a Domain 1 review drill is not recall
  *   E4  (v1.8.2, ARC 4.3.1) a content update never creates credit
+ *   E5  (v1.8.3, ARC 4.4.0) set results, ticking everything, module overrides
  *
  * E1-E3 go through the real DOM and a real service worker. Time is moved
  * with Playwright's clock, never by writing to ARC_UI, because the point of E1
@@ -231,15 +232,21 @@ async function e3() {
     const p = await page.evaluate(d => { const vp = d.validation_payload;
       return ARC.engine.isPassed(ARC.engine.scoreAccuracy('set_f1', { selected: [...vp.correct_set, ...vp.distractors], correct_set: vp.correct_set }), d.pass_threshold); }, drill);
     ok(`E3 ${short}: ticking everything does not meet the pass threshold`, p === false);
+    // Since ARC 4.4.0 the engine alone stops tick-everything, so check the exact-set threshold itself.
+    const one = await page.evaluate(d => { const vp = d.validation_payload;
+      return [[], vp.distractors.slice(0, 1)].map(x => ARC.engine.isPassed(ARC.engine.scoreAccuracy('set_f1', { selected: [...vp.correct_set, ...x], correct_set: vp.correct_set }), d.pass_threshold)); }, drill);
+    ok(`E3 ${short}: the exact set meets it, and one wrong pick more does not`, one.join() === 'true,false', one.join());
   }
   await ctx.close();
 }
 
 /* ══ E4. Spec row 18: REVIEW reschedules earned credit, never creates it ════ */
 async function e4() {
-  const A = await import(pathToFileURL(resolve(ROOT, 'arc-core.mjs')).href);
+  const A = await import(pathToFileURL(resolve(ROOT, 'arc/engine/arc-core.mjs')).href);
   const NOW = 1_800_000_000_000, H = 3600_000;
-  const miss = { type: 'GATE_SUBMIT', passed: false }, hit = { type: 'GATE_SUBMIT', passed: true, fluency_cleared: true };
+  const gate = { expected_duration_s: 60, pass_threshold: { min_correct: 4, item_count: 4 } };
+  const submit = n => ({ type: 'GATE_SUBMIT', gate, submission: { raw_accuracy: n / 4, correct_count: n, item_count: 4, hints_used: 0, latency_ms: 1000 } });
+  const miss = submit(3), hit = submit(4);
   // Every state is REACHED from LOCKED by real events (§3.8), never assigned.
   const toGate = [{ type: 'PREREQ_RESOLVED' }, { type: 'PREQUESTION_DONE' }, { type: 'CHUNK_DONE' }];
   const toQueue = [...toGate, hit, { type: 'REFLECTION_DONE' }, { type: 'CLOCK_TICK', now: NOW + 25 * H }];
@@ -298,11 +305,53 @@ async function e4() {
   }
   // §12.9: one version across the engine, the manifest and the module schema
   const man = JSON.parse(readFileSync(ROOT + 'modules/index.json', 'utf8')).spec_version;
-  const sch = JSON.parse(readFileSync(new URL('./schema/arc-module.schema.json', import.meta.url), 'utf8')).$id;
+  const sch = JSON.parse(readFileSync(new URL('../arc/schema/arc-module.schema.json', import.meta.url), 'utf8')).$id;
   ok('E4: engine, manifest and schema declare one ARC version', man === A.SPEC_VERSION && sch.includes(`/${A.SPEC_VERSION}/`), [A.SPEC_VERSION, man, sch].join(' '));
 }
 
-for (const [n, f] of Object.entries({ E1: e1, E2: e2, E3: e3, E4: e4 })) {
+/* ══ E5. ARC 4.4.0 in the app: set results, tick-everything, module overrides ═ */
+async function e5() {
+  const LP = 'isc2.cc.d3.least-privilege', { ctx, page } = await open();
+  const set = await page.evaluate(id => arcModule(id).gate.validation_payload, LP), [a, b, c, d] = set.correct_set, [x, y] = set.distractors;
+  // Real checkboxes, real submit; the result is what the learner reads.
+  const answer = async (picks, state = 'PHASE_2_GATE') => {
+    await page.evaluate(() => closeArc());
+    await seed(page, { [LP]: state });
+    await openMod(page, LP);
+    const boxes = page.locator('#arcWidget [data-pick]');
+    for (let i = 0; i < await boxes.count(); i++) if (picks.includes(await boxes.nth(i).getAttribute('data-pick'))) await boxes.nth(i).check();
+    ok(`E5: ${picks.length} boxes ticked (precondition)`, await page.locator('#arcWidget [data-pick]:checked').count() === picks.length);
+    await page.click('#arcConf [data-conf="4"]'); await page.click('#arcSubmit');
+    return page.locator('#arcContent').innerText();
+  };
+  for (const [name, picks, right, extra] of [['3 right, 1 wrong', [a, b, c, x], 3, 1], ['4 right, 1 wrong', [a, b, c, d, x], 4, 1], ['1 right, 2 wrong', [a, x, y], 1, 2], ['2 right, none wrong', [a, b], 2, 0]]) {
+    const said = await answer(picks), want = `${right} of 4 needed selected${extra ? `, plus ${extra} that should not be there` : ' —'}`;
+    ok(`E5: ${name}: the result counts what was ticked`, said.includes(want), said);
+    ok(`E5: ${name}: the gate does not clear`, await st(page, LP) === 'PHASE_2_GATE', await st(page, LP));
+  }
+  await answer([a, b, c, d]);
+  ok('E5: the exact set clears', await st(page, LP) === 'PHASE_3_SYNTHESIS', await st(page, LP));
+
+  // A min_correct set gate: legal, and until ARC 4.4.0 cleared by ticking everything.
+  await page.evaluate(id => { arcModule(id).gate.pass_threshold = { min_correct: 4, item_count: 4 }; }, LP);
+  for (const from of ['PHASE_2_GATE', 'NEEDS_RECALIBRATION']) {
+    await answer([...set.correct_set, ...set.distractors], from);
+    ok(`E5: ticking everything does not clear a min_correct set gate from ${from}`, await st(page, LP) === from, await st(page, LP));
+  }
+  await answer(set.correct_set);
+  ok('E5: the exact set clears a min_correct set gate', await st(page, LP) === 'PHASE_3_SYNTHESIS', await st(page, LP));
+
+  // §5.3: the app passes a module's own parameters to the engine.
+  const waits = await page.evaluate(id => [undefined, 1].map(h => {
+    const m = arcModule(id); if (h) m.consolidation_hours = h;
+    arcCfg().fsm[id] = { ...ARC.engine.initialState('LOCKED'), state: 'PHASE_3_SYNTHESIS' };
+    return Math.round((arcStep(id, { type: 'REFLECTION_DONE' }).consolidation_until - Date.now()) / 36e5);
+  }), LP);
+  ok('E5: a module can set its own consolidation time, and the default is 24 hours', waits.join() === '24,1', waits.join());
+  await ctx.close();
+}
+
+for (const [n, f] of Object.entries({ E1: e1, E2: e2, E3: e3, E4: e4, E5: e5 })) {
   if (process.env.ONLY && process.env.ONLY !== n) continue;
   try { await f(); } catch (e) { fail++; fails.push(`${n} EXCEPTION: ${e.message.split('\n')[0]}`); }
 }

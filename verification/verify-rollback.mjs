@@ -61,7 +61,7 @@ const built = await page.evaluate(async () => {
   const mid = 'isc2.cc.d1.cia-triad';
   arcStep(mid, { type: 'PREREQ_RESOLVED' }); arcStep(mid, { type: 'PREQUESTION_DONE' });
   arcStep(mid, { type: 'CHUNK_DONE', reading_ratio: 1 });
-  arcStep(mid, { type: 'GATE_SUBMIT', passed: true });
+  const m = arcModule(mid); const g = m.gate, n = g.pass_threshold.item_count; arcStep(mid, { type: 'GATE_SUBMIT', gate: g, submission: { raw_accuracy: 1, correct_count: n, item_count: n, hints_used: 0, latency_ms: 1000 } });
   arcStep(mid, { type: 'REFLECTION_DONE' });
   arcCfg().fsm[mid].consolidation_until = Date.now() - 1; arcTick(mid);
   arcStep(mid, { type: 'DRILL', q: 5, next_interval_days: 90 });

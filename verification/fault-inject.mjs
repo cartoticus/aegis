@@ -21,7 +21,7 @@ import { join } from 'node:path';
 
 const REPO = join(import.meta.dirname, '..');
 const SRC = readFileSync(join(REPO, 'index.html'), 'utf8');
-const LOOP = 'verification/verify-arc-loop.mjs', UI = 'verification/verify-mobile-ui.mjs', STEPA = 'verification/verify-step-a.mjs', P2S = 'verification/verify-phase2.mjs', ISS = 'verification/verify-engine-issues.mjs';
+const LOOP = 'verification/verify-arc-loop.mjs', UI = 'verification/verify-mobile-ui.mjs', STEPA = 'verification/verify-step-a.mjs', P2S = 'verification/verify-phase2.mjs', ISS = 'verification/verify-engine-issues.mjs', REL = 'verification/verify-arc-release.mjs';
 const LP_MOD = 'modules/d3-01-least-privilege.arc-module.json';
 
 // The last release that shipped the reorder bug. Pinned, so this fault keeps
@@ -111,10 +111,10 @@ const FAULTS = [
   ['P6c', 'free-play terminal loses its teaching commentary', P2S, sub("T.note=(text,cls)=>{if(T.mission)T.print(text,cls);};", 'T.note=()=>{};')],
   ['P7',  'IR gate scored from the answer key',      P2S, sub("if (metric === 'kendall_tau') return { response: draft || [], correct: vp.correct };", "if (metric === 'kendall_tau') return { response: vp.correct.slice(), correct: vp.correct };")],
   ['P8',  'phishing gate scores a half-classified answer', P2S, sub("if (Object.keys(a).length !== total) return 'Every item needs a category.';", '')],
-  ['P9',  'least-privilege gate ignores distractors', P2S, sub('"pass_threshold": {\n      "ratio": 1.0\n    }', '"pass_threshold": {\n      "min_correct": 4,\n      "item_count": 4\n    }'), LP_MOD],
+  ['P9',  'least-privilege gate ignores distractors', P2S, sub('"pass_threshold": {\n      "ratio": 1.0\n    }', '"pass_threshold": {\n      "min_correct": 3,\n      "item_count": 4\n    }'), LP_MOD],
   ['P10', 'module with an unresolvable prerequisite still loads', P2S, sub("if (!byId.has(p)) { byId.delete(m.id); ARC.dropped.push({ id: m.id, why: `prerequisite ${p} unavailable` }); changed = true; break; }", 'if (0) {}')],
   ['P11', 'SKILL result screen claims the gate cleared', P2S, sub("const cleared=['PHASE_3_SYNTHESIS','PHASE_4_SPACED_QUEUE'].includes(r.state);", 'const cleared=r.passed;')],
-  ['P12', 'SKILL module skips its prequestion',      P2S, sub(', has_prequestion: !!m.content?.prequestion });', ' });')],
+  ['P12', 'SKILL module skips its prequestion',      P2S, sub(', has_prequestion: !!m.content?.prequestion, params });', ', params });')],
   ['P13', 'gate terminal prints the finding commentary', P2S, sub("T.note=(text,cls)=>{if(T.mission)T.print(text,cls);};", 'T.note=(text,cls)=>T.print(text,cls);')],
   ['U1',  'long phishing addresses no longer wrap',  UI, sub('.arc-item .ai-txt{min-width:0;overflow-wrap:anywhere}', '')],
   ['U2',  'gate terminal input can overflow',        UI, sub('.arc-term .term-input{min-width:0;width:100%;font-size:16px}', '.arc-term .term-input{min-width:240px;font-size:16px}')],
@@ -133,15 +133,22 @@ const FAULTS = [
   ['E3b', 'CIA drill threshold ignores wrong picks', ISS, sub('"ratio": 1.0', '"min_correct": 3, "item_count": 4'), 'modules/d1-00-cia-triad.arc-module.json'],
   ['E3c', 'control drill threshold ignores wrong picks', ISS, sub('"ratio": 1.0', '"min_correct": 3, "item_count": 4'), 'modules/d1-02-control-types.arc-module.json'],
   // ── v1.8.2 · ARC 4.3.1, spec row 18 (issues suite §E4) ──
-  ['E4a', 'REVIEW moves any state into the queue',   ISS, sub('if (s.state !== "PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;', ''), 'arc-core.mjs'],
-  ['E4b', 'REVIEW forgets a module was mastered',    ISS, sub('if (s.state === "MASTERED") n.previously_mastered = true;   //', '//'), 'arc-core.mjs'],
-  ['E4c', 'REVIEW skips the re-take gate',           ISS, sub('&& s.state !== "MASTERED") return s;', '&& s.state !== "MASTERED" && s.state !== "NEEDS_RECALIBRATION") return s;'), 'arc-core.mjs'],
-  ['E4d', 'REVIEW no longer reschedules a mastered module', ISS, sub('"PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;', '"PHASE_4_SPACED_QUEUE") return s;'), 'arc-core.mjs'],
+  ['E4a', 'REVIEW moves any state into the queue',   ISS, sub('if (s.state !== "PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;', ''), 'arc/engine/arc-core.mjs'],
+  ['E4b', 'REVIEW forgets a module was mastered',    ISS, sub('if (s.state === "MASTERED") n.previously_mastered = true;   //', '//'), 'arc/engine/arc-core.mjs'],
+  ['E4c', 'REVIEW skips the re-take gate',           ISS, sub('&& s.state !== "MASTERED") return s;', '&& s.state !== "MASTERED" && s.state !== "NEEDS_RECALIBRATION") return s;'), 'arc/engine/arc-core.mjs'],
+  ['E4d', 'REVIEW no longer reschedules a mastered module', ISS, sub('"PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;', '"PHASE_4_SPACED_QUEUE") return s;'), 'arc/engine/arc-core.mjs'],
+  // ── v1.8.3 · ARC 4.4.0 release files ──
+  ['E5a', 'set result reads the net count again',   ISS, sub('const right=picks.filter(x=>gate.validation_payload.correct_set.includes(x)).length, extra=picks.length-right;', 'const right=r.scored.correct_count, extra=picks.length-right;')],
+  ['E5b', 'wrong picks no longer count',            ISS, sub('Math.max(0, tp - (sel.size - tp))', 'tp'), 'arc/engine/arc-core.mjs'],
+  ['E5c', 'module overrides not passed on',         ISS, sub('?.prequestion, params });', '?.prequestion });')],
+  ['R3a', 'the engine is edited inside AEGIS',      REL, sub('event.q >= 3', 'event.q >= 2'), 'arc/engine/arc-core.mjs'],
+  ['R3b', 'the inline FSRS code drifts',            REL, sub('1.8722', '1.8723')],
+  ['R3c', 'the module index names another release', REL, sub('"spec_version": "4.4.0"', '"spec_version": "4.3.1"'), 'modules/index.json'],
 ];
 
 const only = process.argv.slice(2);
 const todo = FAULTS.filter(([id]) => !only.length || only.some(o => id === o || id.startsWith(o)));
-const APP_FILES = ['index.html', 'sw.js', 'arc-core.mjs', 'manifest.webmanifest', 'outline-versions.json', 'modules', 'icons'];
+const APP_FILES = ['index.html', 'sw.js', 'arc', 'manifest.webmanifest', 'outline-versions.json', 'modules', 'icons'];
 
 // A fault mutates index.html unless it names another app file (5th element).
 function runOne([id, name, suite, mutate, target = 'index.html'], port) {

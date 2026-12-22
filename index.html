@@ -622,7 +622,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.2</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.3</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -1024,8 +1024,12 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.8.2';
+const APP_VERSION='1.8.3';
 const CHANGELOG=[
+ {v:'1.8.3',date:'Dec 2026',items:[
+   'Learning engine updated to <b>ARC 4.4.0</b>. On questions that ask you to pick a set, a wrong pick now cancels a right one when the engine decides a pass, so ticking everything can never clear a gate. No AEGIS gate could be cleared that way; this closes it for future ones.',
+   'Your progress, schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.8.2',date:'Dec 2026',items:[
    'Learning engine updated to <b>ARC 4.3.1</b>. When a lesson is revised in future, the engine can bring back a module you have already earned for review, but it can never move you past a gate you have not cleared.',
    'Nothing changes in how AEGIS works today, and your progress is unchanged.',
@@ -1280,7 +1284,7 @@ function enqueueCard(front,back,key){
 /* ============================================================
    ARC CORPUS LOADER  (Phase 1 · Decision 2 — fetched modules)
    ------------------------------------------------------------
-   Content lives in modules/*.json and the engine in arc-core.mjs, both
+   Content lives in modules/*.json and the engine in arc/engine/arc-core.mjs, both
    service-worker cached. This is the one genuinely new failure surface in
    Phase 1, so degradation is a first-class path, not a catch block:
 
@@ -1323,7 +1327,7 @@ async function loadArcCorpus() {
   if (ARC.status === 'ready' || ARC.status === 'loading') return ARC;
   ARC.status = 'loading'; ARC.reason = null; ARC.dropped = [];
   try {
-    ARC.engine = await import('./arc-core.mjs');
+    ARC.engine = await import('./arc/engine/arc-core.mjs');
   } catch (e) {
     ARC.status = 'unavailable';
     ARC.reason = 'The learning engine could not be loaded. Classic lessons are unaffected.';
@@ -1441,7 +1445,10 @@ function arcStep(id, event) {
   const before = arcFsm(id);
   // has_prequestion: a SKILL module that ships a prequestion gets Phase 0 too
   // (the engine's own row 1-2 rule; CONCEPT always has one, V8).
-  const after = ARC.engine.step(before, event, { profile: m.profile, now: Date.now(), has_prequestion: !!m.content?.prequestion });
+  // params: the module's own timing and thresholds, where it declares any (§5.3).
+  const params = {};
+  for (const k of ['consolidation_hours', 'mastery_interval_days', 'remediation_threshold']) if (m[k] !== undefined) params[k] = m[k];
+  const after = ARC.engine.step(before, event, { profile: m.profile, now: Date.now(), has_prequestion: !!m.content?.prequestion, params });
   arcCfg().fsm[id] = after;
   save();
   return after;
@@ -3710,13 +3717,15 @@ function renderArc(){
     const notFluent=r.passed&&!cleared&&m.profile==='SKILL';
     const last=(arcCfg().log||[]).filter(e=>e.module_id===id&&e.site==='gate').at(-1)||{};
     const isSet=gate.validation_payload.accuracy_metric==='set_f1';
-    const extra=isSet?Math.max(0,(ARC_UI.draft||[]).length-r.scored.correct_count):0;
+    // correct_count is net of wrong picks for a set (ARC D16), so count the picks themselves.
+    const picks=isSet?(ARC_UI.draft||[]):[];
+    const right=picks.filter(x=>gate.validation_payload.correct_set.includes(x)).length, extra=picks.length-right;
     const need=gate.pass_threshold.min_correct!==undefined?`${gate.pass_threshold.min_correct} of ${gate.pass_threshold.item_count}`
       :(isSet&&gate.pass_threshold.ratio===1?'exactly the right set, with nothing extra':`${Math.round(gate.pass_threshold.ratio*100)}%`);
     c.innerHTML=head+`<div class="arc-phase">Phase 2 · Result</div>
       <div class="scn-feedback show ${cleared?'good':'bad'}">
         <h4>${cleared?'✓ Gate cleared':'✗ Not yet'}</h4>
-        ${isSet?`${r.scored.correct_count} of ${r.scored.item_count} needed selected${extra?`, plus ${extra} that should not be there`:''}`:`${r.scored.correct_count} of ${r.scored.item_count} correct`} — this gate needs ${need}.
+        ${isSet?`${right} of ${r.scored.item_count} needed selected${extra?`, plus ${extra} that should not be there`:''}`:`${r.scored.correct_count} of ${r.scored.item_count} correct`} — this gate needs ${need}.
         ${notFluent?`<div id="arcNotFluent" style="margin-top:6px">All correct, but a skill gate also has to be fluent: no hint revealed and within ${Math.round(gate.expected_duration_s/60)} minutes. This attempt ${last.hints_used?'used a hint':''}${last.hints_used&&last.latency_ms>gate.expected_duration_s*1000?' and ':''}${last.latency_ms>gate.expected_duration_s*1000?`took ${Math.ceil(last.latency_ms/60000)} minutes`:''}. Run it again — fluency is the point.</div>`:''}
         ${cleared?'':'<div style="margin-top:6px">Nothing is lost — the reading stays open and you can try again. Three misses in a row send you back to re-read.</div>'}
       </div>

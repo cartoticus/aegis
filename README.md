@@ -29,7 +29,7 @@ saves on the device.
   a five-phase loop: a question before you read, the reading, a **gate you have to pass**, a
   paper exercise away from the screen, then spaced retrieval scheduled by **FSRS-6**. You record
   your confidence *before* seeing the answer, and there's a 24-hour wait before the first review.
-  Content lives in `modules/*.json`; the engine is `arc-core.mjs`.
+  Content lives in `modules/*.json`; the engine is `arc/engine/arc-core.mjs`.
 - **FSRS-6 review queue** — Again / Hard / Good / Easy grading; a miss genuinely brings a card
   back sooner. Mastering a glossary term files a card automatically.
 - **7 hands-on trainers** — SOC terminal, subnet/CIDR, incident-response simulator,
@@ -100,7 +100,7 @@ the suite is built on: **an assertion only counts if it fails when the thing it 
 aegis/
 ├─ index.html               ← the app (inline CSS + vanilla JS)
 ├─ sw.js                    ← service worker (network-first shell, cached modules)
-├─ arc-core.mjs             ← ARC v4.3.1 reference engine
+├─ arc/                     ← ARC v4.4.0 release files, unedited (see arc/README.md)
 ├─ modules/                 ← ARC content: index.json + one *.arc-module.json per objective
 ├─ manifest.webmanifest     ← PWA metadata
 ├─ outline-versions.json    ← maintained list of current exam outlines (see below)

@@ -12,7 +12,7 @@
 import * as A from './fsrs-inline.mjs';
 import { readFileSync } from 'node:fs';
 
-const O = JSON.parse(readFileSync(import.meta.dirname + '/fsrs6-oracle.json', 'utf8'));
+const O = JSON.parse(readFileSync(import.meta.dirname + '/../arc/conformance/fsrs6-oracle.json', 'utf8'));
 const EPS = 1e-9;
 let pass = 0, fail = 0;
 const fails = [];

@@ -24,7 +24,7 @@ import { resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const FILES = ['d2-03-incident-response', 'd3-01-least-privilege', 'd4-01-subnetting',
   'd5-01-security-awareness', 'd5-02-logging-monitoring'];
-const ARC = await import(resolve(ROOT, 'arc-core.mjs'));
+const ARC = await import(resolve(ROOT, 'arc/engine/arc-core.mjs'));
 const L = i => String.fromCharCode(65 + i);
 const alpha = a => a.slice().sort((x, y) => x.localeCompare(y));
 const norm = s => ARC.normalise(String(s ?? ''));

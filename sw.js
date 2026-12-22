@@ -1,6 +1,6 @@
 /* AEGIS service worker — network-first app shell so the newest version
    always loads when online; cached copies are used only offline. */
-const CACHE = 'aegis-v1.8.2';
+const CACHE = 'aegis-v1.8.3';
 
 /* Must-have shell — and ONLY what is genuinely must-have. If either of these
    fails the install SHOULD fail, because an app that cannot boot offline is not
@@ -24,7 +24,7 @@ const OPTIONAL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './arc-core.mjs',
+  './arc/engine/arc-core.mjs',
   './modules/index.json'
 ];
 
@@ -94,7 +94,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   // Cache-first for static assets (icons, manifest) AND for ARC content —
-  // arc-core.mjs and modules/*.json. Content is safe to serve from cache because
+  // arc/engine/arc-core.mjs and modules/*.json. Content is safe to serve from cache because
   // the cache name carries the app version, so a release evicts the whole corpus
   // and refetches it. This is also what makes Domain 1 work offline.
   e.respondWith(
