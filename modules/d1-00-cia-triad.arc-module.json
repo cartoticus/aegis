@@ -125,7 +125,10 @@
           "Full-disk encryption",
           "Digital signatures on lab results",
           "Role-based access control",
-          "TLS on the web portal"
+          "TLS on the web portal",
+          "Hashing each lab result to detect changes",
+          "Masking patient names on shared screens",
+          "An audit trail of who opened each record"
         ],
         "normalisation": {
           "strip_diacritics": false

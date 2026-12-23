@@ -1,0 +1,462 @@
+{
+  "items": {
+    "isc2.cc.d2.triage-escalation::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.d2.triage-escalation::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Escalate now",
+        "2": "Escalate now",
+        "3": "Keep investigating",
+        "4": "Keep investigating",
+        "5": "Close with a note",
+        "6": "Keep investigating",
+        "7": "Keep investigating",
+        "8": "Close with a note",
+        "9": "Escalate now",
+        "10": "Close with a note"
+      }
+    },
+    "isc2.cc.d2.triage-escalation::isc2.cc.d2.triage.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "triage",
+          "triaging"
+        ],
+        [
+          "escalation",
+          "escalating",
+          "escalate"
+        ],
+        [
+          "lead",
+          "leader",
+          "manager",
+          "commander",
+          "coordinator",
+          "response lead",
+          "response manager"
+        ]
+      ]
+    },
+    "isc2.cc.d2.triage-escalation::isc2.cc.d2.triage.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Communications",
+        "2": "First-line analyst",
+        "3": "Legal and privacy",
+        "4": "Communications",
+        "5": "Incident lead",
+        "6": "First-line analyst",
+        "7": "Incident lead",
+        "8": "Legal and privacy"
+      }
+    },
+    "isc2.cc.d2.rto-rpo::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.d2.rto-rpo::gate": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "9",
+          "9 hours",
+          "9h",
+          "9 h",
+          "9 hrs",
+          "nine",
+          "nine hours"
+        ],
+        [
+          "yes",
+          "y"
+        ],
+        [
+          "7",
+          "7 hours",
+          "7h",
+          "7 h",
+          "7 hrs",
+          "seven",
+          "seven hours"
+        ],
+        [
+          "no",
+          "n"
+        ],
+        [
+          "12",
+          "12 hours",
+          "12h",
+          "12 h",
+          "12 hrs",
+          "twelve",
+          "twelve hours"
+        ]
+      ]
+    },
+    "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "rto",
+          "recovery time objective"
+        ],
+        [
+          "rpo",
+          "recovery point objective"
+        ],
+        [
+          "impact"
+        ]
+      ]
+    },
+    "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Live copy that takes over at once",
+        "2": "Live copy that takes over at once",
+        "3": "Nightly backups, rebuild when needed",
+        "4": "Nightly backups, rebuild when needed",
+        "5": "Frequent copies to a standby site",
+        "6": "Frequent copies to a standby site"
+      }
+    },
+    "isc2.cc.d3.separation-of-duties::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "isc2.cc.d3.separation-of-duties::gate": {
+      "kind": "SELECT",
+      "answer": [
+        "D",
+        "E",
+        "F",
+        "J"
+      ]
+    },
+    "isc2.cc.d3.separation-of-duties::isc2.cc.d3.sod.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "collusion",
+          "colluding"
+        ],
+        [
+          "compensating",
+          "compensatory"
+        ],
+        [
+          "privilege",
+          "privileges"
+        ]
+      ]
+    },
+    "isc2.cc.d3.separation-of-duties::isc2.cc.d3.sod.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Least privilege",
+        "2": "Least privilege",
+        "3": "Two-person control",
+        "4": "Least privilege",
+        "5": "Two-person control",
+        "6": "Separation of duties",
+        "7": "Two-person control",
+        "8": "Separation of duties",
+        "9": "Separation of duties"
+      }
+    },
+    "isc2.cc.d3.privileged-accounts::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.d3.privileged-accounts::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Remove",
+        "2": "Keep",
+        "3": "Make temporary",
+        "4": "Keep",
+        "5": "Make temporary",
+        "6": "Remove",
+        "7": "Remove",
+        "8": "Make temporary",
+        "9": "Keep",
+        "10": "Make temporary"
+      }
+    },
+    "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "time"
+        ],
+        [
+          "service"
+        ],
+        [
+          "glass"
+        ]
+      ]
+    },
+    "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "B",
+        "D",
+        "E",
+        "F",
+        "J"
+      ]
+    },
+    "isc2.cc.d3.access-models::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "isc2.cc.d3.access-models::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Mandatory (MAC)",
+        "2": "Discretionary (DAC)",
+        "3": "Mandatory (MAC)",
+        "4": "Mandatory (MAC)",
+        "5": "Role-based (RBAC)",
+        "6": "Role-based (RBAC)",
+        "7": "Discretionary (DAC)",
+        "8": "Discretionary (DAC)",
+        "9": "Role-based (RBAC)"
+      }
+    },
+    "isc2.cc.d3.access-models::isc2.cc.d3.models.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "owner",
+          "creator",
+          "author"
+        ],
+        [
+          "label",
+          "labels",
+          "classification",
+          "marking",
+          "sensitivity"
+        ],
+        [
+          "role",
+          "roles"
+        ]
+      ]
+    },
+    "isc2.cc.d3.access-models::isc2.cc.d3.models.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "C",
+        "F",
+        "J"
+      ]
+    },
+    "isc2.cc.d5.system-hardening::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.d5.system-hardening::gate": {
+      "kind": "SELECT",
+      "answer": [
+        "B",
+        "F",
+        "G",
+        "I",
+        "K"
+      ]
+    },
+    "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "baseline",
+          "secure baseline",
+          "configuration baseline",
+          "baselines"
+        ],
+        [
+          "drift"
+        ],
+        [
+          "surface"
+        ]
+      ]
+    },
+    "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Baseline configuration",
+        "2": "Patch management",
+        "3": "Baseline configuration",
+        "4": "Patch management",
+        "5": "Change control",
+        "6": "Change control",
+        "7": "Patch management",
+        "8": "Change control",
+        "9": "Baseline configuration"
+      }
+    },
+    "isc2.cc.d5.encryption-fundamentals::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "isc2.cc.d5.encryption-fundamentals::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Hashing",
+        "2": "Symmetric encryption",
+        "3": "Hashing",
+        "4": "Asymmetric encryption",
+        "5": "Asymmetric encryption",
+        "6": "Symmetric encryption",
+        "7": "Hashing",
+        "8": "Asymmetric encryption",
+        "9": "Symmetric encryption"
+      }
+    },
+    "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "same",
+          "shared",
+          "one",
+          "single",
+          "identical",
+          "secret"
+        ],
+        [
+          "private"
+        ],
+        [
+          "salt"
+        ]
+      ]
+    },
+    "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "C",
+        "H",
+        "I",
+        "K"
+      ]
+    }
+  },
+  "recall": {
+    "isc2.cc.d2.triage-escalation::isc2.cc.d2.triage.d30.freerecall": {
+      "required_keywords": [
+        "triage",
+        "real",
+        "harmless",
+        "note",
+        "investigating",
+        "playbook",
+        "lead",
+        "legal"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall": {
+      "required_keywords": [
+        "rto",
+        "rpo",
+        "downtime",
+        "data",
+        "backup",
+        "cost",
+        "impact",
+        "test"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.d3.separation-of-duties::isc2.cc.d3.sod.d30.freerecall": {
+      "required_keywords": [
+        "fraud",
+        "collusion",
+        "payment",
+        "person",
+        "task",
+        "privilege",
+        "account",
+        "compensating"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall": {
+      "required_keywords": [
+        "administrator",
+        "attacker",
+        "separate",
+        "email",
+        "mfa",
+        "temporary",
+        "service",
+        "remove"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.d3.access-models::isc2.cc.d3.models.d30.freerecall": {
+      "required_keywords": [
+        "discretionary",
+        "owner",
+        "mandatory",
+        "system",
+        "label",
+        "clearance",
+        "role",
+        "job"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall": {
+      "required_keywords": [
+        "surface",
+        "default",
+        "service",
+        "baseline",
+        "drift",
+        "patch",
+        "test",
+        "approval"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall": {
+      "required_keywords": [
+        "symmetric",
+        "asymmetric",
+        "public",
+        "private",
+        "fast",
+        "key",
+        "integrity",
+        "salt"
+      ],
+      "min_correct": 6
+    }
+  }
+}

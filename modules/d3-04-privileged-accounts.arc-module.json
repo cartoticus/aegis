@@ -1,0 +1,187 @@
+{
+  "id": "isc2.cc.d3.privileged-accounts",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 3 · Access Controls",
+  "dag_branch": "cc.d3.access-controls",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d3.least-privilege"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-53r5",
+      "cis-controls-v8",
+      "cisa-iam-admins"
+    ]
+  },
+  "content": {
+    "title": "Privileged Accounts: the Keys to Everything",
+    "prequestion": {
+      "prompt": "Before reading: an administrator reads email from their administrator account, because switching accounts is a nuisance. What is the main problem?",
+      "options": [
+        "Work and administration email get mixed up",
+        "One bad attachment would run with full control of the systems",
+        "It uses up an administrator licence",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Whatever tricks the user gets the rights of the account in use. Email is a common way in, so it belongs in an ordinary account.",
+      "why_not": [
+        "That is untidy, but it does not put the systems at risk.",
+        null,
+        "Licences cost money. A stolen administrator account can cost the whole network.",
+        null
+      ]
+    },
+    "reading_markdown": "## What makes an account privileged\n\nA **privileged account** can do things ordinary users can't: change security settings, create accounts, read everyone's data, or switch off the controls that would catch it. Common kinds are:\n\n- **Administrator accounts** — used by people to run systems, such as a domain administrator, or the built-in *root* account on Linux.\n- **Service accounts** — used by a program rather than a person, such as a backup job. They are easily forgotten, because nobody signs in with them.\n- **Emergency accounts** — also called *break-glass* accounts. They are kept sealed for the day when normal sign-in fails.\n\n## Why attackers want them\n\nWith an ordinary account, an attacker can reach what one person can reach. With a privileged one, they can create new accounts, turn off alarms, delete logs and destroy backups. That is why intruders who start with an ordinary account usually try to move up. It is called **privilege escalation**.\n\n## How to protect them\n\n- **Separate accounts.** An administrator has an everyday account for email and browsing, and a second one used only for administration.\n- **Multi-factor authentication (MFA)** on every privileged sign-in, wherever it comes from.\n- **Just-in-time access.** Grant the rights when a task needs them and take them back when it ends. An account that is privileged for one hour a month is a far smaller target than one that always is. Rights that are always on are called *standing* privileges.\n- **Named, not shared.** If five people use one \"admin\" login, the log can't say which of them did it.\n- **Guarded passwords.** Keep them in a password vault, never in a script or a shared file.\n- **Logging and review.** Record what privileged accounts do, and have someone else look at the record.\n\n## Reviewing who has them\n\nPrivileged access tends to build up. People change jobs and keep their old rights, projects end, suppliers leave. A regular **access review** asks three questions of every privileged account:\n\n1. **Does anyone still need it?** If the person has moved or left, or nobody can say what it is for, remove it. Disabling it first is a safe way to find out if something still depended on it.\n2. **Do they need it all the time?** If the need is real but comes only now and then, make it temporary.\n3. **If it stays, is it protected?** Check that it has an owner, MFA where a person signs in, and logging.\n\n\"Not used lately\" is a reason to ask questions, not an answer. An emergency account *should* be unused. What makes it safe is that it is documented, sealed, tested and watched. A backup account that runs every night is in constant use, though no person ever touches it.\n\n## Worked example\n\nA museum reviews three accounts. The network engineer changes settings daily, but uses one account for that and for email: the need is constant, so **keep** the rights, and move them to a separate account. The events manager sets up the ticket system twice a year, with rights that are always on: **make temporary**. A trainee's rights were for a project that finished in spring: **remove**. Only one of the three still has standing privileges after the review, and it is better protected."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "You are reviewing the privileged accounts at a college. The review has three rules.\n• Remove: the person has left or changed jobs, or nobody can say what the account is for.\n• Keep: the need comes up at least once a week, or it is the documented emergency account.\n• Make temporary: the need is real but comes up less often, and it is not the emergency account.\nDecide what to do with each account.",
+    "hints": [
+      "Read all three rules before you start. Then, for each account, settle whether a need exists at all before you look at how often it comes up.",
+      "Do not let the date of last use decide for you. Ask what the account is for, who would need it, and on what occasions."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Keep": [
+          "Server engineer: uses administrator rights every working day, from a separate account",
+          "Emergency account: never used this year, but documented, sealed and tested every three months",
+          "Backup program: its account is owned by the server team and does its work every night"
+        ],
+        "Make temporary": [
+          "Database consultant, still under contract: has full rights all year, for work done two days each quarter",
+          "Finance manager: sets up the payroll system at year end, with administrator rights all year",
+          "Help desk analyst: restarts a server about once a month, using administrator rights that are always on",
+          "Web developer: can change the live site at any time, and does so for a release every six weeks"
+        ],
+        "Remove": [
+          "Former server engineer, teaching full time since May: still has administrator rights",
+          "Account named \"admin2\": no owner, no recorded purpose, last used two years ago",
+          "Heating supplier: contract ended in March, remote administrator account still works"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Keep, Make temporary, Remove}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, list every account you have that could lock you out of your own digital life, such as your main email, your phone account and your home router. For each, write what an attacker could do with it, whether you use it daily, and one protection you would add. Then cross out any you no longer need.",
+    "calibration_question": "Before checking against the reading: which account could reset the passwords of all the others, and did you rank it first? Did you cross anything out only because you had not used it lately?",
+    "accessible_equivalent": "Say the same list aloud, giving for each account what it controls, how often it is used and one protection to add."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d3.priv.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: rights granted only while a task needs them are called just-in-______ access. An account used by a program instead of a person is a ______ account. A sealed account for emergencies is often called a break-______ account.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "time"
+          ],
+          [
+            "service"
+          ],
+          [
+            "glass"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Just-in-time access shortens the period of risk, service accounts are easy to forget, and a break-glass account is meant to sit unused."
+    },
+    {
+      "id": "isc2.cc.d3.priv.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A company wants to lower the risk from its administrator accounts. Select every step that would do so.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Give each administrator a separate everyday account for email and browsing",
+          "Require multi-factor authentication for every administrator sign-in",
+          "Grant administrator rights only for as long as a task takes",
+          "Have someone outside the team review what administrators did",
+          "Keep the emergency account sealed, and raise an alert whenever it is used"
+        ],
+        "distractors": [
+          "Use one shared administrator login with a strong password",
+          "Let people who change jobs keep their administrator rights for a year",
+          "Give everyone in the IT team administrator rights",
+          "Limit access reviews to accounts used by people",
+          "Store the backup account's password in the script that runs the backup",
+          "Let administrators manage the logs of their own activity",
+          "Skip multi-factor authentication for administrators who work in the office",
+          "Delete the emergency account if a year passes without it being used"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Separate accounts, MFA, temporary rights and independent review all shrink the risk. The other steps widen access, hide who did what, or leave a password lying around."
+    },
+    {
+      "id": "isc2.cc.d3.priv.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what a privileged account is and why an attacker wants one. Say why an administrator should have a separate account for email, how MFA and temporary rights help, why a service account is easy to forget, and what you do in an access review when nobody needs an account.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "administrator",
+          "attacker",
+          "separate",
+          "email",
+          "mfa",
+          "temporary",
+          "service",
+          "remove"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A privileged account can change or switch off the controls themselves. Separate it, protect it with MFA, make rights temporary, include service accounts in reviews, and remove what nobody needs."
+    }
+  ]
+}

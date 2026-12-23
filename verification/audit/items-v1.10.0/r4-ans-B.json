@@ -1,0 +1,272 @@
+{
+ "reviewer": "B",
+ "items": {
+  "isc2.cc.d2.rto-rpo::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true, clear and leaks no gate answer."
+  },
+  "isc2.cc.d2.rto-rpo::gate": {
+   "answer": [
+    "9",
+    "yes",
+    "7",
+    "no",
+    "12"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d1.cloze": {
+   "answer": [
+    "RTO",
+    "RPO",
+    "impact"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d7.classify": {
+   "answer": {
+    "1": "Live copy that takes over at once",
+    "2": "Live copy that takes over at once",
+    "3": "Nightly backups, rebuild when needed",
+    "4": "Nightly backups, rebuild when needed",
+    "5": "Frequent copies to a standby site",
+    "6": "Frequent copies to a standby site"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall": {
+   "answer": "RTO, the recovery time objective, is the longest a service should take to come back after a failure, so it is about downtime. RPO, the recovery point objective, is the most data loss the business can accept, measured as time back to the last good backup. The RPO decides how often you back up, because the gap between backups can be no longer than the RPO. Smaller targets cost more because they need frequent or live copies and equipment already waiting. The targets come from a business impact analysis, which shows how harm grows during an outage. You test and time a restore because otherwise you do not know that the backup works or that you can meet the RTO.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true, clear and leaks no gate answer."
+  },
+  "isc2.cc.d3.privileged-accounts::gate": {
+   "answer": {
+    "1": "Remove",
+    "2": "Keep",
+    "3": "Make temporary",
+    "4": "Keep",
+    "5": "Make temporary",
+    "6": "Remove",
+    "7": "Remove",
+    "8": "Make temporary",
+    "9": "Keep",
+    "10": "Make temporary"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze": {
+   "answer": [
+    "time",
+    "service",
+    "glass"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "E",
+    "F",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall": {
+   "answer": "A privileged account can do things ordinary users cannot, such as change security settings, create accounts or read everyone's data. An attacker wants one because it lets them turn off alarms, delete logs and destroy backups. An administrator should read email from a separate everyday account, so a malicious attachment does not run with full control. MFA means a stolen password alone is not enough, and temporary rights leave far less time in which the account is worth stealing. A service account is easy to forget because a program uses it and nobody signs in with it. In an access review, if nobody needs an account you remove it, perhaps disabling it first to see whether anything depended on it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true, clear and leaks no gate answer."
+  },
+  "isc2.cc.d5.system-hardening::gate": {
+   "answer": [
+    "B",
+    "F",
+    "G",
+    "I",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d1.cloze": {
+   "answer": [
+    "baseline",
+    "drift",
+    "surface"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d7.classify": {
+   "answer": {
+    "1": "Baseline configuration",
+    "2": "Patch management",
+    "3": "Baseline configuration",
+    "4": "Patch management",
+    "5": "Change control",
+    "6": "Change control",
+    "7": "Patch management",
+    "8": "Change control",
+    "9": "Baseline configuration"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall": {
+   "answer": "Hardening makes the attack surface smaller, so there are fewer ways in. For example, you remove a default account that came with the software, and turn off a file sharing service nobody needs. A baseline is the approved, written settings for a kind of system. Drift is when systems slowly move away from it through quick fixes that are forgotten. You test a patch first because it might break something, but you still install it within a time limit because attackers look for systems missing a published fix. Before a change goes ahead it should be requested, assessed for risk, approved, tested and recorded, with a rollback plan for undoing it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.encryption-fundamentals::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true, clear and leaks no gate answer."
+  },
+  "isc2.cc.d5.encryption-fundamentals::gate": {
+   "answer": {
+    "1": "Hashing",
+    "2": "Symmetric encryption",
+    "3": "Hashing",
+    "4": "Asymmetric encryption",
+    "5": "Asymmetric encryption",
+    "6": "Symmetric encryption",
+    "7": "Hashing",
+    "8": "Asymmetric encryption",
+    "9": "Symmetric encryption"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "Items are clean. Lesson nit only: strangers agreeing a key by asymmetric methods also need to know whose public key they hold (certificates), or an interceptor could sit between them; the lesson and the law-firm example never say so. No gate answer is affected."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze": {
+   "answer": [
+    "same",
+    "private",
+    "salt"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 1: 'same' and 'shared' are both natural, and the lesson says 'one shared key'; both should be accepted."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset": {
+   "answer": [
+    "C",
+    "H",
+    "I",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall": {
+   "answer": "Symmetric encryption uses one shared key to lock and unlock. Asymmetric encryption uses a pair: what the public key locks, only the matching private key can open. Hashing uses no key and cannot be reversed. Symmetric encryption is fast enough for large data such as disks and backups. You can give your public key to a stranger, but the private key never leaves you. A hash protects integrity: if the fingerprint no longer matches a trusted one, the file has changed. A password hash needs a salt, random data that is different for each user, so two people with the same password get different results and a thief cannot use one precomputed list against everyone.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.d2.rto-rpo::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a method (draw the timeline); no values."
+  },
+  "isc2.cc.d2.rto-rpo::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Prompts the worst-case move for the last blank without stating the backup gap is the answer."
+  },
+  "isc2.cc.d3.privileged-accounts::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Sets a useful order of checking: need first, then frequency."
+  },
+  "isc2.cc.d3.privileged-accounts::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Counters the last-used trap without naming the emergency account."
+  },
+  "isc2.cc.d5.system-hardening::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Directs a line-by-line comparison; names no setting."
+  },
+  "isc2.cc.d5.system-hardening::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Prompts care with figures and conditions; does not say which options fail."
+  },
+  "isc2.cc.d5.encryption-fundamentals::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful first split; the learner must still know that hashing is the one-way tool."
+  },
+  "isc2.cc.d5.encryption-fundamentals::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Prompts reasoning about who holds which key; names no tool."
+  }
+ }
+}

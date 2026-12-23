@@ -1,0 +1,190 @@
+{
+  "id": "isc2.cc.d3.access-models",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 3 · Access Controls",
+  "dag_branch": "cc.d3.access-controls",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-53r5",
+      "nist-ir7316",
+      "nist-sp800-162"
+    ]
+  },
+  "content": {
+    "title": "Access Control Models: DAC, MAC & RBAC",
+    "prequestion": {
+      "prompt": "Before reading: one kind of access control is called \"mandatory\". What is mandatory about it?",
+      "options": [
+        "The system applies the rules, and the people using it cannot make exceptions",
+        "Everyone must sign in with a password",
+        "Every employee must be given an account",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The rules are built into the system, and nobody using it can switch them off, whatever their position.",
+      "why_not": [
+        null,
+        "Most systems ask for a password. That proves who you are, and says nothing about who decides what you may open.",
+        "Having an account is not the same as being allowed to open something.",
+        null
+      ]
+    },
+    "reading_markdown": "## One question tells them apart\n\nAn access control **model** is the basic rule for who may use what. To tell the models apart, ask: **who or what makes the decision?**\n\n- **DAC, discretionary access control** — the **owner** of the file decides.\n- **MAC, mandatory access control** — the **system** decides, by comparing security labels.\n- **RBAC, role-based access control** — the person's **role**, meaning their job, decides.\n\n## Discretionary: the owner decides\n\nCreate a file on an ordinary computer and you own it. You can let a colleague read it, or take that back. Nobody else has to agree.\n\nIt is flexible and familiar. It is also hard to control, because every owner makes their own choices, and a careless one can share something sensitive. A program running as you can do the same, which malware takes advantage of.\n\n## Mandatory: the system decides\n\nEvery file gets a **label**, such as Confidential or Secret, and every person gets a **clearance**. When someone opens a file, the system compares the two. A clearance lower than the label means no. One at least as high can mean yes, if the person also needs the information for their work. Neither the person who wrote the file nor their manager can make an exception.\n\nIt is strict and hard work to run, so it is found where secrecy matters more than convenience, such as military and intelligence systems.\n\n\"Mandatory\" does not mean \"everyone must have a password\". It means the rules can't be switched off by the people using the system.\n\n## Role-based: the job decides\n\nPermissions are attached to a **role**, such as nurse or cashier, and people are put into roles. A new nurse gets everything the nurse role has, and loses it on moving to another job.\n\nThis suits organisations where many people do the same work. Setting up one role is easier than setting up forty people, and it is easier to check. The risk is that roles grow, or that people collect several of them. Least privilege still has to be applied to the role itself.\n\n## Real systems mix them\n\nA company may give out most access by role, and still let people share their own documents. So look at the single decision in front of you, and ask what settled it.\n\nYou may also meet **attribute-based** access control (ABAC). It decides from several facts at once, such as the person's department, the device and the time of day. It is worth recognising, and is not tested in this lesson's gate.\n\n## Worked example\n\nOne request, three models. Lena, an accountant, wants to open a budget file that Omar wrote.\n\n- **DAC:** Omar owns the file. He adds Lena, and she can open it.\n- **MAC:** the file is labelled Secret and Lena is cleared only for Confidential. She can't open it, whatever Omar wants.\n- **RBAC:** the accountant role includes the budget folder. Lena can open the file, and Omar was never asked."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 150,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "For each situation, decide which access control model settled the outcome. Look for who or what made the decision.",
+    "hints": [
+      "In each situation, find the moment access was allowed or refused. Then name who could have changed that outcome, if anyone.",
+      "Ignore how secret or ordinary the information sounds. Imagine one more person who wants the same access, and work out what would have to happen before they got it."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Discretionary (DAC)": [
+          "Priya, a nurse, writes a confidential report and picks two colleagues who may open it",
+          "Tom uploads photos, then stops one friend from seeing them",
+          "A head of department lets a visiting student read a spreadsheet she made"
+        ],
+        "Mandatory (MAC)": [
+          "A file's writer asks for a colleague to be let in, and the computer refuses because of how the file is classified",
+          "Every file is marked when it is created, and the computer checks the mark against the reader's clearance",
+          "A general cannot open one file, even with authority over everyone who works on it, because his clearance is too low"
+        ],
+        "Role-based (RBAC)": [
+          "Every librarian can edit the catalogue, and a new librarian can do so from the first day",
+          "When Sam moves from sales to finance, all of Sam's old access goes and the finance set arrives",
+          "Access to a secret recipe is set up once for head chefs, and each head chef receives it"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Discretionary (DAC), Mandatory (MAC), Role-based (RBAC)}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, think of one building you know well, such as a school, a library or an office. Describe how its rooms would be opened under each of the three models: once where the person in charge of each room decides, once where markings and clearances decide, and once where jobs decide. For each, write one advantage and one way it goes wrong.",
+    "calibration_question": "Before checking against the reading: in your second version, could anyone make an exception? If so, it was not mandatory. In your third, did access follow the job, or the person?",
+    "accessible_equivalent": "Describe the same three versions aloud, giving one advantage and one weakness for each."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d3.models.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences with one word each: in the discretionary model, the file's ______ decides. In the mandatory model, the system compares a person's clearance with the file's ______. In the third model, permissions are attached to a job, called a ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "owner",
+            "creator",
+            "author"
+          ],
+          [
+            "label",
+            "labels",
+            "classification",
+            "marking",
+            "sensitivity"
+          ],
+          [
+            "role",
+            "roles"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Owner, label, role: each model is named for who or what makes the decision."
+    },
+    {
+      "id": "isc2.cc.d3.models.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select every statement that is true of mandatory access control (MAC).",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Users cannot override its rules, even for files they wrote",
+          "It compares a person's clearance with the label on the data",
+          "It suits places where secrecy matters more than convenience"
+        ],
+        "distractors": [
+          "The creator of a file chooses who may open it",
+          "Permissions are attached to jobs such as nurse or cashier",
+          "A user who can read a file may pass that access on to a friend",
+          "Moving someone to a new job group is all it takes to change their access",
+          "It is the usual model for sharing files on a home computer",
+          "A manager can waive its rules for a day when work is urgent",
+          "It means every user must sign in with a password"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "In MAC the system compares clearances with labels and nobody using it can make an exception. The other statements describe DAC, RBAC, or ordinary sign-in."
+    },
+    {
+      "id": "isc2.cc.d3.models.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: name the three access control models and say who or what decides in each. Say what the mandatory model compares, give a place where it is used, and give one advantage of the role-based model and one weakness of the discretionary one.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "discretionary",
+          "owner",
+          "mandatory",
+          "system",
+          "label",
+          "clearance",
+          "role",
+          "job"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Discretionary: the owner decides. Mandatory: the system compares clearance and label. Role-based: the job decides, which makes many similar users easy to manage."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ![AEGIS](docs/screenshot.png)
 
-![Version](https://img.shields.io/badge/version-1.9.1-E8B04B)
+![Version](https://img.shields.io/badge/version-1.10.0-E8B04B)
 ![PWA](https://img.shields.io/badge/PWA-installable-E8B04B)
 ![Works offline](https://img.shields.io/badge/works-offline-4FD7C9)
 ![No build](https://img.shields.io/badge/build-none-5BD6A0)
@@ -25,7 +25,7 @@ saves on the device.
 ## Features
 
 - **In-app lessons** — plain-language explanations with diagrams and worked examples.
-- **ARC learning mode (beta, Domain 1)** — switch it on under **Progress**. Each objective runs
+- **ARC learning mode (beta, 18 of 39 topics: all of Domain 1, 12 more in Domains 2 to 5)** — switch it on under **Progress**. Each objective runs
   a five-phase loop: a question before you read, the reading, a **gate you have to pass**, a
   paper exercise away from the screen, then spaced retrieval scheduled by **FSRS-6**. You record
   your confidence *before* seeing the answer, and there's a 24-hour wait before the first review.

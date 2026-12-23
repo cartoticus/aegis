@@ -1,0 +1,51 @@
+PASS  d2.triage-escalation::guess                    A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  d2.triage-escalation::gate                     A✓ B✓ C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  d2.triage-escalation::isc2.cc.d2.triage.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.triage-escalation::isc2.cc.d2.triage.d7.classify A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::guess                              A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::gate                               A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::isc2.cc.d2.rto.d1.cloze            A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::isc2.cc.d2.rto.d7.classify         A✓ B✓ C✓ H✓ sev=LOW
+PASS  d3.separation-of-duties::guess                 A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.separation-of-duties::gate                  A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  d3.separation-of-duties::isc2.cc.d3.sod.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.separation-of-duties::isc2.cc.d3.sod.d7.classify A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.privileged-accounts::guess                  A✓ B✓ C✓ H✓ sev=LOW
+PASS  d3.privileged-accounts::gate                   A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  d3.access-models::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.access-models::gate                         A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  d3.access-models::isc2.cc.d3.models.d1.cloze   A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.access-models::isc2.cc.d3.models.d7.constructset A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.system-hardening::guess                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.system-hardening::gate                      A✓ B✓ C✓ H✓ sev=LOW
+PASS  d5.system-hardening::isc2.cc.d5.hardening.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.system-hardening::isc2.cc.d5.hardening.d7.classify A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.encryption-fundamentals::guess              A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.encryption-fundamentals::gate               A✓ B✓ C✓(GIVEAWAY) H✓(AMBIGUOUS) sev=LOW
+PASS  d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze A✓(AMBIGUOUS) B✓ C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=LOW
+PASS  d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.triage-escalation::isc2.cc.d2.triage.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall      A8/8 B7/8 C8/8 H8/8
+PASS  d3.separation-of-duties::isc2.cc.d3.sod.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall A7/8 B7/8 C7/8 H8/8
+PASS  d3.access-models::isc2.cc.d3.models.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall A7/8 B8/8 C7/8 H7/8
+PASS  d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  d2.triage-escalation::hint0                    CCC/LOW
+PASS  d2.triage-escalation::hint1                    CCC/LOW
+PASS  d2.rto-rpo::hint0                              CCC/LOW
+PASS  d2.rto-rpo::hint1                              CCC/MED
+PASS  d3.separation-of-duties::hint0                 CCC/LOW
+PASS  d3.separation-of-duties::hint1                 CCC/LOW
+PASS  d3.privileged-accounts::hint0                  CCC/LOW
+PASS  d3.privileged-accounts::hint1                  CCC/LOW
+PASS  d3.access-models::hint0                        CCC/LOW
+PASS  d3.access-models::hint1                        CCC/LOW
+PASS  d5.system-hardening::hint0                     CCC/LOW
+PASS  d5.system-hardening::hint1                     CCC/LOW
+PASS  d5.encryption-fundamentals::hint0              CCC/LOW
+PASS  d5.encryption-fundamentals::hint1              CCC/LOW
+
+UNANIMOUS

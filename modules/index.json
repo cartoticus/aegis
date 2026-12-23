@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.8.0",
+  "generated_for": "AEGIS 1.10.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -66,9 +66,54 @@
       ]
     },
     {
+      "file": "d2-04-triage-escalation.arc-module.json",
+      "id": "isc2.cc.d2.triage-escalation",
+      "title": "Triage & Escalation: Who Does What",
+      "dag_branch": "cc.d2.bcdr",
+      "prerequisites": [
+        "isc2.cc.d2.incident-response"
+      ]
+    },
+    {
+      "file": "d2-05-rto-rpo.arc-module.json",
+      "id": "isc2.cc.d2.rto-rpo",
+      "title": "RTO & RPO: Two Clocks, Two Targets",
+      "dag_branch": "cc.d2.bcdr",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
       "file": "d3-01-least-privilege.arc-module.json",
       "id": "isc2.cc.d3.least-privilege",
       "title": "Least Privilege & Need-to-Know",
+      "dag_branch": "cc.d3.access-controls",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "d3-03-separation-of-duties.arc-module.json",
+      "id": "isc2.cc.d3.separation-of-duties",
+      "title": "Separation of Duties",
+      "dag_branch": "cc.d3.access-controls",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "d3-04-privileged-accounts.arc-module.json",
+      "id": "isc2.cc.d3.privileged-accounts",
+      "title": "Privileged Accounts: the Keys to Everything",
+      "dag_branch": "cc.d3.access-controls",
+      "prerequisites": [
+        "isc2.cc.d3.least-privilege"
+      ]
+    },
+    {
+      "file": "d3-05-access-models.arc-module.json",
+      "id": "isc2.cc.d3.access-models",
+      "title": "Access Control Models: DAC, MAC & RBAC",
       "dag_branch": "cc.d3.access-controls",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
@@ -96,6 +141,24 @@
       "file": "d5-02-logging-monitoring.arc-module.json",
       "id": "isc2.cc.d5.logging-monitoring",
       "title": "Logging & Monitoring: Reading the Evidence",
+      "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "d5-03-system-hardening.arc-module.json",
+      "id": "isc2.cc.d5.system-hardening",
+      "title": "System Hardening: Baselines, Patches & Changes",
+      "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "d5-04-encryption-fundamentals.arc-module.json",
+      "id": "isc2.cc.d5.encryption-fundamentals",
+      "title": "Encryption Basics: Symmetric, Asymmetric & Hashing",
       "dag_branch": "cc.d5.security-ops",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"

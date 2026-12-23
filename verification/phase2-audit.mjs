@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * phase2-audit — blind item + hint audit tooling for the v1.8.0 modules.
+ * phase2-audit — blind item + hint audit tooling. Defaults to the v1.8.0 modules;
+ * --files a,b,c audits any others (file names without .arc-module.json).
  *
- *   node verification/phase2-audit.mjs task  <out-task.json> <out-key.json> [--only id,id]
+ *   node verification/phase2-audit.mjs task  <out-task.json> <out-key.json> [--files f,f] [--only id,id]
  *   node verification/phase2-audit.mjs score <task.json> <key.json> <ans-A.json> <ans-B.json> <ans-C.json> <ans-H.json>
  *
- * `task` strips every answer key out of the five Phase 2 modules: bucket items are
+ * `task` strips every answer key out of the modules: bucket items are
  * listed alphabetically without their bucket, ordering steps are listed alphabetically
  * and lettered, set options are lettered, cloze blanks carry only their labels. The key
  * goes to a separate file the reviewers never see.
@@ -22,7 +23,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const FILES = ['d2-03-incident-response', 'd3-01-least-privilege', 'd4-01-subnetting',
+const fi = process.argv.indexOf('--files');
+const FILES = fi > 0 ? process.argv[fi + 1].split(',') : ['d2-03-incident-response', 'd3-01-least-privilege', 'd4-01-subnetting',
   'd5-01-security-awareness', 'd5-02-logging-monitoring'];
 const ARC = await import(resolve(ROOT, 'arc/engine/arc-core.mjs'));
 const L = i => String.fromCharCode(65 + i);
@@ -43,6 +45,13 @@ function build(only) {
     const m = JSON.parse(readFileSync(resolve(ROOT, 'modules', f + '.arc-module.json'), 'utf8'));
     if (only && !only.includes(m.id)) continue;
     const tm = { module: m.id, title: m.content.title, reading: m.content.reading_markdown, items: [], hints: [] };
+    // the opening guess, without its answer or explanation (v1.10.0)
+    const pq = m.content.prequestion, gid = `${m.id}::guess`;
+    if (fi > 0 && pq) {
+      tm.items.push({ id: gid, bank: 'guess', prompt: pq.prompt, kind: 'SELECT', options: pq.options.map((t, i) => ({ letter: L(i), text: t })) });
+      tm.explanation = [pq.why, ...pq.why_not.filter(Boolean)];
+      key.items[gid] = { kind: 'SELECT', answer: [L(pq.answer)] };
+    }
     const banks = [['gate', m.gate], ...m.drills.map(d => [d.id, d])];
     for (const [bid, spec] of banks) {
       const vp = spec.validation_payload, met = vp.accuracy_metric, id = `${m.id}::${bid}`;

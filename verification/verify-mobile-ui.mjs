@@ -278,7 +278,7 @@ for (const width of [300, 320, 360, 390, 1280]) {
 }
 
 /* ══ 6. Phase 2 gates (v1.8.0) — 300px → 1280px ══════════════════════════════
-   All five new gates, and the SOC gate's embedded terminal in particular, swept
+   Every Domain 2-5 gate, and the SOC gate's embedded terminal in particular, swept
    at every width. Both halves again: nothing overlaps (labels vs inputs,
    terminal prompt vs input, terminal vs the findings) AND nothing scrolls
    sideways (the page, the modal, the terminal). Plus the phone half of the
@@ -286,7 +286,10 @@ for (const width of [300, 320, 360, 390, 1280]) {
    would, a focused finding slot is still on screen. */
 {
   const P2 = ['isc2.cc.d2.incident-response', 'isc2.cc.d3.least-privilege', 'isc2.cc.d4.subnetting',
-    'isc2.cc.d5.security-awareness', 'isc2.cc.d5.logging-monitoring'];
+    'isc2.cc.d5.security-awareness', 'isc2.cc.d5.logging-monitoring',
+    // v1.10.0
+    'isc2.cc.d2.triage-escalation', 'isc2.cc.d2.rto-rpo', 'isc2.cc.d3.separation-of-duties', 'isc2.cc.d3.privileged-accounts',
+    'isc2.cc.d3.access-models', 'isc2.cc.d5.system-hardening', 'isc2.cc.d5.encryption-fundamentals'];
   for (const width of [300, 320, 360, 390, 1280]) {
     const { ctx, page } = await open({ width });
     await page.evaluate(async () => { arcCfg().enabled = true; save(); await loadArcCorpus(); });

@@ -1,0 +1,630 @@
+{
+  "instructions": "see prompt",
+  "modules": [
+    {
+      "module": "isc2.cc.d2.rto-rpo",
+      "title": "RTO & RPO: Two Clocks, Two Targets",
+      "reading": "## One failure starts two clocks\n\nWhen a system fails, two different things are being lost.\n\n- **Data.** Look *backwards* from the failure to the last good backup. Everything saved in between is gone.\n- **Time.** Look *forwards* from the failure to the moment the service is working again. That is the downtime.\n\n```\nlast good backup        FAILURE         service restored\n      |--- data lost ------|------ downtime ------|\n```\n\nBefore anything goes wrong, the business sets a target for each.\n\n- **RPO, recovery point objective** — the most data loss it can accept, measured as time.\n- **RTO, recovery time objective** — the longest the service should take to come back.\n\nThe names are easy to swap. A *point* is a moment to go back to, so RPO is about data. *Time* is how long you wait, so RTO is about downtime.\n\n## They are targets, and events can miss them\n\nAn RPO of four hours does not make anything happen. It only says that losing more than four hours of data is unacceptable. What you *actually* lose depends on when the last good backup was taken. After an incident, compare what happened with each target separately. You can meet one and miss the other.\n\n## What each target decides\n\n**The RPO sets how often you copy.** The worst moment to fail is just before the next backup, when you lose the whole gap. So the gap between backups can be no longer than the RPO. A nightly backup can never promise an RPO of one hour.\n\n**The RTO sets how you recover.** The time to restore includes noticing, deciding, repairing, copying the data back and checking it. If all that takes ten hours, an RTO of two hours needs a different approach, such as equipment that is already waiting.\n\n- **A day of lost data and days of downtime are acceptable:** nightly backups, and rebuild when needed. Low cost.\n- **An hour or two of lost data and some hours of downtime are acceptable:** frequent copies to a partly ready standby site. Medium cost.\n- **Almost no lost data or downtime is acceptable:** a live copy that takes over at once. High cost. It copies mistakes and ransomware just as fast, so you still need backups.\n\nSmaller targets cost more, so not every system gets the best one.\n\n## Where the numbers come from\n\nThe targets are a business decision. A **business impact analysis** asks what each function is worth, and how the harm grows as an outage goes on. That gives the longest outage the business could survive. The RTO must be set shorter than that, to leave a margin.\n\nA target nobody has tested is a guess. **Test a restore**, time it, and compare the result with the RTO.\n\n## Worked example\n\nA bakery's order system copies its data every six hours, at 00:00, 06:00, 12:00 and 18:00. Its RPO is 4 hours and its RTO is 3 hours. It fails at 11:00 and is back at 13:00.\n\n- **Data lost:** 06:00 to 11:00 is 5 hours. The RPO was 4, so it is **missed**.\n- **Downtime:** 11:00 to 13:00 is 2 hours. The RTO was 3, so it is **met**.\n\nFaster repairs would not have saved the lost orders. Only more frequent copies would: at least one every 4 hours.",
+      "items": [
+        {
+          "id": "isc2.cc.d2.rto-rpo::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a server is backed up every night at 02:00. It fails at 17:00, and last night's backup is good. How much work is lost?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "None, because the backup is good"
+            },
+            {
+              "letter": "B",
+              "text": "However many hours the repair takes"
+            },
+            {
+              "letter": "C",
+              "text": "Up to 15 hours of work"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d2.rto-rpo::gate",
+          "bank": "gate",
+          "prompt": "A clinic's booking system is backed up twice a day, at 06:00 and 18:00.\nOn Tuesday it fails at 15:00. It is working again at 22:00, restored from that morning's backup, which was good.\nThe clinic's targets are an RPO of 10 hours and an RTO of 4 hours.\nFill in the findings for the incident report. Answer in hours, or yes / no.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Hours of bookings lost",
+            "Was the RPO met? (yes / no)",
+            "Hours the system was down",
+            "Was the RTO met? (yes / no)",
+            "The most hours of bookings this schedule could lose, if every backup works"
+          ]
+        },
+        {
+          "id": "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms, using abbreviations if you like: the longest a service should take to come back is its ______. The most data loss that is acceptable is its ______. The study that shows how harm grows during an outage is a business ______ analysis.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each system to the cheapest approach that still meets its targets. Assume a rebuild takes two days. The standby site gets a copy every hour and takes four hours to start. The live copy takes over within a minute.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Frequent copies to a standby site",
+            "Live copy that takes over at once",
+            "Nightly backups, rebuild when needed"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Card payments: RPO a few seconds, RTO 2 minutes"
+            },
+            {
+              "n": 2,
+              "text": "Emergency call routing: RPO zero, RTO 1 minute"
+            },
+            {
+              "n": 3,
+              "text": "Newsletter archive: RPO 24 hours, RTO 5 days"
+            },
+            {
+              "n": 4,
+              "text": "Old training videos: RPO 1 week, RTO 1 week"
+            },
+            {
+              "n": 5,
+              "text": "Order system: RPO 1 hour, RTO 8 hours"
+            },
+            {
+              "n": 6,
+              "text": "Warehouse stock list: RPO 2 hours, RTO 12 hours"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain RTO and RPO, and say which one is about downtime and which is about lost data. Say which one decides how often you take a backup, why smaller targets cost more, which analysis the targets come from, and why you should test a restore.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.d2.rto-rpo::hint0",
+          "for": "gate",
+          "text": "Draw a line for the day and mark on it every backup, the failure and the return to service. Read each answer off the drawing instead of doing it in your head."
+        },
+        {
+          "id": "isc2.cc.d2.rto-rpo::hint1",
+          "for": "gate",
+          "text": "For each target, first write down which two moments on the drawing it compares. For the last question, move the failure along the line until the loss is as bad as it can get."
+        }
+      ],
+      "explanation": [
+        "Everything saved since the last backup is gone. From 02:00 to 17:00 is 15 hours.",
+        "A good backup brings back only what existed when it was taken. Work done after 02:00 was never copied.",
+        "Repair time is how long people wait, not how much they lose. Those are two separate clocks."
+      ]
+    },
+    {
+      "module": "isc2.cc.d3.privileged-accounts",
+      "title": "Privileged Accounts: the Keys to Everything",
+      "reading": "## What makes an account privileged\n\nA **privileged account** can do things ordinary users can't: change security settings, create accounts, read everyone's data, or switch off the controls that would catch it. Common kinds are:\n\n- **Administrator accounts** — used by people to run systems, such as a domain administrator, or the built-in *root* account on Linux.\n- **Service accounts** — used by a program rather than a person, such as a backup job. They are easily forgotten, because nobody signs in with them.\n- **Emergency accounts** — also called *break-glass* accounts. They are kept sealed for the day when normal sign-in fails.\n\n## Why attackers want them\n\nWith an ordinary account, an attacker can reach what one person can reach. With a privileged one, they can create new accounts, turn off alarms, delete logs and destroy backups. That is why intruders who start with an ordinary account usually try to move up. It is called **privilege escalation**.\n\n## How to protect them\n\n- **Separate accounts.** An administrator has an everyday account for email and browsing, and a second one used only for administration.\n- **Multi-factor authentication (MFA)** on every privileged sign-in, wherever it comes from.\n- **Just-in-time access.** Grant the rights when a task needs them and take them back when it ends. An account that is privileged for one hour a month is a far smaller target than one that always is. Rights that are always on are called *standing* privileges.\n- **Named, not shared.** If five people use one \"admin\" login, the log can't say which of them did it.\n- **Guarded passwords.** Keep them in a password vault, never in a script or a shared file.\n- **Logging and review.** Record what privileged accounts do, and have someone else look at the record.\n\n## Reviewing who has them\n\nPrivileged access tends to build up. People change jobs and keep their old rights, projects end, suppliers leave. A regular **access review** asks three questions of every privileged account:\n\n1. **Does anyone still need it?** If the person has moved or left, or nobody can say what it is for, remove it. Disabling it first is a safe way to find out if something still depended on it.\n2. **Do they need it all the time?** If the need is real but comes only now and then, make it temporary.\n3. **If it stays, is it protected?** Check that it has an owner, MFA where a person signs in, and logging.\n\n\"Not used lately\" is a reason to ask questions, not an answer. An emergency account *should* be unused. What makes it safe is that it is documented, sealed, tested and watched. A backup account that runs every night is in constant use, though no person ever touches it.\n\n## Worked example\n\nA museum reviews three accounts. The network engineer changes settings daily, but uses one account for that and for email: the need is constant, so **keep** the rights, and move them to a separate account. The events manager sets up the ticket system twice a year, with rights that are always on: **make temporary**. A trainee's rights were for a project that finished in spring: **remove**. Only one of the three still has standing privileges after the review, and it is better protected.",
+      "items": [
+        {
+          "id": "isc2.cc.d3.privileged-accounts::guess",
+          "bank": "guess",
+          "prompt": "Before reading: an administrator reads email from their administrator account, because switching accounts is a nuisance. What is the main problem?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Work and administration email get mixed up"
+            },
+            {
+              "letter": "B",
+              "text": "One bad attachment would run with full control of the systems"
+            },
+            {
+              "letter": "C",
+              "text": "It uses up an administrator licence"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d3.privileged-accounts::gate",
+          "bank": "gate",
+          "prompt": "You are reviewing the privileged accounts at a college. The review has three rules.\n• Remove: the person has left or changed jobs, or nobody can say what the account is for.\n• Keep: the need comes up at least once a week, or it is the documented emergency account.\n• Make temporary: the need is real but comes up less often, and it is not the emergency account.\nDecide what to do with each account.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Keep",
+            "Make temporary",
+            "Remove"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Account named \"admin2\": no owner, no recorded purpose, last used two years ago"
+            },
+            {
+              "n": 2,
+              "text": "Backup program: its account is owned by the server team and does its work every night"
+            },
+            {
+              "n": 3,
+              "text": "Database consultant, still under contract: has full rights all year, for work done two days each quarter"
+            },
+            {
+              "n": 4,
+              "text": "Emergency account: never used this year, but documented, sealed and tested every three months"
+            },
+            {
+              "n": 5,
+              "text": "Finance manager: sets up the payroll system at year end, with administrator rights all year"
+            },
+            {
+              "n": 6,
+              "text": "Former server engineer, teaching full time since May: still has administrator rights"
+            },
+            {
+              "n": 7,
+              "text": "Heating supplier: contract ended in March, remote administrator account still works"
+            },
+            {
+              "n": 8,
+              "text": "Help desk analyst: restarts a server about once a month, using administrator rights that are always on"
+            },
+            {
+              "n": 9,
+              "text": "Server engineer: uses administrator rights every working day, from a separate account"
+            },
+            {
+              "n": 10,
+              "text": "Web developer: can change the live site at any time, and does so for a release every six weeks"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: rights granted only while a task needs them are called just-in-______ access. An account used by a program instead of a person is a ______ account. A sealed account for emergencies is often called a break-______ account.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "A company wants to lower the risk from its administrator accounts. Select every step that would do so.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Delete the emergency account if a year passes without it being used"
+            },
+            {
+              "letter": "B",
+              "text": "Give each administrator a separate everyday account for email and browsing"
+            },
+            {
+              "letter": "C",
+              "text": "Give everyone in the IT team administrator rights"
+            },
+            {
+              "letter": "D",
+              "text": "Grant administrator rights only for as long as a task takes"
+            },
+            {
+              "letter": "E",
+              "text": "Have someone outside the team review what administrators did"
+            },
+            {
+              "letter": "F",
+              "text": "Keep the emergency account sealed, and raise an alert whenever it is used"
+            },
+            {
+              "letter": "G",
+              "text": "Let administrators manage the logs of their own activity"
+            },
+            {
+              "letter": "H",
+              "text": "Let people who change jobs keep their administrator rights for a year"
+            },
+            {
+              "letter": "I",
+              "text": "Limit access reviews to accounts used by people"
+            },
+            {
+              "letter": "J",
+              "text": "Require multi-factor authentication for every administrator sign-in"
+            },
+            {
+              "letter": "K",
+              "text": "Skip multi-factor authentication for administrators who work in the office"
+            },
+            {
+              "letter": "L",
+              "text": "Store the backup account's password in the script that runs the backup"
+            },
+            {
+              "letter": "M",
+              "text": "Use one shared administrator login with a strong password"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what a privileged account is and why an attacker wants one. Say why an administrator should have a separate account for email, how MFA and temporary rights help, why a service account is easy to forget, and what you do in an access review when nobody needs an account.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.d3.privileged-accounts::hint0",
+          "for": "gate",
+          "text": "Read all three rules before you start. Then, for each account, settle whether a need exists at all before you look at how often it comes up."
+        },
+        {
+          "id": "isc2.cc.d3.privileged-accounts::hint1",
+          "for": "gate",
+          "text": "Do not let the date of last use decide for you. Ask what the account is for, who would need it, and on what occasions."
+        }
+      ],
+      "explanation": [
+        "Whatever tricks the user gets the rights of the account in use. Email is a common way in, so it belongs in an ordinary account.",
+        "That is untidy, but it does not put the systems at risk.",
+        "Licences cost money. A stolen administrator account can cost the whole network."
+      ]
+    },
+    {
+      "module": "isc2.cc.d5.system-hardening",
+      "title": "System Hardening: Baselines, Patches & Changes",
+      "reading": "## Smaller target, fewer ways in\n\nEverything a system runs is something an attacker could try: each open port, each service, each account. All of it together is the **attack surface**. **Hardening** means making it smaller.\n\n- Turn off or remove services and software the system doesn't need.\n- Remove default accounts, and change default passwords.\n- Close ports that nothing needs, and limit the rest to those who need them.\n- Turn on the protections you do want, such as logging and encryption.\n\n## Write it down: the baseline\n\nHardening one server by memory works once. For the next fifty you need a **baseline**: the approved, written settings for that kind of system. New systems are built from it, and existing ones are compared with it.\n\nThe baseline also settles arguments. An open port is not wrong in itself. A public web server *must* accept visitors on port 443. What matters is whether the setting is one the baseline approves. A setting that looks alarming may be approved, and one that looks harmless may not be.\n\nOver time, systems move away from their baseline as people make quick fixes and forget them. This is **configuration drift**. Regular comparison finds it. The answer is either to put the setting back, or to approve the difference and record it.\n\n## Patching: closing known holes\n\nA **patch** is a maker's fix for a fault. Once a fix is public, so is the fault, and attackers start looking for systems that don't have it. Patching has its own routine:\n\n1. **Know what you have.** You can't patch a system you've forgotten.\n2. **Rank by risk.** A serious fault on a server facing the internet comes before a small one on an isolated machine.\n3. **Test** the patch somewhere safe, then **install** it within the agreed time.\n4. **Check** that it was really installed.\n\nAn agreed time limit gives room for testing. A patch released yesterday and not installed yet isn't a failure. One still missing after the limit is. If attackers are already using the fault, don't wait for the limit: fix it as an emergency.\n\n## Change control: no surprises\n\nMany outages and security holes start with somebody changing something. **Change control** means that an alteration is requested, assessed for risk, approved, tested, recorded, and can be undone. That last part is the **rollback plan**. Urgent fixes may use a faster route, but they are still approved and recorded.\n\nThe three fit together. The baseline says how systems should be, patching keeps them current, and change control governs how they are altered. When an approved change alters the standard, the baseline is updated too.\n\n## Worked example\n\nA library's public catalogue server is compared with its baseline. File sharing is on, though the baseline says off: someone enabled it in June to move some photos and never turned it off. That is drift, so it goes back to off. A new patch arrived two days ago and the limit is fourteen, so it is being tested, on schedule. The search page answers the whole internet, exactly as the baseline says. One finding, and two things that only looked like findings.",
+      "items": [
+        {
+          "id": "isc2.cc.d5.system-hardening::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a new server has been installed with its default settings, and everything works. Is it ready to be connected to the internet?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, because the maker chose safe settings"
+            },
+            {
+              "letter": "B",
+              "text": "Yes, as long as it is behind a firewall"
+            },
+            {
+              "letter": "C",
+              "text": "No, not until it has been hardened"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.system-hardening::gate",
+          "bank": "gate",
+          "prompt": "This is the approved baseline for a company's public web server.\n• Web pages are served to everyone on port 443. Port 80 only redirects to 443.\n• Remote administration (SSH, port 22) is allowed from the admin network only.\n• No other port is open to the internet.\n• Accounts that came with the software are removed.\n• Logs are sent to the central log server.\n• Critical patches are installed within 14 days of release.\nSelect every current setting that breaks the baseline.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A copy of every log entry leaves the server for the central log server"
+            },
+            {
+              "letter": "B",
+              "text": "A critical patch released 30 days ago is not installed"
+            },
+            {
+              "letter": "C",
+              "text": "A critical patch released 40 days ago was installed 12 days after release"
+            },
+            {
+              "letter": "D",
+              "text": "A critical patch released 5 days ago is not installed"
+            },
+            {
+              "letter": "E",
+              "text": "Administrators on the admin network can sign in to the server remotely"
+            },
+            {
+              "letter": "F",
+              "text": "Port 22 accepts connections from any address"
+            },
+            {
+              "letter": "G",
+              "text": "Port 3306, the database, can be reached from the internet"
+            },
+            {
+              "letter": "H",
+              "text": "Port 443 accepts connections from any address"
+            },
+            {
+              "letter": "I",
+              "text": "Port 80 shows visitors the full website"
+            },
+            {
+              "letter": "J",
+              "text": "The \"guest\" account that came with the software has been removed"
+            },
+            {
+              "letter": "K",
+              "text": "The \"webadmin\" account that came with the software still works"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: the approved, written settings for a kind of system are its ______. Systems slowly moving away from those settings is called configuration ______. All the ways an attacker could try to get in, taken together, are the attack ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Sort each activity under the practice it mainly belongs to.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Baseline configuration",
+            "Change control",
+            "Patch management"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Build ten new servers from one agreed template"
+            },
+            {
+              "n": 2,
+              "text": "Check that last week's updates were really installed"
+            },
+            {
+              "n": 3,
+              "text": "Compare a server with its written standard to look for drift"
+            },
+            {
+              "n": 4,
+              "text": "Find out which laptops lack a maker's latest update"
+            },
+            {
+              "n": 5,
+              "text": "Get agreement before opening a new port on the firewall"
+            },
+            {
+              "n": 6,
+              "text": "Plan how to undo a move to a new mail system"
+            },
+            {
+              "n": 7,
+              "text": "Rank known software faults by how serious they are, to decide which to fix first"
+            },
+            {
+              "n": 8,
+              "text": "Record who asked for a new setting, why, and who agreed to it"
+            },
+            {
+              "n": 9,
+              "text": "Write down how every new laptop must be set up"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what hardening does to the attack surface, with one example involving a default account and one involving a service. Say what a baseline is and what drift means, why you test a patch and why you still install it within a time limit, and what a change needs before it goes ahead.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.d5.system-hardening::hint0",
+          "for": "gate",
+          "text": "Forget what you would normally expect of a secure server. For each setting, put your finger on the line of the baseline that covers it, and compare the two."
+        },
+        {
+          "id": "isc2.cc.d5.system-hardening::hint1",
+          "for": "gate",
+          "text": "Some lines of the baseline contain a number or a condition as well as a rule. For those, write down the exact figure or condition for the setting in front of you before you decide."
+        }
+      ],
+      "explanation": [
+        "Default settings are chosen to make things work easily. They often leave on services and accounts that you don't need and an attacker could use.",
+        "Makers want a product that works first time for everybody. That usually means more is switched on than you need.",
+        "A firewall helps, but it must let visitors reach the server, and a weakness in what they reach is still there."
+      ]
+    },
+    {
+      "module": "isc2.cc.d5.encryption-fundamentals",
+      "title": "Encryption Basics: Symmetric, Asymmetric & Hashing",
+      "reading": "## Three tools, told apart by their keys\n\n- **Symmetric encryption** — **one shared key** locks and unlocks.\n- **Asymmetric encryption** — a **pair of keys**. What the public key locks, only the matching private key can unlock.\n- **Hashing** — **no key**, and no way back.\n\nThe first two keep a secret that somebody will later read. A hash is not for reading at all. It is for *comparing*.\n\n## Symmetric: fast, but how do you share the key?\n\nSymmetric encryption is quick, so it does the heavy work: whole disks, backups, large files. **AES** is the standard example.\n\nIts weakness is the key. Everyone who needs to read the data must have the same key, and it has to reach them safely. That is easy when the reader is you, or your own team. It is hard when the other side is a stranger on the internet.\n\n## Asymmetric: no secret to share first\n\nHere everyone has two keys. The **public key** can be given to anybody. The **private key** never leaves its owner. A stranger locks a message with your public key, and only your private key opens it. You never had to agree on a secret beforehand.\n\nIt is much slower, so it isn't used for large amounts of data. **RSA** and elliptic-curve methods are common examples. Asymmetric methods also make digital signatures: the private key signs, and anyone with the public key can check.\n\n## Hashing: a fingerprint\n\nA **hash function** turns any input, short or long, into a result of fixed length. **SHA-256** is a common one.\n\n- The same input always gives the same result.\n- Change one letter and the result is completely different.\n- You can't work backwards from the result to the input.\n\nSo if two files have the same fingerprint, you can treat them as the same file. If a stored file's fingerprint has changed, the file has changed. This works only if the fingerprint you compare with came from somewhere you trust. That protects **integrity**. It does nothing for confidentiality, and it can't tell you *what* changed.\n\n**Passwords need extra care.** General hashes such as SHA-256 are built to be fast, which helps a thief who is guessing billions of passwords. Use a method designed to be slow, and add a **salt**: random data, different for each user, so that two people with the same password get different results.\n\n## They work together\n\nWhen your browser opens a secure site, it uses all three. Asymmetric methods let the two sides agree on a key although they've never met. Symmetric encryption then carries the pages, because it is fast. Hashing plays a part in checking that nothing was altered on the way.\n\n## Looking ahead\n\nA large enough quantum computer could break today's common asymmetric methods. In 2024 NIST published the first replacement standards, including FIPS 203 for agreeing on keys. Symmetric encryption and hashing are much less affected.\n\n## Worked example\n\nA law firm's two offices need to exchange a contract over the internet, and have never shared a key. They use **asymmetric** methods to agree on one. They lock the contract itself with that key, because it is quick: **symmetric**. When it arrives, the second office works out its fingerprint and reads it over the phone to the first. The two match, so nothing changed on the way: **hashing**.",
+      "items": [
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a website must check passwords at sign-in, but nobody, not even its own staff, should be able to read them back. How should it store them?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "As salted hashes, using a slow password-hashing method"
+            },
+            {
+              "letter": "B",
+              "text": "Encrypted with a strong key"
+            },
+            {
+              "letter": "C",
+              "text": "In a hidden folder"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::gate",
+          "bank": "gate",
+          "prompt": "Which tool does the main job in each case? Assume no key has been shared unless the case says so.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Asymmetric encryption",
+            "Hashing",
+            "Symmetric encryption"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Confirm that a download arrived undamaged, using the short value on the maker's page"
+            },
+            {
+              "n": 2,
+              "text": "Encrypt hours of video at high speed, with a key that both offices already hold"
+            },
+            {
+              "n": 3,
+              "text": "Find out whether two huge files are identical by comparing two short values"
+            },
+            {
+              "n": 4,
+              "text": "Give a new supplier something that can lock files for you but cannot open them"
+            },
+            {
+              "n": 5,
+              "text": "Let customers you have never met send you messages that only you can read"
+            },
+            {
+              "n": 6,
+              "text": "Lock a 2 TB backup drive that only your own team will ever unlock"
+            },
+            {
+              "n": 7,
+              "text": "Notice that a stored file has been altered since last week, without keeping a second copy"
+            },
+            {
+              "n": 8,
+              "text": "Receive a secret from a stranger when every earlier message may have been overheard"
+            },
+            {
+              "n": 9,
+              "text": "Scramble every file on your own laptop, so a thief who takes it reads nothing"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the sentences: with symmetric encryption, the sender and the receiver use the ______ key. With asymmetric encryption, a message locked with the public key is opened with the ______ key. Random data added to each password before hashing is called a ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "Select every statement that is true of a cryptographic hash such as SHA-256.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A longer input gives a longer result"
+            },
+            {
+              "letter": "B",
+              "text": "Anyone with the right key can turn the result back into the input"
+            },
+            {
+              "letter": "C",
+              "text": "Changing one letter of the input gives a completely different result"
+            },
+            {
+              "letter": "D",
+              "text": "It can show which words in a file were altered"
+            },
+            {
+              "letter": "E",
+              "text": "It keeps a message secret while letting the receiver read it"
+            },
+            {
+              "letter": "F",
+              "text": "It needs one key to lock and a different key to unlock"
+            },
+            {
+              "letter": "G",
+              "text": "On its own, it is the recommended way to store passwords"
+            },
+            {
+              "letter": "H",
+              "text": "The result has the same length, however long the input is"
+            },
+            {
+              "letter": "I",
+              "text": "The same input always gives the same result"
+            },
+            {
+              "letter": "J",
+              "text": "The sender and receiver must first share a secret key"
+            },
+            {
+              "letter": "K",
+              "text": "You cannot work backwards from the result to the input"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: compare symmetric encryption, asymmetric encryption and hashing by the keys each one uses. Say which is fast enough for large data, which key you can give to a stranger, what a hash protects, and why a password hash needs a salt.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::hint0",
+          "for": "gate",
+          "text": "First ask whether anybody will ever need to read the content back out of what the tool produces. That splits the list in two before you think about keys."
+        },
+        {
+          "id": "isc2.cc.d5.encryption-fundamentals::hint1",
+          "for": "gate",
+          "text": "Where the content must be read again, ask how the person locking it and the person unlocking it are connected. Picture what each of them must already be holding."
+        }
+      ],
+      "explanation": [
+        "A hash can't be turned back into the password. At sign-in the site hashes what you type and compares the results.",
+        "Anything encrypted can be decrypted by whoever holds the key, and that includes staff or a thief who finds it.",
+        "Hiding something is not protecting it. Anyone who finds the folder reads every password."
+      ]
+    }
+  ]
+}

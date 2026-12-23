@@ -1,0 +1,198 @@
+{
+  "id": "isc2.cc.d2.triage-escalation",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 2 · BC, DR & Incident Response",
+  "dag_branch": "cc.d2.bcdr",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d2.incident-response"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-61r3",
+      "nist-sp800-61r2",
+      "cisa-ir-playbooks"
+    ]
+  },
+  "content": {
+    "title": "Triage & Escalation: Who Does What",
+    "prequestion": {
+      "prompt": "Before reading: you are a first-line analyst, and you have just confirmed that an attacker is signed in to a payroll server. The playbook says to escalate confirmed break-ins. What do you do next?",
+      "options": [
+        "Keep investigating until you know everything the attacker did",
+        "Pass it to the incident lead now, with what you know so far",
+        "Close the alert, because you have confirmed the cause",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A confirmed break-in needs people with more authority than a first-line analyst. Hand it over with the facts you have; the details can follow.",
+      "why_not": [
+        "The full picture can take days. While you look alone, the attacker keeps working and nobody with authority knows.",
+        null,
+        "Knowing the cause is not the same as fixing it. The attacker is still signed in.",
+        null
+      ]
+    },
+    "reading_markdown": "## Triage: the first ten minutes\n\nA security team receives far more alerts than incidents. **Triage** is the quick first sort, and it answers two questions:\n\n1. **Is it real?** Many alerts have a harmless cause, such as a scheduled job or the company's own scanner.\n2. **How bad is it?** What is affected, how far has it spread, and what happens if we wait? The answer is the **severity**.\n\nTriage does not try to explain everything. It decides what happens next, and there are usually three choices.\n\n- **Close it with a note.** The evidence shows a harmless cause. Write down what it was, so the next analyst doesn't repeat the work.\n- **Keep investigating.** Something is unexplained, but nothing yet meets the bar for escalating.\n- **Escalate it.** It meets a condition in the playbook, so it goes to someone with more authority or skill.\n\nNotice the difference between \"unexplained\" and \"harmless\". An alert is only closed when the evidence shows why it happened. Having found nothing yet is a reason to keep looking.\n\n## Escalation is a handover, not a failure\n\n**Escalation** means passing an incident to people who can do more about it. The playbook should state the conditions in advance, so a tired analyst at 3 a.m. isn't deciding from scratch. Typical conditions are a confirmed intruder, data leaving the organisation, or a problem on several machines.\n\nWhen a condition is met, escalate straight away. Two mistakes are common: waiting for certainty about every detail, and trying to fix a serious incident alone. A good handover is short: what was seen, when, what it affects, what has been done, and what is still unknown.\n\n## Who does what\n\nTitles vary between organisations, but the jobs are much the same.\n\n- **First-line analyst** — watches the alerts, triages them, records the evidence and escalates.\n- **Incident lead** — one named person who coordinates the response, sets priorities and makes sure decisions get made.\n- **Technical specialists** — investigate deeply, contain the problem and restore systems.\n- **System or business owner** — knows what the system is for, and what stopping it would cost.\n- **Legal and privacy** — decide whether the law requires regulators or customers to be told, and by when.\n- **Communications** — write what staff, customers and the press are told.\n\nOnly one person leads. If two people give orders, work is done twice or not at all. And an analyst who is asked for a comment by a journalist passes the call to communications, however well they know the facts.\n\n## A note on the source\n\nThere is no single official list of roles. NIST's current incident response guidance (SP 800-61 Revision 3) describes incident response as shared across the organisation, with leadership, legal and communications involved alongside the technical team. The names above are common practice.\n\n## Worked example\n\nA hotel's analyst sees a guest-booking server sending data at midnight. **Is it real?** The nightly report job runs at one, not midnight, so the cause is not known: keep investigating. Ten minutes later the analyst finds the data is going to an address outside the company, from an account whose owner is asleep. Data is leaving, so the playbook's condition is met. The analyst calls the incident lead with five facts and two unknowns. The lead brings in a specialist to cut the connection, and asks legal whether guests must be told."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "You are the first-line analyst at a food company. Its playbook has three rules.\n• Escalate now: an attacker has got in, company data has left, or more than one machine is affected.\n• Close with a note: the evidence shows a harmless cause.\n• Keep investigating: anything else.\nDecide the next step for each alert, using only what it tells you.",
+    "hints": [
+      "Check each alert against the escalation conditions one at a time before you think about anything else. How alarming it sounds is not one of the conditions.",
+      "Where no condition is met, ask what the evidence has actually shown so far. An explanation that somebody has confirmed is different from an explanation that merely seems likely."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Close with a note": [
+          "Port scan alert: the scans came from the company's own scanner, at its scheduled time",
+          "Mass deletion alert on a file server: the server owner confirms it was the planned clean-up job",
+          "Twelve failed sign-ins by one user: called back on their known number, they say they forgot their password"
+        ],
+        "Keep investigating": [
+          "One laptop contacted a website registered yesterday, for no reason anyone can explain",
+          "One server restarted outside its maintenance window; its logs are waiting to be read",
+          "Antivirus blocked a file on one laptop; where the file came from is unknown",
+          "An employee reports a suspicious email and cannot remember whether they clicked its link"
+        ],
+        "Escalate now": [
+          "Someone abroad is reading a manager's mailbox with a stolen password",
+          "The same password-stealing program is running on three workstations",
+          "A customer list was uploaded to an outside file-sharing site, and nobody at the company approved it"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Close with a note, Keep investigating, Escalate now}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, write the handover call you would make to an incident lead at 3 a.m. Choose your own incident. Use five short lines: what was seen, when, what it affects, what has been done, and what is still unknown. Then list three people who would be brought in next, and one thing only each of them can decide.",
+    "calibration_question": "Before checking against the reading: did your call say plainly what you do not know yet, and did you keep decisions about customers and the law out of the analyst's hands?",
+    "accessible_equivalent": "Say the five-line handover aloud, recorded or to a partner, then name the three people and their decisions from memory."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d2.triage.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the quick first sort of an alert, to see whether it is real and how bad, is called ______. Passing it to someone with more authority or skill is called ______. The one person who coordinates the whole response is the incident ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "triage",
+            "triaging"
+          ],
+          [
+            "escalation",
+            "escalating",
+            "escalate"
+          ],
+          [
+            "lead",
+            "leader",
+            "manager",
+            "commander",
+            "coordinator",
+            "response lead",
+            "response manager"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Triage sorts, escalation hands over, and a single incident lead coordinates so that nobody receives two sets of orders."
+    },
+    {
+      "id": "isc2.cc.d2.triage.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 8
+      },
+      "prompt": "During an incident, who should do each of these jobs? Use the roles from the lesson.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "First-line analyst": [
+            "Check whether a new alert is a false alarm",
+            "Record the first evidence and call for help when the playbook says so"
+          ],
+          "Incident lead": [
+            "Settle which of two urgent tasks the response team does first",
+            "Keep one overall picture of the response and assign the work"
+          ],
+          "Legal and privacy": [
+            "Decide whether a data protection regulator must be notified",
+            "Work out the legal deadline for telling affected customers"
+          ],
+          "Communications": [
+            "Draft the statement for the company's website",
+            "Answer a journalist who phones about the outage"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {First-line analyst, Incident lead, Legal and privacy, Communications}; scored identically as bucket_assignment.",
+      "explanation": "Analysts sort and hand over, the lead coordinates, legal decides who must be told, and communications decides how it is said."
+    },
+    {
+      "id": "isc2.cc.d2.triage.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what triage is and the two questions it answers, name the three possible next steps and when each one fits, say when an analyst should escalate and where the conditions are written down, and say why there is only one incident lead. Finish with who decides whether customers must be told.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "triage",
+          "real",
+          "harmless",
+          "note",
+          "investigating",
+          "playbook",
+          "lead",
+          "legal"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Triage asks whether an alert is real and how severe it is. The playbook sets the bar for escalating, one lead prevents conflicting orders, and legal decides who must be told."
+    }
+  ]
+}

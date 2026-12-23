@@ -1,0 +1,191 @@
+{
+  "id": "isc2.cc.d3.separation-of-duties",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 3 · Access Controls",
+  "dag_branch": "cc.d3.access-controls",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-53r5",
+      "nist-sp800-12r1",
+      "cisa-insider-threat"
+    ]
+  },
+  "content": {
+    "title": "Separation of Duties",
+    "prequestion": {
+      "prompt": "Before reading: a trusted warehouse manager both orders goods for the company and signs to confirm what arrived. The books are checked once a year. What is the best way to reduce the risk of theft?",
+      "options": [
+        "Give the two jobs to two different people",
+        "Nothing more, because the manager is trusted and the books are checked",
+        "Make the manager use a longer password",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "One person could take part of a delivery home and sign that all of it arrived. With two people, neither can do it alone.",
+      "why_not": [
+        null,
+        "Trust is not a control, and a yearly check may find the goods gone months later.",
+        "A password keeps other people out. Here the risk is what the manager can already do.",
+        null
+      ]
+    },
+    "reading_markdown": "## The idea in one sentence\n\n**Separation of duties** splits a sensitive task so that no single person can both carry out something harmful and get it approved or hidden. You will also see it called *segregation* of duties, or SoD.\n\nThe classic case is payments. If one person can add a supplier *and* approve the payment, that person can invent a company and pay themselves. Give the two steps to two people, and the fraud needs a partner.\n\n## What it protects against\n\n- **Fraud.** A thief must now persuade someone else to join in. Two people working together like this is called **collusion**. Separation of duties doesn't make it impossible, only harder and riskier.\n- **Mistakes.** A second person sees the work before it takes effect, so an honest error has a chance of being caught.\n- **Stolen accounts.** An attacker who takes over one account gets only half of the task.\n\n## Finding the pairs that must be split\n\nNot every pair of duties is a problem. Splitting harmless ones only slows people down. Look for one person who holds two of these on the *same* transaction or system:\n\n- **doing** the work or starting the request\n- **approving** it\n- **recording or checking** it, including the logs\n\nAsk one question: *could this person do something wrong and also be the one who approves it or covers it up?* If yes, split the pair. If the second duty gives no power over the first, such as writing up what you found, the pair is safe.\n\n## Three ideas that sound alike\n\n- **Least privilege** limits how much *one account* can do: only the access the job needs.\n- **Separation of duties** divides *one task* between people, at different steps.\n- **Two-person control** makes two people act *together on the same step*, like two keys for one vault. It is also called dual control or dual authorisation.\n\nThey work together. Someone's access can be trimmed to exactly what the job needs and still break separation of duties, if the job itself contains both halves of a risky task.\n\n## When the team is too small\n\nA shop with three staff cannot split everything. It can use a **compensating control**: something that covers the gap when the preferred control isn't practical. The usual choice is an **independent review**. The owner, who doesn't make payments, reads the bank statement every week. The review must be done by someone other than the person being checked.\n\n## Worked example\n\nIn a small college, Dana approves requests for new user accounts and also creates the accounts. She could approve an account for someone who doesn't exist, and nobody would notice. So the work is split: department heads approve requests, and Dana creates only what has been approved. Dana still double-checks her own typing. Checking your own work is good practice, but it does not count as independent approval."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 150,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "You are reviewing who does what in a small company. Each line is a pair of duties held by one person. Select every pair that should be split, because it would let that person do something wrong and also approve it or hide it.",
+    "hints": [
+      "For each pair, imagine the person is dishonest. Tell the story of what they would do with the first duty, then see whether the second duty helps them get away with it.",
+      "Both duties can involve sensitive things and still be a safe pair. Look at whether one duty gives power over the outcome of the other, not at how important each one sounds."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "Chooses which company wins a contract, and approves the payments to that company",
+        "Writes changes to the website code, and approves those same changes for release",
+        "Has administrator control of a server, and can delete the logs of what administrators did",
+        "Enters their own overtime hours, and approves those hours for payroll"
+      ],
+      "distractors": [
+        "Approves a team's holiday requests, and orders the team's stationery",
+        "Reads the firewall logs, and reports what they show to management",
+        "Answers help desk calls, and writes the help desk guides",
+        "Tests code that other people write, and trains new testers",
+        "Asks for a new laptop, and later checks how the request is getting on",
+        "Runs security training, and suggests dates for the next session",
+        "Writes the staff newsletter, and keeps the list of people who receive it"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Pairs that let one person act alone",
+      "extra": "Pairs that are safe together"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, pick a place where money or keys change hands, such as a café, a club or a school trip. List the steps from start to finish. Mark who starts, who approves and who checks. Circle any person with two marks, and write how they could cheat. Then redraw it with the fewest changes that stop them.",
+    "calibration_question": "Before checking against the reading: did you leave the harmless pairs alone, or split everything? And if there were too few people, did your review go to someone other than the person being checked?",
+    "accessible_equivalent": "Talk through the same steps aloud, naming who starts, approves and checks each one, then describe the single change that matters most."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d3.sod.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: two people secretly working together to get around separation of duties is called ______. When a team is too small to split a task, an independent review can act as a ______ control. Limiting one account to the access its job needs is called least ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "collusion",
+            "colluding"
+          ],
+          [
+            "compensating",
+            "compensatory"
+          ],
+          [
+            "privilege",
+            "privileges"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Separation of duties forces a fraudster into collusion. A compensating control covers the gap where duties cannot be split. Least privilege is about one account, not one task."
+    },
+    {
+      "id": "isc2.cc.d3.sod.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Which idea does each arrangement show?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Separation of duties": [
+            "Two clerks handle every invoice: one enters it, and the other approves it the next day",
+            "Developers write changes, and a release manager decides whether they go live",
+            "The person who requests a refund cannot also approve it"
+          ],
+          "Least privilege": [
+            "A receptionist's account can open the visitor system and nothing else",
+            "A backup program can read files but cannot change them",
+            "A contractor's account reaches only the one folder their project uses"
+          ],
+          "Two-person control": [
+            "A vault stays shut unless both key holders turn their keys",
+            "A master password is shown only while a second manager is signed in as well",
+            "The backup key is erased only if a colleague presses confirm alongside the engineer"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Separation of duties, Least privilege, Two-person control}; scored identically as bucket_assignment.",
+      "explanation": "Separation of duties splits a task into steps, two-person control puts two people on one step, and least privilege trims a single account."
+    },
+    {
+      "id": "isc2.cc.d3.sod.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain separation of duties using an example with a payment, name the kind of crime it makes harder, say what two people would have to do to beat it, explain how it differs from least privilege, and say what a very small team can do instead.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "fraud",
+          "collusion",
+          "payment",
+          "person",
+          "task",
+          "privilege",
+          "account",
+          "compensating"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "It splits one risky task between people, so fraud needs collusion. Least privilege limits access for one account. A small team can use an independent review as a compensating control."
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+ "reviewer": "H",
+ "items": {
+  "isc2.cc.d2.triage-escalation::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanations true and clear, no gate answer given. Across the seven guess items the right letter is B six times out of seven; vary it."
+  },
+  "isc2.cc.d2.triage-escalation::gate": {
+   "answer": {
+    "1": "Escalate now",
+    "2": "Escalate now",
+    "3": "Keep investigating",
+    "4": "Keep investigating",
+    "5": "Close with a note",
+    "6": "Keep investigating",
+    "7": "Keep investigating",
+    "8": "Close with a note",
+    "9": "Escalate now",
+    "10": "Close with a note"
+   },
+   "confidence": 4,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Every Keep-investigating statement (3, 4, 6, 7) contains the word 'yet' ('nobody has yet', 'nobody yet knows', 'not been read yet') and no other statement does, so four of ten can be sorted on that word. Drop it from two, or put it in an Escalate/Close statement (e.g. 9 or 1). Lesson claims, including SP 800-61r3, are sound."
+  },
+  "isc2.cc.d2.triage-escalation::isc2.cc.d2.triage.d1.cloze": {
+   "answer": [
+    "triage",
+    "escalation",
+    "lead"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.triage-escalation::isc2.cc.d2.triage.d7.classify": {
+   "answer": {
+    "1": "Communications",
+    "2": "First-line analyst",
+    "3": "Legal and privacy",
+    "4": "Communications",
+    "5": "Incident lead",
+    "6": "First-line analyst",
+    "7": "Incident lead",
+    "8": "Legal and privacy"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.triage-escalation::isc2.cc.d2.triage.d30.freerecall": {
+   "answer": "Triage is the quick first sort of an alert. It answers two questions: is it real, and how bad is it? Afterwards the analyst closes the alert with a note if evidence shows a harmless cause, keeps investigating if it is unexplained, or escalates it. An analyst escalates as soon as a condition written in advance in the playbook is met, such as a confirmed intruder or data leaving, without waiting for every detail. There is only one incident lead because two people giving orders means work gets done twice or not at all. The legal and privacy team decides whether the law requires customers to be told.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::gate": {
+   "answer": [
+    "16",
+    "no",
+    "5",
+    "yes",
+    "8"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The two yes/no blanks follow the same pattern as the lesson's worked example (RPO missed, RTO met), so they can be copied without comparing anything; blank 5 is just the RPO repeated from the prompt. The three calculations are sound with one answer each. Change the numbers so the pattern reverses (RPO met, RTO missed). No lesson errors against SP 800-34."
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d1.cloze": {
+   "answer": [
+    "RTO",
+    "RPO",
+    "impact"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d7.classify": {
+   "answer": {
+    "1": "Live copy that takes over at once",
+    "2": "Live copy that takes over at once",
+    "3": "Nightly backups, rebuild when needed",
+    "4": "Nightly backups, rebuild when needed",
+    "5": "Frequent copies to a standby site",
+    "6": "Frequent copies to a standby site"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "How often 'frequent copies' run is never stated, so 5 (RPO 1 hour) has to be assumed; the RTO still settles every statement."
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall": {
+   "answer": "The recovery time objective, RTO, is the longest a service should take to come back, so it is about downtime. The recovery point objective, RPO, is the most data loss the business can accept, measured as time back to the last good backup. The RPO decides how often you back up, because the gap between backups must be no longer than the RPO. Smaller targets cost more because they need frequent copies, standby equipment or a live copy. The targets come from a business impact analysis, which shows how harm grows during an outage. Test a restore, because until you have timed one you are only guessing that you can meet the RTO.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.separation-of-duties::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The guess and its explanation use the same pair as gate option A (adds suppliers / approves payments to suppliers) almost word for word, so option A is answered before the reading. Change one of them. The explanations are true."
+  },
+  "isc2.cc.d3.separation-of-duties::gate": {
+   "answer": [
+    "A",
+    "F",
+    "G",
+    "K"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "I and E can be defended as pairs to split. I: a trainer can skip a session and fill in the attendance list to hide it, which is 'doing' plus 'recording' in the lesson's own list. E: a counter who takes stock can report a false total, and stock-control practice treats counting as a duty to separate. The lesson's 'writing up what you found' exception covers H and J, arguably E, but not I. Replace I and make E clearly harmless."
+  },
+  "isc2.cc.d3.separation-of-duties::isc2.cc.d3.sod.d1.cloze": {
+   "answer": [
+    "collusion",
+    "compensating",
+    "privilege"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.separation-of-duties::isc2.cc.d3.sod.d7.classify": {
+   "answer": {
+    "1": "Least privilege",
+    "2": "Least privilege",
+    "3": "Two-person control",
+    "4": "Least privilege",
+    "5": "Two-person control",
+    "6": "Separation of duties",
+    "7": "Separation of duties",
+    "8": "Separation of duties",
+    "9": "Two-person control"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Only 3, 5 and 9 contain 'two' plus 'together' / 'at the same time', which matches the bucket name 'Two-person control'."
+  },
+  "isc2.cc.d3.separation-of-duties::isc2.cc.d3.sod.d30.freerecall": {
+   "answer": "Separation of duties splits a sensitive task so no one person can do something harmful and also approve or hide it. For example, one clerk adds a supplier and a different person approves the payment, so nobody can invent a company and pay themselves. It makes fraud harder. To beat it, two people would have to work together secretly, which is called collusion. Least privilege is different: it limits what one account can do, while separation of duties divides one task between people. A very small team can use a compensating control, such as an owner who makes no payments reviewing the bank statement every week.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::gate": {
+   "answer": {
+    "1": "Remove",
+    "2": "Keep",
+    "3": "Make temporary",
+    "4": "Keep",
+    "5": "Make temporary",
+    "6": "Remove",
+    "7": "Remove",
+    "8": "Make temporary",
+    "9": "Keep",
+    "10": "Make temporary"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "All four Make-temporary statements (3, 5, 8, 10) use the phrase 'needs them' and no other statement does; vary the wording. Lesson nit: 'privileged for one hour a month is a target for one hour a month' overstates it, since an attacker holding the account can wait for the rights or request them."
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze": {
+   "answer": [
+    "time",
+    "service",
+    "glass"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset": {
+   "answer": [
+    "A",
+    "C",
+    "D",
+    "H"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Most wrong options announce themselves (B 'whole IT team', E 'leave out', G 'keep for a year', J 'skip'). K, a password in a script, is not taught in the lesson."
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall": {
+   "answer": "A privileged account can do things ordinary users cannot, such as change security settings, create accounts or read everyone's data. Attackers want one because it lets them switch off alarms, delete logs and destroy backups. An administrator should read email from a separate ordinary account, so a bad attachment does not run with full control. MFA means a stolen password alone is not enough, and temporary rights mean there is less time when the account is worth stealing. A service account is easy to forget because a program uses it and no person signs in. If an access review finds that nobody needs an account, remove it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.access-models::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The scenario (create a document, choose to share it with a colleague) is nearly the same as gate statement 7 (writes a report, picks two colleagues), so the explanation answers 7 directly. The explanations are true."
+  },
+  "isc2.cc.d3.access-models::gate": {
+   "answer": {
+    "1": "Mandatory (MAC)",
+    "2": "Discretionary (DAC)",
+    "3": "Mandatory (MAC)",
+    "4": "Mandatory (MAC)",
+    "5": "Role-based (RBAC)",
+    "6": "Role-based (RBAC)",
+    "7": "Discretionary (DAC)",
+    "8": "Discretionary (DAC)",
+    "9": "Role-based (RBAC)"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "MED",
+   "note": "The items are sound; the problem is in the lesson. 'The system compares the two. If they don't match, the answer is no' teaches that clearance and label must be equal. In MAC the clearance must be at least as high as the label, so someone cleared for Secret can normally read Confidential. Say 'if the clearance is not high enough'."
+  },
+  "isc2.cc.d3.access-models::isc2.cc.d3.models.d1.cloze": {
+   "answer": [
+    "owner",
+    "label",
+    "role"
+   ],
+   "confidence": 5,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 2: 'classification' or 'marking' is also correct, and gate statements 1 and 4 use those words. Accept them. Blank 1: 'creator' is arguable."
+  },
+  "isc2.cc.d3.access-models::isc2.cc.d3.models.d7.constructset": {
+   "answer": [
+    "C",
+    "D",
+    "G",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "C and K test nearly the same fact."
+  },
+  "isc2.cc.d3.access-models::isc2.cc.d3.models.d30.freerecall": {
+   "answer": "In discretionary access control, the owner of a file decides who may use it. In mandatory access control, the system decides, and in role-based access control the person's job, or role, decides. The mandatory model compares the person's clearance with the security label on the file, and neither users nor the author can override the result. It is used where secrecy matters most, such as military and intelligence systems. An advantage of the role-based model is that permissions are set up once for a job and given to everyone who does it. A weakness of the discretionary model is that a careless owner can share something sensitive.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::gate": {
+   "answer": [
+    "B",
+    "F",
+    "G",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "One answer for every option. Cross-bank pattern: every multi-select in this task (this gate, the separation-of-duties gate and the five select drills) appears to have exactly 4 correct of 11, so a learner can learn to stop at four; vary the count. Lesson nit: 'Most outages ... start with somebody changing something' is stated as fact without support."
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d1.cloze": {
+   "answer": [
+    "baseline",
+    "drift",
+    "surface"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d7.classify": {
+   "answer": {
+    "1": "Baseline configuration",
+    "2": "Patch management",
+    "3": "Baseline configuration",
+    "4": "Change control",
+    "5": "Patch management",
+    "6": "Patch management",
+    "7": "Change control",
+    "8": "Change control",
+    "9": "Baseline configuration"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Sortable by keyword: 2, 5, 6 all say 'security fix'; 4, 7, 8 all say 'alter/alteration'; 1, 3, 9 all say 'approved template/settings'."
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall": {
+   "answer": "Hardening makes the attack surface smaller, so an attacker has fewer ways in. Examples are removing a default account that came with the software and turning off a file-sharing service nobody needs. A baseline is the approved, written settings for a kind of system, and drift is when systems slowly move away from it. You test a patch because it might break something, but still install it within a time limit because attackers look for unpatched systems once a fault is public. Before a change goes ahead it needs a request, a risk assessment, approval, testing, a record and a rollback plan so it can be undone.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.encryption-fundamentals::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.encryption-fundamentals::gate": {
+   "answer": {
+    "1": "Hashing",
+    "2": "Symmetric encryption",
+    "3": "Hashing",
+    "4": "Asymmetric encryption",
+    "5": "Asymmetric encryption",
+    "6": "Symmetric encryption",
+    "7": "Hashing",
+    "8": "Asymmetric encryption",
+    "9": "Symmetric encryption"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "MED",
+   "note": "The items are sound; the problem is in the lesson. 'The same key pair, used the other way round, makes digital signatures' is only a loose picture of textbook RSA, is untrue of elliptic-curve signatures, and suggests using one key pair for both jobs, which SP 800-57 advises against. Say 'A related method uses a private key to sign and the public key to check.' Nit: in modern TLS the pages are integrity-checked by the authenticated cipher, not by a plain hash."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze": {
+   "answer": [
+    "same",
+    "private",
+    "salt"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Blank 1: 'same', 'shared' and 'secret' all fit, and the lesson's own phrase is 'one shared key'. If all are accepted this drops to LOW; otherwise reword."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset": {
+   "answer": [
+    "C",
+    "H",
+    "I",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "A/H and B/K are direct opposites, so one of each pair must be right."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall": {
+   "answer": "Symmetric encryption uses one shared key to lock and unlock. Asymmetric encryption uses a pair: what the public key locks, only the matching private key opens. Hashing uses no key and cannot be reversed. Symmetric encryption is fast enough for large data such as disks and backups, while asymmetric is much slower. You can give your public key to a stranger, but you never share the private key. A hash protects integrity, because a changed fingerprint shows the data has changed. A password hash needs a salt, random data that differs for each user, so that two people with the same password get different results.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d1.cia-triad::isc2.cc.d1.cia.d7.constructset": {
+   "answer": [
+    "B",
+    "G",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "Item is sound. The lesson says flatly that ransomware is not a confidentiality attack; many current attacks also steal the data first and threaten to publish it. Add one sentence. 'Every security control that has ever existed' is an overclaim."
+  },
+  "isc2.cc.d1.control-types::isc2.cc.d1.ctrl.d7.constructset": {
+   "answer": [
+    "C",
+    "E",
+    "F",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.d2.triage-escalation::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives an order of checks and stops learners sorting by how alarming it sounds."
+  },
+  "isc2.cc.d2.triage-escalation::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful Close/Keep test. 'Confirmed' echoes 'confirms' in statement 5, but the learner still has to judge the evidence."
+  },
+  "isc2.cc.d2.rto-rpo::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A drawing method; 'midnight' helps avoid the usual subtraction slip."
+  },
+  "isc2.cc.d2.rto-rpo::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "'One target can be met while the other is missed' suggests one yes and one no for blanks 2 and 4. Drop that sentence."
+  },
+  "isc2.cc.d3.separation-of-duties::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Works for A, F, G and K, but the dishonest-person story also works for I (faked attendance) and E (false stock total), so it raises the risk of those wrong picks until the options are fixed."
+  },
+  "isc2.cc.d3.separation-of-duties::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Moves attention from how sensitive a duty is to whether it has power over the other."
+  },
+  "isc2.cc.d3.privileged-accounts::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Fixes the order of the decisions without naming cases."
+  },
+  "isc2.cc.d3.privileged-accounts::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "'Who would notice if it disappeared tonight' points to Remove for accounts with a real but rare need: 4 (emergency) and also 3, 5 and 10. Keep the first sentence and 'ask what the account is for'; drop the tonight test."
+  },
+  "isc2.cc.d3.access-models::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner find the decision and who could change it."
+  },
+  "isc2.cc.d3.access-models::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "'Someone's wish, someone's job, or an official marking' lines up one-to-one with the three buckets, and 'marking' echoes statement 4 ('marked', 'mark')."
+  },
+  "isc2.cc.d5.system-hardening::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good method: check each setting against a baseline line."
+  },
+  "isc2.cc.d5.system-hardening::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "'Sounding late or sounding open is not enough' warns the learner off the specific decoys C, D, H and I."
+  },
+  "isc2.cc.d5.encryption-fundamentals::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Separates hashing by its defining purpose; the learner must still apply it."
+  },
+  "isc2.cc.d5.encryption-fundamentals::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Leads to the key-sharing question without naming a tool."
+  }
+ }
+}

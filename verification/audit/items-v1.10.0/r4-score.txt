@@ -1,0 +1,30 @@
+PASS  d2.rto-rpo::guess                              A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::gate                               A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::isc2.cc.d2.rto.d1.cloze            A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::isc2.cc.d2.rto.d7.classify         A✓ B✓ C✓ H✓ sev=LOW
+PASS  d3.privileged-accounts::guess                  A✓ B✓ C✓(UNCLEAR) H✓ sev=NONE
+PASS  d3.privileged-accounts::gate                   A✓ B✓ C✓(GIVEAWAY) H✓ sev=LOW
+PASS  d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  d5.system-hardening::guess                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.system-hardening::gate                      A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.system-hardening::isc2.cc.d5.hardening.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  d5.system-hardening::isc2.cc.d5.hardening.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  d5.encryption-fundamentals::guess              A✓ B✓ C✓(GIVEAWAY) H✓ sev=LOW
+PASS  d5.encryption-fundamentals::gate               A✓ B✓(FACTUAL) C✓(AMBIGUOUS) H✓ sev=LOW
+PASS  d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=LOW
+PASS  d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset A✓ B✓ C✓ H✓ sev=NONE
+PASS  d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall      A8/8 B8/8 C8/8 H8/8
+PASS  d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall A7/8 B8/8 C8/8 H7/8
+PASS  d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  d2.rto-rpo::hint0                              CCC/LOW
+PASS  d2.rto-rpo::hint1                              CCC/LOW
+PASS  d3.privileged-accounts::hint0                  CCC/LOW
+PASS  d3.privileged-accounts::hint1                  CCC/LOW
+PASS  d5.system-hardening::hint0                     CCC/LOW
+PASS  d5.system-hardening::hint1                     CCC/LOW
+PASS  d5.encryption-fundamentals::hint0              CCC/LOW
+PASS  d5.encryption-fundamentals::hint1              CCC/LOW
+
+UNANIMOUS

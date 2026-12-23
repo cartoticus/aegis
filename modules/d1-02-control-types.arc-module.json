@@ -132,7 +132,10 @@
           "A badge-operated turnstile in the lobby",
           "Antivirus deployed to every endpoint",
           "A safe for storing backup tapes",
-          "TLS on the customer web portal"
+          "TLS on the customer web portal",
+          "Automatic screen locking after ten idle minutes",
+          "A locked cage around the network equipment",
+          "CCTV cameras over the loading bay"
         ],
         "normalisation": {
           "strip_diacritics": false

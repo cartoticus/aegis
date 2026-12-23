@@ -2,6 +2,13 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.10.0 — Dec 2026
+
+- **Seven new ARC topics, which makes 18.** Triage and escalation, RTO and RPO, separation of duties, privileged accounts, access models (DAC, MAC and RBAC), system hardening, and encryption fundamentals. None of them had a lesson before. Turn on ARC learning mode in the Progress tab to use them.
+- **Two topics now wait for an earlier one.** Triage opens after incident response, and privileged accounts after least privilege. The status page says so, and the lesson can still be read meanwhile.
+- Two Domain 1 practice questions that ask you to pick a set, on the CIA triad and control types, have three more wrong options each. Ticking nearly everything no longer counts as remembered.
+- Your progress, schedule and cleared gates are unchanged.
+
 ## v1.9.1 — Dec 2026
 
 - **Correction — who can complain under the Code of Ethics.** AEGIS said only other members may report a Canon IV breach. ISC2 accepts complaints from other certified or licensed professionals who also follow a code of ethics, and they do not have to be ISC2 members.

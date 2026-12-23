@@ -1,7 +1,7 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.1.0",
-  "last_reviewed": "2026-11-26",
+  "registry_version": "1.2.0",
+  "last_reviewed": "2026-12-23",
   "sources": [
     {
       "id": "nist-sp800-30r1",
@@ -288,6 +288,151 @@
         "cc.d5.security-ops"
       ],
       "notes": "August 2024. Centralised logging, time synchronisation, log protection and retention."
+    },
+    {
+      "id": "nist-sp800-34r1",
+      "title": "NIST SP 800-34 Rev. 1 — Contingency Planning Guide for Federal Information Systems",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d2.bcdr"
+      ],
+      "notes": "Final May 2010, updated November 2010. Recovery objectives, business impact analysis and recovery strategies. No newer revision listed on 23 Dec 2026."
+    },
+    {
+      "id": "nist-sp800-12r1",
+      "title": "NIST SP 800-12 Rev. 1 — An Introduction to Information Security",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/12/r1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d3.access-controls",
+        "cc.d1.principles"
+      ],
+      "notes": "Final June 2017. Separation of duty and least privilege as general principles."
+    },
+    {
+      "id": "cisa-insider-threat",
+      "title": "CISA — Insider Threat Mitigation Guide",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Insider%20Threat%20Mitigation%20Guide_Final_508.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d3.access-controls"
+      ],
+      "notes": "Why one trusted person should not hold a whole sensitive process; paraphrase only."
+    },
+    {
+      "id": "cisa-iam-admins",
+      "title": "Identity and Access Management: Recommended Best Practices for Administrators (NSA and CISA, Enduring Security Framework)",
+      "publisher": "CISA / NSA",
+      "url": "https://www.cisa.gov/sites/default/files/2023-12/ESF%20IDENTITY%20AND%20ACCESS%20MANAGEMENT%20RECOMMENDED%20BEST%20PRACTICES%20FOR%20ADMINISTRATORS%20PP-23-0248_508C.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d3.access-controls"
+      ],
+      "notes": "Protecting privileged accounts: separate accounts, MFA, least privilege and auditing."
+    },
+    {
+      "id": "nist-ir7316",
+      "title": "NIST IR 7316 — Assessment of Access Control Systems",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/ir/7316/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d3.access-controls"
+      ],
+      "notes": "Final September 2006. Discretionary, mandatory and role-based models compared."
+    },
+    {
+      "id": "nist-sp800-162",
+      "title": "NIST SP 800-162 — Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d3.access-controls"
+      ],
+      "notes": "Final January 2014, updated August 2019."
+    },
+    {
+      "id": "nist-sp800-128",
+      "title": "NIST SP 800-128 — Guide for Security-Focused Configuration Management of Information Systems",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final August 2011, updated October 2019. Baselines, drift monitoring and change control."
+    },
+    {
+      "id": "nist-sp800-40r4",
+      "title": "NIST SP 800-40 Rev. 4 — Guide to Enterprise Patch Management Planning",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final April 2022. Patching as preventive maintenance."
+    },
+    {
+      "id": "nist-sp800-57pt1r5",
+      "title": "NIST SP 800-57 Part 1 Rev. 5 — Recommendation for Key Management: General",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Current final on 23 Dec 2026. Rev. 6 exists only as an initial public draft (December 2025); re-check before citing it."
+    },
+    {
+      "id": "nist-fips197",
+      "title": "FIPS 197 — Advanced Encryption Standard (AES)",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/197/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "The standard symmetric example. Editorial update 2023."
+    },
+    {
+      "id": "nist-fips180-4",
+      "title": "FIPS 180-4 — Secure Hash Standard (SHS)",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final August 2015. NIST has announced a revision; still the current final on 23 Dec 2026."
+    },
+    {
+      "id": "nist-fips203",
+      "title": "FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final August 2024. Quantum-resistant key agreement; used only for the look-ahead note."
     }
   ],
   "restricted_do_not_source": [

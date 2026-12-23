@@ -1,0 +1,220 @@
+{
+  "id": "isc2.cc.d2.rto-rpo",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 2 · BC, DR & Incident Response",
+  "dag_branch": "cc.d2.bcdr",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-34r1",
+      "nist-sp800-53r5",
+      "cisa-guidance"
+    ]
+  },
+  "content": {
+    "title": "RTO & RPO: Two Clocks, Two Targets",
+    "prequestion": {
+      "prompt": "Before reading: a server is backed up every night at 02:00. It fails at 17:00, and last night's backup is good. How much work is lost?",
+      "options": [
+        "None, because the backup is good",
+        "However many hours the repair takes",
+        "Up to 15 hours of work",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Everything saved since the last backup is gone. From 02:00 to 17:00 is 15 hours.",
+      "why_not": [
+        "A good backup brings back only what existed when it was taken. Work done after 02:00 was never copied.",
+        "Repair time is how long people wait, not how much they lose. Those are two separate clocks.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## One failure starts two clocks\n\nWhen a system fails, two different things are being lost.\n\n- **Data.** Look *backwards* from the failure to the last good backup. Everything saved in between is gone.\n- **Time.** Look *forwards* from the failure to the moment the service is working again. That is the downtime.\n\n```\nlast good backup        FAILURE         service restored\n      |--- data lost ------|------ downtime ------|\n```\n\nBefore anything goes wrong, the business sets a target for each.\n\n- **RPO, recovery point objective** — the most data loss it can accept, measured as time.\n- **RTO, recovery time objective** — the longest the service should take to come back.\n\nThe names are easy to swap. A *point* is a moment to go back to, so RPO is about data. *Time* is how long you wait, so RTO is about downtime.\n\n## They are targets, and events can miss them\n\nAn RPO of four hours does not make anything happen. It only says that losing more than four hours of data is unacceptable. What you *actually* lose depends on when the last good backup was taken. After an incident, compare what happened with each target separately. You can meet one and miss the other.\n\n## What each target decides\n\n**The RPO sets how often you copy.** The worst moment to fail is just before the next backup, when you lose the whole gap. So the gap between backups can be no longer than the RPO. A nightly backup can never promise an RPO of one hour.\n\n**The RTO sets how you recover.** The time to restore includes noticing, deciding, repairing, copying the data back and checking it. If all that takes ten hours, an RTO of two hours needs a different approach, such as equipment that is already waiting.\n\n- **A day of lost data and days of downtime are acceptable:** nightly backups, and rebuild when needed. Low cost.\n- **An hour or two of lost data and some hours of downtime are acceptable:** frequent copies to a partly ready standby site. Medium cost.\n- **Almost no lost data or downtime is acceptable:** a live copy that takes over at once. High cost. It copies mistakes and ransomware just as fast, so you still need backups.\n\nSmaller targets cost more, so not every system gets the best one.\n\n## Where the numbers come from\n\nThe targets are a business decision. A **business impact analysis** asks what each function is worth, and how the harm grows as an outage goes on. That gives the longest outage the business could survive. The RTO must be set shorter than that, to leave a margin.\n\nA target nobody has tested is a guess. **Test a restore**, time it, and compare the result with the RTO.\n\n## Worked example\n\nA bakery's order system copies its data every six hours, at 00:00, 06:00, 12:00 and 18:00. Its RPO is 4 hours and its RTO is 3 hours. It fails at 11:00 and is back at 13:00.\n\n- **Data lost:** 06:00 to 11:00 is 5 hours. The RPO was 4, so it is **missed**.\n- **Downtime:** 11:00 to 13:00 is 2 hours. The RTO was 3, so it is **met**.\n\nFaster repairs would not have saved the lost orders. Only more frequent copies would: at least one every 4 hours."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "prompt": "A clinic's booking system is backed up twice a day, at 06:00 and 18:00.\nOn Tuesday it fails at 15:00. It is working again at 22:00, restored from that morning's backup, which was good.\nThe clinic's targets are an RPO of 10 hours and an RTO of 4 hours.\nFill in the findings for the incident report. Answer in hours, or yes / no.",
+    "hints": [
+      "Draw a line for the day and mark on it every backup, the failure and the return to service. Read each answer off the drawing instead of doing it in your head.",
+      "For each target, first write down which two moments on the drawing it compares. For the last question, move the failure along the line until the loss is as bad as it can get."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "9",
+          "9 hours",
+          "9h",
+          "9 h",
+          "9 hrs",
+          "nine",
+          "nine hours"
+        ],
+        [
+          "yes",
+          "y"
+        ],
+        [
+          "7",
+          "7 hours",
+          "7h",
+          "7 h",
+          "7 hrs",
+          "seven",
+          "seven hours"
+        ],
+        [
+          "no",
+          "n"
+        ],
+        [
+          "12",
+          "12 hours",
+          "12h",
+          "12 h",
+          "12 hrs",
+          "twelve",
+          "twelve hours"
+        ]
+      ],
+      "slot_labels": [
+        "Hours of bookings lost",
+        "Was the RPO met? (yes / no)",
+        "Hours the system was down",
+        "Was the RTO met? (yes / no)",
+        "The most hours of bookings this schedule could lose, if every backup works"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same five findings as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+    "revisit": [
+      "Data loss against its target",
+      "Data loss against its target",
+      "Downtime against its target",
+      "Downtime against its target",
+      "Data loss against its target"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, choose something you rely on, such as your phone, your photos or a shared calendar. Draw a timeline with the last backup, a failure and the moment you would be working again. Mark the data lost and the downtime. Then write an RPO and an RTO you could live with, and say what you would have to change to meet them.",
+    "calibration_question": "Before checking against the reading: does your data-loss arrow point backwards from the failure and your downtime arrow point forwards? And did you base your RPO on when you last backed up, or on what you could bear to lose?",
+    "accessible_equivalent": "Describe the same timeline aloud, giving a clock time for each event, then state both targets and what would have to change."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d2.rto.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms, using abbreviations if you like: the longest a service should take to come back is its ______. The most data loss that is acceptable is its ______. The study that shows how harm grows during an outage is a business ______ analysis.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "rto",
+            "recovery time objective"
+          ],
+          [
+            "rpo",
+            "recovery point objective"
+          ],
+          [
+            "impact"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Time is how long you wait; a point is a moment you go back to. The business impact analysis supplies the reasons behind both numbers."
+    },
+    {
+      "id": "isc2.cc.d2.rto.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Match each system to the cheapest approach that still meets its targets. Assume a rebuild takes two days. The standby site gets a copy every hour and takes four hours to start. The live copy takes over within a minute.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Nightly backups, rebuild when needed": [
+            "Newsletter archive: RPO 24 hours, RTO 5 days",
+            "Old training videos: RPO 1 week, RTO 1 week"
+          ],
+          "Frequent copies to a standby site": [
+            "Order system: RPO 1 hour, RTO 8 hours",
+            "Warehouse stock list: RPO 2 hours, RTO 12 hours"
+          ],
+          "Live copy that takes over at once": [
+            "Card payments: RPO a few seconds, RTO 2 minutes",
+            "Emergency call routing: RPO zero, RTO 1 minute"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Nightly backups, rebuild when needed, Frequent copies to a standby site, Live copy that takes over at once}; scored identically as bucket_assignment.",
+      "explanation": "Check both targets, then choose the cheapest approach that meets them. A better approach than needed is money spent for nothing."
+    },
+    {
+      "id": "isc2.cc.d2.rto.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain RTO and RPO, and say which one is about downtime and which is about lost data. Say which one decides how often you take a backup, why smaller targets cost more, which analysis the targets come from, and why you should test a restore.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "rto",
+          "rpo",
+          "downtime",
+          "data",
+          "backup",
+          "cost",
+          "impact",
+          "test"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "RPO looks back to the last backup and sets how often you copy. RTO looks forward to recovery and sets how you restore. Both come from the business impact analysis and mean little until tested."
+    }
+  ]
+}

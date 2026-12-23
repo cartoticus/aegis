@@ -168,11 +168,24 @@ for (const [i, m] of corpus.entries()) {
       ok(`${L}: ${what} threshold non-trivial`, o.pass_threshold.min_correct > good.item_count / 2,
          `${o.pass_threshold.min_correct} of ${good.item_count} is a coin flip or worse`);
     }
+    // v1.10.0: a review is scheduled on q, not on passing. Ticking everything, or everything
+    // but one wrong option, must not count as recalled (q >= 3).
+    if (what !== 'gate' && vp.accuracy_metric === 'set_f1') for (const [n, wrongs] of [['everything', vp.distractors], ['all but one wrong option', vp.distractors.slice(1)]]) {
+      const s = scoreAccuracy('set_f1', { selected: [...vp.correct_set, ...wrongs], correct_set: vp.correct_set, normalisation: vp.normalisation });
+      const qq = computeQ({ scoring_class: o.scoring_class, raw_accuracy: s.raw_accuracy, cumulative_attempts: 1, hints_used: 0, latency_ms: 1000, expected_duration_s: o.expected_duration_s });
+      ok(`${L}: ${what} ticking ${n} is not recalled`, qq < 3, `q=${qq}`);
+    }
     const q = computeQ({ scoring_class: o.scoring_class, raw_accuracy: good.raw_accuracy, cumulative_attempts: 1,
       hints_used: 0, latency_ms: o.expected_duration_s * 1000, expected_duration_s: o.expected_duration_s });
     ok(`${L}: ${what} perfect on-time q = 5`, Math.abs(q - 5) < 1e-9, `q=${q}`);
   }
 }
+
+// v1.10.0: every cited source is in the registry (docs/ is not deployed, so read it from the repo).
+// The six Domain 1 modules predate the registry and cite nothing yet.
+const registry = new Set(JSON.parse(readFileSync(import.meta.dirname + '/../docs/sources-registry.json', 'utf8')).sources.map(s => s.id));
+for (const m of corpus) ok(`${m.id}: every source is registered`, ((m.provenance.sources || []).length > 0 || m.id.startsWith('isc2.cc.d1.')) && (m.provenance.sources || []).every(s => registry.has(s)),
+  (m.provenance.sources || []).filter(s => !registry.has(s)).join(', ') || 'none cited');
 
 const ce = validateCorpus(corpus);
 ok('corpus: DAG resolvable and acyclic', ce.length === 0, ce.join('; '));

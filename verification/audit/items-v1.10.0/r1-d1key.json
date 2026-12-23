@@ -1,0 +1,111 @@
+{
+  "items": {
+    "isc2.cc.d1.cia-triad::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.d1.cia-triad::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Confidentiality",
+        "2": "Availability",
+        "3": "Confidentiality",
+        "4": "Integrity",
+        "5": "Integrity",
+        "6": "Availability"
+      }
+    },
+    "isc2.cc.d1.cia-triad::isc2.cc.d1.cia.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "integrity"
+        ],
+        [
+          "availability"
+        ],
+        [
+          "confidentiality"
+        ]
+      ]
+    },
+    "isc2.cc.d1.cia-triad::isc2.cc.d1.cia.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "B",
+        "G",
+        "H",
+        "J"
+      ]
+    },
+    "isc2.cc.d1.control-types::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.d1.control-types::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Technical",
+        "2": "Physical",
+        "3": "Physical",
+        "4": "Administrative",
+        "5": "Administrative",
+        "6": "Technical"
+      }
+    },
+    "isc2.cc.d1.control-types::isc2.cc.d1.ctrl.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "technical",
+          "logical"
+        ],
+        [
+          "administrative",
+          "managerial"
+        ],
+        [
+          "physical"
+        ]
+      ]
+    },
+    "isc2.cc.d1.control-types::isc2.cc.d1.ctrl.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "C",
+        "E",
+        "F",
+        "J"
+      ]
+    }
+  },
+  "recall": {
+    "isc2.cc.d1.cia-triad::isc2.cc.d1.cia.d30.freerecall": {
+      "required_keywords": [
+        "confidentiality",
+        "integrity",
+        "availability",
+        "hashing",
+        "backups",
+        "encryption"
+      ],
+      "min_correct": 4
+    },
+    "isc2.cc.d1.control-types::isc2.cc.d1.ctrl.d30.freerecall": {
+      "required_keywords": [
+        "technical",
+        "administrative",
+        "physical",
+        "function",
+        "preventive",
+        "detective",
+        "depth"
+      ],
+      "min_correct": 5
+    }
+  }
+}

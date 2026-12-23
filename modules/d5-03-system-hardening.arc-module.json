@@ -1,0 +1,191 @@
+{
+  "id": "isc2.cc.d5.system-hardening",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 5 · Security Operations",
+  "dag_branch": "cc.d5.security-ops",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-128",
+      "nist-sp800-40r4",
+      "cis-controls-v8"
+    ]
+  },
+  "content": {
+    "title": "System Hardening: Baselines, Patches & Changes",
+    "prequestion": {
+      "prompt": "Before reading: a new server has been installed with its default settings, and everything works. Is it ready to be connected to the internet?",
+      "options": [
+        "Yes, because the maker chose safe settings",
+        "Yes, as long as it is behind a firewall",
+        "No, not until it has been hardened",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Default settings are chosen to make things work easily. They often leave on services and accounts that you don't need and an attacker could use.",
+      "why_not": [
+        "Makers want a product that works first time for everybody. That usually means more is switched on than you need.",
+        "A firewall helps, but it must let visitors reach the server, and a weakness in what they reach is still there.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Smaller target, fewer ways in\n\nEverything a system runs is something an attacker could try: each open port, each service, each account. All of it together is the **attack surface**. **Hardening** means making it smaller.\n\n- Turn off or remove services and software the system doesn't need.\n- Remove default accounts, and change default passwords.\n- Close ports that nothing needs, and limit the rest to those who need them.\n- Turn on the protections you do want, such as logging and encryption.\n\n## Write it down: the baseline\n\nHardening one server by memory works once. For the next fifty you need a **baseline**: the approved, written settings for that kind of system. New systems are built from it, and existing ones are compared with it.\n\nThe baseline also settles arguments. An open port is not wrong in itself. A public web server *must* accept visitors on port 443. What matters is whether the setting is one the baseline approves. A setting that looks alarming may be approved, and one that looks harmless may not be.\n\nOver time, systems move away from their baseline as people make quick fixes and forget them. This is **configuration drift**. Regular comparison finds it. The answer is either to put the setting back, or to approve the difference and record it.\n\n## Patching: closing known holes\n\nA **patch** is a maker's fix for a fault. Once a fix is public, so is the fault, and attackers start looking for systems that don't have it. Patching has its own routine:\n\n1. **Know what you have.** You can't patch a system you've forgotten.\n2. **Rank by risk.** A serious fault on a server facing the internet comes before a small one on an isolated machine.\n3. **Test** the patch somewhere safe, then **install** it within the agreed time.\n4. **Check** that it was really installed.\n\nAn agreed time limit gives room for testing. A patch released yesterday and not installed yet isn't a failure. One still missing after the limit is. If attackers are already using the fault, don't wait for the limit: fix it as an emergency.\n\n## Change control: no surprises\n\nMany outages and security holes start with somebody changing something. **Change control** means that an alteration is requested, assessed for risk, approved, tested, recorded, and can be undone. That last part is the **rollback plan**. Urgent fixes may use a faster route, but they are still approved and recorded.\n\nThe three fit together. The baseline says how systems should be, patching keeps them current, and change control governs how they are altered. When an approved change alters the standard, the baseline is updated too.\n\n## Worked example\n\nA library's public catalogue server is compared with its baseline. File sharing is on, though the baseline says off: someone enabled it in June to move some photos and never turned it off. That is drift, so it goes back to off. A new patch arrived two days ago and the limit is fourteen, so it is being tested, on schedule. The search page answers the whole internet, exactly as the baseline says. One finding, and two things that only looked like findings."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "This is the approved baseline for a company's public web server.\n• Web pages are served to everyone on port 443. Port 80 only redirects to 443.\n• Remote administration (SSH, port 22) is allowed from the admin network only.\n• No other port is open to the internet.\n• Accounts that came with the software are removed.\n• Logs are sent to the central log server.\n• Critical patches are installed within 14 days of release.\nSelect every current setting that breaks the baseline.",
+    "hints": [
+      "Forget what you would normally expect of a secure server. For each setting, put your finger on the line of the baseline that covers it, and compare the two.",
+      "Some lines of the baseline contain a number or a condition as well as a rule. For those, write down the exact figure or condition for the setting in front of you before you decide."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "Port 22 accepts connections from any address",
+        "Port 3306, the database, can be reached from the internet",
+        "A critical patch released 30 days ago is not installed",
+        "The \"webadmin\" account that came with the software still works",
+        "Port 80 shows visitors the full website"
+      ],
+      "distractors": [
+        "Port 443 accepts connections from any address",
+        "A critical patch released 5 days ago is not installed",
+        "A critical patch released 40 days ago was installed 12 days after release",
+        "The \"guest\" account that came with the software has been removed",
+        "A copy of every log entry leaves the server for the central log server",
+        "Administrators on the admin network can sign in to the server remotely"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Differences from the baseline",
+      "extra": "Settings the baseline allows"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Away from the screen, write a one-page baseline for your own phone or computer: at least six settings, such as the screen lock, automatic updates, and which apps may use your location. Then check the device against it. List every difference, and decide for each whether to change the device or change the baseline, with a reason.",
+    "calibration_question": "Before checking against the reading: did you write the baseline before you looked at the device, or copy down what was already there? And did every difference end in a decision?",
+    "accessible_equivalent": "Dictate the same list of six settings, then check each one with your device's accessibility features and say what you would change."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d5.hardening.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the approved, written settings for a kind of system are its ______. Systems slowly moving away from those settings is called configuration ______. All the ways an attacker could try to get in, taken together, are the attack ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "baseline",
+            "secure baseline",
+            "configuration baseline",
+            "baselines"
+          ],
+          [
+            "drift"
+          ],
+          [
+            "surface"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Hardening shrinks the attack surface, the baseline records the result, and regular comparison catches drift."
+    },
+    {
+      "id": "isc2.cc.d5.hardening.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Sort each activity under the practice it mainly belongs to.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Baseline configuration": [
+            "Write down how every new laptop must be set up",
+            "Compare a server with its written standard to look for drift",
+            "Build ten new servers from one agreed template"
+          ],
+          "Patch management": [
+            "Find out which laptops lack a maker's latest update",
+            "Rank known software faults by how serious they are, to decide which to fix first",
+            "Check that last week's updates were really installed"
+          ],
+          "Change control": [
+            "Get agreement before opening a new port on the firewall",
+            "Plan how to undo a move to a new mail system",
+            "Record who asked for a new setting, why, and who agreed to it"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Baseline configuration, Patch management, Change control}; scored identically as bucket_assignment.",
+      "explanation": "The baseline says how a system should be, patching applies the maker's fixes, and change control governs any alteration."
+    },
+    {
+      "id": "isc2.cc.d5.hardening.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what hardening does to the attack surface, with one example involving a default account and one involving a service. Say what a baseline is and what drift means, why you test a patch and why you still install it within a time limit, and what a change needs before it goes ahead.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "surface",
+          "default",
+          "service",
+          "baseline",
+          "drift",
+          "patch",
+          "test",
+          "approval"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Hardening removes what isn't needed, the baseline records the approved result, drift is movement away from it, patches are tested and installed on time, and a change needs approval and a way back."
+    }
+  ]
+}

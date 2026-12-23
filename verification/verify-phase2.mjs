@@ -1,6 +1,7 @@
 /**
- * Phase 2 (v1.8.0) — five pilot modules across Domains 2-5, each gated by a
- * Range trainer. Functional suite; the width sweep for the same gates lives in
+ * Phases 2 and 3 — the ARC modules in Domains 2-5. v1.8.0: five pilots, each
+ * gated by a Range trainer. v1.10.0: seven topics that had no lesson (§P1, §P10).
+ * Functional suite; the width sweep for the same gates lives in
  * verify-mobile-ui.mjs §6.
  *
  * House rules (same as verify-step-a.mjs):
@@ -50,6 +51,10 @@ const P2 = {
   ir: 'isc2.cc.d2.incident-response', lp: 'isc2.cc.d3.least-privilege', sub: 'isc2.cc.d4.subnetting',
   sa: 'isc2.cc.d5.security-awareness', log: 'isc2.cc.d5.logging-monitoring',
 };
+// v1.10.0. A module may name one other prerequisite besides the root.
+const KEYS3 = { d2_4: 'isc2.cc.d2.triage-escalation', d2_5: 'isc2.cc.d2.rto-rpo', d3_3: 'isc2.cc.d3.separation-of-duties',
+  d3_4: 'isc2.cc.d3.privileged-accounts', d3_5: 'isc2.cc.d3.access-models', d5_3: 'isc2.cc.d5.system-hardening', d5_4: 'isc2.cc.d5.encryption-fundamentals' };
+const NEEDS = { d2_4: P2.ir, d3_4: P2.lp };
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
 const KEYS = { d2_3: P2.ir, d3_1: P2.lp, d4_1: P2.sub, d5_1: P2.sa, d5_2: P2.log };
@@ -152,7 +157,7 @@ async function submitGate(page, answer, { conf = 3, hint = false } = {}) {
 }
 const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a result')) console.log('    [debug] no Continue:', (await page.locator('#arcContent').innerText()).slice(0, 400)); };
 
-/* ══ P0. Corpus: all eleven modules load, every Phase 2 key is mapped ════════ */
+/* ══ P0. Corpus: every module loads, every Domain 2-5 key is mapped ════════ */
 {
   const { ctx, page } = await open();
   await arcOn(page);
@@ -160,14 +165,14 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     map: ARC_OBJECTIVE_MAP, all: arcAllModuleIds(), d1: arcDomain1ModuleIds(),
     corpus: ARC.engine.validateCorpus ? ARC.engine.validateCorpus(ARC.modules) : null }));
   ok('P0: corpus ready, nothing dropped', c.status === 'ready' && !c.dropped.length, JSON.stringify(c.dropped));
-  for (const [k, id] of Object.entries(KEYS)) {
+  for (const [k, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 11', c.all.length === 11, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 18', c.all.length === 18 && c.ids.length === 18, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
-  for (const id of Object.values(P2)) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
+  for (const id of Object.values({ ...KEYS, ...KEYS3 })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
   ok('P0: corpus DAG valid (validateCorpus)', Array.isArray(c.corpus) && c.corpus.length === 0, JSON.stringify(c.corpus));
   await ctx.close();
 }
@@ -192,15 +197,15 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
   ok('P0b: … it is reported as dropped, naming the prerequisite', r.dropped.some(d => /least-privilege.*subjects-objects/.test(d)), JSON.stringify(r.dropped));
   ok('P0b: … the corpus that did load still validates (V11)', r.corpus.length === 0, JSON.stringify(r.corpus));
   ok('P0b: … its ARC button says unavailable instead of opening a dead end', r.btn === 'unavailable', String(r.btn));
-  ok('P0b: … and the other ten still load (degraded, not unavailable)', r.status === 'degraded');
+  ok('P0b: … and the rest still load (degraded, not unavailable)', r.status === 'degraded');
   await ctx.close();
 }
 
 /* ══ P1. Each module, full loop through the real DOM, wrong then right ══════ */
-for (const [key, id] of Object.entries(KEYS)) {
+for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   const { ctx, page } = await open();
   await arcOn(page);
-  await setup(page);
+  await setup(page, NEEDS[key] ? { fsm: { [NEEDS[key]]: 'MASTERED' } } : {});
   const short = id.split('.').pop();
   // enter through the module's own ARC button on the Domains tab
   await page.evaluate(k => { switchView('domains'); selectDomain(+k[1] - 1); }, key);
@@ -418,13 +423,14 @@ for (const [key, id] of Object.entries(KEYS)) {
 {
   const { ctx, page } = await open();
   await arcOn(page);
-  const allNew = Object.fromEntries(Object.values(P2).map(id => [id, 'MASTERED']));
+  const NEW = [...Object.values(P2), ...Object.values(KEYS3)];
+  const allNew = Object.fromEntries(NEW.map(id => [id, 'MASTERED']));
   await setup(page, { fsm: { 'isc2.cc.d1.cia-triad': null, ...allNew },
-    objectives: { d2_3: true, d3_1: true, d4_1: true, d5_1: true, d5_2: true } });
+    objectives: Object.fromEntries(Object.keys({ ...KEYS, ...KEYS3 }).map(k => [k, true])) });
   await page.evaluate(() => switchView('dash'));
   const m = await page.evaluate(() => { const c = document.getElementById('arcMeters'); return c ? { ...c.dataset, split: c.querySelector('#arcmDetail').textContent } : null; });
-  ok('P7: precondition — all five new modules MASTERED, every D1 module LOCKED', await page.evaluate(([p2, d1]) =>
-    p2.every(id => arcCfg().fsm[id]?.state === 'MASTERED') && d1.every(id => (arcCfg().fsm[id]?.state || 'LOCKED') === 'LOCKED'), [Object.values(P2), D1]));
+  ok('P7: precondition — every Domain 2-5 module MASTERED, every D1 module LOCKED', await page.evaluate(([p2, d1]) =>
+    p2.every(id => arcCfg().fsm[id]?.state === 'MASTERED') && d1.every(id => (arcCfg().fsm[id]?.state || 'LOCKED') === 'LOCKED'), [NEW, D1]));
   ok('P7: meters card is drawn', !!m);
   ok('P7: Reading stays 0', m && m.reading === '0', JSON.stringify(m));
   ok('P7: ARC stays 0', m && m.arc === '0', JSON.stringify(m));
@@ -451,7 +457,7 @@ for (const [key, id] of Object.entries(KEYS)) {
   // nothing in flight, D1 all mastered → next unstarted is a Domain 2-5 module
   await setup(page, { fsm: { ...d1Done } });
   const p2 = await pick();
-  ok('P8: Today card offers a Domain 2-5 module as next', p2.kind === 'next' && Object.values(P2).includes(p2.id), JSON.stringify(p2));
+  ok('P8: Today card offers a Domain 2-5 module as next', p2.kind === 'next' && /\.d[2-5]\./.test(p2.id), JSON.stringify(p2));
   // through the real DOM: the card shows on entering Command and opens it
   await setup(page, { fsm: { ...d1Done, [P2.sa]: 'PHASE_1_CHUNK' }, lastWelcomeSeen: null });
   await page.evaluate(() => switchView('progress'));
@@ -464,7 +470,7 @@ for (const [key, id] of Object.entries(KEYS)) {
   await setup(page, { fsm: { ...d1Done, [P2.ir]: 'CONSOLIDATION_PENDING' }, extra: { [P2.ir]: { consolidation_until: Date.now() + 3600e3 } } });
   await page.evaluate(id => openArcModule(id), P2.ir);
   const exitMid = await page.getAttribute('#arcExits [data-exit="module"]', 'data-mid').catch(() => null);
-  ok('P8: consolidation exit offers another Domain 2-5 module', exitMid && Object.values(P2).includes(exitMid) && exitMid !== P2.ir, String(exitMid));
+  ok('P8: consolidation exit offers another Domain 2-5 module', exitMid && /\.d[2-5]\./.test(exitMid) && exitMid !== P2.ir, String(exitMid));
   await page.evaluate(() => closeArc());
   // overdue gate counts Domain 2-5 cards
   await setup(page, { fsm: { [P2.lp]: 'PHASE_4_SPACED_QUEUE', [P2.sa]: 'PHASE_4_SPACED_QUEUE', [P2.sub]: 'PHASE_4_SPACED_QUEUE', [P2.ir]: 'LOCKED' },
@@ -474,6 +480,76 @@ for (const [key, id] of Object.entries(KEYS)) {
   await page.evaluate(id => openArcModule(id), P2.ir);
   ok('P8: … the Begin button is disabled with the reason shown', !(await page.locator('#arcGo').isEnabled()) && await page.locator('#arcBlocked').count() === 1);
   await page.evaluate(() => closeArc());
+  await ctx.close();
+}
+
+/* ══ P10. Batch 1 (v1.10.0): what each new gate must and must not accept ═════ */
+{
+  const { ctx, page } = await open();
+  await arcOn(page);
+  const K = KEYS3, last = id => page.evaluate(id => arcCfg().log.filter(e => e.module_id === id && e.site === 'gate').at(-1), id);
+  const at = async id => { await page.evaluate(() => closeArc()); await setup(page, { fsm: { [id]: 'PHASE_2_GATE' } }); await page.evaluate(id => openArcModule(id), id); return spec(page, id); };
+  // order: triage and privileged accounts wait for the topic before them
+  for (const [key, need] of Object.entries(NEEDS)) {
+    const id = K[key], s = id.split('.').pop();
+    await page.evaluate(() => closeArc());
+    for (const state of [null, 'PHASE_2_GATE', 'CONSOLIDATION_PENDING']) {
+      await setup(page, { fsm: { [need]: state }, extra: { [need]: { consolidation_until: Date.now() + 3600e3 } } });
+      ok(`P10 ${s}: not open while ${need.split('.').pop()} is ${state || 'untouched'}`, await page.evaluate(id => !arcPrereqsMet(id), id));
+    }
+    await page.evaluate(id => openArcStatus(id), id);
+    const title = await page.evaluate(n => arcModule(n).content.title, need);
+    ok(`P10 ${s}: the page names the topic that opens it`, (await page.locator('#arcStand').innerText()).includes(title), await page.locator('#arcStand').innerText());
+    await tap(page, '#arcReread', `P10 ${s}: Read the lesson`);
+    await tap(page, '#arcPQ .choice', `P10 ${s}: guess`); await tap(page, '#arcGuessNext', `P10 ${s}: on`);
+    ok(`P10 ${s}: … and its lesson can still be read`, /Worked example/.test(await page.locator('#arcContent').textContent()) && [undefined, 'LOCKED'].includes(await st(page, id)));
+    await setup(page, { fsm: { [need]: 'PHASE_4_SPACED_QUEUE' } });
+    ok(`P10 ${s}: open once the 24-hour wait is over`, await page.evaluate(id => arcPrereqsMet(id), id));
+  }
+  // sorting gates: exactly one miss is allowed, two are not
+  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4]) {
+    const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
+    ok(`P10 ${s}: three categories, so naming a mix-up gives nothing away`, names.length === 3);
+    const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % 3] : good[x]]));
+    const two = await submitGate(page, miss(2));
+    ok(`P10 ${s}: two misses fail`, /not yet/i.test(two.text) && await st(page, id) === 'PHASE_2_GATE', two.text);
+    await at(id);
+    await submitGate(page, miss(1));
+    ok(`P10 ${s}: one miss passes`, await st(page, id) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(id)));
+  }
+  // set gates: exactly the right set. One wrong extra, one missing, or everything ticked all fail
+  for (const id of [K.d3_3, K.d5_3]) {
+    const s = id.split('.').pop(), g = await at(id), vp = g.validation_payload;
+    for (const [name, pick] of [['one wrong extra', [...vp.correct_set, vp.distractors[0]]], ['one missing', vp.correct_set.slice(1)], ['everything ticked', [...vp.correct_set, ...vp.distractors]]]) {
+      await at(id);
+      const x = await submitGate(page, pick);
+      ok(`P10 ${s}: ${name} fails`, /not yet/i.test(x.text) && await st(page, id) === 'PHASE_2_GATE', x.text);
+    }
+    await at(id);
+    await submitGate(page, vp.correct_set);
+    ok(`P10 ${s}: the exact set passes`, await st(page, id) === 'PHASE_3_SYNTHESIS');
+  }
+  // the hardening baseline is a list the learner has to read line by line
+  await at(K.d5_3);
+  const lines = await page.evaluate(() => { const q = document.querySelector('#arcContent .q-text'), r = document.createRange(); r.selectNodeContents(q);
+    return { bullets: (ARC_UI.module.gate.prompt.match(/\n•/g) || []).length, rendered: (q.innerText.match(/\n•/g) || []).length }; });
+  ok('P10 hardening: each baseline line starts on its own line', lines.bullets === 6 && lines.rendered === 6, JSON.stringify(lines));
+  // RTO/RPO: worked out from the prompt, not copied from the module's own key
+  const g = await at(K.d2_5), h = t => { const [a, b] = t.split(':').map(Number); return a + b / 60; };
+  const [, b1, b2] = g.prompt.match(/at (\d\d:\d\d) and (\d\d:\d\d)/), [, f] = g.prompt.match(/fails at (\d\d:\d\d)/), [, up] = g.prompt.match(/again at (\d\d:\d\d)/), [, rpo, rto] = g.prompt.match(/RPO of (\d+) hours and an RTO of (\d+) hours/);
+  const lost = h(f) - h(b1), down = h(up) - h(f), gap = Math.max(h(b2) - h(b1), 24 - h(b2) + h(b1));
+  const derived = [String(lost), lost <= +rpo ? 'yes' : 'no', String(down), down <= +rto ? 'yes' : 'no', String(gap)];
+  ok('P10 rto: the key agrees with the arithmetic in the prompt', derived.every((x, i) => g.validation_payload.accept[i].includes(x)), JSON.stringify(derived));
+  for (let i = 0; i < 5; i++) {
+    await at(K.d2_5);
+    const a = derived.slice(); a[i] = a[i] === 'yes' ? 'no' : a[i] === 'no' ? 'yes' : '24';
+    const x = await submitGate(page, a);
+    ok(`P10 rto: finding ${i + 1} wrong fails`, /not yet/i.test(x.text) && /4 of 5/.test(x.text), x.text);
+    ok(`P10 rto: … naming only the idea`, x.screen.includes(i === 2 || i === 3 ? 'Downtime against its target' : 'Data loss against its target') && !/met\?/i.test(x.screen), x.screen.slice(-300));
+  }
+  await at(K.d2_5);
+  await submitGate(page, derived.map(x => /\d/.test(x) ? x + ' hours' : x.toUpperCase()));
+  ok('P10 rto: "9 hours" and "YES" are accepted', await st(page, K.d2_5) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(K.d2_5)));
   await ctx.close();
 }
 
@@ -500,7 +576,7 @@ for (const [key, id] of Object.entries(KEYS)) {
 await browser.close();
 server.close();
 ok('no page errors', errors.length === 0, errors.join(' | '));
-console.log('\nPhase 2 — five pilot modules, trainers as gates');
+console.log('\nPhases 2 and 3 — ARC modules in Domains 2-5');
 console.log('─'.repeat(58));
 console.log(`  ${pass} checks passed, ${fail} failed`);
 if (fail) { fails.forEach(f => console.log('  ✗ ' + f)); process.exit(1); }

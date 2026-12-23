@@ -1,0 +1,191 @@
+{
+  "id": "isc2.cc.d5.encryption-fundamentals",
+  "version": "1.0.0",
+  "domain": "AEGIS Domain 5 · Security Operations",
+  "dag_branch": "cc.d5.security-ops",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-57pt1r5",
+      "nist-fips197",
+      "nist-fips180-4",
+      "nist-sp800-63b4",
+      "nist-fips203"
+    ]
+  },
+  "content": {
+    "title": "Encryption Basics: Symmetric, Asymmetric & Hashing",
+    "prequestion": {
+      "prompt": "Before reading: a website must check passwords at sign-in, but nobody, not even its own staff, should be able to read them back. How should it store them?",
+      "options": [
+        "As salted hashes, using a slow password-hashing method",
+        "Encrypted with a strong key",
+        "In a hidden folder",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "A hash can't be turned back into the password. At sign-in the site hashes what you type and compares the results.",
+      "why_not": [
+        null,
+        "Anything encrypted can be decrypted by whoever holds the key, and that includes staff or a thief who finds it.",
+        "Hiding something is not protecting it. Anyone who finds the folder reads every password.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three tools, told apart by their keys\n\n- **Symmetric encryption** — **one shared key** locks and unlocks.\n- **Asymmetric encryption** — a **pair of keys**. What the public key locks, only the matching private key can unlock.\n- **Hashing** — **no key**, and no way back.\n\nThe first two keep a secret that somebody will later read. A hash is not for reading at all. It is for *comparing*.\n\n## Symmetric: fast, but how do you share the key?\n\nSymmetric encryption is quick, so it does the heavy work: whole disks, backups, large files. **AES** is the standard example.\n\nIts weakness is the key. Everyone who needs to read the data must have the same key, and it has to reach them safely. That is easy when the reader is you, or your own team. It is hard when the other side is a stranger on the internet.\n\n## Asymmetric: no secret to share first\n\nHere everyone has two keys. The **public key** can be given to anybody. The **private key** never leaves its owner. A stranger locks a message with your public key, and only your private key opens it. You never had to agree on a secret beforehand.\n\nIt is much slower, so it isn't used for large amounts of data. **RSA** and elliptic-curve methods are common examples. Asymmetric methods also make digital signatures: the private key signs, and anyone with the public key can check.\n\n## Hashing: a fingerprint\n\nA **hash function** turns any input, short or long, into a result of fixed length. **SHA-256** is a common one.\n\n- The same input always gives the same result.\n- Change one letter and the result is completely different.\n- You can't work backwards from the result to the input.\n\nSo if two files have the same fingerprint, you can treat them as the same file. If a stored file's fingerprint has changed, the file has changed. This works only if the fingerprint you compare with came from somewhere you trust. That protects **integrity**. It does nothing for confidentiality, and it can't tell you *what* changed.\n\n**Passwords need extra care.** General hashes such as SHA-256 are built to be fast, which helps a thief who is guessing billions of passwords. Use a method designed to be slow, and add a **salt**: random data, different for each user, so that two people with the same password get different results.\n\n## They work together\n\nWhen your browser opens a secure site, it uses all three. Asymmetric methods let the two sides agree on a key although they've never met. Symmetric encryption then carries the pages, because it is fast. Hashing plays a part in checking that nothing was altered on the way.\n\n## Looking ahead\n\nA large enough quantum computer could break today's common asymmetric methods. In 2024 NIST published the first replacement standards, including FIPS 203 for agreeing on keys. Symmetric encryption and hashing are much less affected.\n\n## Worked example\n\nA law firm's two offices need to exchange a contract over the internet, and have never shared a key. They use **asymmetric** methods to agree on one. They lock the contract itself with that key, because it is quick: **symmetric**. When it arrives, the second office works out its fingerprint and reads it over the phone to the first. The two match, so nothing changed on the way: **hashing**."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 150,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Which tool does the main job in each case? Assume no key has been shared unless the case says so.",
+    "hints": [
+      "First ask whether anybody will ever need to read the content back out of what the tool produces. That splits the list in two before you think about keys.",
+      "Where the content must be read again, ask how the person locking it and the person unlocking it are connected. Picture what each of them must already be holding."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Symmetric encryption": [
+          "Lock a 2 TB backup drive that only your own team will ever unlock",
+          "Scramble every file on your own laptop, so a thief who takes it reads nothing",
+          "Encrypt hours of video at high speed, with a key that both offices already hold"
+        ],
+        "Asymmetric encryption": [
+          "Let customers you have never met send you messages that only you can read",
+          "Give a new supplier something that can lock files for you but cannot open them",
+          "Receive a secret from a stranger when every earlier message may have been overheard"
+        ],
+        "Hashing": [
+          "Find out whether two huge files are identical by comparing two short values",
+          "Notice that a stored file has been altered since last week, without keeping a second copy",
+          "Confirm that a download arrived undamaged, using the short value on the maker's page"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Symmetric encryption, Asymmetric encryption, Hashing}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, invent one everyday comparison for each tool, using boxes, padlocks, letterboxes or fingerprints. Draw all three. For each, write who holds what, and one thing the comparison gets wrong. Then write one real job you would give to each tool.",
+    "calibration_question": "Before checking against the reading: in your picture for hashing, could anyone get the original back out? If so, change it. In your asymmetric picture, which part could you safely hand to a stranger?",
+    "accessible_equivalent": "Describe the three comparisons aloud, saying who holds what and where each comparison breaks down."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.d5.crypto.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences: with symmetric encryption, the sender and the receiver use the ______ key. With asymmetric encryption, a message locked with the public key is opened with the ______ key. Random data added to each password before hashing is called a ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "same",
+            "shared",
+            "one",
+            "single",
+            "identical",
+            "secret"
+          ],
+          [
+            "private"
+          ],
+          [
+            "salt"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "One shared key, a public and private pair, or no key at all. A salt makes equal passwords give different hashes."
+    },
+    {
+      "id": "isc2.cc.d5.crypto.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select every statement that is true of a cryptographic hash such as SHA-256.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The same input always gives the same result",
+          "Changing one letter of the input gives a completely different result",
+          "The result has the same length, however long the input is",
+          "You cannot work backwards from the result to the input"
+        ],
+        "distractors": [
+          "Anyone with the right key can turn the result back into the input",
+          "It keeps a message secret while letting the receiver read it",
+          "A longer input gives a longer result",
+          "The sender and receiver must first share a secret key",
+          "It needs one key to lock and a different key to unlock",
+          "It can show which words in a file were altered",
+          "On its own, it is the recommended way to store passwords"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "A hash is a fixed-length, one-way fingerprint. It has no key, keeps nothing readable, shows that something changed but not what, and is too fast on its own for passwords."
+    },
+    {
+      "id": "isc2.cc.d5.crypto.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: compare symmetric encryption, asymmetric encryption and hashing by the keys each one uses. Say which is fast enough for large data, which key you can give to a stranger, what a hash protects, and why a password hash needs a salt.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "symmetric",
+          "asymmetric",
+          "public",
+          "private",
+          "fast",
+          "key",
+          "integrity",
+          "salt"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Symmetric: one shared key, fast. Asymmetric: a public and a private key, no secret to share first. Hashing: no key, one-way, protects integrity, with a salt and a slow method for passwords."
+    }
+  ]
+}

@@ -37,6 +37,7 @@ const sub = (old, neu) => s => {
 const both = (...fs) => s => fs.reduce((acc, f) => f(acc), s);
 
 const ROOM = '.sub-tag,.streak-unit,.rank-chip .rk-name{display:none}';
+const TAG520 = '@media(max-width:520px){.sub-tag{display:none}}';
 const HOVER_JS = "if(!matchMedia('(hover: hover)').matches)return;";
 const ETH_MOD = 'modules/d1-03-code-of-ethics.arc-module.json';
 const RISK_MOD = 'modules/d1-04-risk-lifecycle.arc-module.json';
@@ -68,9 +69,9 @@ const FAULTS = [
   ['C2', 'container query -> viewport query',       UI, sub('@container (max-width:420px){', '@media (max-width:420px){')],
   // ── v1.6.1 · header ──
   ['H3', 'chips keep their labels',                 UI, sub(ROOM, '.sub-tag{display:none}')],
-  ['H4', 'tagline kept on a phone',                 UI, sub(ROOM, '.streak-unit,.rank-chip .rk-name{display:none}')],
+  ['H4', 'tagline kept on a phone',                 UI, both(sub(ROOM, '.streak-unit,.rank-chip .rk-name{display:none}'), sub(TAG520, ''))],
   ['H6', 'all room-makers removed',                 UI, sub(ROOM, '')],
-  ['H7', 'version badge allowed to wrap',           UI, sub('.wordmark .sub{white-space:nowrap}', '')],
+  ['H7', 'version badge allowed to wrap',           UI, both(sub('.wordmark .sub{white-space:nowrap}', ''), sub(TAG520, ''))],
   ['H8', 'brand pinned instead of making room',     UI, sub(ROOM, '.brand{flex:none}')],
   // ── v1.7.0 · Step A (step-a suite; layout faults in the interface suite) ──
   ['S1',  'meter counts gate-cleared as mastered',   STEPA, sub("return arcDomain1ModuleIds().filter(id=>arcCfg().fsm[id]?.state==='MASTERED').length;", 'return arcDomain1ModuleIds().filter(id=>ARC_PAST_GATE.includes(arcCfg().fsm[id]?.state)).length;')],
@@ -175,6 +176,19 @@ const FAULTS = [
   ['ET3', 'the reading says ISC2 ranks the canons',  GS, sub("ISC2's published Code does not rank the canons", 'ISC2 states that the canons are not equal'), ETH_MOD],
   ['ET4', 'the Tribunal calls silence a breach outright', GS, sub('may itself count as a Canon IV breach', 'is itself a Canon IV breach')],
   ['ET5', 'the classic lesson changes beyond the correction', GS, sub('The usual ordering in short: society', 'The ordering is the whole point: society')],
+  // ── v1.10.0 · Phase 3 batch 1 (phase2 suite §P10 unless noted) ──
+  ['H9v', 'long version number keeps its tag at 480px', UI, sub(TAG520, '')],
+  ['B1',  'triage no longer waits for incident response', P2S, sub('"isc2.cc.d2.incident-response"', '"isc2.cc.d1.cia-triad"'), 'modules/d2-04-triage-escalation.arc-module.json'],
+  ['B1b', 'privileged accounts no longer waits for least privilege', P2S, sub('"isc2.cc.d3.least-privilege"', '"isc2.cc.d1.cia-triad"'), 'modules/d3-04-privileged-accounts.arc-module.json'],
+  ['B2',  'hardening gate forgives a wrong pick',   P2S, sub('"ratio": 1', '"min_correct": 4,\n      "item_count": 5'), 'modules/d5-03-system-hardening.arc-module.json'],
+  ['B2b', 'triage gate forgives two misses',        P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/d2-04-triage-escalation.arc-module.json'],
+  ['B3',  'RTO yes/no finding named alone',         P2S, s => { const i = s.lastIndexOf('"Downtime against its target"'); if (i < 0) throw new Error('pattern not found: revisit'); return s.slice(0, i) + '"Whether the RTO was met"' + s.slice(i + 29); }, 'modules/d2-05-rto-rpo.arc-module.json'],
+  ['B3b', 'RTO key disagrees with the prompt',      P2S, sub('fails at 15:00', 'fails at 14:00'), 'modules/d2-05-rto-rpo.arc-module.json'],
+  ['B4',  'guess points at the wrong answer',       PROBE, sub('"answer": 0', '"answer": 1'), 'modules/d3-03-separation-of-duties.arc-module.json'],
+  ['B5',  'Domain 2 topics counted in the Domain 1 meters', P2S, sub('.filter(k=>/^d1_/.test(k))', '.filter(k=>/^d[12]_/.test(k))')],
+  ['B6',  'CIA drill back to four wrong options',   PROBE, s => { const o = s.replace(/,\s*"Hashing each lab result to detect changes",\s*"Masking patient names on shared screens",\s*"An audit trail of who opened each record"/, ''); if (o === s) throw new Error('pattern not found: added options'); return o; }, 'modules/d1-00-cia-triad.arc-module.json'],
+  ['B7',  'baseline lines run together on the gate', P2S, sub(';white-space:pre-line">${escHtml(gate.prompt)}', '">${escHtml(gate.prompt)}')],
+  ['B8',  'a module cites an unregistered source',  PROBE, sub('"nist-sp800-128"', '"nist-sp800-999"'), 'modules/d5-03-system-hardening.arc-module.json'],
 ];
 
 const only = process.argv.slice(2);

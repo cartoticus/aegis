@@ -613,6 +613,8 @@ li.hidden{display:none}
    chip. Make the ROW fit instead of pinning the brand (pinning trades the
    overlap for horizontal page scroll). The number and the ring carry the same
    information; the words are on the Command screen. */
+/* v1.10.0: the longer version number no longer fits beside the tag here. */
+@media(max-width:520px){.sub-tag{display:none}}
 @media(max-width:420px){
   .sub-tag,.streak-unit,.rank-chip .rk-name{display:none}
   .rank-chip{padding:4px}
@@ -656,7 +658,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.9.1</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.10.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -967,7 +969,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Domain 1 only. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">All of Domain 1 and 12 more topics so far. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1058,8 +1060,14 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.9.1';
+const APP_VERSION='1.10.0';
 const CHANGELOG=[
+ {v:'1.10.0',date:'Dec 2026',items:[
+   '<b>Seven new ARC topics, which makes 18.</b> Triage and escalation, RTO and RPO, separation of duties, privileged accounts, access models (DAC, MAC and RBAC), system hardening, and encryption fundamentals. None of them had a lesson before. Turn on ARC learning mode in the Progress tab to use them.',
+   '<b>Two topics now wait for an earlier one.</b> Triage opens after incident response, and privileged accounts after least privilege. The status page says so, and the lesson can still be read meanwhile.',
+   'Two Domain 1 practice questions that ask you to pick a set, on the CIA triad and control types, have three more wrong options each. Ticking nearly everything no longer counts as remembered.',
+   'Your progress, schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.9.1',date:'Dec 2026',items:[
    '<b>Correction — who can complain under the Code of Ethics.</b> AEGIS said only other members may report a Canon IV breach. ISC2 accepts complaints from other certified or licensed professionals who also follow a code of ethics, and they do not have to be ISC2 members.',
    '<b>Correction — the order of the canons.</b> AEGIS said ISC2 states the canons are not equal. The current Code does not say that, or how to settle a conflict between them. &ldquo;Lower number wins&rdquo; is a study convention, and the lesson now says so.',
@@ -1859,6 +1867,7 @@ const DOMAINS=[
 const LVL_NAME={b:'Beg',i:'Int',a:'Adv'};
 /* Objective key -> ARC module id. Domain 1 since Phase 1; v1.8.0 (Phase 2) adds
    five pilot objectives across Domains 2-5, each gated by a Range trainer.
+   v1.10.0 adds seven that had no lesson. Key order is the Today card's order.
    The Domain 1 meters read ONLY the d1_* keys (arcDomain1ModuleIds); everything
    that should see every module uses arcAllModuleIds(). */
 const ARC_OBJECTIVE_MAP={
@@ -1869,10 +1878,17 @@ const ARC_OBJECTIVE_MAP={
   d1_4:'isc2.cc.d1.risk-lifecycle',
   d1_5:'isc2.cc.d1.governance',
   d2_3:'isc2.cc.d2.incident-response',
+  d2_4:'isc2.cc.d2.triage-escalation',
+  d2_5:'isc2.cc.d2.rto-rpo',
   d3_1:'isc2.cc.d3.least-privilege',
+  d3_3:'isc2.cc.d3.separation-of-duties',
+  d3_4:'isc2.cc.d3.privileged-accounts',
+  d3_5:'isc2.cc.d3.access-models',
   d4_1:'isc2.cc.d4.subnetting',
   d5_1:'isc2.cc.d5.security-awareness',
   d5_2:'isc2.cc.d5.logging-monitoring',
+  d5_3:'isc2.cc.d5.system-hardening',
+  d5_4:'isc2.cc.d5.encryption-fundamentals',
 };
 
 /* ============================================================
@@ -3839,7 +3855,7 @@ function renderArc(){
       const mins=Math.floor((Date.now()-ARC_UI.startedAt)/60000), late=Date.now()-ARC_UI.startedAt>gate.expected_duration_s*1000;
       const resumeNote=!resumed?'':`<div class="arc-note" id="arcResumed"><b>Picking up the same attempt.</b> It started ${mins<1?'less than a minute':mins<120?`${mins} minute${mins===1?'':'s'}`:`${Math.floor(mins/60)} hours`} ago with ${ARC_UI.hintsUsed} hint${ARC_UI.hintsUsed===1?'':'s'} shown, and both still count. ${m.profile==='SKILL'&&(late||ARC_UI.hintsUsed)?'It can no longer clear this skill gate. Submit it to start a fresh one.':'A new attempt starts after you submit this one.'}</div>`;
       c.innerHTML=head+`<div class="arc-phase">Phase 2 · Gate${s.gate_attempts?` · attempt ${s.gate_attempts+1}`:''}</div>
-        <div class="q-text" style="font-size:16px">${escHtml(gate.prompt)}</div>
+        <div class="q-text" style="font-size:16px;white-space:pre-line">${escHtml(gate.prompt)}</div>
         ${m.profile==='SKILL'?`<div class="arc-note arc-skill" id="arcSkillRule"><b>Skill gate.</b> It clears only with all ${gate.pass_threshold.item_count} right, no hint revealed, and within ${Math.round(gate.expected_duration_s/60)} minutes of starting.</div>`:''}
         ${resumeNote}
         ${gate.workspace==='soc-terminal'?`<div class="terminal arc-term" id="arcTerm"><div class="term-bar"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><span class="title">analyst@aegis-soc: ~ · workspace</span></div><div class="term-body" id="arcTermBody" tabindex="0"></div></div>`:''}
@@ -4244,7 +4260,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus five objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus 12 objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

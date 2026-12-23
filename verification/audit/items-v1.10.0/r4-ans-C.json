@@ -1,0 +1,272 @@
+{
+ "reviewer": "C",
+ "items": {
+  "isc2.cc.d2.rto-rpo::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; it introduces the two clocks but gives away no gate value."
+  },
+  "isc2.cc.d2.rto-rpo::gate": {
+   "answer": [
+    "9",
+    "yes",
+    "7",
+    "no",
+    "12"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "The lesson and worked example teach every step, with different numbers and the opposite met/missed pattern, so nothing can be copied across."
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d1.cloze": {
+   "answer": [
+    "RTO",
+    "RPO",
+    "impact"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d7.classify": {
+   "answer": {
+    "1": "Live copy that takes over at once",
+    "2": "Live copy that takes over at once",
+    "3": "Nightly backups, rebuild when needed",
+    "4": "Nightly backups, rebuild when needed",
+    "5": "Frequent copies to a standby site",
+    "6": "Frequent copies to a standby site"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d2.rto-rpo::isc2.cc.d2.rto.d30.freerecall": {
+   "answer": "The recovery time objective, or RTO, is the longest a service should take to come back after a failure, so it is about downtime. The recovery point objective, or RPO, is the most data loss the business can accept, measured as time back to the last good backup. The RPO decides how often you back up, because the gap between copies cannot be longer than it. Smaller targets cost more because they need frequent copies and equipment standing ready. The targets come from a business impact analysis, which shows how harm grows during an outage. You test a restore because otherwise you are only guessing that the backup works and that you can recover within the RTO.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Answer is clear. In the explanation, the second line opens \"That is untidy\" without naming the option it refers to (A, mixed-up email), so its meaning depends on how the app displays it. No gate leak."
+  },
+  "isc2.cc.d3.privileged-accounts::gate": {
+   "answer": {
+    "2": "Keep",
+    "4": "Keep",
+    "9": "Keep",
+    "3": "Make temporary",
+    "5": "Make temporary",
+    "8": "Make temporary",
+    "10": "Make temporary",
+    "1": "Remove",
+    "6": "Remove",
+    "7": "Remove"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Answers are unambiguous under the stated rules. Surface cue: all four \"Make temporary\" statements (3, 5, 8, 10) mention standing rights (\"all year\", \"always on\", \"at any time\") and no other statement does, echoing the worked example's \"rights that are always on\". Adding such a phrase to 2, 6 or 9 would remove the cue."
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d1.cloze": {
+   "answer": [
+    "time",
+    "service",
+    "glass"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "E",
+    "F",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d3.privileged-accounts::isc2.cc.d3.priv.d30.freerecall": {
+   "answer": "A privileged account can do things ordinary users cannot, such as change security settings, create accounts or read everyone's data. An attacker wants one because it lets them turn off alarms, delete logs and destroy backups. An administrator should use a separate everyday account for email, so that a malicious attachment does not run with full rights. MFA means a stolen password alone is not enough to sign in, and temporary rights mean there is only a short period when the account is worth stealing. A service account is easy to forget because a program uses it and no person signs in. If a review finds nobody needs an account, remove it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear, with no gate leak."
+  },
+  "isc2.cc.d5.system-hardening::gate": {
+   "answer": [
+    "B",
+    "F",
+    "G",
+    "I",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Every option maps to one baseline line. The worked example teaches the patch-within-limit and approved-public-port reasoning (relevant to D and H) but the learner must still compare each setting."
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d1.cloze": {
+   "answer": [
+    "baseline",
+    "drift",
+    "surface"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d7.classify": {
+   "answer": {
+    "1": "Baseline configuration",
+    "3": "Baseline configuration",
+    "9": "Baseline configuration",
+    "5": "Change control",
+    "6": "Change control",
+    "8": "Change control",
+    "2": "Patch management",
+    "4": "Patch management",
+    "7": "Patch management"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.system-hardening::isc2.cc.d5.hardening.d30.freerecall": {
+   "answer": "Hardening makes the attack surface smaller. For example, you remove a default account that came with the software, and turn off a file sharing service nobody needs. A baseline is the approved, written settings for a kind of system. Drift is when systems slowly move away from it through quick fixes that are forgotten. You test a patch because it could break something, but you still install it within a time limit because once the fix is public, attackers know about the fault and look for systems without it. Before a change goes ahead it must be requested, assessed for risk, approved, tested and recorded, and have a rollback plan so it can be undone.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.encryption-fundamentals::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "A is the only option with technical detail, so it stands out before reading; harmless in an ungraded guess. Explanation is true and clear. It says hashes cannot be reversed and are compared, which previews the lesson but answers no gate statement."
+  },
+  "isc2.cc.d5.encryption-fundamentals::gate": {
+   "answer": {
+    "4": "Asymmetric encryption",
+    "5": "Asymmetric encryption",
+    "8": "Asymmetric encryption",
+    "1": "Hashing",
+    "3": "Hashing",
+    "7": "Hashing",
+    "2": "Symmetric encryption",
+    "6": "Symmetric encryption",
+    "9": "Symmetric encryption"
+   },
+   "confidence": 5,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Statement 6: the prompt says to assume no key has been shared unless the case says so, and 6 names a team without saying it shares a key. A very literal learner could argue for Asymmetric, though 2 TB and the lesson's \"your own team\" line make Symmetric clearly best. \"that only your own team, who hold the key, will unlock\" would close it."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d1.cloze": {
+   "answer": [
+    "same",
+    "private",
+    "salt"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 1: \"same\", \"shared\" and \"secret\" all fit naturally; the lesson uses both \"shared key\" and \"same key\". Grading should accept them all."
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d7.constructset": {
+   "answer": [
+    "C",
+    "H",
+    "I",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.d5.encryption-fundamentals::isc2.cc.d5.crypto.d30.freerecall": {
+   "answer": "Symmetric encryption uses one shared key to lock and unlock. Asymmetric encryption uses a pair: what the public key locks, only the matching private key can open. Hashing uses no key and cannot be reversed. Symmetric encryption is fast enough for large data such as disks and backups, while asymmetric is much slower. You can give your public key to a stranger, but the private key never leaves you. A hash protects integrity, because if the file changes, its fingerprint changes too; it does not keep anything secret. A password hash needs a salt, random data different for each user, so that two people with the same password get different results and a thief cannot crack them all together.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.d2.rto-rpo::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a drawing method, not which interval belongs to which blank."
+  },
+  "isc2.cc.d2.rto-rpo::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner choose the two moments themselves and gives a procedure for the worst case without the number or the end point."
+  },
+  "isc2.cc.d3.privileged-accounts::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a sensible decision order; names no account or bucket."
+  },
+  "isc2.cc.d3.privileged-accounts::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Steers away from last-used date, which matters for the emergency and unowned accounts, without naming them."
+  },
+  "isc2.cc.d5.system-hardening::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Moves the learner from intuition to line-by-line comparison."
+  },
+  "isc2.cc.d5.system-hardening::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Points to the kind of line needing care (figures and conditions) without saying which settings fail."
+  },
+  "isc2.cc.d5.encryption-fundamentals::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Uses the defining purpose of hashing to split the list; the learner still has to apply it and is not told which tool each half belongs to."
+  },
+  "isc2.cc.d5.encryption-fundamentals::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Directs attention to who holds what key without naming symmetric or asymmetric."
+  }
+ }
+}
