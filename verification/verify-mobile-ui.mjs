@@ -292,7 +292,9 @@ for (const width of [300, 320, 360, 390, 1280]) {
     'isc2.cc.d3.access-models', 'isc2.cc.d5.system-hardening', 'isc2.cc.d5.encryption-fundamentals',
     // v1.12.0
     'isc2.cc.grc-planning', 'isc2.cc.measuring-effectiveness', 'isc2.cc.identity-lifecycle', 'isc2.cc.cloud-models',
-    'isc2.cc.shared-responsibility', 'isc2.cc.threat-actors-intelligence', 'isc2.cc.security-testing', 'isc2.cc.asset-lifecycle'];
+    'isc2.cc.shared-responsibility', 'isc2.cc.threat-actors-intelligence', 'isc2.cc.security-testing', 'isc2.cc.asset-lifecycle',
+    // v1.13.0
+    'isc2.cc.business-continuity', 'isc2.cc.disaster-recovery', 'isc2.cc.backups', 'isc2.cc.subjects-objects', 'isc2.cc.physical-logical-access', 'isc2.cc.data-handling'];
   for (const width of [300, 320, 360, 390, 1280]) {
     const { ctx, page } = await open({ width });
     await page.evaluate(async () => { arcCfg().enabled = true; save(); await loadArcCorpus(); });

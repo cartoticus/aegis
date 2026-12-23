@@ -1,0 +1,175 @@
+{
+  "id": "isc2.cc.disaster-recovery",
+  "version": "1.0.0",
+  "domain": "Security Governance",
+  "dag_branch": "cc.d2.governance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d2.rto-rpo"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-34r1",
+      "nist-sp800-53r5",
+      "cis-controls-v8"
+    ]
+  },
+  "content": {
+    "title": "Disaster Recovery: Bringing Systems Back in Order",
+    "prequestion": {
+      "prompt": "Before reading: a fire destroys a server room. Payroll is the company's most important system. Should it be the first thing restored?",
+      "options": [
+        "Yes, because importance decides the order",
+        "Only if nothing else has to be running before it",
+        "No, a less important system should go first, as a test",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A system can't start until the things it relies on are working. Payroll may need a file store and a clock server first, however important it is.",
+      "why_not": [
+        "Importance decides what you are working towards. It can't make a system run without the parts it needs.",
+        null,
+        "Practice belongs before the disaster. Starting with something nobody needs only adds to the delay.",
+        null
+      ]
+    },
+    "reading_markdown": "## What disaster recovery covers\n\n**Disaster recovery**, or **DR**, is the plan for bringing IT systems and data back after something serious, such as a fire, a flood or an attack that ruins a whole server room. Business continuity keeps the work going in the meantime.\n\nYou already know the two targets that guide it. The RTO says how quickly a system must return, and the RPO says how much recent data may be lost. This topic is about what you do with them.\n\n## Somebody has to say \"go\"\n\nMoving to a recovery site is expensive and disruptive, so it should not happen because one person panicked. It should not be delayed for hours by an argument either. A DR plan therefore says in advance:\n\n- **Who** may declare a disaster, and who stands in if that person can't be reached.\n- **When** to do it, for example if the building can't be used, or if repairs will take longer than the RTO allows.\n- **Who is told**, and how.\n\n## Where to recover\n\nIf the usual place is gone, you need another one. There are three classic kinds of recovery site:\n\n- **Cold site:** a space with power, cooling and connections, but no equipment. It is the cheapest and the slowest, because everything has to be brought in.\n- **Warm site:** some or all of the equipment is there, but it isn't ready to go. Current data must be loaded and settings finished first.\n- **Hot site:** fully equipped, with current data, and ready to take over almost at once. It costs the most.\n\nThe choice follows from the RTO. A system that may be down for two weeks doesn't need a hot site. Many organisations now rent recovery space from a cloud provider, but the same question applies: how much is already running before the disaster?\n\n## The order matters\n\nIt is tempting to restore the most important system first. But systems lean on each other. A booking app may need a payment service. Both may need a clock server, because they refuse any request that carries the wrong time. Anything a system needs before it can work is called a **dependency**.\n\nSo work out the order in two steps:\n\n1. **Start with what the business needs most.** The impact analysis tells you.\n2. **Trace backwards from it.** What does it need? And what does *that* need? Keep going until you reach something that needs nothing else. Begin there.\n\nImportance chooses the goal. Dependencies choose the route. If two systems are both ready to start, then importance decides which goes first.\n\nWrite the order down before the disaster. In the middle of one, nobody remembers that the phone system won't start until the licence server is running.\n\n## Check, then go home\n\nA system that has started is not yet a system that works. Before people use it, check that it does its job and that the data is complete. Security settings need checking too, because it is easy to leave a door open in a hurry.\n\nThe last part of recovery is **returning to normal**: moving back to the repaired site or to a new permanent one. This needs a plan of its own. New work has been done at the recovery site, and it must be copied back before the recovery site is switched off.\n\n## Test before you need it\n\nA plan can look perfect and still fail on a missing password. Tests come in different sizes:\n\n- **Around a table:** the team talks through a made-up disaster and looks for gaps. It is cheap and harmless.\n- **In practice:** the team really restores some systems on separate equipment, and times it.\n- **For real:** work is switched to the recovery site. This proves the most and carries the most risk.\n\nTime every test. If a restore takes nine hours and the RTO is four, you have found the problem on a quiet day.\n\n## Worked example\n\nA museum's most important system is its ticket desk. Tracing backwards, the team finds that the ticket program needs the price list, that the price list is kept on a file server, and that the file server needs its storage cabinet. So the plan reads: storage cabinet, file server, price list, ticket program. In the first test the file server refuses to start, because it needs a licence key that is stored on the file server. The museum prints the key and puts it in the safe. Finding that out cost one afternoon."
+  },
+  "gate": {
+    "type": "ORDER_SEQUENCE",
+    "scoring_class": "B",
+    "expected_duration_s": 150,
+    "pass_threshold": {
+      "min_correct": 10,
+      "item_count": 10
+    },
+    "prompt": "Fire has destroyed a college's server room. A standby room has power and working machines, and copies of everything are ready to load. Put the five systems in the order in which they should be started.\n• The database will not start until the sign-in service is running.\n• The results website is what the college needs most. It will not start until the marks program is running.\n• The sign-in service checks for the network, and will not start without it.\n• The marks program will not start if it can't open the database.\n• The network needs nothing except power.",
+    "hints": [
+      "Turn the five sentences into a drawing. Write each system once, and join it with an arrow to whatever it is waiting for.",
+      "When you have an order, try to break it. Swap any two neighbours and work out what would go wrong. If nothing would, look again."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "kendall_tau",
+      "correct": [
+        "Start the network",
+        "Start the sign-in service",
+        "Start the database",
+        "Start the marks program",
+        "Start the results website"
+      ]
+    },
+    "accessible_equivalent": "The same five systems as a keyboard-reorderable list with 'move up' / 'move down' controls and a screen-reader-announced position ('system 2 of 5'); scored identically as kendall_tau.",
+    "revisit": "The order in which the systems are started"
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, imagine that your phone and computer are both lost today. Write down the one thing you would most need to get back, such as your email or your photos. Then trace backwards: what do you need before that, and before that, until you reach something you have in your hands? Number the steps in the order you would do them.",
+    "calibration_question": "Before checking against the reading: does your list start with the thing you want most, or with the thing that needs nothing else? Did any step rely on something that was lost too, such as a code sent to the missing phone?",
+    "accessible_equivalent": "Say the same chain aloud, starting from what you want back and ending at what you already have, then repeat it in the order you would do it."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.dr.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a recovery site that is fully equipped and ready to take over almost at once is a ______ site. One with power and space but no equipment is a ______ site. Something a system needs before it can work is called a ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "hot"
+          ],
+          [
+            "cold"
+          ],
+          [
+            "dependency",
+            "dependencies",
+            "dependence",
+            "prerequisite"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A hot site is ready, a cold site is only a space, and a dependency has to be running first."
+    },
+    {
+      "id": "isc2.cc.dr.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Match each recovery site to its kind.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Cold site": [
+            "An empty hall with power and cooling. Every machine would have to be delivered",
+            "A rented floor with cables in the walls and nothing plugged into them"
+          ],
+          "Warm site": [
+            "The servers are installed, but last night's data must be loaded before anyone can work",
+            "Half of the machines are in place, and the settings still have to be finished"
+          ],
+          "Hot site": [
+            "A full set of machines that receives every change as it is made",
+            "A second data centre, staffed day and night, that can take over within minutes"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Cold site, Warm site, Hot site}; scored identically as bucket_assignment.",
+      "explanation": "Ask how much is ready before the disaster: only the space, some of the equipment, or everything including current data."
+    },
+    {
+      "id": "isc2.cc.dr.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why the most important system is not always restored first. Describe cold, warm and hot sites, and say why a recovery plan must be tested before it is needed.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "needs",
+          "running",
+          "cold",
+          "warm",
+          "hot",
+          "equipment",
+          "data",
+          "plan"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A system needs other things, such as a database, to be running first. A cold site is a space with no equipment, a warm site has some equipment but not current data, and a hot site is ready. A plan that was never tested may hide a gap."
+    }
+  ]
+}

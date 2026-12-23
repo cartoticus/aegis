@@ -1,0 +1,466 @@
+{
+ "reviewer": "A",
+ "items": {
+  "isc2.cc.business-continuity::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.business-continuity::gate": {
+   "answer": {
+    "1": "Impact analysis",
+    "2": "Impact analysis",
+    "3": "Impact analysis",
+    "4": "Continuity",
+    "5": "Disaster recovery",
+    "6": "Disaster recovery",
+    "7": "Disaster recovery",
+    "8": "Continuity",
+    "9": "Continuity"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Lesson prepares the learner fully. Statements 5 and 8 are close cousins of the lesson's warehouse example (rebuild the system / work from paper), but still need the distinction. Does not repeat an earlier tested topic. No factual problems in the reading."
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d1.cloze": {
+   "answer": [
+    "impact",
+    "continuity",
+    "recovery"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d7.constructset": {
+   "answer": [
+    "D",
+    "I",
+    "J",
+    "K"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "D is weaker than I, J and K: phone numbers help to contact patients but do not by themselves let the clinic see them, so a careful learner could leave it out."
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d30.freerecall": {
+   "answer": "Business continuity means keeping an organisation's most important work going during a disruption, even if it is slower than usual, for example by using paper forms or another building. It covers people, places and suppliers as well as computers. Disaster recovery is one part of that effort: it brings the failed IT systems and data back. A business impact analysis finds out what happens if each kind of work stops, how quickly the harm grows, and what the work depends on. It has to come first because it shows which work is critical and how long it can stop. Without it, the plan is a guess and may protect the wrong things.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::gate": {
+   "answer": [
+    "C",
+    "E",
+    "A",
+    "B",
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The reading nearly gives this chain: 'A web shop needs its database. The database may need a sign-in service, and all of them need the network' is network, sign-in, database, web in the same order as C, E, A, D; use different systems in the lesson. Also, the website sentence ('shows whatever the marks program sends it') is a weaker dependency than the others: a website could start before B and wait for data. State that D cannot start without B."
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d1.cloze": {
+   "answer": [
+    "hot",
+    "cold",
+    "dependency"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d7.classify": {
+   "answer": {
+    "1": "Hot site",
+    "2": "Cold site",
+    "3": "Hot site",
+    "4": "Cold site",
+    "5": "Warm site",
+    "6": "Warm site"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d30.freerecall": {
+   "answer": "The most important system may depend on others, such as the network, a sign-in service or a database, and it cannot run until they do. So importance sets the goal, but you trace the dependencies backwards and start with whatever needs nothing else. A cold site has space, power and cooling but no equipment, so it is cheap and slow. A warm site has some equipment but still needs current data and settings. A hot site is fully equipped with current data and takes over almost at once, at most cost. A plan must be tested because problems such as a missing password or a restore that takes too long should be found on a quiet day.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.backups::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "The explanation is true and clear, but the case (a backup drive plugged into the server all week) is almost word for word gate option D, so it settles that one option. Varying gate option D would fix it."
+  },
+  "isc2.cc.backups::gate": {
+   "answer": [
+    "B",
+    "E",
+    "G",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Each wrong option fails exactly one or more stated points and I found no second reading. Small overlap: option D repeats the opening guess's scenario. The reading is accurate and prepares the learner; the topic does not repeat an earlier tested one."
+  },
+  "isc2.cc.backups::isc2.cc.backups.d1.cloze": {
+   "answer": [
+    "3",
+    "2",
+    "1"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.backups::isc2.cc.backups.d7.classify": {
+   "answer": {
+    "1": "Full",
+    "2": "Differential",
+    "3": "Full",
+    "4": "Incremental",
+    "5": "Incremental",
+    "6": "Differential"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 6 ('you need the last full copy and nothing else') can also be read as Full: restoring a full backup needs the last full copy and nothing else. Say 'you need it, plus the last full copy, and nothing else'. Statement 5 likewise leaves out the full copy itself."
+  },
+  "isc2.cc.backups::isc2.cc.backups.d30.freerecall": {
+   "answer": "The 3-2-1 rule says to keep three copies of important data, counting the original, on two different kinds of storage, with one copy somewhere else. This covers faults, theft and fire. But an outside copy may still be connected, and ransomware or an intruder can change anything they can reach, so one copy must also be offline or unchangeable. A backup that was never restored can't be relied on because the job may report success while saving the wrong folder or a damaged file. Only a test restore proves that it works. A backup returns your data, but it cannot undo the theft: attackers still have their copy and may publish it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.subjects-objects::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.subjects-objects::gate": {
+   "answer": {
+    "1": "Subject",
+    "2": "Subject",
+    "3": "Object",
+    "4": "Object",
+    "5": "Subject",
+    "6": "Object",
+    "7": "Rule",
+    "8": "Rule",
+    "9": "Rule"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Statements 7, 8 and 9 are the only ones with 'Part: the whole sentence', so all three Rule answers can be spotted from the format alone. The other six can be solved by grammar (first noun = subject, last = object), since every sentence is in the active voice; one passive sentence would test the idea. The reading is accurate and prepares the learner; it does not repeat the access models topic."
+  },
+  "isc2.cc.subjects-objects::isc2.cc.subjects.d1.cloze": {
+   "answer": [
+    "subject",
+    "object",
+    "monitor"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.subjects-objects::isc2.cc.subjects.d7.constructset": {
+   "answer": [
+    "B",
+    "C",
+    "G",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.subjects-objects::isc2.cc.subjects.d30.freerecall": {
+   "answer": "A subject is the active part that makes a request, an object is the passive part that something is done to, and a rule says what is allowed. A subject need not be a person: a backup program that copies files at night is one. The labels describe a part in one request. When a search program reads my files it is the subject, and when I update that program it is the object. A reference monitor is the ideal mechanism that checks every request against the rules and allows or refuses it. It must always be used, be impossible to tamper with, and be small enough to test. It enforces rules but does not make them.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::gate": {
+   "answer": {
+    "1": "Physical",
+    "2": "Logical",
+    "3": "Logical",
+    "4": "Logical",
+    "5": "Both",
+    "6": "Logical",
+    "7": "Physical",
+    "8": "Physical",
+    "9": "Both",
+    "10": "Both"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "The three Both cases (5, 9, 10) are the only ones written as 'X, then Y', which is a visible cue; use 'then' in a one-barrier case too. Partly overlaps the earlier control types topic (technical / physical), but judging which barrier was passed, and Both, is new. Reading: a mantrap as described (second door opens once the first is closed) does not by itself stop two people entering together, so 'one person can't slip in behind another' is slightly overstated."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d1.cloze": {
+   "answer": [
+    "physical",
+    "logical",
+    "mantrap"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3 should also accept 'access control vestibule' (or 'vestibule'), which the lesson gives as another name."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d7.constructset": {
+   "answer": [
+    "A",
+    "C",
+    "F",
+    "G"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d30.freerecall": {
+   "answer": "Physical access means getting your body or hands to a place or thing, and a locked door is a barrier to it. Logical access means getting a system to let you in, and a password is a barrier to it. A password only guards the way in through the laptop's own system. A thief can remove the disk and read it on another computer, unless it is encrypted and the key is safe. When someone leaves, both kinds must end, because disabling the account does not stop the badge from opening the door, and taking the badge does not stop them signing in from home. Codes and keys they knew should be changed too.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::gate": {
+   "answer": {
+    "1": "Confidential",
+    "2": "Restricted",
+    "3": "Confidential",
+    "4": "Public",
+    "5": "Restricted",
+    "6": "Restricted",
+    "7": "Internal",
+    "8": "Internal",
+    "9": "Public",
+    "10": "Confidential"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The definitions settle every statement; 8 ('secret') is a fair distractor. The prompt could say outright that the highest matching level applies. Reading: 'Destroying data that is on hold can be a serious offence, even by accident' is overstated; accidental loss usually brings court penalties, while the crime normally needs intent. The topic does not repeat disk wiping."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d1.cloze": {
+   "answer": [
+    "classification",
+    "retention",
+    "hold"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1 should accept both 'classification' and 'classifying'; the lesson only uses the verb 'classify'."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d7.classify": {
+   "answer": {
+    "1": "Destroy",
+    "2": "Hold",
+    "3": "Destroy",
+    "4": "Hold",
+    "5": "Keep",
+    "6": "Keep"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d30.freerecall": {
+   "answer": "Classifying sorts data by how much harm would follow if it leaked, was changed or was lost, so that each kind gets the right care. A label makes the level visible, so that people and tools know which protection applies, but it does not protect anything by itself. A mixed document takes the level of its most sensitive part. Keeping everything forever is a risk because old data can still be stolen, and it must be protected, searched and explained after a breach. Data you no longer have can't leak. A legal hold stops normal destruction of possible evidence, even when its time is up, until the hold is lifted.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::d2_0": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::d3_2": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "A, B and D all need the disabled account, so none is defensible."
+  },
+  "quiz::d5_0": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.business-continuity::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Looking at the result of each job separates knowledge, working service and restored systems."
+  },
+  "isc2.cc.business-continuity::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "First half removes a real distraction; second half is mostly 'reread the prompt'."
+  },
+  "isc2.cc.disaster-recovery::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches drawing dependencies. It does not say which end of the arrows to start from, which is right."
+  },
+  "isc2.cc.disaster-recovery::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "A good self-check, but it can be applied mechanically: place each system after whatever its sentence names, and the whole order follows."
+  },
+  "isc2.cc.backups::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": ""
+  },
+  "isc2.cc.backups::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The second sentence partly repeats the prompt's 'all three points'."
+  },
+  "isc2.cc.subjects-objects::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Helps with statements 1-6 but does not fit the rule sentences 7-9, where nothing happens."
+  },
+  "isc2.cc.subjects-objects::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Close to the lesson's 'one request at a time', but it targets the repeated web server and backup program."
+  },
+  "isc2.cc.physical-logical-access::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Counting the obstacles mentioned is a method, not an answer."
+  },
+  "isc2.cc.data-handling::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "'Read to the end of the line' points lightly at where the sensitive part sits in 1, 2, 5 and 6."
+  },
+  "isc2.cc.data-handling::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Gives a procedure that works without knowing that the most sensitive part wins. Also risky if the answer buttons appear alphabetically (Confidential, Internal, Public, Restricted): 'the order they are printed' could then be taken from the buttons and give wrong answers for 2, 5 and 6. Say 'the order in the question'."
+  }
+ },
+ "lessons": {
+  "d2_0": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": ""
+  },
+  "d2_1": {
+   "resolves_guess": true,
+   "severity": "LOW",
+   "note": "Correct. Its example (website needs database, both need the network) is a shorter form of the gate's chain."
+  },
+  "d2_2": {
+   "resolves_guess": true,
+   "severity": "MED",
+   "note": "'Offline / immutable copies ... at least one copy must be unreachable from the network' is wrong for immutable copies: they can be online and reachable, but cannot be changed. A learner could wrongly reject gate option G. Say 'must be offline or impossible to change'. The lesson also never explains incremental and differential backups, which the drill tests."
+  },
+  "d3_0": {
+   "resolves_guess": true,
+   "severity": "LOW",
+   "note": "Resolves the guess through 'a process, a service', but never uses the word 'program' as the guess does. It also does not say that the same thing can be a subject in one request and an object in another, which gate statements 3 and 6 rely on."
+  },
+  "d3_2": {
+   "resolves_guess": true,
+   "severity": "LOW",
+   "note": "Accurate and resolves the guess. 'Defeating one layer still leaves the other' sits awkwardly beside the stolen-laptop point, where physical possession gets round the sign-in."
+  },
+  "d5_0": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz_321_explanation": {
+   "resolves_guess": null,
+   "severity": "NONE",
+   "note": "Correct and clear. Not tied to an opening guess."
+  }
+ }
+}

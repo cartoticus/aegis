@@ -1,0 +1,184 @@
+{
+  "id": "isc2.cc.subjects-objects",
+  "version": "1.0.0",
+  "domain": "Identity & Access Management",
+  "dag_branch": "cc.d3.access-controls",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-53r5",
+      "nist-ir7316",
+      "cis-controls-v8"
+    ]
+  },
+  "content": {
+    "title": "Subjects, Objects & Rules: Who Does What to What",
+    "prequestion": {
+      "prompt": "Before reading: every night, a program copies the customer file to another server. In access control, who or what is the subject?",
+      "options": [
+        "The customers, because the file is about them",
+        "The person who wrote the program",
+        "The program",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The subject is whatever makes the request, and here the program makes it. A subject does not have to be a person.",
+      "why_not": [
+        "The file describes the customers, but they aren't asking for anything. They play no part in this request.",
+        "The author may have left years ago. The system sees the program that is asking now.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## One sentence behind every decision\n\nEvery access decision, from opening a photo to starting a power station, has the same shape: may this **subject** do this **action** to this **object**? Learn to spot the parts, and any access question becomes easier.\n\n- A **subject** is active. It makes the request. It may be a person, a program or a device.\n- An **object** is passive. Something is done to it. It may be a file, a folder, a database, a printer or a program.\n- A **rule** says what is allowed. It exists before anyone asks, and it still holds when nobody is asking.\n\nThe action, such as read, change, delete or run, matters as well. The same person may be allowed to read a file and not to change it.\n\n## Subjects are often not people\n\nMost requests in a computer are made by programs. A weather app asks for your location. A payroll system asks a bank for a payment. Each has to be recognised and limited just like a person.\n\nOften a program works on someone's behalf. When you open a document, you never touch the disk. Your word processor asks for you, and the system usually gives it the same access that you have. That is handy, and it is also a danger: if you start a harmful program, it can reach whatever you can reach. Giving programs only the access they need limits the damage.\n\n## The same thing can play both parts\n\n*Subject* and *object* aren't labels that a thing wears for life. They describe its part in **one request**.\n\nThink of a search program. When it reads your files to build a list, it is the subject. When you update it to a new version, it is the object. Nothing about the program has changed. It is just on the other side of the request.\n\nSo always ask the question about one request at a time: what is asking here, and what is it asking for?\n\n## The guard at the gate\n\nRules on paper stop nobody. Something has to compare every request with the rules and say yes or no. The ideal version of that something is called a **reference monitor**. It must meet three conditions:\n\n1. **It is always used.** Every request goes through it, every time. One forgotten side door makes the rest pointless.\n2. **It can't be tampered with.** The subjects it controls must not be able to change it.\n3. **It is small enough to check.** People must be able to examine and test it thoroughly. A huge, tangled mechanism hides mistakes.\n\nThese conditions are a goal to design for. In a real computer, the core of the operating system does most of this job.\n\nNote what the reference monitor does *not* do. It doesn't decide what the rules should be. People do that, and the monitor enforces them.\n\n## Where the rules are kept\n\nA common way to store rules is an **access control list**. It belongs to an object, and it names the subjects that may use that object and what each may do. Anything that isn't allowed should be refused. This is called *deny by default*, and it is safer than trying to list everything that is forbidden.\n\n## Worked example\n\nA library lends e-books. This is what happens when a reader opens one:\n\n- The reader taps a title. The **reader's app** sends a request, so the app is the subject. It acts for the reader.\n- The **e-book** is the object, and the action is *read*.\n- The rule says: *members may read any book they have on loan*.\n- The library's system finds the loan and allows it.\n\nA moment later, the reader tries to copy the whole book to a memory stick. The subject and the object are the same, but the action is different. No rule allows it, so the answer is no.\n\nThat night the library removes an outdated version of the app from its store. In that request, the app is the object."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 160,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Each line gives a sentence, and then the part of it to think about. Decide what that part is.\n• Subject: it makes the request in that sentence.\n• Object: something is done to it in that sentence.\n• Rule: it says what is allowed.",
+    "hints": [
+      "Retell each sentence in your own words, starting with whoever or whatever wants something to happen. Then see what is left for the part you were given.",
+      "Don't trust the word order. Turn the sentence round, so that its last words come first, and check that your answer stays the same."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Subject": [
+          "\"A database receives a question from a web server.\" Part: the web server",
+          "\"An old photo is deleted by a phone app.\" Part: the phone app",
+          "\"A guard opens the visitor list.\" Part: the guard"
+        ],
+        "Object": [
+          "\"The web server is restarted by an engineer.\" Part: the web server",
+          "\"A virus scanner searches a shared drive.\" Part: the shared drive",
+          "\"At midnight, the backup program is started by a timer.\" Part: the backup program"
+        ],
+        "Rule": [
+          "\"A guest who asks for the calendar is refused under the members-only policy.\" Part: the members-only policy",
+          "\"The no-camera-while-locked setting stops a phone app.\" Part: the no-camera-while-locked setting",
+          "\"A trainee opens the price list, as the read-only permission allows.\" Part: the read-only permission"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Subject, Object, Rule}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, think of three things that happened on your phone or computer today, and at least one that a program did without being asked. For each, write the subject, the action, the object, and the rule that allowed it or should have stopped it. Then find one thing on your list that could be a subject in one request and an object in another.",
+    "calibration_question": "Before checking against the reading: did you write yourself as the subject each time? Which program was really asking, and did it have more access than it needed?",
+    "accessible_equivalent": "Say each of the three events aloud as \"this subject did this to this object, because this rule allows it\"."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.subjects.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the active part that makes a request is the ______. The passive part that something is done to is the ______. The ideal mechanism that checks every request against the rules is the reference ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "subject"
+          ],
+          [
+            "object"
+          ],
+          [
+            "monitor"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The subject asks, the object is acted on, and the reference monitor checks each request."
+    },
+    {
+      "id": "isc2.cc.subjects.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select every statement that is true of a reference monitor.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "It checks every request, including repeated ones",
+          "The programs it controls cannot change it",
+          "It is kept small so that people can test it thoroughly",
+          "It compares requests with rules that people have set"
+        ],
+        "distractors": [
+          "It checks a program once, when it is installed",
+          "Trusted programs may go round it to save time",
+          "It writes down requests and lets them all through",
+          "It controls people but not programs",
+          "It decides what the organisation's rules should be",
+          "It is kept complicated so that attackers can't understand it",
+          "It pauses its checks when the system is busy"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "It is always used, can't be tampered with, and is small enough to check. It enforces the rules. It does not invent them."
+    },
+    {
+      "id": "isc2.cc.subjects.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what a subject, an object and a rule are, with an example of a subject that is not a person. Then explain how the same program can be a subject once and an object later, and what a reference monitor does.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "subject",
+          "object",
+          "request",
+          "program",
+          "file",
+          "rules",
+          "checks",
+          "every"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The subject makes the request, such as a program that reads a file. The object is what it acts on. When someone updates that program, it becomes the object. A reference monitor checks every request against the rules."
+    }
+  ]
+}

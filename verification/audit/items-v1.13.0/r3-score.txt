@@ -1,0 +1,30 @@
+PASS  business-continuity::guess                     A✓ B✓ C✓ H✓ sev=LOW
+PASS  business-continuity::gate                      A✓ B✓ C✓ H✓ sev=LOW
+PASS  business-continuity::isc2.cc.bc.d1.cloze       A✓ B✓ C✓ H✓ sev=NONE
+PASS  business-continuity::isc2.cc.bc.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  disaster-recovery::guess                       A✓ B✓ C✓ H✓ sev=LOW
+PASS  disaster-recovery::gate                        A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  disaster-recovery::isc2.cc.dr.d1.cloze         A✓ B✓ C✓ H✓ sev=NONE
+PASS  disaster-recovery::isc2.cc.dr.d7.classify      A✓ B✓ C✓ H✓ sev=LOW
+PASS  physical-logical-access::guess                 A✓ B✓ C✓ H✓ sev=LOW
+PASS  physical-logical-access::gate                  A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  physical-logical-access::isc2.cc.physlog.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  physical-logical-access::isc2.cc.physlog.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  data-handling::guess                           A✓ B✓ C✓ H✓ sev=LOW
+PASS  data-handling::gate                            A✓ B✓ C✓ H✓ sev=LOW
+PASS  data-handling::isc2.cc.datahandling.d1.cloze   A✓(AMBIGUOUS) B✓ C✓ H✓ sev=LOW
+PASS  data-handling::isc2.cc.datahandling.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  business-continuity::isc2.cc.bc.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  disaster-recovery::isc2.cc.dr.d30.freerecall   A6/8 B7/8 C7/8 H7/8
+PASS  physical-logical-access::isc2.cc.physlog.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  data-handling::isc2.cc.datahandling.d30.freerecall A6/8 B6/8 C6/8 H6/8
+PASS  business-continuity::hint0                     CCC/LOW
+PASS  business-continuity::hint1                     CCC/MED
+PASS  disaster-recovery::hint0                       CCC/LOW
+PASS  disaster-recovery::hint1                       CCC/LOW
+PASS  physical-logical-access::hint0                 CCC/LOW
+PASS  physical-logical-access::hint1                 CCC/LOW
+PASS  data-handling::hint0                           CCC/LOW
+PASS  data-handling::hint1                           CCC/LOW
+
+UNANIMOUS

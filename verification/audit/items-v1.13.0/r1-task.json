@@ -1,0 +1,1027 @@
+{
+  "instructions": "see prompt",
+  "modules": [
+    {
+      "module": "isc2.cc.business-continuity",
+      "title": "Business Continuity: Keeping the Work Going",
+      "reading": "## The work comes first\n\n**Business continuity** means keeping an organisation's most important work going during a disruption, and for as long as the disruption lasts. The cause might be a flood, a strike, a power cut, an illness that spreads through the staff, or a cyberattack.\n\nNotice what is missing from that sentence: computers. They matter only because the work depends on them. The work also depends on people, buildings, equipment and suppliers, and losing any one of these can stop it.\n\n## Start by finding out what matters\n\nYou can't protect everything equally, so the first step is a study called a **business impact analysis**, or **BIA**. For each kind of work, it asks:\n\n- **What happens if this stops?** Look at money, safety, the law and customers' trust.\n- **How does the harm grow?** An hour may be a nuisance, and a week may be a disaster.\n- **What does it depend on?** List the people, places, systems and suppliers.\n\nThe answers show which work is critical and how long it can stop. They also decide what every later step is for. A plan written without a BIA is a guess, and it tends to protect whatever the loudest department asked for.\n\nA BIA doesn't fix anything. It is the study, and the plan is what you do about it.\n\n## Then plan how to carry on\n\nA **business continuity plan** says how critical work continues when the usual way is not available. Common arrangements are:\n\n- **Another place to work**, such as a second office, a partner's building or home.\n- **Another way to do the job by hand**, such as paper forms. This is called a manual workaround.\n- **Other people who know how.** Training a second person for each critical task is called cross-training.\n- **Another supplier**, agreed in advance.\n- **A way to reach everyone** that doesn't rely on the systems that failed.\n\nThe result is often slower and less comfortable than normal. That is fine. The aim is to keep the critical work at an acceptable level, not to pretend that nothing happened.\n\n## Where disaster recovery fits\n\n**Disaster recovery** brings back the IT systems and data after a serious failure. It is one part of the wider continuity effort. The two run side by side:\n\n- Continuity asks: *how do we keep serving people right now?*\n- Disaster recovery asks: *how do we get the systems running again?*\n\nSuppose a warehouse loses its computers. Packing orders from a printed list is continuity. Rebuilding the order system is disaster recovery. If only the second is planned, customers wait until it is finished. If only the first is planned, the staff are still packing from paper a month later.\n\n## A plan has to be practised\n\nPhone numbers change, people leave, and paper forms run out. A plan nobody has tried will contain surprises. Walk through it with the people who would use it, then practise parts of it for real. Correct what went wrong, and repeat after any big change.\n\nLeaders have to be involved. They decide which work is critical, and they pay for the arrangements.\n\n## Worked example\n\nA small radio station broadcasts from one building. Its BIA finds that silence for more than ten minutes loses listeners and breaks its licence, while the station's website could be down for days. So the money goes to the broadcast:\n\n- A partner station has agreed to lend a studio.\n- Four presenters, not one, can run the desk.\n- Two hours of recorded programmes are kept on a player that works without the network.\n\nOne night a burst pipe fills the building. Recorded programmes go out within minutes, and a presenter is live from the partner's studio by morning. Meanwhile, engineers work on the soaked equipment. Listeners never knew which part was continuity and which was recovery, but the station needed both.",
+      "items": [
+        {
+          "id": "isc2.cc.business-continuity::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a flood closes the office for two weeks. Every server is in another city and still running. Is this a business continuity problem?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "No, because the systems still work"
+            },
+            {
+              "letter": "B",
+              "text": "Only if some data was lost as well"
+            },
+            {
+              "letter": "C",
+              "text": "Yes"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.business-continuity::gate",
+          "bank": "gate",
+          "prompt": "These jobs all belong to one travel agency. Sort each by its main purpose.\n• Impact analysis: finds out what a stoppage would do, and how soon it would hurt.\n• Continuity: keeps the work itself going, or gets ready to, when the usual way is not available.\n• Disaster recovery: brings the failed systems and their data back.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Continuity",
+            "Disaster recovery",
+            "Impact analysis"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Ask each team how long it could stop before customers were stranded"
+            },
+            {
+              "n": 2,
+              "text": "Estimate what a week without bookings would cost in summer and in winter"
+            },
+            {
+              "n": 3,
+              "text": "Find out which tasks could wait a month and which could not wait a day"
+            },
+            {
+              "n": 4,
+              "text": "Move the front desk into a borrowed room at the hotel next door"
+            },
+            {
+              "n": 5,
+              "text": "Rebuild the booking server from last night's copy"
+            },
+            {
+              "n": 6,
+              "text": "Repair the damaged customer database and check that it opens"
+            },
+            {
+              "n": 7,
+              "text": "Set up replacement machines and load the ticket program onto them"
+            },
+            {
+              "n": 8,
+              "text": "Take bookings by phone, on paper forms, while the website is down"
+            },
+            {
+              "n": 9,
+              "text": "Teach two people in sales to pay the staff, in case both payroll clerks are ill"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.business-continuity::isc2.cc.bc.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: the study that finds out what a stoppage would do, and how soon it would hurt, is a business ______ analysis. Keeping important work going during a disruption is business ______. Bringing IT systems and data back afterwards is disaster ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.business-continuity::isc2.cc.bc.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "A clinic wants to keep seeing patients for a day while none of its computers work. Select every arrangement that would let it do that.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A copy of the appointment database in another city"
+            },
+            {
+              "letter": "B",
+              "text": "A faster server for the appointment system"
+            },
+            {
+              "letter": "C",
+              "text": "A longer password for every doctor"
+            },
+            {
+              "letter": "D",
+              "text": "A printed list of patients' phone numbers in the safe"
+            },
+            {
+              "letter": "E",
+              "text": "A repair contract that promises help within two days"
+            },
+            {
+              "letter": "F",
+              "text": "A report on what caused the last failure"
+            },
+            {
+              "letter": "G",
+              "text": "An alert that tells staff when the computers stop"
+            },
+            {
+              "letter": "H",
+              "text": "Insurance that pays for each day the clinic is closed"
+            },
+            {
+              "letter": "I",
+              "text": "Paper forms for notes, to be typed in later"
+            },
+            {
+              "letter": "J",
+              "text": "Prescription pads in a locked drawer"
+            },
+            {
+              "letter": "K",
+              "text": "Today's appointments, printed each morning"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.business-continuity::isc2.cc.bc.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what business continuity is and how it differs from disaster recovery. Say what a business impact analysis finds out, and why it has to come before the plan.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.business-continuity::hint0",
+          "for": "gate",
+          "text": "For each job, picture the agency on the day after it is finished. Write down in a few words what it has now that it did not have before."
+        },
+        {
+          "id": "isc2.cc.business-continuity::hint1",
+          "for": "gate",
+          "text": "Pay no attention to which department does the job or how urgent it sounds. If you are torn between two groups, reread both descriptions and find the word that separates them."
+        }
+      ],
+      "explanation": [
+        "Staff have nowhere to work, so customers may get no service even though every system is fine. Business continuity is about the work, not only the computers.",
+        "Working systems are only part of it. People, places and suppliers can stop a business too.",
+        "Lost data is one kind of harm. A business can stop without losing a single file."
+      ]
+    },
+    {
+      "module": "isc2.cc.disaster-recovery",
+      "title": "Disaster Recovery: Bringing Systems Back in Order",
+      "reading": "## What disaster recovery covers\n\n**Disaster recovery**, or **DR**, is the plan for bringing IT systems and data back after something serious, such as a fire, a flood or an attack that ruins a whole server room. Business continuity keeps the work going in the meantime.\n\nYou already know the two targets that guide it. The RTO says how quickly a system must return, and the RPO says how much recent data may be lost. This topic is about what you do with them.\n\n## Somebody has to say \"go\"\n\nMoving to a recovery site is expensive and disruptive, so it should not happen because one person panicked. It should not be delayed for hours by an argument either. A DR plan therefore says in advance:\n\n- **Who** may declare a disaster, and who stands in if that person can't be reached.\n- **When** to do it, for example if the building can't be used, or if repairs will take longer than the RTO allows.\n- **Who is told**, and how.\n\n## Where to recover\n\nIf the usual place is gone, you need another one. There are three classic kinds of recovery site:\n\n- **Cold site:** a space with power, cooling and connections, but no equipment. It is the cheapest and the slowest, because everything has to be brought in.\n- **Warm site:** some or all of the equipment is there, but it isn't ready to go. Current data must be loaded and settings finished first.\n- **Hot site:** fully equipped, with current data, and ready to take over almost at once. It costs the most.\n\nThe choice follows from the RTO. A system that may be down for two weeks doesn't need a hot site. Many organisations now rent recovery space from a cloud provider, but the same question applies: how much is already running before the disaster?\n\n## The order matters\n\nIt is tempting to restore the most important system first. But systems lean on each other. A web shop needs its database. The database may need a sign-in service, and all of them need the network. Anything a system needs before it can work is called a **dependency**.\n\nSo work out the order in two steps:\n\n1. **Start with what the business needs most.** The impact analysis tells you.\n2. **Trace backwards from it.** What does it need? And what does *that* need? Keep going until you reach something that needs nothing else. Begin there.\n\nImportance chooses the goal. Dependencies choose the route. If two systems are both ready to start, then importance decides which goes first.\n\nWrite the order down before the disaster. In the middle of one, nobody remembers that the sign-in service won't start until the clock server is running.\n\n## Check, then go home\n\nA system that has started is not yet a system that works. Before people use it, check that it does its job and that the data is complete. Security settings need checking too, because it is easy to leave a door open in a hurry.\n\nThe last part of recovery is **returning to normal**: moving back to the repaired site or to a new permanent one. This needs a plan of its own. New work has been done at the recovery site, and it must be copied back before the recovery site is switched off.\n\n## Test before you need it\n\nA plan can look perfect and still fail on a missing password. Tests come in different sizes:\n\n- **Around a table:** the team talks through a made-up disaster and looks for gaps. It is cheap and harmless.\n- **In practice:** the team really restores some systems on separate equipment, and times it.\n- **For real:** work is switched to the recovery site. This proves the most and carries the most risk.\n\nTime every test. If a restore takes nine hours and the RTO is four, you have found the problem on a quiet day.\n\n## Worked example\n\nA museum's most important system is its ticket desk. Tracing backwards, the team finds that the ticket program needs the price list, that the price list is kept on a file server, and that the file server needs the network. So the plan reads: network, file server, price list, ticket program. In the first test the file server refuses to start, because it needs a licence key that is stored on the file server. The museum prints the key and puts it in the safe. Finding that out cost one afternoon.",
+      "items": [
+        {
+          "id": "isc2.cc.disaster-recovery::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a fire destroys a server room. Payroll is the company's most important system. Should it be the first thing restored?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, the most important system always comes first"
+            },
+            {
+              "letter": "B",
+              "text": "Not always, because it may need other systems to be running"
+            },
+            {
+              "letter": "C",
+              "text": "No, the least important system should go first, as a test"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.disaster-recovery::gate",
+          "bank": "gate",
+          "prompt": "Fire has destroyed a college's server room. A standby room has power and working machines, and copies of everything are ready to load. Put the five systems in the order in which they should be started.\n• The database refuses every connection until the sign-in service has approved it.\n• The results website is what the college needs most. It shows whatever the marks program sends it.\n• The sign-in service can be reached only over the network.\n• The marks program stops at once if it can't open the database.\n• The network needs nothing except power.",
+          "kind": "ORDER",
+          "steps": [
+            {
+              "letter": "A",
+              "text": "Start the database"
+            },
+            {
+              "letter": "B",
+              "text": "Start the marks program"
+            },
+            {
+              "letter": "C",
+              "text": "Start the network"
+            },
+            {
+              "letter": "D",
+              "text": "Start the results website"
+            },
+            {
+              "letter": "E",
+              "text": "Start the sign-in service"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.disaster-recovery::isc2.cc.dr.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: a recovery site that is fully equipped and ready to take over almost at once is a ______ site. One with power and space but no equipment is a ______ site. Something a system needs before it can work is called a ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.disaster-recovery::isc2.cc.dr.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each recovery site to its kind.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Cold site",
+            "Hot site",
+            "Warm site"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A full set of machines that receives every change as it is made"
+            },
+            {
+              "n": 2,
+              "text": "A rented floor with cables in the walls and nothing plugged into them"
+            },
+            {
+              "n": 3,
+              "text": "A second data centre, staffed day and night, that can take over within minutes"
+            },
+            {
+              "n": 4,
+              "text": "An empty hall with power and cooling. Every machine would have to be delivered"
+            },
+            {
+              "n": 5,
+              "text": "Half of the machines are in place, and the settings still have to be finished"
+            },
+            {
+              "n": 6,
+              "text": "The servers are installed, but last night's data must be loaded before anyone can work"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.disaster-recovery::isc2.cc.dr.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why the most important system is not always restored first. Describe cold, warm and hot sites, and say why a recovery plan must be tested before it is needed.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.disaster-recovery::hint0",
+          "for": "gate",
+          "text": "Turn the five sentences into a drawing. Write each system once, and join it with an arrow to whatever it is waiting for."
+        },
+        {
+          "id": "isc2.cc.disaster-recovery::hint1",
+          "for": "gate",
+          "text": "Test your order by walking through it from the start. At each step, ask whether anything mentioned in that system's sentence is still switched off."
+        }
+      ],
+      "explanation": [
+        "A system can't start until the things it relies on are working. Payroll may need the network and the sign-in service first, however important it is.",
+        "Importance decides what you are working towards. It can't make a system run without the parts it needs.",
+        "Practice belongs before the disaster. Starting with something nobody needs only adds to the delay."
+      ]
+    },
+    {
+      "module": "isc2.cc.backups",
+      "title": "Backups: Copies You Can Trust",
+      "reading": "## A copy is not yet a backup\n\nA **backup** is a separate copy of data that you can go back to when the original is lost, damaged or changed. The word \"separate\" does most of the work. A copy that disappears together with the original was never a backup.\n\nSo test every backup with one question: *what could destroy both at once?* A fire takes everything in the building. A stolen laptop takes the memory stick in the same bag. Ransomware takes every drive the infected computer can write to.\n\nA folder that is kept in step with another device has the same weakness. Delete a file here, and it is deleted there too. Keeping things in step is useful, but it isn't a backup.\n\n## The 3-2-1 rule\n\nA simple rule covers most accidents:\n\n- Keep **3** copies of important data: the original and two others.\n- Use **2** different kinds of storage, so that one fault can't ruin both.\n- Keep **1** copy somewhere else, away from the building.\n\nThe rule alone doesn't stop ransomware, because an outside copy may still be connected. So add one more condition: at least one copy must be **out of an attacker's reach**. There are two common ways:\n\n- **Offline:** the copy is unplugged, or on a tape on a shelf. What isn't connected can't be changed from a distance.\n- **Unchangeable** (often called *immutable*): the storage refuses to alter or delete the copy for a set time, whoever asks.\n\nProtect the copies as carefully as the original. A backup holds the same secrets, so it should be encrypted and locked away. Keep the key somewhere other than in the backup itself.\n\n## Three ways to copy\n\n- A **full** backup copies everything. It takes the most time and space, but you need nothing else to restore it.\n- An **incremental** backup copies only what changed since the last backup *of any kind*. It is quick and small. To restore, you need the last full copy and every incremental since then, in order.\n- A **differential** backup copies what changed since the last *full* backup. It grows each day until the next full one. To restore, you need only the last full copy and the latest differential.\n\nSuppose the full copy is made on Sunday and the system fails on Thursday morning. With incrementals from Monday, Tuesday and Wednesday, you need four copies. With differentials, you need two.\n\n## Which copy do you go back to?\n\nAfter an attack, the newest copy isn't always the right one. Intruders are often inside for days before anyone notices, and copies made during that time may contain their changes. Work out when the break-in began, and look for a copy that:\n\n1. was made **before** the intruder arrived,\n2. was **out of reach** the whole time, and\n3. is known to **restore** properly.\n\n## Prove that it works\n\nA backup job can report success every night and still save the wrong folder, or a file that won't open. The only proof is a **test restore**: bring the data back on a separate machine, open it, and time how long it takes. Do it regularly, not once.\n\nRemember to copy more than documents. Settings, programs and licence keys are needed too, and so are the instructions for putting everything back.\n\n## What a backup can't do\n\nA backup gives you your data back. It can't make thieves forget what they copied. Many ransomware gangs steal files before encrypting them and threaten to publish them. Good backups remove one reason to pay, but the theft is still a serious incident.\n\n## Worked example\n\nAn architect keeps drawings on an office computer. A copy goes to a drive in the desk every evening, and the drive is then unplugged. A second copy goes to an online store that keeps each version for 60 days. That is three copies, on two kinds of storage, with one of them elsewhere.\n\nIn spring, the architect tries to restore an old project from the online store, and finds that only the drawings were being saved, without the letters to the client. The fix takes ten minutes. Had it been found out after a fire, there would have been nothing left to fix.",
+      "items": [
+        {
+          "id": "isc2.cc.backups::guess",
+          "bank": "guess",
+          "prompt": "Before reading: ransomware encrypts a company's file server. A backup drive has been plugged into that server all week. Is the data safe?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, that is exactly what a backup is for"
+            },
+            {
+              "letter": "B",
+              "text": "Probably not"
+            },
+            {
+              "letter": "C",
+              "text": "Yes, if the drive has a password"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.backups::gate",
+          "bank": "gate",
+          "prompt": "Attackers broke into a shop's network on Monday at 09:00. From then until Thursday at 14:00, they could change or delete anything connected to it, unless the storage itself prevented changes. The shop will use a copy only if all three points are true:\n• it was made before the break-in\n• the attackers had no way to change it\n• a test restore of that copy worked\nSelect every copy that the shop can use.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Made on Friday, on a drive that was locked in the safe that evening. Nobody has tried to restore it"
+            },
+            {
+              "letter": "B",
+              "text": "Made on Monday at 06:00, on a disc that can be written only once. Test restore worked"
+            },
+            {
+              "letter": "C",
+              "text": "Made on Monday at 20:00, in online storage that lets nobody change or delete it for 30 days. Test restore worked"
+            },
+            {
+              "letter": "D",
+              "text": "Made on Saturday, on a drive that stayed plugged into the file server all week. Test restore worked on Sunday"
+            },
+            {
+              "letter": "E",
+              "text": "Made on Saturday, on a drive that was unplugged that evening and put in a drawer. Test restore worked"
+            },
+            {
+              "letter": "F",
+              "text": "Made on Sunday, in a shared folder on the shop's network. Test restore worked that evening"
+            },
+            {
+              "letter": "G",
+              "text": "Made on Sunday, in online storage that lets nobody change or delete it for 30 days. Test restore worked"
+            },
+            {
+              "letter": "H",
+              "text": "Made on Sunday, on a connected server that repeats every change within a minute. Test restore worked that evening"
+            },
+            {
+              "letter": "I",
+              "text": "Made on Sunday, on a second tape that went straight to the bank vault. Test restore failed"
+            },
+            {
+              "letter": "J",
+              "text": "Made on Sunday, on a tape that went straight to a bank vault. Test restore worked"
+            },
+            {
+              "letter": "K",
+              "text": "Made on Tuesday, on a tape that went straight to the bank vault. Test restore worked"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.backups::isc2.cc.backups.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the 3-2-1 rule: keep ______ copies of important data, on ______ different kinds of storage, with ______ of them kept somewhere else.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.backups::isc2.cc.backups.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each description to the kind of backup.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Differential",
+            "Full",
+            "Incremental"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Can be restored without any other copy"
+            },
+            {
+              "n": 2,
+              "text": "Copies everything that changed since the last full backup"
+            },
+            {
+              "n": 3,
+              "text": "Copies everything, whether it changed or not"
+            },
+            {
+              "n": 4,
+              "text": "Copies only what changed since the most recent backup of any kind"
+            },
+            {
+              "n": 5,
+              "text": "To restore from it, you need every copy made since the last full one"
+            },
+            {
+              "n": 6,
+              "text": "To restore from it, you need the last full copy and nothing else"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.backups::isc2.cc.backups.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain the 3-2-1 rule, and why one copy must also be out of an attacker's reach. Say why a backup that was never restored can't be relied on, and what a backup can't undo when attackers steal data.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.backups::hint0",
+          "for": "gate",
+          "text": "Take one point at a time through the whole list and cross out what fails it, before you start on the next point."
+        },
+        {
+          "id": "isc2.cc.backups::hint1",
+          "for": "gate",
+          "text": "Don't rank the copies by how recent, how safe or how modern they sound. A copy that does very well on two points still needs the third."
+        }
+      ],
+      "explanation": [
+        "Ransomware encrypts whatever it can reach, and the server can reach the drive. The backup is likely to be encrypted along with everything else.",
+        "A copy helps only if it survives the thing that destroyed the original. This one was in reach of the same attack.",
+        "The server already has the drive open, so the password would not stand in the way."
+      ]
+    },
+    {
+      "module": "isc2.cc.subjects-objects",
+      "title": "Subjects, Objects & Rules: Who Does What to What",
+      "reading": "## One sentence behind every decision\n\nEvery access decision, from opening a photo to starting a power station, has the same shape: may this **subject** do this **action** to this **object**? Learn to spot the parts, and any access question becomes easier.\n\n- A **subject** is active. It makes the request. It may be a person, a program or a device.\n- An **object** is passive. Something is done to it. It may be a file, a folder, a database, a printer or a program.\n- A **rule** says what is allowed. It exists before anyone asks, and it still holds when nobody is asking.\n\nThe action, such as read, change, delete or run, matters as well. The same person may be allowed to read a file and not to change it.\n\n## Subjects are often not people\n\nMost requests in a computer are made by programs. A weather app asks for your location. A payroll system asks a bank for a payment. Each has to be recognised and limited just like a person.\n\nOften a program works on someone's behalf. When you open a document, you never touch the disk. Your word processor asks for you, and the system usually gives it the same access that you have. That is handy, and it is also a danger: if you start a harmful program, it can reach whatever you can reach. Giving programs only the access they need limits the damage.\n\n## The same thing can play both parts\n\n*Subject* and *object* aren't labels that a thing wears for life. They describe its part in **one request**.\n\nThink of a search program. When it reads your files to build a list, it is the subject. When you update it to a new version, it is the object. Nothing about the program has changed. It is just on the other side of the request.\n\nSo always ask the question about one request at a time: what is asking here, and what is it asking for?\n\n## The guard at the gate\n\nRules on paper stop nobody. Something has to compare every request with the rules and say yes or no. The ideal version of that something is called a **reference monitor**. It must meet three conditions:\n\n1. **It is always used.** Every request goes through it, every time. One forgotten side door makes the rest pointless.\n2. **It can't be tampered with.** The subjects it controls must not be able to change it.\n3. **It is small enough to check.** People must be able to examine and test it thoroughly. A huge, tangled mechanism hides mistakes.\n\nThese conditions are a goal to design for. In a real computer, the core of the operating system does most of this job.\n\nNote what the reference monitor does *not* do. It doesn't decide what the rules should be. People do that, and the monitor enforces them.\n\n## Where the rules are kept\n\nA common way to store rules is an **access control list**. It belongs to an object, and it names the subjects that may use that object and what each may do. Anything that isn't allowed should be refused. This is called *deny by default*, and it is safer than trying to list everything that is forbidden.\n\n## Worked example\n\nA library lends e-books. This is what happens when a reader opens one:\n\n- The reader taps a title. The **reader's app** sends a request, so the app is the subject. It acts for the reader.\n- The **e-book** is the object, and the action is *read*.\n- The rule says: *members may read any book they have on loan*.\n- The library's system finds the loan and allows it.\n\nA moment later, the reader tries to copy the whole book to a memory stick. The subject and the object are the same, but the action is different. No rule allows it, so the answer is no.\n\nThat night the library removes an outdated version of the app from its store. In that request, the app is the object.",
+      "items": [
+        {
+          "id": "isc2.cc.subjects-objects::guess",
+          "bank": "guess",
+          "prompt": "Before reading: every night, a program copies the customer file to another server. In access control, who or what is the subject?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "The customers, because the file is about them"
+            },
+            {
+              "letter": "B",
+              "text": "The person who wrote the program"
+            },
+            {
+              "letter": "C",
+              "text": "The program"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.subjects-objects::gate",
+          "bank": "gate",
+          "prompt": "Each line gives a sentence, and then the part of it to think about. Decide what that part is.\n• Subject: it makes the request in that sentence.\n• Object: something is done to it in that sentence.\n• Rule: it says what is allowed.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Object",
+            "Rule",
+            "Subject"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "\"A guard opens the visitor list.\" Part: the guard"
+            },
+            {
+              "n": 2,
+              "text": "\"A phone app deletes an old photo.\" Part: the phone app"
+            },
+            {
+              "n": 3,
+              "text": "\"A timer starts the backup program at midnight.\" Part: the backup program"
+            },
+            {
+              "n": 4,
+              "text": "\"A virus scanner searches a shared drive.\" Part: the shared drive"
+            },
+            {
+              "n": 5,
+              "text": "\"A web server asks a database for today's prices.\" Part: the web server"
+            },
+            {
+              "n": 6,
+              "text": "\"An engineer restarts the web server.\" Part: the web server"
+            },
+            {
+              "n": 7,
+              "text": "\"No app may use the camera while the phone is locked.\" Part: the whole sentence"
+            },
+            {
+              "n": 8,
+              "text": "\"Only the night team may start the backup program.\" Part: the whole sentence"
+            },
+            {
+              "n": 9,
+              "text": "\"Trainees may read the price list but may not change it.\" Part: the whole sentence"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.subjects-objects::isc2.cc.subjects.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: the active part that makes a request is the ______. The passive part that something is done to is the ______. The ideal mechanism that checks every request against the rules is the reference ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.subjects-objects::isc2.cc.subjects.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "Select every statement that is true of a reference monitor.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "It checks a program once, when it is installed"
+            },
+            {
+              "letter": "B",
+              "text": "It checks every request, including repeated ones"
+            },
+            {
+              "letter": "C",
+              "text": "It compares requests with rules that people have set"
+            },
+            {
+              "letter": "D",
+              "text": "It controls people but not programs"
+            },
+            {
+              "letter": "E",
+              "text": "It decides what the organisation's rules should be"
+            },
+            {
+              "letter": "F",
+              "text": "It is kept complicated so that attackers can't understand it"
+            },
+            {
+              "letter": "G",
+              "text": "It is kept small so that people can test it thoroughly"
+            },
+            {
+              "letter": "H",
+              "text": "It pauses its checks when the system is busy"
+            },
+            {
+              "letter": "I",
+              "text": "It writes down requests and lets them all through"
+            },
+            {
+              "letter": "J",
+              "text": "The programs it controls cannot change it"
+            },
+            {
+              "letter": "K",
+              "text": "Trusted programs may go round it to save time"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.subjects-objects::isc2.cc.subjects.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what a subject, an object and a rule are, with an example of a subject that is not a person. Then explain how the same program can be a subject once and an object later, and what a reference monitor does.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.subjects-objects::hint0",
+          "for": "gate",
+          "text": "Imagine each sentence as a scene in a film. Pause it, and point to where the action begins and where it ends."
+        },
+        {
+          "id": "isc2.cc.subjects-objects::hint1",
+          "for": "gate",
+          "text": "Deal with one line at a time. What something was in another line, or what it usually is, tells you nothing about this one."
+        }
+      ],
+      "explanation": [
+        "The subject is whatever makes the request, and here the program makes it. A subject does not have to be a person.",
+        "The file describes the customers, but they aren't asking for anything. They play no part in this request.",
+        "The author may have left years ago. The system sees the program that is asking now."
+      ]
+    },
+    {
+      "module": "isc2.cc.physical-logical-access",
+      "title": "Physical & Logical Access: Two Barriers, One Target",
+      "reading": "## Two ways to reach the same thing\n\nEverything stored on a computer can be reached in two ways. You can go to the machine, or you can go through the system. So there are two kinds of access to control:\n\n- **Physical access:** getting your body, or your hands, to a place or a thing. The barriers are doors, locks, badges, guards and safes.\n- **Logical access:** getting a system to let you in. The barriers are passwords, sign-in codes, permissions and encryption.\n\nYou have already sorted controls into types. This topic is about how the two barriers work together, and what happens when one of them fails.\n\n## Why each one needs the other\n\n**Good locks, weak sign-in.** The server stands in a guarded room, but its administrator password was never changed. Someone on another continent signs in. They never came near the door.\n\n**Good sign-in, weak locks.** Every account has a strong password and a second factor, but the server cupboard is open. Someone carries the server away, or resets it by pressing a button.\n\nSomeone who can touch a machine for long enough can often get round its sign-in. They may start it from their own memory stick, or remove the disk. This is why **encryption** matters on anything that can be carried off. It is a logical barrier that goes along with the data and still works in the thief's hands, as long as the key isn't stolen too.\n\n## At the door\n\nCommon physical barriers, and what each is good at:\n\n- **Badge readers** open for a card. They know the card, not the person holding it.\n- **A PIN or fingerprint as well as the badge** makes a stolen card less useful.\n- **A mantrap** (also called an *access control vestibule*) is a small space with two doors. The second opens only when the first is closed, so one person can't slip in behind another.\n- **Guards** can notice that something is odd, which a lock can't.\n\nThe most common way past a door isn't force. It is **tailgating**: walking in behind someone who has just opened it. People hold doors open out of politeness. The answer is partly training, and partly a mantrap or a guard.\n\n## Watching is not stopping\n\nA camera records who came in. A visitor book does the same on paper, and a badge reader keeps a list of cards and times. These records are very useful. They help you find out what happened, and they put some people off. But on its own, a camera doesn't keep anyone out. If a room matters, it needs a barrier *and* a record.\n\nRecords are most useful together. If the badge list says that Kim entered the server room at 02:10, while Kim was signed in from home at the same moment, something is wrong with one of the two. Neither list would show that alone.\n\n## When someone leaves\n\nBoth kinds of access have to end. Disabling an account doesn't stop a badge from opening the door, and taking the badge back doesn't stop someone signing in from home. Codes and keys that the person knew or could have copied need changing too.\n\nIn many organisations, one team looks after doors and another looks after accounts. If nobody tells both, one half gets forgotten.\n\n## Finding the gap\n\nAfter a break-in, ask two separate questions: *how did they get to it?* and *how did they get into it?* Sometimes only one barrier stood in the way. A printed page on a desk has no sign-in. A website has no door. If both failed, both need fixing. Changing every password is little help if the back door still doesn't close.\n\n## Worked example\n\nA town archive keeps old maps in a locked store, and scans of them on a computer beside the reading room. One morning a map is missing, and the scans have been deleted.\n\nThe door list shows that a lost badge, never cancelled, opened the store at 19:40. That explains the map. The computer had been left signed in, so whoever deleted the scans had no sign-in to get past at all. The archive cancels lost badges on the same day from now on, and sets the computer to lock itself after two minutes. One fix is physical and one is logical. Either alone would have left half the problem in place.",
+      "items": [
+        {
+          "id": "isc2.cc.physical-logical-access::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a thief walks out of an office with a laptop. The laptop asks for a password. Is the data on it safe?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, the thief does not know the password"
+            },
+            {
+              "letter": "B",
+              "text": "Not from the password alone"
+            },
+            {
+              "letter": "C",
+              "text": "Yes, if the password is long enough"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.physical-logical-access::gate",
+          "bank": "gate",
+          "prompt": "In each case, someone reached something they should not have. Decide which kind of barrier they got past. Use only what the case says.\n• Physical: a barrier around a place or a thing.\n• Logical: a barrier inside a system.\n• Both: one of each.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Both",
+            "Logical",
+            "Physical"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A cleaner opens a locked cabinet with a copied key and photographs the plans inside"
+            },
+            {
+              "n": 2,
+              "text": "A clerk, at her own desk, uses a colleague's password to open files that are closed to her"
+            },
+            {
+              "n": 3,
+              "text": "A customer at home tricks a web shop's permission check and sees other people's orders"
+            },
+            {
+              "n": 4,
+              "text": "A former employee signs in from home with an account that nobody switched off"
+            },
+            {
+              "n": 5,
+              "text": "A man climbs the fence of a depot, then gets into the stock computer with a stolen sign-in code"
+            },
+            {
+              "n": 6,
+              "text": "A stranger in another country signs in to the payroll website with a guessed password"
+            },
+            {
+              "n": 7,
+              "text": "A thief forces a window at night and carries off a box of paper contracts"
+            },
+            {
+              "n": 8,
+              "text": "A visitor slips through a locked door behind an employee and takes a printed customer list from a desk"
+            },
+            {
+              "n": 9,
+              "text": "An intruder picks the lock of the server room, then signs in at the keyboard with a guessed password"
+            },
+            {
+              "n": 10,
+              "text": "Someone gets into the laboratory with a borrowed badge, then opens the research files with a password found on a note"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.physical-logical-access::isc2.cc.physlog.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: a locked door controls ______ access. A sign-in screen controls ______ access. A small space with two doors, where the second opens only after the first has closed, is a ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.physical-logical-access::isc2.cc.physlog.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "A server room was entered at 02:10, and nobody knows by whom. Select every record that could help to show who went in.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "The badge reader's list of cards and times"
+            },
+            {
+              "letter": "B",
+              "text": "The firewall's list of blocked web addresses"
+            },
+            {
+              "letter": "C",
+              "text": "The guard's notes on who was let into the building"
+            },
+            {
+              "letter": "D",
+              "text": "The list of servers and their owners"
+            },
+            {
+              "letter": "E",
+              "text": "The number of visits to the company website"
+            },
+            {
+              "letter": "F",
+              "text": "The page of the visitor book for that night"
+            },
+            {
+              "letter": "G",
+              "text": "The recording from the camera above the door"
+            },
+            {
+              "letter": "H",
+              "text": "The report of missing security updates"
+            },
+            {
+              "letter": "I",
+              "text": "The supplier's invoice for the door locks"
+            },
+            {
+              "letter": "J",
+              "text": "The temperature chart from the cooling system"
+            },
+            {
+              "letter": "K",
+              "text": "The virus scanner's weekly summary"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.physical-logical-access::isc2.cc.physlog.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain the difference between physical and logical access, with an example of a barrier for each. Say why a password does not protect a stolen laptop if the disk is not encrypted, and why both kinds of access must end when someone leaves.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.physical-logical-access::hint0",
+          "for": "gate",
+          "text": "Retell each case as a list of moments when something should have said \"no\" to the person. Then look at what that something was."
+        },
+        {
+          "id": "isc2.cc.physical-logical-access::hint1",
+          "for": "gate",
+          "text": "Leave aside how clever the person was, and whether they work there. Count only the obstacles that the case mentions."
+        }
+      ],
+      "explanation": [
+        "The password guards the way in through the laptop's own system. A thief can take the disk out and read it on another computer, unless the disk is encrypted.",
+        "The thief doesn't need it. The disk can be read without starting the laptop's system at all.",
+        "Length helps against guessing. Here nobody has to guess anything."
+      ]
+    },
+    {
+      "module": "isc2.cc.data-handling",
+      "title": "Data Handling: From Creation to Destruction",
+      "reading": "## Data has a life\n\nInformation is created, stored, used, shared, archived and, in the end, destroyed. It needs protecting at every one of these stages. Many leaks happen at the edges: a report shared with the wrong person, or an old disk sold with the files still on it.\n\nNot all information needs the same care. Locking up the canteen menu wastes effort, and leaving medical notes on a printer can ruin somebody's life. Good handling starts by telling them apart.\n\n## Classify: how much harm could it do?\n\nTo **classify** data is to sort it by how much harm would follow if it leaked, was changed or was lost. A typical scheme has three or four levels, such as Public, Internal, Confidential and Restricted.\n\nThe names and the rules differ from one organisation to the next, so always look up the scheme that applies where you are. Two things hold almost everywhere:\n\n- **The owner decides.** Each set of data has a person responsible for it, who chooses the level.\n- **The most sensitive part wins.** If a document mixes levels, the whole document takes the highest one. If you want to share the rest, remove the sensitive part first and look again.\n\nUS government systems use the same idea. A system that holds several kinds of information is rated by the highest of them, which is known as the *high water mark*.\n\n## Label: make it visible\n\nA **label** shows the level, so that people and tools know what to do. It may be a word in the header, a coloured sticker on a disk or a hidden tag in the file. Tools can read tags. An email system can, for example, refuse to send anything marked Restricted to an outside address.\n\nA label doesn't protect anything by itself. It tells everyone which protection applies, such as who may open the file, whether it must be encrypted, and how it may be sent.\n\n## Keep: long enough, and no longer\n\n**Retention** means keeping data for a set time. There are two limits:\n\n- **A minimum**, often set by law. Tax records are a common example.\n- **A maximum**, after which there is no good reason to have it.\n\nPeople tend to forget the second one. Storage is cheap, so why not keep everything? Because data you don't have can't be stolen. Old data still costs something: it has to be protected, searched when a court asks for it, and explained to customers after a breach. Ten years of forgotten job applications help nobody except a thief.\n\n## Unless there is a legal hold\n\nSometimes data must be kept even though its time is up. If a court case or an investigation is under way or expected, the organisation puts a **legal hold** on everything that might be evidence. Normal destruction stops for that data until the hold is lifted. It doesn't matter how old it is.\n\nDestroying data that is on hold can be a serious offence, even by accident. So check for a hold *before* you destroy anything, and make sure that automatic deletion checks too.\n\n## Destroy: so that it can't come back\n\nMoving a file to the bin doesn't remove its contents. At the end of its life, data has to be destroyed in a way that suits what it is stored on. Paper is shredded. For disks, the right method depends on the type of disk. Don't forget the copies: backups, email attachments and printouts.\n\nKeep a record of what was destroyed, when, and by whom. Later, that is your proof.\n\n## Worked example\n\nA choir has a singer list with names, phone numbers and, for two people, notes on allergies. The secretary keeps it.\n\n- **Classify:** the allergy notes are about health, so the whole list gets the choir's highest level.\n- **Label:** the file name starts with PRIVATE.\n- **Share:** the concert hall needs to know how many chairs to put out. The secretary sends a number, not the list.\n- **Keep:** a singer's details stay until one year after they leave.\n- **Hold:** a former singer has made an insurance claim about a fall at a concert. Their details stay until the claim is settled, even though the year is over.\n- **Destroy:** when the claim is settled, the entry is deleted from the list and from the copy on the memory stick.",
+      "items": [
+        {
+          "id": "isc2.cc.data-handling::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a price list is meant for the public. Someone has pasted one customer's bank details at the bottom. How should the whole file be treated?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "As public, because almost all of it is public"
+            },
+            {
+              "letter": "B",
+              "text": "As sensitive as the bank details"
+            },
+            {
+              "letter": "C",
+              "text": "Somewhere in between"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.data-handling::gate",
+          "bank": "gate",
+          "prompt": "A chain of gyms uses the four levels below. Choose the right label for each document as a whole.\n• Restricted: contains bank details, health details or passwords.\n• Confidential: contains the names of members or staff.\n• Internal: about how the company works, and not approved for publishing.\n• Public: approved for publishing.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Confidential",
+            "Internal",
+            "Public",
+            "Restricted"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A copy of the summer poster, with a member's name and complaint written in the margin"
+            },
+            {
+              "n": 2,
+              "text": "A guide for new staff, with the alarm system's password on the last page"
+            },
+            {
+              "n": 3,
+              "text": "A list of members' names and the dates they joined"
+            },
+            {
+              "n": 4,
+              "text": "A poster for the summer offer, already on display in town"
+            },
+            {
+              "n": 5,
+              "text": "A table of branch sizes, with members' bank details in a hidden column"
+            },
+            {
+              "n": 6,
+              "text": "An email about a broken treadmill, which mentions that a named member has a heart condition"
+            },
+            {
+              "n": 7,
+              "text": "Cleaning instructions for each branch, naming nobody"
+            },
+            {
+              "n": 8,
+              "text": "Next month's secret price change, before it is announced"
+            },
+            {
+              "n": 9,
+              "text": "The opening hours shown on the website"
+            },
+            {
+              "n": 10,
+              "text": "The staff holiday calendar, with everyone's names on it"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.data-handling::isc2.cc.datahandling.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: sorting data by how much harm a leak, change or loss would do is called ______. Keeping data for a set time is called ______. An order to keep evidence, which stops normal destruction, is a legal ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.data-handling::isc2.cc.datahandling.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "It is 1 June 2027. A company uses three rules.\n• Hold: it is under a legal hold, whatever its date.\n• Destroy: its keep-until date has passed, and there is no hold.\n• Keep: its keep-until date has not passed, and there is no hold.\nDecide what happens to each record.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Destroy",
+            "Hold",
+            "Keep"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A visitor book: keep until January 2026, no hold"
+            },
+            {
+              "n": 2,
+              "text": "Emails with a builder: keep until 2025, under a legal hold"
+            },
+            {
+              "n": 3,
+              "text": "Old job applications: keep until March 2027, no hold"
+            },
+            {
+              "n": 4,
+              "text": "Photos of an accident at work: keep until 2030, under a legal hold"
+            },
+            {
+              "n": 5,
+              "text": "Tax records: keep until 2031, no hold"
+            },
+            {
+              "n": 6,
+              "text": "Training certificates: keep until December 2027, no hold"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.data-handling::isc2.cc.datahandling.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what classifying and labelling data are for, and which level a mixed document gets. Say why keeping everything forever is a risk, and what a legal hold changes.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.data-handling::hint0",
+          "for": "gate",
+          "text": "Go through each document as if you were looking for a reason to change your mind. Read to the end of the line before you choose."
+        },
+        {
+          "id": "isc2.cc.data-handling::hint1",
+          "for": "gate",
+          "text": "Don't judge by what a document is called or what it is mainly for. Work through the levels in the order they are printed, and stop at the first that fits."
+        }
+      ],
+      "explanation": [
+        "Whoever gets the file gets all of it, including the bank details. So the most sensitive part decides how the whole file is handled.",
+        "The amount doesn't matter. One line is enough to harm that customer.",
+        "A middle level would protect the bank details too little. There is no average between safe and unsafe."
+      ]
+    },
+    {
+      "module": "quiz",
+      "title": "Exam-style quiz questions, answered without a lesson open",
+      "reading": "(No lesson. Answer from general knowledge at CC level.)",
+      "items": [
+        {
+          "id": "quiz::d2_0",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A storm cuts the power to a call centre. Staff answer calls from home on their mobiles while engineers restart the servers. Which part is business continuity rather than disaster recovery?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Restarting the servers"
+            },
+            {
+              "letter": "B",
+              "text": "Answering calls from home"
+            },
+            {
+              "letter": "C",
+              "text": "Both, because they happen at the same time"
+            },
+            {
+              "letter": "D",
+              "text": "Neither, because no data was lost"
+            }
+          ]
+        },
+        {
+          "id": "quiz::d3_2",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "An employee leaves, and their computer account is disabled the same day. What could they still do if nothing else is changed?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Read their work email from home"
+            },
+            {
+              "letter": "B",
+              "text": "Sign in with their old password"
+            },
+            {
+              "letter": "C",
+              "text": "Open the office door with their badge"
+            },
+            {
+              "letter": "D",
+              "text": "Change files on the shared drive"
+            }
+          ]
+        },
+        {
+          "id": "quiz::d5_0",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A report is mostly public information, but one page lists patients' diagnoses. How should the whole report be classified?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "By its most sensitive page"
+            },
+            {
+              "letter": "B",
+              "text": "By what most of its pages contain"
+            },
+            {
+              "letter": "C",
+              "text": "By the average of all its pages"
+            },
+            {
+              "letter": "D",
+              "text": "By the job title of its author"
+            }
+          ]
+        }
+      ],
+      "hints": []
+    }
+  ]
+}

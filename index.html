@@ -664,7 +664,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.12.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.13.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -975,7 +975,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">All of Domain 1 and 20 more topics so far. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">All of Domain 1 and 26 more topics so far. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1066,8 +1066,15 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.12.0';
+const APP_VERSION='1.13.0';
 const CHANGELOG=[
+ {v:'1.13.0',date:'Dec 2026',items:[
+   '<b>Six more topics can be proven, not just ticked.</b> Business continuity, disaster recovery, backups, subjects and objects, physical and logical access, and data handling now have the full ARC loop. ARC covers 32 topics. On the CC outline, only networking topics are left.',
+   'Disaster recovery opens in ARC after RTO and RPO, and physical and logical access after control types. The status page says so.',
+   '<b>Five short lessons are clearer.</b> A backup does not undo a theft. Cameras record, but do not stop anyone. A password alone does not protect a stolen laptop. The most sensitive part decides how a file is handled, and a legal hold pauses destruction.',
+   'The quizzes for Domains 2, 3 and 5 have three new questions, and one explanation about backups and ransomware is corrected.',
+   'Your readiness percentage does not change. Neither do your ticks, ARC progress, review schedule and cleared gates.',
+ ]},
  {v:'1.12.0',date:'Dec 2026',items:[
    '<b>Eight exam topics that were missing are here.</b> Governance, risk and compliance; measuring effectiveness; identity lifecycle; cloud models; shared responsibility; threat actors and intelligence; security testing; and asset lifecycle. ARC now covers 26 topics.',
    '<b>Your readiness percentage may fall, even though you did nothing.</b> Domains 2 to 5 now hold more topics, so the ones you have ticked are a smaller share. Domain 1 is unchanged.',
@@ -1921,7 +1928,7 @@ const LVL_NAME={b:'Beg',i:'Int',a:'Adv'};
 /* Objective key -> ARC module id. Domain 1 since Phase 1; v1.8.0 (Phase 2) adds
    five pilot objectives across Domains 2-5, each gated by a Range trainer.
    v1.10.0 adds seven that had no lesson. Key order is the Today card's order, so
-   it follows DOMAINS (v1.11.0). v1.12.0 adds eight exam topics; their keys carry
+   it follows DOMAINS (v1.11.0). v1.13.0 adds the last six topics outside networking. v1.12.0 adds eight exam topics; their keys carry
    no domain number, so a later outline change cannot make them wrong. Keys and module ids hold progress: never rename.
    The Domain 1 meters read ONLY the d1_* keys (arcDomain1ModuleIds); everything
    that should see every module uses arcAllModuleIds(). */
@@ -1934,10 +1941,15 @@ const ARC_OBJECTIVE_MAP={
   d1_5:'isc2.cc.d1.governance',
   cc_grc:'isc2.cc.grc-planning',
   cc_metrics:'isc2.cc.measuring-effectiveness',
+  d2_0:'isc2.cc.business-continuity',
+  d2_1:'isc2.cc.disaster-recovery',
+  d2_2:'isc2.cc.backups',
   d2_5:'isc2.cc.d2.rto-rpo',
   d5_1:'isc2.cc.d5.security-awareness',
+  d3_0:'isc2.cc.subjects-objects',
   d3_1:'isc2.cc.d3.least-privilege',
   cc_identity_lifecycle:'isc2.cc.identity-lifecycle',
+  d3_2:'isc2.cc.physical-logical-access',
   d3_3:'isc2.cc.d3.separation-of-duties',
   d3_4:'isc2.cc.d3.privileged-accounts',
   d3_5:'isc2.cc.d3.access-models',
@@ -1945,6 +1957,7 @@ const ARC_OBJECTIVE_MAP={
   cc_cloud_models:'isc2.cc.cloud-models',
   cc_shared_responsibility:'isc2.cc.shared-responsibility',
   cc_threat_intel:'isc2.cc.threat-actors-intelligence',
+  d5_0:'isc2.cc.data-handling',
   d5_2:'isc2.cc.d5.logging-monitoring',
   d2_3:'isc2.cc.d2.incident-response',
   d2_4:'isc2.cc.d2.triage-escalation',
@@ -2059,6 +2072,7 @@ const LESSONS={
    <li><b>RTO</b> (Recovery Time Objective) — how fast you must be back up</li>
    <li><b>RPO</b> (Recovery Point Objective) — how much data loss you can tolerate</li>
   </ul>
+  <p>The most important system can't always come back first. Systems lean on each other: a booking app may need a payment service, and both may need a clock server. Trace backwards from what matters most, and start with whatever needs nothing else.</p>
   <p>Recovery strategies trade cost against speed:</p>
   <div class="l-diagram">Backups only --> Cold site --> Warm site --> Hot site --> Active-active
  cheap / slow                                    expensive / instant</div>
@@ -2068,17 +2082,17 @@ const LESSONS={
   <p>A backup is a copy you can restore from — but only if you did it right. Four rules carry most of the weight:</p>
   <ul>
    <li><b>3-2-1</b> — keep <b>3</b> copies, on <b>2</b> different media types, with <b>1</b> offsite.</li>
-   <li><b>Offline / immutable copies</b> — ransomware encrypts everything it can reach, so at least one copy must be unreachable from the network.</li>
+   <li><b>Offline / immutable copies</b> — ransomware encrypts everything it can reach, so at least one copy must be offline or impossible to change.</li>
    <li><b>Test your restores</b> — an untested backup is a hope, not a backup. Corrupt or incomplete backups are discovered at the worst possible moment.</li>
    <li><b>Back up more than files</b> — system configurations too, and (per current guidance) AI model configs and training datasets.</li>
   </ul>
-  <div class="l-eg"><b>Worked example</b>Ransomware encrypts your file server. Because you keep an <b>offline</b> copy and tested the restore last month, you wipe and rebuild in hours instead of paying a ransom. The offline copy is the single reason paying was never on the table.</div>`},
+  <div class="l-eg"><b>Worked example</b>Ransomware encrypts your file server. Because you keep an <b>offline</b> copy and tested the restore last month, you wipe and rebuild in hours instead of paying to get your files back. If the attackers also <i>stole</i> files, that is a separate problem: a backup returns your data, but it can't undo a theft.</div>`},
 
  d3_0:{title:'Subjects, Objects & the Rules Between',lvl:'b',html:`
   <p>All of access control reduces to one sentence: <i>should this <b>subject</b> be allowed this <b>action</b> on this <b>object</b>?</i></p>
   <ul>
-   <li><b>Subject</b> — the active thing making the request: a user, a process, a service.</li>
-   <li><b>Object</b> — the passive thing being accessed: a file, a database, an API, a room.</li>
+   <li><b>Subject</b> — the active thing making the request: a user, a program, a device. It doesn't have to be a person.</li>
+   <li><b>Object</b> — the passive thing being accessed: a file, a database, an API, a room. A program can be the subject of one request and the object of another.</li>
    <li><b>Reference monitor</b> — the gatekeeper that checks every request against the rules and can't be bypassed.</li>
   </ul>
   <div class="l-diagram">SUBJECT --request--> [ reference monitor ] --> OBJECT
@@ -2098,10 +2112,11 @@ const LESSONS={
  d3_2:{title:'Physical vs Logical Access Control',lvl:'b',html:`
   <p>Access control happens in two arenas, and you need both — the strongest firewall is useless if someone can walk out with the server.</p>
   <ul>
-   <li><b>Physical</b> — controls a <i>body's</i> access to places and hardware: badges, locks, mantraps, guards, cameras.</li>
+   <li><b>Physical</b> — controls a <i>body's</i> access to places and hardware: badges, locks, mantraps, guards. Cameras record who came in, but on their own they don't stop anyone.</li>
    <li><b>Logical (technical)</b> — controls access to <i>systems and data</i>: passwords, MFA, permissions, encryption.</li>
   </ul>
-  <div class="l-eg"><b>Worked example</b>A data center pairs the two: a badge-plus-PIN mantrap controls who reaches the racks (physical), and once you're at a console you still need a login and MFA to touch anything (logical). Defeating one layer still leaves the other.</div>`},
+  <div class="l-eg"><b>Worked example</b>A data center pairs the two: a badge-plus-PIN mantrap controls who reaches the racks (physical), and once you're at a console you still need a login and MFA to touch anything (logical). Defeating one layer usually still leaves the other.</div>
+  <p>A password alone doesn't protect a stolen laptop. The thief can read the disk from another computer, unless the disk is <b>encrypted</b>.</p>`},
 
  d4_0:{title:'The OSI & TCP/IP Models',lvl:'b',html:`
   <p>Networks are built in <b>layers</b>. Each layer adds its own header and passes the data down (<b>encapsulation</b>); the receiving side peels the headers back off in reverse (<b>decapsulation</b>). The OSI model has 7 layers; TCP/IP collapses them into 4.</p>
@@ -2167,10 +2182,10 @@ const LESSONS={
  d5_0:{title:'Data Handling: Classify, Label, Retain, Destroy',lvl:'b',html:`
   <p>Data has a lifecycle, and security follows it from creation to disposal. Four verbs:</p>
   <ul>
-   <li><b>Classify</b> — sort data by sensitivity: Public / Internal / Confidential / Restricted. Classification decides how hard you protect it.</li>
+   <li><b>Classify</b> — sort data by sensitivity: Public / Internal / Confidential / Restricted. Classification decides how hard you protect it. If a file mixes levels, its most sensitive part decides.</li>
    <li><b>Label</b> — mark it so people and tools apply the right controls automatically.</li>
-   <li><b>Retain</b> — keep it as long as it's needed or legally required — and no longer.</li>
-   <li><b>Destroy</b> — when retention ends, dispose securely (crypto-erase, wiping, shredding) so it can't be recovered.</li>
+   <li><b>Retain</b> — keep it as long as it's needed or legally required — and no longer. The exception is a <b>legal hold</b>: evidence for a court case or investigation must be kept until the hold is lifted.</li>
+   <li><b>Destroy</b> — when retention ends, dispose of it so that it can't be recovered. The right method depends on what it is stored on: shred paper, and for a disk, use a method that suits that type of disk.</li>
   </ul>
   <p>Two truths sit underneath: you can't protect what you never classified, and data kept past its purpose is pure liability with no upside.</p>
   <div class="l-eg"><b>Worked example</b>Customer PII is classified <b>Confidential</b> (so it's encrypted and access-restricted), retained for the seven years a regulation requires, then securely wiped. Each verb triggered a concrete action.</div>`},
@@ -2351,7 +2366,7 @@ const QUIZ=[
    e:'A <b>hot site</b> mirrors production and can take over almost immediately — the fastest and costliest option.'},
   {d:'d2',q:'The 3-2-1 backup rule means:',
    o:['3 servers, 2 admins, 1 password','3 copies, on 2 media types, with 1 offsite','3 backups every day','3 encryption keys'],a:1,
-   e:'<b>3-2-1</b>: three copies, two media types, one offsite — resilience against local disasters and ransomware.'},
+   e:'<b>3-2-1</b>: three copies, two media types, one offsite. That covers faults and local disasters. For ransomware, one copy must also be offline or impossible to change.'},
   {d:'d2',q:'A Business Impact Analysis (BIA) primarily identifies:',
    o:['Employee salaries','Critical functions and how long they can be down','The marketing plan','Office furniture needs'],a:1,
    e:'A <b>BIA</b> pinpoints critical functions and their maximum tolerable downtime, driving continuity priorities.'},
@@ -2402,7 +2417,16 @@ const QUIZ=[
    e:'Deleting and quick formatting can leave the contents behind, and an SSD does not store data magnetically. Use its own <b>secure erase</b>, or destroy it.'},
   {d:'d5',q:'A first-line analyst confirms that an intruder is inside a server. The playbook says to escalate confirmed intrusions. What should the analyst do?',
    o:['Find out everything the intruder did, then report it','Repair the server alone, and note it in the log','Pass it on now, with the facts known so far','Wait for a second alert to be sure'],a:2,
-   e:'<b>Escalate</b> as soon as the condition is met. A short handover says what is known and what is not. The details can follow.'}
+   e:'<b>Escalate</b> as soon as the condition is met. A short handover says what is known and what is not. The details can follow.'},
+  {d:'d2',q:'A storm cuts the power to a call centre. Staff answer calls from home on their mobiles while engineers restart the servers. Which part is business continuity rather than disaster recovery?',
+   o:['Restarting the servers','Answering calls from home','Both, because they happen at the same time','Neither, because no data was lost'],a:1,
+   e:'<b>Business continuity</b> keeps the work going. Restarting the servers is <b>disaster recovery</b>, which brings the systems back.'},
+  {d:'d3',q:'An employee leaves, and their computer account is disabled the same day. What could they still do if nothing else is changed?',
+   o:['Read their work email from home','Sign in with their old password','Open the office door with their badge','Change files on the shared drive'],a:2,
+   e:'Disabling the account ends <b>logical</b> access. The badge gives <b>physical</b> access, which has to be ended separately.'},
+  {d:'d5',q:'A report is mostly public information, but one page lists patients\' diagnoses. How should the whole report be classified?',
+   o:['By its most sensitive page','By what most of its pages contain','By the average of all its pages','By the job title of its author'],a:0,
+   e:'Anyone who gets the report gets every page. The <b>most sensitive part</b> sets the level, unless that part is removed first.'}
 ];
 
 const IR_TREE={
@@ -4390,7 +4414,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus 20 objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus 26 objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

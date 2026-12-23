@@ -2,6 +2,14 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.13.0 — Dec 2026
+
+- **Six more topics can be proven, not just ticked.** Business continuity, disaster recovery, backups, subjects and objects, physical and logical access, and data handling now have the full ARC loop. ARC covers 32 topics. On the CC outline, only networking topics are left.
+- Disaster recovery opens in ARC after RTO and RPO, and physical and logical access after control types. The status page says so.
+- **Five short lessons are clearer.** A backup does not undo a theft. Cameras record, but do not stop anyone. A password alone does not protect a stolen laptop. The most sensitive part decides how a file is handled, and a legal hold pauses destruction.
+- The quizzes for Domains 2, 3 and 5 have three new questions, and one explanation about backups and ransomware is corrected.
+- Your readiness percentage does not change. Neither do your ticks, ARC progress, review schedule and cleared gates.
+
 ## v1.12.0 — Dec 2026
 
 - **Eight exam topics that were missing are here.** Governance, risk and compliance; measuring effectiveness; identity lifecycle; cloud models; shared responsibility; threat actors and intelligence; security testing; and asset lifecycle. ARC now covers 26 topics.

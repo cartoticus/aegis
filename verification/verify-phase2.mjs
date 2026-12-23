@@ -59,9 +59,12 @@ const KEYS3 = { d2_4: 'isc2.cc.d2.triage-escalation', d2_5: 'isc2.cc.d2.rto-rpo'
 const KEYS4 = { cc_grc: 'isc2.cc.grc-planning', cc_metrics: 'isc2.cc.measuring-effectiveness', cc_identity_lifecycle: 'isc2.cc.identity-lifecycle',
   cc_cloud_models: 'isc2.cc.cloud-models', cc_shared_responsibility: 'isc2.cc.shared-responsibility', cc_threat_intel: 'isc2.cc.threat-actors-intelligence',
   cc_security_testing: 'isc2.cc.security-testing', cc_asset_lifecycle: 'isc2.cc.asset-lifecycle' };
-const LATER = { ...KEYS3, ...KEYS4 };
+// v1.13.0: topics that had only a plain lesson.
+const KEYS5 = { d2_0: 'isc2.cc.business-continuity', d2_1: 'isc2.cc.disaster-recovery', d2_2: 'isc2.cc.backups',
+  d3_0: 'isc2.cc.subjects-objects', d3_2: 'isc2.cc.physical-logical-access', d5_0: 'isc2.cc.data-handling' };
+const LATER = { ...KEYS3, ...KEYS4, ...KEYS5 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
-  cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3 };
+  cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types' };
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
 const KEYS = { d2_3: P2.ir, d3_1: P2.lp, d4_1: P2.sub, d5_1: P2.sa, d5_2: P2.log };
@@ -176,7 +179,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 26', c.all.length === 26 && c.ids.length === 26, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 32', c.all.length === 32 && c.ids.length === 32, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
   for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
@@ -514,7 +517,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok(`P10 ${s}: open once the 24-hour wait is over`, await page.evaluate(id => arcPrereqsMet(id), id));
   }
   // sorting gates: exactly one miss is allowed, two are not
-  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle]) {
+  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
     ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
     const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
@@ -525,7 +528,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok(`P10 ${s}: one miss passes`, await st(page, id) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(id)));
   }
   // set gates: exactly the right set. One wrong extra, one missing, or everything ticked all fail
-  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle]) {
+  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle, K.d2_2]) {
     const s = id.split('.').pop(), g = await at(id), vp = g.validation_payload;
     for (const [name, pick] of [['one wrong extra', [...vp.correct_set, vp.distractors[0]]], ['one missing', vp.correct_set.slice(1)], ['everything ticked', [...vp.correct_set, ...vp.distractors]]]) {
       await at(id);
@@ -535,6 +538,29 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     await at(id);
     await submitGate(page, vp.correct_set);
     ok(`P10 ${s}: the exact set passes`, await st(page, id) === 'PHASE_3_SYNTHESIS');
+  }
+  // disaster recovery: of all 120 orders, only one starts nothing before what it needs, read from the prompt
+  {
+    const g = await at(K.d2_1), steps = g.validation_payload.correct, name = s => s.replace('Start the ', '');
+    const line = n => g.prompt.split('\n').filter(l => l.startsWith('•')).find(l => l.startsWith(`• The ${n} `)) || '';
+    const needs = Object.fromEntries(steps.map(s => [s, steps.filter(o => o !== s && line(name(s)).replace(`The ${name(s)}`, '').includes(name(o)))]));
+    const orders = a => a.length < 2 ? [a] : a.flatMap((x, i) => orders(a.filter((_, j) => j !== i)).map(r => [x, ...r]));
+    const works = orders(steps).filter(o => o.every((x, i) => needs[x].every(n => o.indexOf(n) < i)));
+    ok('P10 recovery: every system has its line in the prompt', steps.length === 5 && steps.every(s => line(name(s))), JSON.stringify(needs));
+    ok('P10 recovery: exactly one of the 120 orders works, and it is the key', orders(steps).length === 120 && works.length === 1 && works[0].join() === steps.join(), JSON.stringify(works));
+    for (let i = 0; i < 4; i++) {
+      await at(K.d2_1);
+      const a = steps.slice(); [a[i], a[i + 1]] = [a[i + 1], a[i]];
+      const x = await submitGate(page, a);
+      ok(`P10 recovery: systems ${i + 1} and ${i + 2} swapped fails`, /not yet/i.test(x.text) && await st(page, K.d2_1) === 'PHASE_2_GATE', x.text);
+    }
+  }
+  // backups: every copy on the list is settled by the three stated points
+  {
+    const g = await at(K.d2_2), vp = g.validation_payload;
+    const early = t => /Made on (Friday|Saturday|Sunday)|Made on Monday at 06:00/.test(t), tested = t => /test restore worked/.test(t), reach = t => /has been connected|shared folder on the shop|connected server/.test(t);
+    const all = [...vp.correct_set, ...vp.distractors], can = all.filter(t => early(t) && tested(t) && !reach(t));
+    ok('P10 backups: the key follows from the three points', all.length === 11 && can.slice().sort().join() === vp.correct_set.slice().sort().join(), can.join(' | '));
   }
   // the hardening baseline is a list the learner has to read line by line
   await at(K.d5_3);

@@ -1,0 +1,273 @@
+{
+ "reviewer": "B",
+ "items": {
+  "isc2.cc.business-continuity::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.business-continuity::gate": {
+   "answer": {
+    "1": "Impact analysis",
+    "2": "Continuity",
+    "3": "Impact analysis",
+    "4": "Disaster recovery",
+    "5": "Disaster recovery",
+    "6": "Disaster recovery",
+    "7": "Continuity",
+    "8": "Continuity",
+    "9": "Impact analysis"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statements 6, 7 and 8 sit close to the lesson (rebuilding the order system, working from paper, cross-training a second person), so they test recall more than transfer. Lesson content is accurate and does not merely repeat an earlier listed topic."
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d1.cloze": {
+   "answer": [
+    "impact",
+    "continuity",
+    "recovery"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d7.constructset": {
+   "answer": [
+    "A",
+    "I",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d30.freerecall": {
+   "answer": "Business continuity means keeping an organisation's most important work going during a disruption, whatever the cause, even if it is slower than usual. It covers people, buildings, equipment and suppliers as well as computers. Disaster recovery is the part that brings IT systems and data back after a serious failure. Taking orders on paper is continuity; rebuilding the order server is recovery. A business impact analysis finds out what happens if each kind of work stops, how quickly the harm grows, and what the work depends on. It must come first because it shows which work is critical and how long it can stop. Without it, the plan is a guess and may protect the wrong things.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::gate": {
+   "answer": [
+    "C",
+    "E",
+    "A",
+    "B",
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Only one order satisfies the dependencies. The lesson is accurate; its museum example uses the same method on a different chain, and this does not repeat RTO/RPO matching."
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d1.cloze": {
+   "answer": [
+    "hot",
+    "cold",
+    "dependency"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d7.classify": {
+   "answer": {
+    "1": "Hot site",
+    "2": "Cold site",
+    "3": "Hot site",
+    "4": "Cold site",
+    "5": "Warm site",
+    "6": "Warm site"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d30.freerecall": {
+   "answer": "The most important system often depends on others, such as a network, a sign-in service or a database, and cannot work until they are running. So importance sets the goal, and tracing dependencies backwards gives the order. A cold site has space, power and cooling but no equipment, so it is cheapest and slowest. A warm site has some or all of the equipment, but current data must be loaded and settings finished. A hot site is fully equipped with current data and can take over almost at once, at the highest cost. A plan must be tested beforehand because testing reveals missing passwords, hidden dependencies and restores that take longer than the RTO.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::gate": {
+   "answer": {
+    "1": "Logical",
+    "2": "Physical",
+    "3": "Logical",
+    "4": "Logical",
+    "5": "Both",
+    "6": "Logical",
+    "7": "Physical",
+    "8": "Physical",
+    "9": "Both",
+    "10": "Both"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 1: the barrier actually defeated is a person (the help desk's identity check), so a careful learner may pause, but Logical is the only fitting bucket. The lesson is accurate and goes beyond sorting control types."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d1.cloze": {
+   "answer": [
+    "physical",
+    "logical",
+    "mantrap"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3 should also accept 'access control vestibule' / 'vestibule', since the lesson teaches both names."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d7.constructset": {
+   "answer": [
+    "A",
+    "E",
+    "G",
+    "H"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d30.freerecall": {
+   "answer": "Physical access means getting your body or hands to a place or a thing, and a locked door is a barrier to it. Logical access means getting a system to let you in, and a password is a barrier to that. A password on a stolen laptop only guards the way in through its own system. The thief can remove the disk, or start the laptop from a memory stick, and read the files unless the disk is encrypted. When someone leaves, both kinds must end because each works without the other: a disabled account does not stop a badge opening a door, and a returned badge does not stop someone signing in from home.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::gate": {
+   "answer": {
+    "1": "Confidential",
+    "2": "Restricted",
+    "3": "Confidential",
+    "4": "Public",
+    "5": "Restricted",
+    "6": "Restricted",
+    "7": "Internal",
+    "8": "Internal",
+    "9": "Public",
+    "10": "Confidential"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 2 (bank details inside a harmless guide) is nearly the same case as the opening guess (bank details in a price list), whose explanation gives the result; statements 1, 5 and 6 still test the rule. The lesson is accurate and does not repeat disk wiping by type."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d1.cloze": {
+   "answer": [
+    "classification",
+    "retention",
+    "hold"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1 should also accept 'classifying', because the lesson only uses the verb 'classify'."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d7.classify": {
+   "answer": {
+    "1": "Destroy",
+    "2": "Hold",
+    "3": "Destroy",
+    "4": "Hold",
+    "5": "Keep",
+    "6": "Keep"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d30.freerecall": {
+   "answer": "Classifying data sorts it by how much harm would follow if it leaked, was changed or was lost, so that each kind gets suitable care. A label makes the level visible to people and tools, so they know which protection applies; it does not protect anything by itself. A mixed document gets the level of its most sensitive part. Keeping everything forever is a risk because old data can still be stolen, and it must be protected, searched for courts and explained after a breach. Data should therefore be destroyed when its retention period ends. A legal hold changes that: anything that may be evidence must be kept, whatever its age, until the hold is lifted.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.business-continuity::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Turns attention to the result of the job (knowledge, a way to work, a working system) without naming a bucket."
+  },
+  "isc2.cc.business-continuity::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Separates restoring systems from everything else, but the learner must still tell continuity from impact analysis and understand why."
+  },
+  "isc2.cc.disaster-recovery::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches drawing a dependency graph; gives no position away."
+  },
+  "isc2.cc.disaster-recovery::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A sound self-check. It works here because the chain has only one valid order; it would not hold where two systems are independent."
+  },
+  "isc2.cc.physical-logical-access::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner list each barrier passed, which exposes the Both cases by reasoning."
+  },
+  "isc2.cc.physical-logical-access::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A useful what-if test for whether one or two barriers mattered; 'until nothing is left to take away' is slightly abstract."
+  },
+  "isc2.cc.data-handling::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Encourages looking for overriding content rather than stopping at the first impression."
+  },
+  "isc2.cc.data-handling::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Item-by-item labelling is a real method; the learner must still know that the highest level wins."
+  }
+ }
+}

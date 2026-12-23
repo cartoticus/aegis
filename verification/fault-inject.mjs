@@ -221,6 +221,19 @@ const FAULTS = [
   ['Q12', 'the wrong module is accepted',           OUT, sub("got.id===mid&&", '')],
   ['Q13', 'every module is fetched for one reading', OUT, sub("  let m=null;\n  try{", "  let m=null;\n  try{await loadArcCorpus();")],
   ['Q14', 'a new sorting gate lets two misses through', P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/cc-security-testing.arc-module.json'],
+  // ── v1.13.0 · six plain lessons gain ARC ──
+  ['Z1a', 'disaster recovery no longer waits for RTO and RPO', P2S, sub('"isc2.cc.d2.rto-rpo"', '"isc2.cc.d1.cia-triad"'), 'modules/cc-disaster-recovery.arc-module.json'],
+  ['Z1b', 'physical and logical access no longer waits for control types', P2S, sub('"isc2.cc.d1.control-types"', '"isc2.cc.d1.cia-triad"'), 'modules/cc-physical-logical-access.arc-module.json'],
+  ['Z2',  'ARC off shows the ARC reading, not the plain lesson', OUT, sub("const L=LESSONS[key];if(!L){openReading(key);return;}", "const L=LESSONS[key];if(!L||(!arcLive()&&ARC_OBJECTIVE_MAP[key])){openReading(key);return;}")],
+  ['Z3',  'a new module is missing from the map',   OUT, sub("  d2_2:'isc2.cc.backups',\n", '')],
+  ['Z4',  'readiness counts ARC as well as ticks',  OUT, s => { const o = s.replace(/(function domainPct\(d\)\{)/, '$1if(d.learn.some(t=>t[0]==="d2_0"))return 1;'); if (o === s) throw new Error('pattern not found: domainPct'); return o; }],
+  ['Z5',  'a second restore order works',           P2S, sub('The marks program will not start if it can\'t open the database.', 'The marks program needs nothing else.'), 'modules/cc-disaster-recovery.arc-module.json'],
+  ['Z6',  'a usable backup is keyed as wrong',      P2S, sub('has been connected to the cash desk\'s computer ever since', 'was unplugged that evening'), 'modules/cc-backups.arc-module.json'],
+  ['Z7a', 'the backups lesson says paying was never needed', OUT, sub("instead of paying to get your files back. If the attackers also <i>stole</i> files, that is a separate problem: a backup returns your data, but it can't undo a theft.", 'instead of paying a ransom. The offline copy is the single reason paying was never on the table.')],
+  ['Z7b', '3-2-1 alone is said to stop ransomware', OUT, sub('That covers faults and local disasters. For ransomware, one copy must also be offline or impossible to change.', 'resilience against local disasters and ransomware.')],
+  ['Z7c', 'cameras are listed as a barrier',        OUT, sub("guards. Cameras record who came in, but on their own they don't stop anyone.", 'guards, cameras.')],
+  ['Z7d', 'the legal hold is gone from the lesson', OUT, sub(' The exception is a <b>legal hold</b>: evidence for a court case or investigation must be kept until the hold is lifted.', '')],
+  ['Z8',  'the plain lesson no longer answers its guess', OUT, sub("\n  <p>A password alone doesn't protect a stolen laptop. The thief can read the disk from another computer, unless the disk is <b>encrypted</b>.</p>", '')],
 ];
 
 const only = process.argv.slice(2);

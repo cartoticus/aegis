@@ -67,7 +67,7 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
   const { ctx, page } = await open();
   const topics = await page.evaluate(() => Object.entries(ARC_OBJECTIVE_MAP).filter(([k]) => LESSONS[k])
     .map(([k, id]) => ({ k, id, n: arcModule(id).content.prequestion.options.length, answer: arcModule(id).content.prequestion.answer })));
-  ok('G: nine ARC topics have a classic lesson (precondition)', topics.length === 9, topics.length);
+  ok('G: 15 ARC topics have a classic lesson (precondition)', topics.length === 15, topics.length);
   // What the reader would recognise as the lesson: its own first paragraph.
   const lead = k => page.evaluate(k => { const d = document.createElement('div'); d.innerHTML = LESSONS[k].html; return d.querySelector('p').textContent.trim().slice(0, 60); }, k);
   for (const t of topics) {
@@ -335,7 +335,22 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
   const ek = 'd1_3';
   ok('O: v1.8.3 holds the ethics sentences v1.9.1 corrected (precondition)', ETHICS_EDITS.every(([o]) => then[ek]?.includes(o)));
   for (const [o, c] of ETHICS_EDITS) then[ek] = then[ek].replaceAll(o, c);
-  ok('O: ARC off, every lesson reads exactly as v1.8.3, bar the v1.9.1 ethics corrections', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
+  // v1.13.0 corrected or completed five lessons. Again, only these passages may differ.
+  const EDITS_1130 = [
+    ["d2_1", "  <p>Recovery strategies trade cost against speed:</p>", "  <p>The most important system can't always come back first. Systems lean on each other: a booking app may need a payment service, and both may need a clock server. Trace backwards from what matters most, and start with whatever needs nothing else.</p>\n  <p>Recovery strategies trade cost against speed:</p>"],
+    ["d2_2", "you wipe and rebuild in hours instead of paying a ransom. The offline copy is the single reason paying was never on the table.</div>", "you wipe and rebuild in hours instead of paying to get your files back. If the attackers also <i>stole</i> files, that is a separate problem: a backup returns your data, but it can't undo a theft.</div>"],
+    ["d2_2", "so at least one copy must be unreachable from the network.</li>", "so at least one copy must be offline or impossible to change.</li>"],
+    ["d3_0", "a user, a process, a service.</li>", "a user, a program, a device. It doesn't have to be a person.</li>"],
+    ["d3_0", "a file, a database, an API, a room.</li>", "a file, a database, an API, a room. A program can be the subject of one request and the object of another.</li>"],
+    ["d3_2", "badges, locks, mantraps, guards, cameras.</li>", "badges, locks, mantraps, guards. Cameras record who came in, but on their own they don't stop anyone.</li>"],
+    ["d3_2", "Defeating one layer still leaves the other.</div>", "Defeating one layer usually still leaves the other.</div>\n  <p>A password alone doesn't protect a stolen laptop. The thief can read the disk from another computer, unless the disk is <b>encrypted</b>.</p>"],
+    ["d5_0", "Classification decides how hard you protect it.</li>", "Classification decides how hard you protect it. If a file mixes levels, its most sensitive part decides.</li>"],
+    ["d5_0", "and no longer.</li>", "and no longer. The exception is a <b>legal hold</b>: evidence for a court case or investigation must be kept until the hold is lifted.</li>"],
+    ["d5_0", "dispose securely (crypto-erase, wiping, shredding) so it can't be recovered.</li>", "dispose of it so that it can't be recovered. The right method depends on what it is stored on: shred paper, and for a disk, use a method that suits that type of disk.</li>"],
+  ];
+  ok('O: v1.8.3 holds each passage v1.13.0 changed (precondition)', EDITS_1130.every(([k, o]) => then[k]?.includes(o)), EDITS_1130.filter(([k, o]) => !then[k]?.includes(o)).map(e => e[0]).join());
+  for (const [k, o, c] of EDITS_1130) then[k] = then[k].split(o).join(c);
+  ok('O: ARC off, every lesson reads exactly as v1.8.3, bar the corrections of v1.9.1 and v1.13.0', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
 }
 
 /* == E. Code of ethics corrections (v1.9.1) ==

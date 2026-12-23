@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.12.0",
+  "generated_for": "AEGIS 1.13.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -75,6 +75,15 @@
       ]
     },
     {
+      "file": "cc-business-continuity.arc-module.json",
+      "id": "isc2.cc.business-continuity",
+      "title": "Business Continuity: Keeping the Work Going",
+      "dag_branch": "cc.d2.governance",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
       "file": "d2-05-rto-rpo.arc-module.json",
       "id": "isc2.cc.d2.rto-rpo",
       "title": "RTO & RPO: Two Clocks, Two Targets",
@@ -84,10 +93,37 @@
       ]
     },
     {
+      "file": "cc-disaster-recovery.arc-module.json",
+      "id": "isc2.cc.disaster-recovery",
+      "title": "Disaster Recovery: Bringing Systems Back in Order",
+      "dag_branch": "cc.d2.governance",
+      "prerequisites": [
+        "isc2.cc.d2.rto-rpo"
+      ]
+    },
+    {
+      "file": "cc-backups.arc-module.json",
+      "id": "isc2.cc.backups",
+      "title": "Backups: Copies You Can Trust",
+      "dag_branch": "cc.d2.governance",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
       "file": "d5-01-security-awareness.arc-module.json",
       "id": "isc2.cc.d5.security-awareness",
       "title": "Security Awareness: Social Engineering & Passwords",
       "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-subjects-objects.arc-module.json",
+      "id": "isc2.cc.subjects-objects",
+      "title": "Subjects, Objects & Rules: Who Does What to What",
+      "dag_branch": "cc.d3.access-controls",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
       ]
@@ -108,6 +144,15 @@
       "dag_branch": "cc.d3.access-controls",
       "prerequisites": [
         "isc2.cc.d3.least-privilege"
+      ]
+    },
+    {
+      "file": "cc-physical-logical-access.arc-module.json",
+      "id": "isc2.cc.physical-logical-access",
+      "title": "Physical & Logical Access: Two Barriers, One Target",
+      "dag_branch": "cc.d3.access-controls",
+      "prerequisites": [
+        "isc2.cc.d1.control-types"
       ]
     },
     {
@@ -168,6 +213,15 @@
       "file": "cc-threat-actors-intelligence.arc-module.json",
       "id": "isc2.cc.threat-actors-intelligence",
       "title": "Threat Actors & Intelligence: Know Who, Learn How",
+      "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-data-handling.arc-module.json",
+      "id": "isc2.cc.data-handling",
+      "title": "Data Handling: From Creation to Destruction",
       "dag_branch": "cc.d5.security-ops",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"

@@ -1,0 +1,5 @@
+{
+  "quiz::d2_0": "Business continuity keeps the work going. Restarting the servers is disaster recovery, which brings the systems back.",
+  "quiz::d3_2": "Disabling the account ends logical access. The badge gives physical access, which has to be ended separately.",
+  "quiz::d5_0": "Anyone who gets the report gets every page. The most sensitive part sets the level, unless that part is removed first."
+}

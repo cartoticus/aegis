@@ -1,0 +1,193 @@
+{
+  "id": "isc2.cc.data-handling",
+  "version": "1.0.0",
+  "domain": "Security Operations & Incident Response",
+  "dag_branch": "cc.d5.security-ops",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-fips199",
+      "nist-sp800-53r5",
+      "cis-controls-v8",
+      "nist-sp800-88r2"
+    ]
+  },
+  "content": {
+    "title": "Data Handling: From Creation to Destruction",
+    "prequestion": {
+      "prompt": "Before reading: a price list is meant for the public. Someone has pasted one customer's bank details at the bottom. How should the whole file be treated?",
+      "options": [
+        "As public, because almost all of it is public",
+        "As sensitive as the bank details",
+        "Somewhere in between",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Whoever gets the file gets all of it, including the bank details. So the most sensitive part decides how the whole file is handled.",
+      "why_not": [
+        "The amount doesn't matter. One line is enough to harm that customer.",
+        null,
+        "A middle level would protect the bank details too little. There is no average between safe and unsafe.",
+        null
+      ]
+    },
+    "reading_markdown": "## Data has a life\n\nInformation is created, stored, used, shared, archived and, in the end, destroyed. It needs protecting at every one of these stages. Many leaks happen at the edges: a report shared with the wrong person, or an old disk sold with the files still on it.\n\nNot all information needs the same care. Locking up the canteen menu wastes effort, and leaving medical notes on a printer can ruin somebody's life. Good handling starts by telling them apart.\n\n## Classify: how much harm could it do?\n\nTo **classify** data is to sort it by how much harm would follow if it leaked, was changed or was lost. A typical scheme has three or four levels, such as Public, Internal, Confidential and Restricted.\n\nThe names and the rules differ from one organisation to the next, so always look up the scheme that applies where you are. Two things hold almost everywhere:\n\n- **The owner decides.** Each set of data has a person responsible for it, who chooses the level.\n- **The most sensitive part wins.** If a document mixes levels, the whole document takes the highest one. If you want to share the rest, remove the sensitive part first and look again.\n\nUS government systems use the same idea. A system that holds several kinds of information is rated by the highest of them, which is known as the *high water mark*.\n\n## Label: make it visible\n\nA **label** shows the level, so that people and tools know what to do. It may be a word in the header, a coloured sticker on a disk or a hidden tag in the file. Tools can read tags. An email system can, for example, refuse to send anything marked Restricted to an outside address.\n\nA label doesn't protect anything by itself. It tells everyone which protection applies, such as who may open the file, whether it must be encrypted, and how it may be sent.\n\n## Keep: long enough, and no longer\n\n**Retention** means keeping data for a set time. There are two limits:\n\n- **A minimum**, often set by law. Tax records are a common example.\n- **A maximum**, after which there is no good reason to have it.\n\nPeople tend to forget the second one. Storage is cheap, so why not keep everything? Because data you don't have can't be stolen. Old data still costs something: it has to be protected, searched when a court asks for it, and explained to customers after a breach. Ten years of forgotten job applications help nobody except a thief.\n\n## Unless there is a legal hold\n\nSometimes data must be kept even though its time is up. If a court case or an investigation is under way or expected, the organisation puts a **legal hold** on everything that might be evidence. Normal destruction stops for that data until the hold is lifted. It doesn't matter how old it is.\n\nDestroying data that is on hold can have serious legal consequences, even if it was an accident. So check for a hold *before* you destroy anything, and make sure that automatic deletion checks too.\n\n## Destroy: so that it can't come back\n\nMoving a file to the bin doesn't remove its contents. At the end of its life, data has to be destroyed in a way that suits what it is stored on. Paper is shredded. For disks, the right method depends on the type of disk. Don't forget the copies: backups, email attachments and printouts.\n\nKeep a record of what was destroyed, when, and by whom. Later, that is your proof.\n\n## Worked example\n\nA choir has a singer list with names, phone numbers and, for two people, notes on allergies. The secretary keeps it.\n\n- **Classify:** the allergy notes are about health, so the whole list gets the choir's highest level.\n- **Label:** the file name starts with PRIVATE.\n- **Share:** the concert hall needs to know how many chairs to put out. The secretary sends a number, not the list.\n- **Keep:** a singer's details stay until one year after they leave.\n- **Hold:** a former singer has made an insurance claim about a fall at a concert. Their details stay until the claim is settled, even though the year is over.\n- **Destroy:** when the claim is settled, the entry comes off the list. The old printouts are shredded, and the memory stick with last year's copy is destroyed."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 210,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "A chain of gyms uses the four levels below. Choose the right label for each document as a whole.\n• Restricted: contains bank details, health details or passwords.\n• Confidential: contains the names of members or staff.\n• Internal: about how the company works, and not approved for publishing.\n• Public: approved for publishing.",
+    "hints": [
+      "Go through each document as if you were looking for a reason to change your mind. Choose a label only when there is nothing left to check.",
+      "List what each document contains, item by item, as if you were unpacking a box. Give every item its own label before you label the document."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Public": [
+          "The opening hours shown on the website",
+          "A poster for the summer offer, already on display in town"
+        ],
+        "Internal": [
+          "Next month's price change, which is still waiting for approval",
+          "Cleaning instructions for the staff of each branch, naming nobody"
+        ],
+        "Confidential": [
+          "A list of members' names and the dates they joined",
+          "The staff holiday calendar, with everyone's names on it",
+          "A copy of the summer poster, with a member's name and a complaint about the showers written in the margin"
+        ],
+        "Restricted": [
+          "A table of branch sizes, with the passwords for the tills in a hidden column",
+          "An email in which a named member's heart condition is mentioned, about a broken treadmill",
+          "A guide for new staff. Page 9 of 20 shows a real member's bank details as an example"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Public, Internal, Confidential, Restricted}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, choose one kind of information you hold about other people, such as a club's phone list or a neighbour's spare-key note. Write its life story: who created it, where it is stored, who uses it, who it was shared with, how long you need it, and how it will be destroyed. Mark every place where a copy exists. Then write the level you would give it, and why.",
+    "calibration_question": "Before checking against the reading: did you choose the level from its most sensitive line, or from what it mostly contains? Could you find and destroy every copy on your list?",
+    "accessible_equivalent": "Tell the same life story aloud, from creation to destruction, naming the copies and the level you would give it."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.datahandling.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: sorting data by how much harm a leak, change or loss would do is called ______. Keeping data for a set time is called ______. An order to keep evidence, which stops normal destruction, is a legal ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "classification",
+            "classifying",
+            "data classification",
+            "classify"
+          ],
+          [
+            "retention",
+            "data retention",
+            "retaining"
+          ],
+          [
+            "hold"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Classification sets the level, retention sets the time, and a legal hold pauses destruction."
+    },
+    {
+      "id": "isc2.cc.datahandling.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "It is 1 June 2027. A company uses three rules.\n• Hold: it may be evidence in a legal case, whatever its date.\n• Destroy: its keep-until date has passed, and it is not needed for a case.\n• Keep: its keep-until date has not passed, and it is not needed for a case.\nA record is part of a case only if it says so. Decide what happens to each one.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Hold": [
+            "Emails with a builder: keep until 2025. The builder is suing the company over the bill",
+            "Photos of an accident at work: keep until 2030. The injured worker has gone to court"
+          ],
+          "Destroy": [
+            "Old job applications: keep until March 2027",
+            "A visitor book: keep until January 2026. It is still in good condition"
+          ],
+          "Keep": [
+            "Tax records: keep until 2031",
+            "Training certificates: keep until December 2027. Nobody has opened them for years"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Hold, Destroy, Keep}; scored identically as bucket_assignment.",
+      "explanation": "Check for a hold first, because it beats every date. Then compare the date with today."
+    },
+    {
+      "id": "isc2.cc.datahandling.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what classifying and labelling data are for, and which level a mixed document gets. Say why keeping everything forever is a risk, and what a legal hold changes.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "label",
+          "sensitive",
+          "highest",
+          "harm",
+          "stolen",
+          "destroy",
+          "legal",
+          "hold"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Classifying sorts data by harm, and a label shows the level. A mixed document gets the highest level, set by its most sensitive part. Old data can still be stolen, so destroy it on time, unless a legal hold says to keep it."
+    }
+  ]
+}

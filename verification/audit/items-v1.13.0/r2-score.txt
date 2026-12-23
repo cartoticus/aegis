@@ -1,0 +1,47 @@
+PASS  business-continuity::guess                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  business-continuity::gate                      A✓ B✓ C✓ H✓ sev=LOW
+PASS  business-continuity::isc2.cc.bc.d1.cloze       A✓ B✓ C✓ H✓ sev=LOW
+PASS  business-continuity::isc2.cc.bc.d7.constructset A✓ B✓(AMBIGUOUS) C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  disaster-recovery::guess                       A✓ B✓ C✓ H✓ sev=NONE
+PASS  disaster-recovery::gate                        A✓ B✓(AMBIGUOUS) C✓ H✓(AMBIGUOUS) sev=MED
+PASS  disaster-recovery::isc2.cc.dr.d1.cloze         A✓ B✓ C✓ H✓ sev=NONE
+PASS  disaster-recovery::isc2.cc.dr.d7.classify      A✓ B✓ C✓ H✓ sev=LOW
+PASS  backups::guess                                 A✓ B✓ C✓ H✓ sev=LOW
+PASS  backups::gate                                  A✓ B✓ C✓ H✓ sev=LOW
+PASS  backups::isc2.cc.backups.d1.cloze              A✓ B✓ C✓ H✓ sev=NONE
+PASS  backups::isc2.cc.backups.d7.classify           A✓ B✓ C✓ H✓ sev=LOW
+PASS  subjects-objects::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  subjects-objects::gate                         A✓ B✓(GIVEAWAY) C✓ H✓(GIVEAWAY) sev=LOW
+PASS  subjects-objects::isc2.cc.subjects.d1.cloze    A✓ B✓ C✓ H✓ sev=NONE
+PASS  subjects-objects::isc2.cc.subjects.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  physical-logical-access::guess                 A✓ B✓ C✓ H✓ sev=NONE
+PASS  physical-logical-access::gate                  A✓ B✓ C✓ H✓ sev=LOW
+PASS  physical-logical-access::isc2.cc.physlog.d1.cloze A✓ B✓ C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  physical-logical-access::isc2.cc.physlog.d7.constructset A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  data-handling::guess                           A✓ B✓ C✓ H✓ sev=NONE
+PASS  data-handling::gate                            A✓ B✓ C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  data-handling::isc2.cc.datahandling.d1.cloze   A✓ B✓ C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  data-handling::isc2.cc.datahandling.d7.classify A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::d2_0                                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::d3_2                                     A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::d5_0                                     A✓ B✓ C✓ H✓ sev=LOW
+PASS  business-continuity::isc2.cc.bc.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  disaster-recovery::isc2.cc.dr.d30.freerecall   A8/8 B8/8 C7/8 H8/8
+PASS  backups::isc2.cc.backups.d30.freerecall        A7/8 B7/8 C7/8 H7/8
+PASS  subjects-objects::isc2.cc.subjects.d30.freerecall A8/8 B7/8 C6/8 H7/8
+PASS  physical-logical-access::isc2.cc.physlog.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  data-handling::isc2.cc.datahandling.d30.freerecall A6/8 B6/8 C6/8 H6/8
+PASS  business-continuity::hint0                     CCC/LOW
+PASS  business-continuity::hint1                     CCC/MED
+PASS  disaster-recovery::hint0                       CCC/LOW
+PASS  disaster-recovery::hint1                       CCC/LOW
+PASS  backups::hint0                                 CCC/LOW
+PASS  backups::hint1                                 CCC/LOW
+PASS  subjects-objects::hint0                        CCC/LOW
+PASS  subjects-objects::hint1                        CCC/LOW
+PASS  physical-logical-access::hint0                 CCC/LOW
+PASS  physical-logical-access::hint1                 CCC/LOW
+PASS  data-handling::hint0                           CCC/LOW
+FAIL  data-handling::hint1                           CCM/LOW
+
+NOT YET

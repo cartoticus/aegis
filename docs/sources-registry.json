@@ -1,6 +1,6 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.3.0",
+  "registry_version": "1.4.0",
   "last_reviewed": "2026-12-23",
   "sources": [
     {
@@ -555,6 +555,78 @@
         "cc.d5.security-ops"
       ],
       "notes": "Final September 2025; replaces Rev. 1. Clear, purge, destroy, cryptographic erase; overwriting and degaussing do not suit flash storage."
+    },
+    {
+      "id": "fema-bia-guide",
+      "title": "FEMA — Business Process Analysis and Business Impact Analysis User Guide",
+      "publisher": "FEMA National Continuity Programs",
+      "url": "https://www.fema.gov/sites/default/files/2020-07/fema_BPA-BIA-Users-Guide_070119.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d2.governance"
+      ],
+      "notes": "July 2019. FEMA is accepted as Tier A (Wayne, 23 Dec 2026)."
+    },
+    {
+      "id": "nist-nccoe-backups",
+      "title": "NIST NCCoE — Protecting Data from Ransomware and Other Data Loss Events: A Guide for Managed Service Providers",
+      "publisher": "NIST National Cybersecurity Center of Excellence",
+      "url": "https://www.nccoe.nist.gov/sites/default/files/legacy-files/msp-protecting-data-extended.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d2.governance"
+      ],
+      "notes": "States the 3-2-1 rule, offline copies, dependencies and restore tests."
+    },
+    {
+      "id": "cisa-back-up-data",
+      "title": "CISA — Back Up Business Data",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d2.governance"
+      ],
+      "notes": "3-2-1, offline and encrypted copies, regular restore tests."
+    },
+    {
+      "id": "cisa-convergence",
+      "title": "CISA — Cybersecurity and Physical Security Convergence",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity%20and%20Physical%20Security%20Convergence_508_01.05.2021.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d3.access-controls"
+      ],
+      "notes": "January 2021. Why door and system security have to work together."
+    },
+    {
+      "id": "nist-fips199",
+      "title": "FIPS 199 — Standards for Security Categorization of Federal Information and Information Systems",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/199/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "February 2004, still final. Impact levels and the high water mark. SP 800-60 Rev. 2 is only a working draft: do not cite it."
+    },
+    {
+      "id": "aws-backup-types",
+      "title": "AWS — The Difference Between Incremental, Differential, and Other Backups",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/compare/the-difference-between-incremental-differential-and-other-backups/",
+      "tier": "C",
+      "license": "Copyrighted vendor documentation — cite as source, never reproduce",
+      "domains": [
+        "cc.d2.governance"
+      ],
+      "notes": "Only for what each backup type copies and needs for a restore."
     }
   ],
   "restricted_do_not_source": [

@@ -8,6 +8,9 @@
  * v1.12.0 — eight missing topics arrive. The same checks run against v1.11.0 too,
  * and section R covers the readings that open while ARC is off.
  *
+ * v1.13.0 — six topics that had a plain lesson get ARC. Section X checks that the
+ * lesson still opens, that it answers the guess, and that readiness does not move.
+ *
  *   node verification/verify-outline.mjs                   # test
  *   node verification/verify-outline.mjs --write-baseline  # re-pin the Domains page,
  *                                                          # only when it changes on purpose
@@ -29,9 +32,12 @@ const V110 = execFileSync('git', ['-C', REPO, 'show', `${V110_COMMIT}:index.html
 const V111_COMMIT = '93af406';   // v1.11.0, the last release before the eight topics
 const V111 = execFileSync('git', ['-C', REPO, 'show', `${V111_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
+const V112_COMMIT = '1b22980';   // v1.12.0, the last release before the six modules
+const V112 = execFileSync('git', ['-C', REPO, 'show', `${V112_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
+
 const server = createServer((req, res) => {
   const n = req.url.split('?')[0].replace(/^\//, '') || 'index.html';
-  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
+  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'Content-Type': TYPES[n.slice(n.lastIndexOf('.'))] || 'application/octet-stream' });
   res.end(b);
 }).listen(PORT);
@@ -103,7 +109,7 @@ await part(async () => {
   const mods = await page.evaluate(() => Object.entries(ARC_OBJECTIVE_MAP).map(([k, id]) => { const b = document.querySelector(`#domPanels [data-arc="${id}"]`);
     openArcStatus(id); const s = document.querySelector('#arcContent .l-eyebrow').textContent; openArcModule(id); const m = document.querySelector('#arcContent .l-eyebrow').textContent; closeArc();
     return { k, id, panel: +(b?.closest('.dom-panel').dataset.idx ?? 0), row: b?.closest('.obj').dataset.obj, s, m, stored: arcModule(id).domain }; }));
-  ok('S: 26 modules checked (precondition)', mods.length === 26, mods.length);
+  ok('S: 32 modules checked (precondition)', mods.length === 32, mods.length);
   for (const x of mods) {
     ok(`T ${x.k}: ARC button sits on its own topic, in the right domain`, x.row === x.k && Object.values(LAYOUT)[x.panel][1].split(' ').includes(x.k), x);
     ok(`T ${x.k}: status page and module carry the new domain label`, x.s === labelOf(x.k) && x.m === labelOf(x.k), [x.s, x.m]);
@@ -152,7 +158,7 @@ await part(async () => {
 await part(async () => {
   const { ctx, page } = await open({ seed: { domQuiz: { d2: 100 } } });
   const n = await page.evaluate(() => { const c = {}; QUIZ.forEach(q => (c[q.d] = (c[q.d] || 0) + 1)); return c; });
-  ok('Q: all 47 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 47, n);
+  ok('Q: all 50 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 50, n);
   const taken = await page.evaluate(() => { const out = {}; for (const a of AREAS) { document.querySelector(`[data-drill="quiz"][data-dom="${a.id}"]`).click();
     const seen = [], labels = new Set(); while (quiz.i < quiz.order.length) { const q = QUIZ[quiz.order[quiz.i]]; seen.push(q.d); labels.add(document.querySelector('#quizWrap .q-domain').textContent); quiz.score++; quiz.i++; renderQ(); }
     out[a.id] = { seen: [...new Set(seen)], n: seen.length, labels: [...labels], end: document.getElementById('quizWrap').textContent }; } return { out, saved: state.domQuiz }; });
@@ -329,6 +335,69 @@ for (const width of [300, 320, 360, 390]) await part(async () => {
     ok(`R @${width} ${k}: the reading fits the screen, clear of the close button`, g.len > 1500 && g.side <= 1 && g.out === 0 && g.page <= 0 && g.hit === 0, g);
     await page.click('#lessonClose');
   }
+  await ctx.close();
+});
+
+/* ══ X. Six plain lessons that gained ARC (v1.13.0) ═════════════════════════ */
+// what each lesson has to say so that its opening guess is answered, in the plain lesson and in the ARC reading
+const SIX = {
+  d2_0: ['business-continuity', /not just the servers/, /losing any one of these can stop it/],
+  d2_1: ['disaster-recovery', /can't always come back first.*start with whatever needs nothing else/s, /Dependencies choose the route/],
+  d2_2: ['backups', /at least one copy must be offline or impossible to change/, /every drive the infected computer can write to/],
+  d3_0: ['subjects-objects', /a user, a program, a device\. It doesn't have to be a person/, /Subjects are often not people/],
+  d3_2: ['physical-logical-access', /password alone doesn't protect a stolen laptop.*encrypted/s, /remove the disk.*encryption/s],
+  d5_0: ['data-handling', /its most sensitive part decides/, /The most sensitive part wins/],
+};
+await part(async () => {
+  // readiness: the same save reads the same, part done and all done
+  const quizzes = { d1: 100, governance: 70, iam: 100, secops: 90 }, drills = { phish: true, ir: true };
+  for (const [name, list] of [['all six ticked', Object.keys(SIX)], ['two ticked', ['d2_1', 'd5_0', 'd1_0']], ['everything ticked', KEYS]]) {
+    const read = async file => { const { ctx, page } = await open({ file, seed: { objectives: ticks(list), domQuiz: quizzes, drills } }); const r = await page.evaluate(() => ({ all: overallPct(), d: DOMAINS.map(domainPct), n: DOMAINS.map(d => d.learn.length), ring: document.getElementById('ringPct').textContent, on: Object.keys(state.objectives) })); await ctx.close(); return r; };
+    const a = await read('v112.html'), b = await read('index.html');
+    ok(`X ${name}: readiness is what v1.12.0 showed`, a.all > 0 && same(a, b), [a, b]);
+  }
+});
+await part(async () => {
+  // ARC off: the plain lesson still opens, and nothing is fetched
+  const { ctx, page } = await open();
+  const asked = []; page.on('request', r => { if (/\/(modules|arc)\//.test(r.url())) asked.push(r.url()); });
+  for (const [k, [, plain]] of Object.entries(SIX)) {
+    await goTo(page, k); await page.click(learn(k));
+    const s = await shown(page);
+    ok(`X ${k}, ARC off: the plain lesson opens at once`, s.open && !s.body && s.text.includes(await page.evaluate(k => LESSONS[k].title, k)) && /Worked example/.test(s.text), s.text.slice(0, 120));
+    ok(`X ${k}: the plain lesson answers its guess`, plain.test(s.text), s.text.slice(0, 400));
+    await page.click('#lessonClose');
+  }
+  ok('X ARC off: no module was fetched', asked.length === 0, asked);
+  await ctx.close();
+});
+await part(async () => {
+  // ARC on, with all six already ticked: ticks stay, ARC starts from nothing, and the guess leads to the plain lesson
+  const { ctx, page } = await open({ seed: { objectives: ticks(Object.keys(SIX)), arc: { enabled: true, fsm: {}, cards: {}, log: [] } } });
+  await page.waitForFunction(() => ARC.status === 'ready');
+  for (const [k, [m, plain, reading]] of Object.entries(SIX)) {
+    const id = 'isc2.cc.' + m;
+    const r = await page.evaluate(([k, id]) => ({ tick: state.objectives[k], st: arcCfg().fsm[id]?.state || 'none', mapped: ARC_OBJECTIVE_MAP[k], text: arcModule(id)?.content.reading_markdown || '' }), [k, id]);
+    ok(`X ${k}, ARC on: still ticked, and not started in ARC`, r.tick === true && ['none', 'LOCKED'].includes(r.st) && r.mapped === id, r);
+    ok(`X ${k}: the ARC reading answers the guess too`, reading.test(r.text));
+    await goTo(page, k); await page.click(learn(k));
+    ok(`X ${k}, ARC on: Learn opens the guess first`, await page.locator('#lessonContent .choice').count() === 4);
+    await page.locator('#lessonContent .choice').first().click();
+    await page.locator('#lessonContent button', { hasText: 'Now read the lesson' }).click();
+    ok(`X ${k}, ARC on: … and then the plain lesson`, plain.test((await shown(page)).text));
+    await page.click('#lessonClose');
+  }
+  await ctx.close();
+});
+await part(async () => {
+  // the corrections Wayne approved: what must be said, and what must no longer be said
+  const { ctx, page } = await open();
+  const t = await page.evaluate(() => ({ l: Object.fromEntries(Object.entries(LESSONS).map(([k, v]) => { const d = document.createElement('div'); d.innerHTML = v.html; return [k, d.textContent]; })), q: QUIZ.find(q => /3-2-1/.test(q.q)).e }));
+  ok('X backups: a backup does not undo a theft', /can't undo a theft/.test(t.l.d2_2) && !/single reason paying/.test(t.l.d2_2));
+  ok('X 3-2-1 question: ransomware needs an offline or unchangeable copy', /For ransomware, one copy must also be offline or impossible to change/.test(t.q) && !/resilience against/.test(t.q), t.q);
+  ok('X physical access: cameras record, and stop nobody', /Cameras record who came in, but on their own they don't stop anyone/.test(t.l.d3_2) && !/guards, cameras/.test(t.l.d3_2));
+  ok('X data handling: a legal hold pauses destruction', /legal hold/.test(t.l.d5_0));
+  ok('X data handling: the way to wipe depends on the disk', /suits that type of disk/.test(t.l.d5_0) && !/crypto-erase, wiping, shredding/.test(t.l.d5_0));
   await ctx.close();
 });
 

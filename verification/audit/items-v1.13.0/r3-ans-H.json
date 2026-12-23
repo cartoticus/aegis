@@ -1,0 +1,273 @@
+{
+ "reviewer": "H",
+ "items": {
+  "isc2.cc.business-continuity::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "C is a bare 'Yes' while A and B carry reasons, so it stands out by form. Explanations are true and leak no gate answer."
+  },
+  "isc2.cc.business-continuity::gate": {
+   "answer": {
+    "1": "Impact analysis",
+    "2": "Continuity",
+    "3": "Impact analysis",
+    "4": "Disaster recovery",
+    "5": "Disaster recovery",
+    "6": "Disaster recovery",
+    "7": "Continuity",
+    "8": "Continuity",
+    "9": "Impact analysis"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "One answer per statement; 4 ('Find out why...') is a good decoy against verb matching. 6 and 7 are close to the lesson's warehouse ('Rebuilding the order system' / 'Packing orders from a printed list'), and 2 and 8 to the radio station (borrowed studio, cross-trained presenters), so part of the gate is matching rather than transfer. No factual error in the lesson; not a repeat of earlier topics."
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d1.cloze": {
+   "answer": [
+    "impact",
+    "continuity",
+    "recovery"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d7.constructset": {
+   "answer": [
+    "A",
+    "I",
+    "J",
+    "K"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "J is the weakest inclusion: 'in a locked drawer' reads like a security detail, and nothing says the clinic normally prescribes by computer. No wrong option is really defensible: B needs a working computer, E is too late, H pays for closing, G starts a repair."
+  },
+  "isc2.cc.business-continuity::isc2.cc.bc.d30.freerecall": {
+   "answer": "Business continuity means keeping an organisation's most important work going while a disruption lasts, for example by working from another place, using paper forms or having other trained staff. It covers people, buildings and suppliers as well as computers. Disaster recovery is one part of that effort: it brings the IT systems and data back after a serious failure. A business impact analysis finds out what happens if each kind of work stops, how quickly the harm grows and what the work depends on. It has to come first because it shows which work is critical and how long it can stop. Without it, the plan is a guess and may protect the wrong things.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "B is defensible and unique. Explanations are true and give away no gate answer."
+  },
+  "isc2.cc.disaster-recovery::gate": {
+   "answer": [
+    "C",
+    "E",
+    "A",
+    "B",
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Exactly one valid order. But the prompt states every dependency in one unbranched chain, so it can be solved as a logic puzzle without the lesson, and the chain has the same shape as the museum example (storage, file server, price list, ticket program). Nothing tests the lesson's rule that importance decides between two systems that are both ready; a branch would. Not a defect in correctness. Lesson is accurate and does not repeat RTO/RPO matching."
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d1.cloze": {
+   "answer": [
+    "hot",
+    "cold",
+    "dependency"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d7.classify": {
+   "answer": {
+    "1": "Hot site",
+    "2": "Cold site",
+    "3": "Hot site",
+    "4": "Cold site",
+    "5": "Warm site",
+    "6": "Warm site"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 1 never says the site can take over, but a full set of machines with live data fits only Hot. Slight overlap with the earlier matching of systems to recovery approaches, though here it is the definitions that are tested."
+  },
+  "isc2.cc.disaster-recovery::isc2.cc.dr.d30.freerecall": {
+   "answer": "The most important system may depend on others, such as a network or a database, and it cannot work until they are running. So importance sets the goal, and the dependencies set the order. A cold site has space, power and cooling but no equipment, so it is cheap and slow. A warm site has some or all of the equipment, but data must be loaded and settings finished. A hot site is fully equipped with current data and can take over almost at once, but costs the most. A plan must be tested so that a missing password or a slow restore is found on a quiet day and not during a disaster.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.physical-logical-access::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "A and C both say 'Yes', so B stands out by form. Explanations are true."
+  },
+  "isc2.cc.physical-logical-access::gate": {
+   "answer": {
+    "1": "Logical",
+    "2": "Physical",
+    "3": "Logical",
+    "4": "Logical",
+    "5": "Both",
+    "6": "Logical",
+    "7": "Physical",
+    "8": "Physical",
+    "9": "Both",
+    "10": "Both"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "All ten have one best answer, but keyword spotting nearly solves the set: password, code or permission means Logical; lock, key, window, fence, badge or door means Physical; one of each means Both. A case with a mentioned but unpassed barrier (a password left unused, a door already open) would break that. In 1 the first thing beaten is a person at the help desk, which fits no bucket, though Logical is clearly best. 6 is close to the lesson's 'Someone on another continent signs in'. Partly repeats the technical/physical split of control types; the Both cases are the new part. No factual error in the lesson."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d1.cloze": {
+   "answer": [
+    "physical",
+    "logical",
+    "mantrap"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3 must also accept 'access control vestibule' (and 'vestibule'), which the lesson gives as another name."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d7.constructset": {
+   "answer": [
+    "A",
+    "E",
+    "G",
+    "H"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "K is the nearest rival: a learner may argue that rules on who may enter narrow the suspects. It is not a record of the event, so it stays out."
+  },
+  "isc2.cc.physical-logical-access::isc2.cc.physlog.d30.freerecall": {
+   "answer": "Physical access means getting your body or hands to a place or a thing, and a locked door is a barrier to it. Logical access means getting a system to let you in, and a password is a barrier to that. A laptop's password guards only the way in through its own system. A thief can remove the disk and read it on another computer, unless it is encrypted. When someone leaves, both kinds of access must end. Disabling the account does not stop their badge from opening the door, and taking the badge does not stop them signing in from home.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.data-handling::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The case (bank details added to a harmless document) is nearly gate statement 2, and the explanation 'the most sensitive part decides' is the rule behind 1, 2, 5 and 6; use another kind of sensitive data here. 'There is no average between safe and unsafe' sits badly with a lesson that teaches three or four levels."
+  },
+  "isc2.cc.data-handling::gate": {
+   "answer": {
+    "1": "Confidential",
+    "2": "Restricted",
+    "3": "Confidential",
+    "4": "Public",
+    "5": "Restricted",
+    "6": "Restricted",
+    "7": "Internal",
+    "8": "Internal",
+    "9": "Public",
+    "10": "Confidential"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Single answer throughout. The level definitions say 'contains', which does much of the work of the highest-level rule, so careful reading of the prompt can be enough. 2 is close to the opening guess (bank details inside a harmless document), and 6 to the choir's allergy notes. Lesson is accurate, and disposal by disk type is mentioned only in passing, not retested."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d1.cloze": {
+   "answer": [
+    "classification",
+    "retention",
+    "hold"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1 must accept both 'classification' and 'classifying': the lesson only uses the verb 'classify', so either form is natural."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d7.classify": {
+   "answer": {
+    "1": "Destroy",
+    "2": "Hold",
+    "3": "Destroy",
+    "4": "Hold",
+    "5": "Keep",
+    "6": "Keep"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Unambiguous, but the prompt supplies all three rules, so it tests date comparison more than recall of legal holds. Acceptable for an application drill."
+  },
+  "isc2.cc.data-handling::isc2.cc.datahandling.d30.freerecall": {
+   "answer": "Classifying sorts data by how much harm would follow if it leaked, was changed or was lost, so that each kind gets suitable care. A label makes the level visible, so people and tools know which protection applies, but it does not protect anything itself. A mixed document takes the level of its most sensitive part. Keeping everything forever is a risk because old data can still be stolen, and it must still be protected and searched for a court. A legal hold stops normal destruction of anything that might be evidence, even when its time is up, until the hold is lifted.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.business-continuity::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Moves attention from the verb to the result, which separates 3 from 4. No answer wording repeated."
+  },
+  "isc2.cc.business-continuity::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Works as a filter that picks out the disaster recovery jobs (4, 5, 6) almost mechanically, but still leaves the other two groups to separate. 'Never come back' is slightly odd for 5, where new machines have arrived."
+  },
+  "isc2.cc.disaster-recovery::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a method (draw the dependencies); no step named."
+  },
+  "isc2.cc.disaster-recovery::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A real self-check. It implies that only one order works, which is true and harmless."
+  },
+  "isc2.cc.physical-logical-access::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner count barriers rather than objects; the learner still has to name the kind."
+  },
+  "isc2.cc.physical-logical-access::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful for finding a second barrier, though more abstract than hint 0 and overlapping with it."
+  },
+  "isc2.cc.data-handling::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Encourages checking the whole document; says nothing about which level wins. Rather vague."
+  },
+  "isc2.cc.data-handling::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good method for mixed documents; leaves the highest-level rule for the learner to supply."
+  }
+ }
+}

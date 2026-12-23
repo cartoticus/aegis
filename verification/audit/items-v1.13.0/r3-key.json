@@ -1,0 +1,247 @@
+{
+  "items": {
+    "isc2.cc.business-continuity::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.business-continuity::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Impact analysis",
+        "2": "Continuity",
+        "3": "Impact analysis",
+        "4": "Disaster recovery",
+        "5": "Disaster recovery",
+        "6": "Disaster recovery",
+        "7": "Continuity",
+        "8": "Continuity",
+        "9": "Impact analysis"
+      }
+    },
+    "isc2.cc.business-continuity::isc2.cc.bc.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "impact"
+        ],
+        [
+          "continuity"
+        ],
+        [
+          "recovery"
+        ]
+      ]
+    },
+    "isc2.cc.business-continuity::isc2.cc.bc.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "A",
+        "I",
+        "J",
+        "K"
+      ]
+    },
+    "isc2.cc.disaster-recovery::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.disaster-recovery::gate": {
+      "kind": "ORDER",
+      "answer": [
+        "C",
+        "E",
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "isc2.cc.disaster-recovery::isc2.cc.dr.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "hot"
+        ],
+        [
+          "cold"
+        ],
+        [
+          "dependency",
+          "dependencies",
+          "dependence",
+          "prerequisite"
+        ]
+      ]
+    },
+    "isc2.cc.disaster-recovery::isc2.cc.dr.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Hot site",
+        "2": "Cold site",
+        "3": "Hot site",
+        "4": "Cold site",
+        "5": "Warm site",
+        "6": "Warm site"
+      }
+    },
+    "isc2.cc.physical-logical-access::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.physical-logical-access::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Logical",
+        "2": "Physical",
+        "3": "Logical",
+        "4": "Logical",
+        "5": "Both",
+        "6": "Logical",
+        "7": "Physical",
+        "8": "Physical",
+        "9": "Both",
+        "10": "Both"
+      }
+    },
+    "isc2.cc.physical-logical-access::isc2.cc.physlog.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "physical"
+        ],
+        [
+          "logical",
+          "technical"
+        ],
+        [
+          "mantrap",
+          "man trap",
+          "man-trap",
+          "access control vestibule",
+          "vestibule",
+          "airlock",
+          "security vestibule"
+        ]
+      ]
+    },
+    "isc2.cc.physical-logical-access::isc2.cc.physlog.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "A",
+        "E",
+        "G",
+        "H"
+      ]
+    },
+    "isc2.cc.data-handling::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.data-handling::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Confidential",
+        "2": "Restricted",
+        "3": "Confidential",
+        "4": "Public",
+        "5": "Restricted",
+        "6": "Restricted",
+        "7": "Internal",
+        "8": "Internal",
+        "9": "Public",
+        "10": "Confidential"
+      }
+    },
+    "isc2.cc.data-handling::isc2.cc.datahandling.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "classification",
+          "classifying",
+          "data classification",
+          "classify"
+        ],
+        [
+          "retention",
+          "data retention",
+          "retaining"
+        ],
+        [
+          "hold"
+        ]
+      ]
+    },
+    "isc2.cc.data-handling::isc2.cc.datahandling.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Destroy",
+        "2": "Hold",
+        "3": "Destroy",
+        "4": "Hold",
+        "5": "Keep",
+        "6": "Keep"
+      }
+    }
+  },
+  "recall": {
+    "isc2.cc.business-continuity::isc2.cc.bc.d30.freerecall": {
+      "required_keywords": [
+        "work",
+        "systems",
+        "impact",
+        "critical",
+        "plan",
+        "continuity",
+        "recovery",
+        "long"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.disaster-recovery::isc2.cc.dr.d30.freerecall": {
+      "required_keywords": [
+        "needs",
+        "running",
+        "cold",
+        "warm",
+        "hot",
+        "equipment",
+        "data",
+        "plan"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.physical-logical-access::isc2.cc.physlog.d30.freerecall": {
+      "required_keywords": [
+        "physical",
+        "logical",
+        "door",
+        "password",
+        "disk",
+        "badge",
+        "account",
+        "system"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.data-handling::isc2.cc.datahandling.d30.freerecall": {
+      "required_keywords": [
+        "label",
+        "sensitive",
+        "highest",
+        "harm",
+        "stolen",
+        "destroy",
+        "legal",
+        "hold"
+      ],
+      "min_correct": 5
+    }
+  }
+}

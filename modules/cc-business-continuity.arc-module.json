@@ -1,0 +1,184 @@
+{
+  "id": "isc2.cc.business-continuity",
+  "version": "1.0.0",
+  "domain": "Security Governance",
+  "dag_branch": "cc.d2.governance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-34r1",
+      "fema-bia-guide",
+      "nist-csf-2.0"
+    ]
+  },
+  "content": {
+    "title": "Business Continuity: Keeping the Work Going",
+    "prequestion": {
+      "prompt": "Before reading: a flood closes the office for two weeks. Every server is in another city and still running. Is this a business continuity problem?",
+      "options": [
+        "No, because the systems still work",
+        "Only if some data was lost as well",
+        "Yes",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Staff have nowhere to work, so customers may get no service even though every system is fine. Business continuity is about the work, not only the computers.",
+      "why_not": [
+        "Working systems are only part of it. People, places and suppliers can stop a business too.",
+        "Lost data is one kind of harm. A business can stop without losing a single file.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## The work comes first\n\n**Business continuity** means keeping an organisation's most important work going during a disruption, and for as long as the disruption lasts. The cause might be a flood, a strike, a power cut, an illness that spreads through the staff, or a cyberattack.\n\nNotice what is missing from that sentence: computers. They matter only because the work depends on them. The work also depends on people, buildings, equipment and suppliers, and losing any one of these can stop it.\n\n## Start by finding out what matters\n\nYou can't protect everything equally, so the first step is a study called a **business impact analysis**, or **BIA**. For each kind of work, it asks:\n\n- **What happens if this stops?** Look at money, safety, the law and customers' trust.\n- **How does the harm grow?** An hour may be a nuisance, and a week may be a disaster.\n- **What does it depend on?** List the people, places, systems and suppliers.\n\nThe answers show which work is critical and how long it can stop. They also decide what every later step is for. A plan written without a BIA is a guess, and it tends to protect whatever the loudest department asked for.\n\nA BIA doesn't fix anything. It is the study, and the plan is what you do about it.\n\n## Then plan how to carry on\n\nA **business continuity plan** says how critical work continues when the usual way is not available. Common arrangements are:\n\n- **Another place to work**, such as a second office, a partner's building or home.\n- **Another way to do the job by hand**, such as paper forms. This is called a manual workaround.\n- **Other people who know how.** Training a second person for each critical task is called cross-training.\n- **Another supplier**, agreed in advance.\n- **A way to reach everyone** that doesn't rely on the systems that failed.\n\nThe result is often slower and less comfortable than normal. That is fine. The aim is to keep the critical work at an acceptable level, not to pretend that nothing happened.\n\n## Where disaster recovery fits\n\n**Disaster recovery** brings back the IT systems and data after a serious failure. It is one part of the wider continuity effort. The two run side by side:\n\n- Continuity asks: *how do we keep serving people right now?*\n- Disaster recovery asks: *how do we get the systems running again?*\n\nSuppose a warehouse loses its computers. Packing orders from a printed list is continuity. Rebuilding the order system is disaster recovery. If only the second is planned, customers wait until it is finished. If only the first is planned, the staff are still packing from paper a month later.\n\n## A plan has to be practised\n\nPhone numbers change, people leave, and paper forms run out. A plan nobody has tried will contain surprises. Walk through it with the people who would use it, then practise parts of it for real. Correct what went wrong, and repeat after any big change.\n\nLeaders have to be involved. They decide which work is critical, and they pay for the arrangements.\n\n## Worked example\n\nA small radio station broadcasts from one building. Its BIA finds that silence for more than ten minutes loses listeners and breaks its licence, while the station's website could be down for days. So the money goes to the broadcast:\n\n- A partner station has agreed to lend a studio.\n- Four presenters, not one, can run the desk.\n- Recorded programmes, enough for a night, are kept on a player at the transmitter, which stands on a hill outside town.\n\nOne night a burst pipe fills the building. Recorded programmes go out within minutes, and a presenter is live from the partner's studio by morning. Meanwhile, engineers work on the soaked equipment. Listeners never knew which part was continuity and which was recovery, but the station needed both."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "These jobs all belong to one travel agency. Sort each by its main purpose.\n• Impact analysis: finds out what a stoppage would do, and how soon it would hurt.\n• Continuity: keeps the work itself going, or gets ready to, when the usual way is not available.\n• Disaster recovery: brings the failed systems and their data back.",
+    "hints": [
+      "For each job, picture the agency on the day after it is finished. Write down in a few words what it has now that it did not have before.",
+      "Imagine that the computers never come back. Ask whether the job would still be worth doing, and what it would then be for."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Impact analysis": [
+          "Work out how long each team could stop before customers were stranded",
+          "Estimate what a week without bookings would cost in summer and in winter",
+          "Find out which tasks could wait a month and which could not wait a day"
+        ],
+        "Continuity": [
+          "Take bookings by phone, on paper forms, while the website is down",
+          "Find a room at the hotel next door where the front desk can work until the office reopens",
+          "Teach two people in sales to pay the staff, in case both payroll clerks are ill"
+        ],
+        "Disaster recovery": [
+          "Rebuild the booking server from last night's copy",
+          "Find out why the restored customer database has pages missing, and repair it",
+          "Load the ticket program onto new machines, because the old ones were ruined"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Impact analysis, Continuity, Disaster recovery}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, choose a place you know well, such as a shop, a school or a café. List five kinds of work it does. For each, write how long it could stop before real harm was done. Then take the most urgent one, and write how it could carry on for a day without its usual building or its computers.",
+    "calibration_question": "Before checking against the reading: did you rank the work by the harm of stopping, or by how busy it looks? Would your way of carrying on still work if the phones were down too?",
+    "accessible_equivalent": "Talk through the same list aloud, giving the longest stop for each kind of work, then describe how the most urgent one would carry on."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.bc.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the study that finds out what a stoppage would do, and how soon it would hurt, is a business ______ analysis. Keeping important work going during a disruption is business ______. Bringing IT systems and data back afterwards is disaster ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "impact"
+          ],
+          [
+            "continuity"
+          ],
+          [
+            "recovery"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The impact analysis finds what matters, continuity keeps the work going, and disaster recovery brings the systems back."
+    },
+    {
+      "id": "isc2.cc.bc.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A clinic wants to keep seeing patients for a day while none of its computers work. Select every arrangement that would help it to do that.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Today's appointments, printed each morning",
+          "Paper forms for notes, to be typed in later",
+          "Prescription pads in a locked drawer",
+          "A card for each regular patient, listing allergies and medicines"
+        ],
+        "distractors": [
+          "A faster server for the appointment system",
+          "An alert that tells the repair company when the computers stop",
+          "A repair contract that promises help within two days",
+          "Insurance that pays for each day the clinic is closed",
+          "A report on what caused the last failure",
+          "A copy of the appointment database in another city",
+          "A longer password for every doctor"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Continuity keeps the work going without the usual systems. The others may help to prevent, repair or pay for a failure, but nobody can see a patient with them today."
+    },
+    {
+      "id": "isc2.cc.bc.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what business continuity is and how it differs from disaster recovery. Say what a business impact analysis finds out, and why it has to come before the plan.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "work",
+          "systems",
+          "impact",
+          "critical",
+          "plan",
+          "continuity",
+          "recovery",
+          "long"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Continuity keeps critical work going, and disaster recovery brings systems back. The impact analysis finds which work is critical and how long it can stop. Without it, the plan is a guess."
+    }
+  ]
+}

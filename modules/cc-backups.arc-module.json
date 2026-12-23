@@ -1,0 +1,189 @@
+{
+  "id": "isc2.cc.backups",
+  "version": "1.0.0",
+  "domain": "Security Governance",
+  "dag_branch": "cc.d2.governance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-nccoe-backups",
+      "cisa-back-up-data",
+      "cis-controls-v8",
+      "aws-backup-types"
+    ]
+  },
+  "content": {
+    "title": "Backups: Copies You Can Trust",
+    "prequestion": {
+      "prompt": "Before reading: ransomware encrypts a company's file server. A backup drive has been plugged into that server all week. Is the data safe?",
+      "options": [
+        "Yes, that is exactly what a backup is for",
+        "Probably not",
+        "Yes, if the drive has a password",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Ransomware encrypts whatever it can reach, and the server can reach the drive. The backup is likely to be encrypted along with everything else.",
+      "why_not": [
+        "A copy helps only if it survives the thing that destroyed the original. This one was in reach of the same attack.",
+        null,
+        "The server already has the drive open, so the password would not stand in the way.",
+        null
+      ]
+    },
+    "reading_markdown": "## A copy is not yet a backup\n\nA **backup** is a separate copy of data that you can go back to when the original is lost, damaged or changed. The word \"separate\" does most of the work. A copy that disappears together with the original was never a backup.\n\nSo test every backup with one question: *what could destroy both at once?* A fire takes everything in the building. A stolen laptop takes the memory stick in the same bag. Ransomware takes every drive the infected computer can write to.\n\nA folder that is kept in step with another device has the same weakness. Delete a file here, and it is deleted there too. Keeping things in step is useful, but it isn't a backup.\n\n## The 3-2-1 rule\n\nA simple rule covers most accidents:\n\n- Keep **3** copies of important data: the original and two others.\n- Use **2** different kinds of storage, so that one fault can't ruin both.\n- Keep **1** copy somewhere else, away from the building.\n\nThe rule alone doesn't stop ransomware, because an outside copy may still be connected. So add one more condition: at least one copy must be **out of an attacker's reach**. There are two common ways:\n\n- **Offline:** the copy is unplugged, or on a tape on a shelf. What isn't connected can't be changed from a distance.\n- **Unchangeable** (often called *immutable*): the storage refuses to alter or delete the copy for a set time, whoever asks.\n\nProtect the copies as carefully as the original. A backup holds the same secrets, so it should be encrypted and locked away. Keep the key somewhere other than in the backup itself.\n\n## Three ways to copy\n\n- A **full** backup copies everything. It takes the most time and space, but you need nothing else to restore it.\n- An **incremental** backup copies only what changed since the last backup *of any kind*. It is quick and small. To restore, you need the last full copy and every incremental since then, in order.\n- A **differential** backup copies what changed since the last *full* backup. It grows each day until the next full one. To restore, you need only the last full copy and the latest differential.\n\nSuppose the full copy is made on Sunday and the system fails on Thursday morning. With incrementals from Monday, Tuesday and Wednesday, you need four copies. With differentials, you need two.\n\n## Which copy do you go back to?\n\nAfter an attack, the newest copy isn't always the right one. Intruders are often inside for days before anyone notices, and copies made during that time may contain their changes. Work out when the break-in began, and look for a copy that:\n\n1. was made **before** the intruder arrived,\n2. was **out of reach** the whole time, and\n3. is known to **restore** properly.\n\n## Prove that it works\n\nA backup job can report success every night and still save the wrong folder, or a file that won't open. The only proof is a **test restore**: bring the data back on a separate machine, open it, and time how long it takes. Do it regularly, not once.\n\nRemember to copy more than documents. Settings, programs and licence keys are needed too, and so are the instructions for putting everything back.\n\n## What a backup can't do\n\nA backup gives you your data back. It can't make thieves forget what they copied. Many ransomware gangs steal files before encrypting them and threaten to publish them. Good backups remove one reason to pay, but the theft is still a serious incident.\n\n## Worked example\n\nAn architect keeps drawings on an office computer. A copy goes to a drive in the desk every evening, and the drive is then unplugged. A second copy goes to an online store that keeps each version for 60 days. That is three copies, on two kinds of storage, with one of them elsewhere.\n\nIn spring, the architect tries to restore an old project from the online store, and finds that only the drawings were being saved, without the letters to the client. The fix takes ten minutes. Had it been found out after a fire, there would have been nothing left to fix."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 210,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "Attackers broke into a shop's network on Monday at 09:00. From then until Thursday at 14:00, they could change or delete anything connected to it, unless the storage itself prevented changes. The shop will use a copy only if all three points are true:\n• it was made before the break-in\n• the attackers had no way to change it\n• a test restore of that copy worked\nSelect every copy that the shop can use.",
+    "hints": [
+      "Take one point at a time through the whole list and cross out what fails it, before you start on the next point.",
+      "Play the attacker. It is Wednesday, and you want to ruin this copy. Write down how you would do it, or what stops you."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "Made on Saturday, on a drive. A test restore worked that evening, and the drive was then unplugged and put in a drawer",
+        "Made on Sunday, on a tape. A test restore worked that evening, and the tape then went to a bank vault",
+        "Made on Sunday, in online storage that lets nobody change or delete it for 30 days. A test restore worked that evening",
+        "Made on Monday at 06:00, on a disc that can be written only once. A test restore worked at 07:00"
+      ],
+      "distractors": [
+        "Made on Saturday, on a drive that has been connected to the cash desk's computer ever since. A test restore worked that evening",
+        "Made on Sunday, in a shared folder on the shop's network. A test restore worked that evening",
+        "Made on Sunday, on a second tape. A test restore failed that evening, and the tape then went to the bank vault",
+        "Made on Friday, on a drive that was locked in the safe at once. Nobody has tried to restore it",
+        "Made on Monday at 20:00, in online storage that lets nobody change or delete it for 30 days. A test restore worked that evening",
+        "Made on Tuesday, on a tape. A test restore worked that evening, and the tape then went to the bank vault",
+        "Made on Sunday, on a connected server that repeats every change within a minute. A test restore worked that evening"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Copies that meet all three points",
+      "extra": "Copies that fail at least one point"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, choose something you would hate to lose, such as family photos. Draw every place where a copy exists today. Then draw a circle around all the copies that one house fire would destroy, and another around those that someone with your password could delete. Write the smallest change that would leave one copy outside both circles.",
+    "calibration_question": "Before checking against the reading: did you count a synchronised folder as a backup? When did you last open one of the copies to see whether it works?",
+    "accessible_equivalent": "List the copies aloud, say which ones a fire and which ones a stolen password would destroy, and name the change you would make."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.backups.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the rule of thumb for important data, using numbers. Count the original as a copy. Keep at least ______ copies, on at least ______ different kinds of storage, with at least ______ of them kept somewhere else.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3",
+            "three"
+          ],
+          [
+            "2",
+            "two"
+          ],
+          [
+            "1",
+            "one"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "This is the 3-2-1 rule: three copies, two kinds of storage, one kept elsewhere. Against ransomware, also keep one copy out of the attacker's reach."
+    },
+    {
+      "id": "isc2.cc.backups.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Match each description to the kind of backup.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Full": [
+            "Copies everything, whether it changed or not",
+            "To restore, you need this copy and no other"
+          ],
+          "Incremental": [
+            "Copies only what changed since the most recent backup of any kind",
+            "To restore, you need the last full copy and every one of these made since then"
+          ],
+          "Differential": [
+            "Copies everything that changed since the last full backup",
+            "To restore, you need the last full copy and only the newest one of these"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Full, Incremental, Differential}; scored identically as bucket_assignment.",
+      "explanation": "Ask what each copy is compared with: nothing, the last backup of any kind, or the last full backup."
+    },
+    {
+      "id": "isc2.cc.backups.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain the 3-2-1 rule, and why one copy must also be out of an attacker's reach. Say why a backup that was never restored can't be relied on, and what a backup can't undo when attackers steal data.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "copies",
+          "storage",
+          "ransomware",
+          "offline",
+          "restore",
+          "test",
+          "stolen",
+          "data"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Keep three copies on two kinds of storage, with one elsewhere. Ransomware reaches what is connected, so keep one offline. Only a test restore proves that a copy works. Stolen data stays stolen."
+    }
+  ]
+}

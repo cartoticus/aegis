@@ -144,12 +144,13 @@ await withPage(async (page) => {
 
 /* ── 6. Truncated JSON is not silently half-loaded ───────────────────────── */
 if (section(6)) {
-Object.assign(fault, reset, { corrupt: 'd1-02-control-types.arc-module.json' });
+// a leaf: since v1.13.0 physical and logical access needs control types
+Object.assign(fault, reset, { corrupt: 'd1-01-authn-nonrep-privacy.arc-module.json' });
 await withPage(async (page, reqs, errors) => {
   await page.goto(URL);
   const r = await loadCorpus(page);
   ok('corrupt: degraded', r.status === 'degraded', JSON.stringify(r));
-  ok('corrupt: bad module excluded', !r.ids.includes('isc2.cc.d1.control-types'), r.ids.join(','));
+  ok('corrupt: bad module excluded', !r.ids.includes('isc2.cc.d1.authn-nonrep-privacy'), r.ids.join(','));
   ok('corrupt: all but one survive', r.n === NMOD - 1, String(r.n));
   ok('corrupt: no unhandled error', errors.length === 0, errors.join('|'));
 });

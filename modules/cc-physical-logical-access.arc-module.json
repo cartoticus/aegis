@@ -1,0 +1,192 @@
+{
+  "id": "isc2.cc.physical-logical-access",
+  "version": "1.0.0",
+  "domain": "Identity & Access Management",
+  "dag_branch": "cc.d3.access-controls",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.control-types"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-53r5",
+      "cisa-convergence",
+      "cis-controls-v8"
+    ]
+  },
+  "content": {
+    "title": "Physical & Logical Access: Two Barriers, One Target",
+    "prequestion": {
+      "prompt": "Before reading: a thief walks out of an office with a laptop. The laptop asks for a password. Is the data on it safe?",
+      "options": [
+        "Yes, the thief does not know the password",
+        "Not from the password alone",
+        "Yes, if the password is long enough",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The password guards the way in through the laptop's own system. A thief can take the disk out and read it on another computer, unless the disk is encrypted.",
+      "why_not": [
+        "The thief may not need it. An unencrypted disk can be read without starting the laptop's system at all.",
+        null,
+        "Length helps against guessing. With an unencrypted disk, nobody has to guess anything.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two ways to reach the same thing\n\nEverything stored on a computer can be reached in two ways. You can go to the machine, or you can go through the system. So there are two kinds of access to control:\n\n- **Physical access:** getting your body, or your hands, to a place or a thing. The barriers are doors, locks, badges, guards and safes.\n- **Logical access:** getting a system to let you in. The barriers are passwords, sign-in codes, permissions and encryption.\n\nYou have already sorted controls into types. This topic is about how the two barriers work together, and what happens when one of them fails.\n\n## Why each one needs the other\n\n**Good locks, weak sign-in.** The server stands in a guarded room, but its administrator password was never changed. Someone on another continent signs in. They never came near the door.\n\n**Good sign-in, weak locks.** Every account has a strong password and a second factor, but the server cupboard is open. Someone carries the server away, or resets it by pressing a button.\n\nSomeone who can touch a machine for long enough can often get round its sign-in. They may start it from their own memory stick, or remove the disk. This is why **encryption** matters on anything that can be carried off. It is a logical barrier that goes along with the data and still works in the thief's hands, as long as the key isn't stolen too.\n\n## At the door\n\nCommon physical barriers, and what each is good at:\n\n- **Badge readers** open for a card. They know the card, not the person holding it.\n- **A PIN or fingerprint as well as the badge** makes a stolen card less useful.\n- **A mantrap** (also called an *access control vestibule*) is a small space with two doors. The second opens only when the first is closed. That makes it much harder to slip in behind somebody, above all if it has room for only one person.\n- **Guards** can notice that something is odd, which a lock can't.\n\nA common way past a door needs no force at all. It is called **tailgating**: walking in behind someone who has just opened it. People hold doors open out of politeness. The answer is partly training, and partly a mantrap or a guard.\n\n## Watching is not stopping\n\nA camera records who came in. A visitor book does the same on paper, and a badge reader keeps a list of cards and times. These records are very useful. They help you find out what happened, and they put some people off. But on its own, a camera doesn't keep anyone out. If a room matters, it needs a barrier *and* a record.\n\nRecords are most useful together. If the badge list says that Kim entered the server room at 02:10, while Kim was signed in from home at the same moment, something is wrong with one of the two. Neither list would show that alone.\n\n## When someone leaves\n\nBoth kinds of access have to end. Disabling an account doesn't stop a badge from opening the door, and taking the badge back doesn't stop someone signing in from home. Codes and keys that the person knew or could have copied need changing too.\n\nIn many organisations, one team looks after doors and another looks after accounts. If nobody tells both, one half gets forgotten.\n\n## Finding the gap\n\nAfter a break-in, ask two separate questions: *how did they get to it?* and *how did they get into it?* Sometimes only one barrier stood in the way. A printed page on a desk has no sign-in. A website has no door. If both failed, both need fixing. Changing every password is little help if the back door still doesn't close.\n\n## Worked example\n\nA town archive keeps old maps in a locked store, and scans of them on a computer beside the reading room. One morning a map is missing, and the scans have been deleted.\n\nThe door list shows that a lost badge, never cancelled, opened the store at 19:40. That explains the map. The computer had been left signed in, so whoever deleted the scans had no sign-in to get past at all. The archive cancels lost badges on the same day from now on, and sets the computer to lock itself after two minutes. One fix is physical and one is logical. Either alone would have left half the problem in place."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "In each case, someone reached something they should not have. Decide which kind of barrier they got past. Use only what the case says.\n• Physical: a barrier around a place or a thing.\n• Logical: a barrier inside a system.\n• Both: one of each.",
+    "hints": [
+      "Retell each case as a list of moments when something should have said \"no\" to the person. Then look at what that something was.",
+      "Take away one thing that the person had or did, and work out how far they would have got without it. Repeat until nothing is left to take away."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Physical": [
+          "A visitor slips through a locked door behind an employee, then takes a printed customer list from a desk",
+          "A thief forces a window at night and carries off a box of paper contracts",
+          "A cleaner opens a locked cabinet with a copied key and photographs the plans inside"
+        ],
+        "Logical": [
+          "A stranger in another country signs in to the payroll website with a guessed password",
+          "A clerk, at her own desk, uses a colleague's password to open files that are closed to her",
+          "A customer at home changes a number in a web address, gets past a faulty permission check, and sees another person's order",
+          "A caller persuades the help desk to reset a manager's password, then reads the manager's email from home"
+        ],
+        "Both": [
+          "An intruder picks the lock of the server room and uses a guessed password at the keyboard",
+          "With a borrowed badge and a password found on a note, someone gets into the laboratory and into the research files on its computer",
+          "A stolen sign-in code opens the stock computer for a man who has climbed over the depot's fence"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Physical, Logical, Both}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, choose one thing you want to protect, such as your laptop or a family document. Draw two columns: how someone could get to it, and how someone could get into it. Write every barrier that exists today in the right column. Then put a cross beside the weakest one, and write what you would change first.",
+    "calibration_question": "Before checking against the reading: did you list a camera or an alarm as a barrier? If the laptop were stolen tonight, which entry in your second column would still protect the data?",
+    "accessible_equivalent": "Talk through the same two lists aloud, name the weakest barrier, and say what you would change first."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.physlog.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a locked door controls ______ access. A sign-in screen controls ______ access. A small space with two doors, where the second opens only after the first has closed, is a ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "physical"
+          ],
+          [
+            "logical",
+            "technical"
+          ],
+          [
+            "mantrap",
+            "man trap",
+            "man-trap",
+            "access control vestibule",
+            "vestibule",
+            "airlock",
+            "security vestibule"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Doors control physical access, sign-ins control logical access, and a mantrap makes it hard to slip in behind somebody."
+    },
+    {
+      "id": "isc2.cc.physlog.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A server room was entered at 02:10, and nobody knows by whom. Select every record that could help to show who went in.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The badge reader's list of cards and times",
+          "The recording from the camera above the door",
+          "The page of the visitor book for that night",
+          "The guard's notes on who was let into the building"
+        ],
+        "distractors": [
+          "The firewall's list of blocked web addresses",
+          "The temperature chart from the cooling system",
+          "The list of servers and their owners",
+          "The report of missing security updates",
+          "The written rules on who may enter the room",
+          "The door alarm's monthly battery test",
+          "The floor plan that shows every lock"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Badge lists, cameras, visitor books and guards' notes record people at doors. They help afterwards, but they don't keep anyone out."
+    },
+    {
+      "id": "isc2.cc.physlog.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain the difference between physical and logical access, with an example of a barrier for each. Say why a password does not protect a stolen laptop if the disk is not encrypted, and why both kinds of access must end when someone leaves.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "physical",
+          "logical",
+          "door",
+          "password",
+          "disk",
+          "badge",
+          "account",
+          "system"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Physical access is reaching a place or thing, past a door or badge reader. Logical access is getting into a system, past a password. A thief can read the disk elsewhere. When someone leaves, the badge and the account must both stop working."
+    }
+  ]
+}
