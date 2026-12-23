@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.10.0",
+  "generated_for": "AEGIS 1.11.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",

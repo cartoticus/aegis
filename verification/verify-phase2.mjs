@@ -208,7 +208,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   await setup(page, NEEDS[key] ? { fsm: { [NEEDS[key]]: 'MASTERED' } } : {});
   const short = id.split('.').pop();
   // enter through the module's own ARC button on the Domains tab
-  await page.evaluate(k => { switchView('domains'); selectDomain(+k[1] - 1); }, key);
+  await page.evaluate(k => { switchView('domains'); selectDomain(AREAS.indexOf(areaOfTopic(k))); }, key);
   await tap(page, `#domPanels [data-arc="${id}"]`, `${short}: ARC button`);
   ok(`${short}: LOCKED with prerequisite met → Begin`, await st(page, id) === undefined || await st(page, id) === 'LOCKED');
   await tap(page, '#arcStatusGo', `${short}: Begin`);
@@ -553,7 +553,19 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   await ctx.close();
 }
 
-/* ══ P9. ARC off: Domains, Range and Command identical to v1.7.1 ═════════════ */
+/* ══ P9. ARC off: Range and Command identical to v1.7.1 ══════════════════════
+   v1.11.0 moved AEGIS to the Sep 2026 outline. The Domains page changed on
+   purpose and is pinned in verify-outline.mjs. Range and Command may differ only
+   by the labels below, each of which must be there to replace. */
+const RELABEL = { range: [
+  ['<span class="pill">D5</span><span class="lvl b">', '<span class="pill">D2</span><span class="lvl b">'],   // phishing
+  ['<span class="pill">D2</span><span class="lvl i">', '<span class="pill">D5</span><span class="lvl i">'],   // incident response
+  ['Domain 5 · Security Ops<', 'Domain 5 · Security Ops &amp; IR<'], ['Domain 2 · BC/DR/IR', 'Domain 5 · Security Ops &amp; IR'],
+  ['Domain 3 · Access Controls<', 'Domain 3 · Identity &amp; Access<'], ['Domain 5 · Awareness', 'Domain 2 · Awareness'],
+], dash: [
+  ['<b>BC, DR &amp; Incident Response</b>', '<b>Security Governance</b>'], ['<b>Access Controls Concepts</b>', '<b>Identity &amp; Access Management</b>'],
+  ['<b>Network Security</b>', '<b>Networking &amp; Cloud Security</b>'], ['<b>Security Operations</b>', '<b>Security Operations &amp; Incident Response</b>'],
+] };
 {
   ok('P9: v1.7.1 reference is available from git history (else P9 proves nothing)', !!V171);
   if (V171) {
@@ -567,9 +579,12 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
     const old = await views('v171.html'), neu = await views('index.html');
     ok('P9: ARC off — no ARC buttons', neu.arcBtns === 0);
     ok('P9: ARC off — corpus never fetched', neu.fetched === 'idle', neu.fetched);
-    ok('P9: ARC off — Domains markup identical to v1.7.1', old.dom === neu.dom, `${old.dom.length} vs ${neu.dom.length}`);
-    ok('P9: ARC off — Range markup identical to v1.7.1', old.range === neu.range, `${old.range.length} vs ${neu.range.length}`);
-    ok('P9: ARC off — Command markup identical to v1.7.1', old.dash === neu.dash, `${old.dash.length} vs ${neu.dash.length}`);
+    for (const [v, list] of Object.entries(RELABEL)) for (const [o, n] of list) {
+      ok(`P9: v1.7.1 ${v} holds the old label "${o}" once (precondition)`, old[v].split(o).length === 2, old[v].split(o).length - 1);
+      old[v] = old[v].replace(o, n);
+    }
+    ok('P9: ARC off — Range markup identical to v1.7.1, bar the relabelled domains', old.range === neu.range, `${old.range.length} vs ${neu.range.length}`);
+    ok('P9: ARC off — Command markup identical to v1.7.1, bar the relabelled domains', old.dash === neu.dash, `${old.dash.length} vs ${neu.dash.length}`);
   }
 }
 

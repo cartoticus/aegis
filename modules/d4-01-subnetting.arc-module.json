@@ -1,7 +1,7 @@
 {
   "id": "isc2.cc.d4.subnetting",
   "version": "1.0.0",
-  "domain": "ISC2 Certified in Cybersecurity — Domain 4: Network Security",
+  "domain": "Networking & Cloud Security",
   "dag_branch": "cc.d4.network-security",
   "profile": "SKILL",
   "prerequisites": [

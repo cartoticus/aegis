@@ -109,9 +109,15 @@ const meters = page => page.evaluate(() => {
   };
   if (V161) {
     const old = await dashOf('v161.html'), neu = await dashOf('index.html');
+    // v1.11.0 renamed four domains for the Sep 2026 outline. Nothing else may differ.
+    for (const [o, n] of [['BC, DR &amp; Incident Response', 'Security Governance'], ['Access Controls Concepts', 'Identity &amp; Access Management'],
+      ['Network Security', 'Networking &amp; Cloud Security'], ['Security Operations', 'Security Operations &amp; Incident Response']]) {
+      ok(`S1: v1.6.1 dashboard lists "${o}" once (precondition)`, old.dash.split(`<b>${o}</b>`).length === 2);
+      old.dash = old.dash.replace(`<b>${o}</b>`, `<b>${n}</b>`);
+    }
     ok('S1: ARC off — no meter card', !neu.meters);
     ok('S1: ARC off — no welcome card on entering the dashboard', !neu.welcome);
-    ok('S1: ARC off — Command dashboard markup identical to v1.6.1', old.dash === neu.dash,
+    ok('S1: ARC off — Command dashboard markup identical to v1.6.1, bar the renamed domains', old.dash === neu.dash,
       `v1.6.1 ${old.dash.length} chars vs ${neu.dash.length}`);
   }
   // What's New unchanged for a returning learner: it opens, and the explainer does not.

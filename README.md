@@ -2,7 +2,7 @@
 
 ![AEGIS](docs/screenshot.png)
 
-![Version](https://img.shields.io/badge/version-1.10.0-E8B04B)
+![Version](https://img.shields.io/badge/version-1.11.0-E8B04B)
 ![PWA](https://img.shields.io/badge/PWA-installable-E8B04B)
 ![Works offline](https://img.shields.io/badge/works-offline-4FD7C9)
 ![No build](https://img.shields.io/badge/build-none-5BD6A0)
@@ -44,13 +44,13 @@ saves on the device.
 
 | Trainer | Domain | What you do |
 |---|---|---|
-| SOC Terminal | 5 · Security Ops | Simulated Linux shell — hunt a brute-force attack in the auth log, verify file integrity |
+| SOC Terminal | 5 · Security Ops & IR | Simulated Linux shell — hunt a brute-force attack in the auth log, verify file integrity |
 | Subnet & CIDR Trainer | 4 · Networking | Network/broadcast addresses, host counts and masks with real IPv4 math |
-| Incident Response Sim | 2 · BC/DR/IR | Branching ransomware scenario scored on making the right calls in order |
-| Least-Privilege Workshop | 3 · Access Controls | Provision a new analyst with exactly the access they need |
-| Phishing Triage | 5 · Awareness | Flag phishing vs. legitimate mail and name the red flags |
+| Incident Response Sim | 5 · Security Ops & IR | Branching ransomware scenario scored on making the right calls in order |
+| Least-Privilege Workshop | 3 · Identity & Access | Provision a new analyst with exactly the access they need |
+| Phishing Triage | 2 · Awareness | Flag phishing vs. legitimate mail and name the red flags |
 | Ethics Tribunal | 1 · Ethics | Decide which canon governs each gray-area dilemma |
-| CC Exam Bank | All | 12-question mixed exam across every domain |
+| CC Exam Bank | All | 12-question mixed exam across the five exam domains |
 
 ## Install on your phone
 

@@ -1,7 +1,7 @@
 {
   "id": "isc2.cc.d2.rto-rpo",
   "version": "1.0.0",
-  "domain": "AEGIS Domain 2 · BC, DR & Incident Response",
+  "domain": "Security Governance",
   "dag_branch": "cc.d2.bcdr",
   "profile": "CONCEPT",
   "prerequisites": [

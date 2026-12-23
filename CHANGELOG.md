@@ -2,6 +2,15 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.11.0 — Dec 2026
+
+- **AEGIS now follows the ISC2 CC exam outline that took effect on 1 September 2026.** Domains 2 to 5 have new names. Incident response and triage moved to Domain 5, and security awareness moved to Domain 2.
+- **Your readiness percentage may change, even though you did nothing.** It now counts only the 30 topics AEGIS teaches that belong to the current exam.
+- **New: Beyond the CC.** Nine topics the exam outline does not list, such as NAT and packet analysis, moved there with your ticks. They no longer count toward readiness.
+- **You can see what is missing.** Eleven exam topics AEGIS does not teach yet are listed in their domains. They count in no percentage.
+- **The quizzes for Domains 2 to 5 need a retake,** because they cover different topics now. Your Domain 1 pass still counts.
+- Your ticks, ARC progress, review schedule and cleared gates are unchanged.
+
 ## v1.10.0 — Dec 2026
 
 - **Seven new ARC topics, which makes 18.** Triage and escalation, RTO and RPO, separation of duties, privileged accounts, access models (DAC, MAC and RBAC), system hardening, and encryption fundamentals. None of them had a lesson before. Turn on ARC learning mode in the Progress tab to use them.

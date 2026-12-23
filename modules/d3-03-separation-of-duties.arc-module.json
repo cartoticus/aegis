@@ -1,7 +1,7 @@
 {
   "id": "isc2.cc.d3.separation-of-duties",
   "version": "1.0.0",
-  "domain": "AEGIS Domain 3 · Access Controls",
+  "domain": "Identity & Access Management",
   "dag_branch": "cc.d3.access-controls",
   "profile": "CONCEPT",
   "prerequisites": [

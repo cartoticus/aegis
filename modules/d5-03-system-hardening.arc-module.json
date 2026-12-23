@@ -1,7 +1,7 @@
 {
   "id": "isc2.cc.d5.system-hardening",
   "version": "1.0.0",
-  "domain": "AEGIS Domain 5 · Security Operations",
+  "domain": "Security Operations & Incident Response",
   "dag_branch": "cc.d5.security-ops",
   "profile": "CONCEPT",
   "prerequisites": [

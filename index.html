@@ -173,7 +173,7 @@ li.hidden{display:none}
   width:34px;height:34px;border-radius:9px;font-size:15px;cursor:pointer;z-index:2}
 .lesson-close:hover{color:var(--text);border-color:var(--gold)}
 .lesson-content{padding:30px 30px 8px}
-.lesson-content .l-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+.lesson-content .l-eyebrow{display:block;padding-right:44px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
 .lesson-content h3{font-size:23px;margin:8px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--disp)}
 .lesson-content h4{font-size:13px;color:var(--gold);margin:20px 0 8px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .lesson-content p{font-size:14.5px;line-height:1.7;color:var(--text);margin:0 0 12px}
@@ -270,6 +270,11 @@ li.hidden{display:none}
 .res-link:last-child{border:none}
 .res-link .tag{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:5px;background:var(--panel-2);color:var(--muted);letter-spacing:.06em;flex:none}
 .ai-note{margin-top:14px;background:rgba(127,162,224,.07);border:1px solid rgba(127,162,224,.22);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--muted)}
+.soon{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--muted)}
+.soon h5{margin:0 0 6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.soon ul{margin:0;padding-left:18px}
+.soon li{margin:3px 0}
+.soon p{margin:8px 0 0;font-size:11.5px}
 .ai-note b{color:var(--steel);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
 
 /* ---------- Range / trainers ---------- */
@@ -658,7 +663,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.10.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.11.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -748,7 +753,7 @@ li.hidden{display:none}
 <section class="view" id="view-domains">
   <div class="section-head">
     <div>
-      <span class="eyebrow">Certified in Cybersecurity · Exam outline (effective Oct 2025)</span>
+      <span class="eyebrow">Certified in Cybersecurity · Exam outline (effective Sep 2026)</span>
       <h2>Domains</h2>
       <p class="lead">Each objective with a <b style="color:var(--cyan)">Learn ›</b> button opens a full in-app lesson — the concept explained, a diagram, and a worked example. Read it, then it ticks itself. Every objective is flagged by difficulty so you can climb each topic in order.</p>
     </div>
@@ -785,7 +790,7 @@ li.hidden{display:none}
 
   <!-- Terminal trainer -->
   <div class="stage" id="stage-terminal">
-    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">SOC Terminal — Log Triage</h3><span class="pill cyan">Domain 5 · Security Ops</span></div>
+    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">SOC Terminal — Log Triage</h3><span class="pill cyan">Domain 5 · Security Ops &amp; IR</span></div>
     <div class="mission-box">
       <h4>◆ Mission brief</h4>
       <p class="muted" style="font-size:13px;margin:0 0 11px">A login service is misbehaving. Investigate the box, find the suspicious activity in the auth log, and confirm file integrity. Type <span class="mono term-c-gold">help</span> to list commands.</p>
@@ -805,19 +810,19 @@ li.hidden{display:none}
 
   <!-- IR scenario -->
   <div class="stage" id="stage-ir">
-    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">Incident Response Simulator</h3><span class="pill cyan">Domain 2 · BC/DR/IR</span></div>
+    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">Incident Response Simulator</h3><span class="pill cyan">Domain 5 · Security Ops &amp; IR</span></div>
     <div class="scn" id="irWrap"></div>
   </div>
 
   <!-- Access control -->
   <div class="stage" id="stage-acl">
-    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">Least-Privilege Workshop</h3><span class="pill cyan">Domain 3 · Access Controls</span></div>
+    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">Least-Privilege Workshop</h3><span class="pill cyan">Domain 3 · Identity &amp; Access</span></div>
     <div id="aclWrap"></div>
   </div>
 
   <!-- Phishing -->
   <div class="stage" id="stage-phish">
-    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">Human Firewall — Phishing Triage</h3><span class="pill cyan">Domain 5 · Awareness</span></div>
+    <div class="stage-head"><button class="back" data-back>‹ Range</button><h3 style="font-size:17px">Human Firewall — Phishing Triage</h3><span class="pill cyan">Domain 2 · Awareness</span></div>
     <div class="scn" id="phishWrap"></div>
   </div>
 
@@ -1060,8 +1065,16 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.10.0';
+const APP_VERSION='1.11.0';
 const CHANGELOG=[
+ {v:'1.11.0',date:'Dec 2026',items:[
+   '<b>AEGIS now follows the ISC2 CC exam outline that took effect on 1 September 2026.</b> Domains 2 to 5 have new names. Incident response and triage moved to Domain 5, and security awareness moved to Domain 2.',
+   '<b>Your readiness percentage may change, even though you did nothing.</b> It now counts only the 30 topics AEGIS teaches that belong to the current exam.',
+   '<b>New: Beyond the CC.</b> Nine topics the exam outline does not list, such as NAT and packet analysis, moved there with your ticks. They no longer count toward readiness.',
+   '<b>You can see what is missing.</b> Eleven exam topics AEGIS does not teach yet are listed in their domains. They count in no percentage.',
+   '<b>The quizzes for Domains 2 to 5 need a retake,</b> because they cover different topics now. Your Domain 1 pass still counts.',
+   'Your ticks, ARC progress, review schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.10.0',date:'Dec 2026',items:[
    '<b>Seven new ARC topics, which makes 18.</b> Triage and escalation, RTO and RPO, separation of duties, privileged accounts, access models (DAC, MAC and RBAC), system hardening, and encryption fundamentals. None of them had a lesson before. Turn on ARC learning mode in the Progress tab to use them.',
    '<b>Two topics now wait for an earlier one.</b> Triage opens after incident response, and privileged accounts after least privilege. The status page says so, and the lesson can still be read meanwhile.',
@@ -1801,73 +1814,104 @@ function bumpActivity(){
 /* ============================================================
    DATA — ISC2 CC domains, ethics, labs, templates, quiz, etc.
    ============================================================ */
+/* The five domains of ISC2's CC outline, effective 1 Sep 2026 (v1.11.0).
+   Each topic starts with its KEY, which is its permanent name in saved progress.
+   A key is NOT its position and says nothing about its domain: d2_3 (incident
+   response) sits in Domain 5. Never rename or reuse one. Move a topic by moving
+   its line. Give a new topic a key without a domain number, such as cc_cloud_models.
+   `quiz` names the saved quiz score. It changes when a domain's quiz changes
+   subject, so an old pass stops counting but stays in the save.
+   `missing` lists exam topics AEGIS does not teach yet. They count in nothing. */
 const DOMAINS=[
-  {id:'d1',code:'1',name:'Security Principles',pct:0,
-   learn:[['CIA triad: confidentiality, integrity, availability — the basis of every decision','b'],
-     ['Authentication, non-repudiation, and privacy','b'],
-     ['Control types: technical, administrative (managerial), physical','b'],
-     ['The ISC2 Code of Ethics (see the Ethics tab)','b'],
-     ['Risk management lifecycle: identify → assess → treat','i'],
-     ['Governance: policies, procedures, standards, regulations, and laws','i']],
+  {id:'d1',code:'1',name:'Security Principles',quiz:'d1',
+   learn:[['d1_0','CIA triad: confidentiality, integrity, availability — the basis of every decision','b'],
+     ['d1_1','Authentication, non-repudiation, and privacy','b'],
+     ['d1_2','Control types: technical, administrative (managerial), physical','b'],
+     ['d1_3','The ISC2 Code of Ethics (see the Ethics tab)','b'],
+     ['d1_4','Risk management lifecycle: identify → assess → treat','i'],
+     ['d1_5','Governance: policies, procedures, standards, regulations, and laws','i']],
    res:[['ISC2','Official CC self-paced course (free candidate program)'],['READ','Destination Certification — CC domain 1 notes'],['CONCEPT','CIA triad + the AAA model']],
-   ai:'The CC outline now applies CIA to AI systems — e.g. data integrity is what prevents "model poisoning," and ethical/transparent AI use sits inside this domain.',
+   ai:'The CIA triad applies to AI systems too. Keeping training data intact, for example, is what prevents "model poisoning."',
    drill:'ethicsjudge',drillLabel:'Ethics Tribunal'},
-  {id:'d2',code:'2',name:'BC, DR & Incident Response',pct:0,
-   learn:[['Business Continuity (BC): keeping critical operations running','b'],
-     ['Disaster Recovery (DR): restoring systems after an event','b'],
-     ['Backups — including configs and datasets, not just files','b'],
-     ['Incident Response: the IR lifecycle and following playbooks','i'],
-     ['Roles during detection, triage, and escalation','i'],
-     ['RTO vs RPO and how they drive recovery strategy','i']],
-   res:[['ISC2','CC course — domain 2'],['PRACTICE','Run the IR Simulator in The Range'],['CONCEPT','RTO vs RPO']],
-   ai:'"Model drift" — an AI quietly degrading in performance — is treated as a business-continuity risk. Recovery now includes backing up AI configurations and training datasets.',
-   drill:'ir',drillLabel:'IR simulator'},
-  {id:'d3',code:'3',name:'Access Controls Concepts',pct:0,
-   learn:[['Subjects, objects, and the rules between them','b'],
-     ['Principle of least privilege & need-to-know','b'],
-     ['Physical vs logical access controls','b'],
-     ['Segregation (separation) of duties','i'],
-     ['Privileged accounts and why they are high-risk','i'],
-     ['Models: DAC, MAC, RBAC','i']],
-   res:[['ISC2','CC course — domain 3'],['PRACTICE','Least-Privilege Workshop in The Range'],['CONCEPT','DAC / MAC / RBAC compared']],
+  {id:'d2',code:'2',name:'Security Governance',quiz:'governance',
+   learn:[['d2_0','Business Continuity (BC): keeping critical operations running','b'],
+     ['d2_1','Disaster Recovery (DR): restoring systems after an event','b'],
+     ['d2_2','Backups — including configs and datasets, not just files','b'],
+     ['d2_5','RTO vs RPO and how they drive recovery strategy','i'],
+     ['d5_1','Security awareness training: social engineering & password protection','b']],
+   missing:['Planning governance, risk and compliance (GRC)',
+     'Measuring effectiveness: metrics and key risk indicators'],
+   res:[['ISC2','Official CC self-paced course'],['PRACTICE','Phishing Triage in The Range'],['CONCEPT','RTO vs RPO, and why passphrase length beats complexity']],
+   ai:'An AI system can quietly get worse over time ("model drift"), which is a continuity risk. Recovery includes backing up AI configurations and training datasets.',
+   drill:'phish',drillLabel:'Phishing triage'},
+  {id:'d3',code:'3',name:'Identity & Access Management',quiz:'iam',
+   learn:[['d3_0','Subjects, objects, and the rules between them','b'],
+     ['d3_1','Principle of least privilege & need-to-know','b'],
+     ['d3_2','Physical vs logical access controls','b'],
+     ['d3_3','Segregation (separation) of duties','i'],
+     ['d3_4','Privileged accounts and why they are high-risk','i'],
+     ['d3_5','Models: DAC, MAC, RBAC','i']],
+   missing:['Identity lifecycle: provisioning, review and removal'],
+   res:[['ISC2','Official CC self-paced course'],['PRACTICE','Least-Privilege Workshop in The Range'],['CONCEPT','DAC / MAC / RBAC compared']],
    ai:'Access-control thinking extends to AI: who and what may reach training data and model endpoints.',
    drill:'acl',drillLabel:'Least-privilege workshop'},
-  {id:'d4',code:'4',name:'Network Security',pct:0,
-   learn:[
-     ['OSI & TCP/IP models: layered encapsulation & decapsulation','b'],
-     ['IP addressing & subnetting: IPv4/IPv6, CIDR, netmasks, public vs private','b'],
-     ['Core protocols: DNS, DHCP, HTTP/HTTPS, SSH, FTP, ARP, ICMP (+ common ports)','b'],
-     ['Network hardware & topologies: switches, routers, firewalls, access points','b'],
-     ['NAT & port forwarding: static, dynamic, and PAT','b'],
-     ['Firewalls & segmentation: VLANs, ACLs, DMZs, stateful vs stateless (+ IDS/IPS)','i'],
-     ['VPNs & secure tunneling: IPsec, OpenVPN, WireGuard, SSL/TLS','i'],
-     ['Packet analysis: capturing & reading PCAPs with Wireshark and tcpdump','i'],
-     ['Routing protocols: static, OSPF, BGP basics; reading routing tables','i'],
-     ['Network Access Control: 802.1X, RADIUS, TACACS+, port security','i'],
-     ['SDN & virtualization: microsegmentation, SD-WAN, VXLAN overlays','a'],
-     ['Zero Trust (ZTNA) & SASE: identity-centric, continuously-verified access','a'],
-     ['BGP security & internet infrastructure: route-hijack mitigation, RPKI, DNSSEC','a'],
-     ['Deep packet inspection & TLS interception: cert pinning, cipher-suite analysis','a'],
-     ['Advanced traffic analysis: C2 beaconing, DNS tunneling, covert ICMP/HTTP exfil','a']],
-   res:[['PRACTICE','Subnet & CIDR trainer + SOC Terminal in The Range'],['TOOL','Wireshark / tcpdump on sample PCAPs'],['CONCEPT','Defense in depth & Zero Trust']],
+  {id:'d4',code:'4',name:'Networking & Cloud Security',quiz:'netcloud',
+   learn:[['d4_0','OSI & TCP/IP models: layered encapsulation & decapsulation','b'],
+     ['d4_1','IP addressing & subnetting: IPv4/IPv6, CIDR, netmasks, public vs private','b'],
+     ['d4_2','Core protocols: DNS, DHCP, HTTP/HTTPS, SSH, FTP, ARP, ICMP (+ common ports)','b'],
+     ['d4_3','Network hardware & topologies: switches, routers, firewalls, access points','b'],
+     ['d4_5','Firewalls & segmentation: VLANs, ACLs, DMZs, stateful vs stateless (+ IDS/IPS)','i'],
+     ['d4_6','VPNs & secure tunneling: IPsec, OpenVPN, WireGuard, SSL/TLS','i'],
+     ['d4_11','Zero Trust (ZTNA) & SASE: identity-centric, continuously-verified access','a']],
+   missing:['Cloud basics: characteristics, service and deployment models',
+     'Shared responsibility in the cloud',
+     'Wireless security',
+     'Embedded systems: industrial control systems and IoT',
+     'Defense in depth'],
+   res:[['ISC2','Official CC self-paced course'],['PRACTICE','Subnet & CIDR trainer in The Range'],['CONCEPT','Defense in depth & Zero Trust']],
    ai:'Segmentation isolates AI development environments from production data, and Zero Trust protects the pathways high-value training data travels.',
-   scope:'The Advanced items here reach past CC into CySA+ / CISSP territory. Learn what each one <i>is</i> now; go deep when you get there.',
    drill:'subnet',drillLabel:'Subnet & CIDR trainer'},
-  {id:'d5',code:'5',name:'Security Operations',pct:0,
-   learn:[['Data handling: classification, labeling, retention, destruction','b'],
-     ['Security awareness training: social engineering & password protection','b'],
-     ['Logging & monitoring of security events (SIEM)','i'],
-     ['System hardening: configuration management, baselines, patching','i'],
-     ['Encryption fundamentals (symmetric / asymmetric / hashing)','i'],
-     ['Key management & applied crypto trade-offs','a']],
-   res:[['ISC2','CC course — domain 5'],['PRACTICE','SOC Terminal + Phishing Triage'],['CONCEPT','Why passphrase length beats complexity']],
+  {id:'d5',code:'5',name:'Security Operations & Incident Response',quiz:'secops',
+   learn:[['d5_0','Data handling: classification, labeling, retention, destruction','b'],
+     ['d5_2','Logging & monitoring of security events (SIEM)','i'],
+     ['d2_3','Incident Response: the IR lifecycle and following playbooks','i'],
+     ['d2_4','Roles during detection, triage, and escalation','i'],
+     ['d5_3','System hardening: configuration management, baselines, patching','i'],
+     ['d5_4','Encryption fundamentals (symmetric / asymmetric / hashing)','i']],
+   missing:['Threat actors, threat intelligence and frameworks',
+     'Security testing: scans, code analysis and team exercises',
+     'Asset lifecycle and change management'],
+   res:[['ISC2','Official CC self-paced course'],['PRACTICE','SOC Terminal + IR Simulator in The Range'],['CONCEPT','Symmetric vs asymmetric encryption vs hashing']],
    ai:'SIEM tools use AI to correlate events and cut "alert fatigue." A key new risk: employees leaking data into public LLMs — you are the "human firewall."',
-   drill:'phish',drillLabel:'Phishing triage'}
+   drill:'ir',drillLabel:'IR simulator'}
 ];
+/* Topics the CC outline does not list. Shown and kept, never counted. */
+const BEYOND={id:'beyond',code:null,name:'Beyond the CC',quiz:'beyond',
+   learn:[['d4_4','NAT & port forwarding: static, dynamic, and PAT','b'],
+     ['d4_7','Packet analysis: capturing & reading PCAPs with Wireshark and tcpdump','i'],
+     ['d4_8','Routing protocols: static, OSPF, BGP basics; reading routing tables','i'],
+     ['d4_9','Network Access Control: 802.1X, RADIUS, TACACS+, port security','i'],
+     ['d4_10','SDN & virtualization: microsegmentation, SD-WAN, VXLAN overlays','a'],
+     ['d4_12','BGP security & internet infrastructure: route-hijack mitigation, RPKI, DNSSEC','a'],
+     ['d4_13','Deep packet inspection & TLS interception: cert pinning, cipher-suite analysis','a'],
+     ['d4_14','Advanced traffic analysis: C2 beaconing, DNS tunneling, covert ICMP/HTTP exfil','a'],
+     ['d5_5','Key management & applied crypto trade-offs','a']],
+   res:[['TOOL','Wireshark / tcpdump on sample PCAPs'],['PRACTICE','SOC Terminal in The Range']],
+   scope:'The CC exam outline does not list these topics, so they do not count toward your CC readiness. They are useful for the certifications after it. Learn what each one <i>is</i> now; go deep when you get there.'};
+const AREAS=[...DOMAINS,BEYOND];
+const areaById=id=>AREAS.find(a=>a.id===id);
+const areaOfTopic=key=>AREAS.find(a=>a.learn.some(t=>t[0]===key));
+const areaLabel=a=>a.code?`Domain ${a.code} · ${a.name}`:a.name;
+/* The label above a module comes from the layout, never from the module's text. */
+function moduleLabel(m){
+  const key=Object.keys(ARC_OBJECTIVE_MAP).find(k=>ARC_OBJECTIVE_MAP[k]===m.id), a=key&&areaOfTopic(key);
+  return a?areaLabel(a):m.domain;
+}
 const LVL_NAME={b:'Beg',i:'Int',a:'Adv'};
 /* Objective key -> ARC module id. Domain 1 since Phase 1; v1.8.0 (Phase 2) adds
    five pilot objectives across Domains 2-5, each gated by a Range trainer.
-   v1.10.0 adds seven that had no lesson. Key order is the Today card's order.
+   v1.10.0 adds seven that had no lesson. Key order is the Today card's order, so
+   it follows DOMAINS (v1.11.0). Keys and module ids hold progress: never rename.
    The Domain 1 meters read ONLY the d1_* keys (arcDomain1ModuleIds); everything
    that should see every module uses arcAllModuleIds(). */
 const ARC_OBJECTIVE_MAP={
@@ -1877,16 +1921,16 @@ const ARC_OBJECTIVE_MAP={
   d1_3:'isc2.cc.d1.code-of-ethics',
   d1_4:'isc2.cc.d1.risk-lifecycle',
   d1_5:'isc2.cc.d1.governance',
-  d2_3:'isc2.cc.d2.incident-response',
-  d2_4:'isc2.cc.d2.triage-escalation',
   d2_5:'isc2.cc.d2.rto-rpo',
+  d5_1:'isc2.cc.d5.security-awareness',
   d3_1:'isc2.cc.d3.least-privilege',
   d3_3:'isc2.cc.d3.separation-of-duties',
   d3_4:'isc2.cc.d3.privileged-accounts',
   d3_5:'isc2.cc.d3.access-models',
   d4_1:'isc2.cc.d4.subnetting',
-  d5_1:'isc2.cc.d5.security-awareness',
   d5_2:'isc2.cc.d5.logging-monitoring',
+  d2_3:'isc2.cc.d2.incident-response',
+  d2_4:'isc2.cc.d2.triage-escalation',
   d5_3:'isc2.cc.d5.system-hardening',
   d5_4:'isc2.cc.d5.encryption-fundamentals',
 };
@@ -1895,7 +1939,7 @@ const ARC_OBJECTIVE_MAP={
    LESSONS — actual in-app teaching content, keyed by objective
    ============================================================ */
 const LESSONS={
- d1_0:{title:'The CIA Triad',dom:'Domain 1 · Security Principles',lvl:'b',html:`
+ d1_0:{title:'The CIA Triad',lvl:'b',html:`
   <p>Every security control that has ever existed protects at least one of three properties. Learn these and you have the lens you'll use to reason about all of security.</p>
   <div class="l-diagram">        Confidentiality
               /\\
@@ -1911,7 +1955,7 @@ const LESSONS={
   <h4>Why it matters</h4>
   <p>When you can't tell what a control is "for," ask which leg of the triad it protects. It's the first question in the field and on the exam. (Some models add Authenticity and Non-repudiation — but CIA is the core you reason from.)</p>`},
 
- d1_1:{title:'Authentication, Non-repudiation & Privacy',dom:'Domain 1 · Security Principles',lvl:'b',html:`
+ d1_1:{title:'Authentication, Non-repudiation & Privacy',lvl:'b',html:`
   <p>These three ideas govern <i>who</i> is acting and what that means for trust.</p>
   <h4>Authentication — proving identity</h4>
   <p>You prove who you are using one or more <b>factors</b>:</p>
@@ -1927,7 +1971,7 @@ const LESSONS={
   <p>An individual's control over their personal data. It drives laws like GDPR and HIPAA and the principle of collecting only the data you actually need.</p>
   <div class="l-eg"><b>Worked example</b>You sign in with a password + phone code (authentication, two factors). The system logs and signs your action so you can't later deny it (non-repudiation), and it only stored the personal data it needed to (privacy).</div>`},
 
- d1_2:{title:'Control Types: Technical, Administrative, Physical',dom:'Domain 1 · Security Principles',lvl:'b',html:`
+ d1_2:{title:'Control Types: Technical, Administrative, Physical',lvl:'b',html:`
   <p>Any safeguard can be sorted by its <b>nature</b> — how it actually does its job. There are three types, and strong security uses all three together (defense in depth).</p>
   <ul>
    <li><b>Technical (logical)</b> — enforced by technology: firewalls, encryption, MFA, antivirus, access-control lists.</li>
@@ -1937,7 +1981,7 @@ const LESSONS={
   <p>Controls also have <b>functions</b> — preventive, detective, corrective, deterrent, compensating — describing <i>when</i> they act. A CCTV camera is a physical control that's both deterrent and detective.</p>
   <div class="l-eg"><b>Worked example</b>Protecting a server room needs all three types: a least-privilege policy (administrative), a badge reader on the door (physical), and disk encryption on the servers (technical). Remove any one and there's an obvious hole.</div>`},
 
- d1_3:{title:'The ISC2 Code of Ethics',dom:'Domain 1 · Security Principles',lvl:'b',html:`
+ d1_3:{title:'The ISC2 Code of Ethics',lvl:'b',html:`
   <p>Ethics isn't a footnote in this field — it's a <b>condition of certification</b>. Every ISC2 credential requires you to commit to four canons, and they come in a <b>fixed order</b>. Exam prep treats that order as a ranking: when two conflict, the lower-numbered one wins. The Code itself doesn't rank them.</p>
   <ul>
    <li><b>Canon I</b> — Protect society, the common good, and the infrastructure. <i>(Public safety first.)</i></li>
@@ -1948,7 +1992,7 @@ const LESSONS={
   <p>The usual ordering in short: society before self, integrity before the client's wishes.</p>
   <div class="l-eg"><b>Go deeper</b>The full canons, how they're enforced, and who can file complaints live on the <b>Code of Ethics</b> tab — and the <b>Ethics Tribunal</b> trainer drills the gray-area judgment calls.</div>`},
 
- d1_4:{title:'The Risk Management Lifecycle',dom:'Domain 1 · Security Principles',lvl:'i',html:`
+ d1_4:{title:'The Risk Management Lifecycle',lvl:'i',html:`
   <p>Security is really risk management. First, the vocabulary — people mix these up constantly:</p>
   <ul>
    <li><b>Threat</b> — what could go wrong (a thief, malware, a flood)</li>
@@ -1970,7 +2014,7 @@ const LESSONS={
   <p>Whatever remains after your controls is <b>residual risk</b>.</p>
   <div class="l-eg"><b>Worked example</b>Laptops get stolen (threat) and their disks are unencrypted (vulnerability) — high impact if they hold customer data. You <b>mitigate</b> by enforcing full-disk encryption; the small remaining chance is residual risk you formally accept.</div>`},
 
- d1_5:{title:'Governance: Policies, Standards, Procedures & Laws',dom:'Domain 1 · Security Principles',lvl:'i',html:`
+ d1_5:{title:'Governance: Policies, Standards, Procedures & Laws',lvl:'i',html:`
   <p>Governance is the structure of rules that directs security and answers "who decides, who's accountable, and what must we follow." The internal documents form a hierarchy from broad to specific:</p>
   <ul>
    <li><b>Policy</b> — high-level intent, mandatory, approved by leadership. <i>"We protect customer data."</i></li>
@@ -1981,7 +2025,7 @@ const LESSONS={
   <p>Above all of these sit external <b>laws and regulations</b> you must comply with — HIPAA (health), GDPR (EU privacy), PCI-DSS (card data). Compliance is the floor, not the ceiling.</p>
   <div class="l-eg"><b>Worked example</b>A password <b>policy</b> mandates MFA; the <b>standard</b> names the approved authenticator app; the <b>procedure</b> walks a new hire through enrolling their device. Three documents, three levels of specificity, one goal.</div>`},
 
- d2_0:{title:'Business Continuity (BC)',dom:'Domain 2 · BC/DR/IR',lvl:'b',html:`
+ d2_0:{title:'Business Continuity (BC)',lvl:'b',html:`
   <p><b>Business Continuity</b> is keeping the critical parts of the organization running <i>during and after</i> a disruption. It's a whole-business discipline, not just IT.</p>
   <p>It starts with a <b>Business Impact Analysis (BIA)</b>: which functions are critical, and how long can each be down before real harm? The BC plan then defines how those functions keep operating — alternate sites, manual workarounds, cross-trained staff, communication trees.</p>
   <ul>
@@ -1990,7 +2034,7 @@ const LESSONS={
   </ul>
   <div class="l-eg"><b>Worked example</b>If the office floods, BC covers staff switching to remote work, phones rerouting to mobiles, and payroll still going out on time — the human and process side, not just the servers.</div>`},
 
- d2_1:{title:'Disaster Recovery (DR)',dom:'Domain 2 · BC/DR/IR',lvl:'b',html:`
+ d2_1:{title:'Disaster Recovery (DR)',lvl:'b',html:`
   <p><b>Disaster Recovery</b> is the IT-focused subset of continuity: restoring systems, data, and infrastructure after an incident. It's driven by two numbers you set in advance:</p>
   <ul>
    <li><b>RTO</b> (Recovery Time Objective) — how fast you must be back up</li>
@@ -2001,7 +2045,7 @@ const LESSONS={
  cheap / slow                                    expensive / instant</div>
   <div class="l-eg"><b>Worked example</b>Nightly backups give you a ~24-hour RPO (you could lose up to a day of data). A hot site that mirrors data continuously gives an RPO of minutes. You choose based on how much loss and downtime the business can actually survive.</div>`},
 
- d2_2:{title:'Backups That Actually Save You',dom:'Domain 2 · BC/DR/IR',lvl:'b',html:`
+ d2_2:{title:'Backups That Actually Save You',lvl:'b',html:`
   <p>A backup is a copy you can restore from — but only if you did it right. Four rules carry most of the weight:</p>
   <ul>
    <li><b>3-2-1</b> — keep <b>3</b> copies, on <b>2</b> different media types, with <b>1</b> offsite.</li>
@@ -2011,7 +2055,7 @@ const LESSONS={
   </ul>
   <div class="l-eg"><b>Worked example</b>Ransomware encrypts your file server. Because you keep an <b>offline</b> copy and tested the restore last month, you wipe and rebuild in hours instead of paying a ransom. The offline copy is the single reason paying was never on the table.</div>`},
 
- d3_0:{title:'Subjects, Objects & the Rules Between',dom:'Domain 3 · Access Controls',lvl:'b',html:`
+ d3_0:{title:'Subjects, Objects & the Rules Between',lvl:'b',html:`
   <p>All of access control reduces to one sentence: <i>should this <b>subject</b> be allowed this <b>action</b> on this <b>object</b>?</i></p>
   <ul>
    <li><b>Subject</b> — the active thing making the request: a user, a process, a service.</li>
@@ -2022,7 +2066,7 @@ const LESSONS={
   (user)              checks the rules        (payroll file)</div>
   <div class="l-eg"><b>Worked example</b>A user (subject) tries to open the payroll file (object). The system checks the access-control list (the rules) and grants <b>read</b> but denies <b>write</b>. Same subject, same object, different actions — each decided on its own.</div>`},
 
- d3_1:{title:'Least Privilege & Need-to-Know',dom:'Domain 3 · Access Controls',lvl:'b',html:`
+ d3_1:{title:'Least Privilege & Need-to-Know',lvl:'b',html:`
   <p><b>Least privilege</b> means giving a subject the <i>minimum</i> access needed to do its job — and nothing more. Its partner, <b>need-to-know</b>, restricts data access to those whose role actually requires it.</p>
   <p>The payoff is <b>blast radius</b>: when an account is phished or an insider goes rogue, they can only reach what that account was granted. Tightly-scoped accounts contain the damage automatically.</p>
   <p>Two related ideas:</p>
@@ -2032,7 +2076,7 @@ const LESSONS={
   </ul>
   <div class="l-eg"><b>Worked example</b>A helpdesk tech can reset passwords but can't read the CEO's mailbox. If their account gets phished, the attacker inherits only helpdesk-level reach — annoying, not catastrophic. Drill this in the <b>Least-Privilege Workshop</b>.</div>`},
 
- d3_2:{title:'Physical vs Logical Access Control',dom:'Domain 3 · Access Controls',lvl:'b',html:`
+ d3_2:{title:'Physical vs Logical Access Control',lvl:'b',html:`
   <p>Access control happens in two arenas, and you need both — the strongest firewall is useless if someone can walk out with the server.</p>
   <ul>
    <li><b>Physical</b> — controls a <i>body's</i> access to places and hardware: badges, locks, mantraps, guards, cameras.</li>
@@ -2040,7 +2084,7 @@ const LESSONS={
   </ul>
   <div class="l-eg"><b>Worked example</b>A data center pairs the two: a badge-plus-PIN mantrap controls who reaches the racks (physical), and once you're at a console you still need a login and MFA to touch anything (logical). Defeating one layer still leaves the other.</div>`},
 
- d4_0:{title:'The OSI & TCP/IP Models',dom:'Domain 4 · Network Security',lvl:'b',html:`
+ d4_0:{title:'The OSI & TCP/IP Models',lvl:'b',html:`
   <p>Networks are built in <b>layers</b>. Each layer adds its own header and passes the data down (<b>encapsulation</b>); the receiving side peels the headers back off in reverse (<b>decapsulation</b>). The OSI model has 7 layers; TCP/IP collapses them into 4.</p>
   <div class="l-diagram">OSI (7)              TCP/IP (4)
 7 Application  |
@@ -2053,7 +2097,7 @@ const LESSONS={
   <p>Why a security pro cares: <b>every control and every attack lives at a layer.</b> A firewall filtering IPs works at Layer 3; TLS encryption sits up around Layer 6/7; MAC spoofing is a Layer 2 attack. Naming the layer tells you where to defend.</p>
   <div class="l-eg"><b>Worked example</b>Your web request gets a TCP header with a port (L4), then an IP header with addresses (L3), then a frame with MAC addresses (L2), then becomes bits on the wire (L1). The server reverses the process to read it.</div>`},
 
- d4_1:{title:'IP Addressing & Subnetting',dom:'Domain 4 · Network Security',lvl:'b',html:`
+ d4_1:{title:'IP Addressing & Subnetting',lvl:'b',html:`
   <p>An IPv4 address is <b>32 bits</b>, written as four octets like <b>192.168.1.10</b>. A <b>subnet mask</b> / CIDR prefix splits every address into a <i>network</i> part and a <i>host</i> part.</p>
   <p><b>/24</b> means the first 24 bits are the network (mask 255.255.255.0), leaving 8 bits for hosts. From any address + prefix you can derive:</p>
   <ul>
@@ -2065,7 +2109,7 @@ const LESSONS={
   <p>The security angle: subnets are your <b>segmentation boundaries</b> — they define where you place firewalls and separate trust zones.</p>
   <div class="l-eg"><b>Practice it</b>The <b>Subnet & CIDR Trainer</b> generates fresh problems with real bit-math and shows the working each time. That's where this concept actually sticks.</div>`},
 
- d4_2:{title:'Core Protocols & Ports',dom:'Domain 4 · Network Security',lvl:'b',html:`
+ d4_2:{title:'Core Protocols & Ports',lvl:'b',html:`
   <p>Protocols are the agreed languages devices speak; <b>ports</b> (0-65535) are the numbered doors where each service listens. Memorize these — they show up constantly in scans, logs, and the exam:</p>
   <ul>
    <li><b>DNS · 53</b> — resolves names to IP addresses</li>
@@ -2079,7 +2123,7 @@ const LESSONS={
   <p>Security angle: knowing the defaults lets you spot the odd one out, and you should always prefer the encrypted variant — HTTPS over HTTP, SSH over Telnet.</p>
   <div class="l-eg"><b>Worked example</b>Traffic to port <b>23</b> (Telnet) in your logs is a red flag: it's plaintext, so credentials cross the wire in the clear. SSH on port 22 does the same job encrypted.</div>`},
 
- d4_3:{title:'Network Hardware & Topologies',dom:'Domain 4 · Network Security',lvl:'b',html:`
+ d4_3:{title:'Network Hardware & Topologies',lvl:'b',html:`
   <p>Four devices move and guard traffic. Knowing which layer each works at tells you what it can filter:</p>
   <ul>
    <li><b>Switch</b> — connects devices within a LAN; forwards by <b>MAC</b> address (Layer 2).</li>
@@ -2090,7 +2134,7 @@ const LESSONS={
   <p><b>Topology</b> is how they're arranged; the <b>star</b> (everything to a central switch) dominates today. The switch/router boundary is where you segment and filter traffic between trust zones.</p>
   <div class="l-eg"><b>Worked example</b>Guest Wi-Fi rides its own VLAN and is routed through a firewall that blocks it from the internal network — so a compromised guest laptop can reach the internet but not your file server.</div>`},
 
- d4_4:{title:'NAT & Port Forwarding',dom:'Domain 4 · Network Security',lvl:'b',html:`
+ d4_4:{title:'NAT & Port Forwarding',lvl:'b',html:`
   <p><b>NAT</b> (Network Address Translation) rewrites IP addresses as traffic crosses a boundary — most often letting many private hosts share one public IP.</p>
   <ul>
    <li><b>Static NAT</b> — a fixed one-to-one mapping.</li>
@@ -2101,7 +2145,7 @@ const LESSONS={
   <p>Security angle: NAT hides internal structure (a mild side benefit, not a real control). Every port-forward, by contrast, is an <i>intentional hole</i> you must justify and lock down.</p>
   <div class="l-eg"><b>Worked example</b>Forwarding public <b>:443</b> to an internal web server at <b>192.168.1.20:443</b> lets the internet reach that one service — and nothing else on the network, if your firewall is doing its job.</div>`},
 
- d5_0:{title:'Data Handling: Classify, Label, Retain, Destroy',dom:'Domain 5 · Security Operations',lvl:'b',html:`
+ d5_0:{title:'Data Handling: Classify, Label, Retain, Destroy',lvl:'b',html:`
   <p>Data has a lifecycle, and security follows it from creation to disposal. Four verbs:</p>
   <ul>
    <li><b>Classify</b> — sort data by sensitivity: Public / Internal / Confidential / Restricted. Classification decides how hard you protect it.</li>
@@ -2112,7 +2156,7 @@ const LESSONS={
   <p>Two truths sit underneath: you can't protect what you never classified, and data kept past its purpose is pure liability with no upside.</p>
   <div class="l-eg"><b>Worked example</b>Customer PII is classified <b>Confidential</b> (so it's encrypted and access-restricted), retained for the seven years a regulation requires, then securely wiped. Each verb triggered a concrete action.</div>`},
 
- d5_1:{title:'Security Awareness & the Human Firewall',dom:'Domain 5 · Security Operations',lvl:'b',html:`
+ d5_1:{title:'Security Awareness & the Human Firewall',lvl:'b',html:`
   <p>People are the most-attacked layer, which makes training a <b>primary</b> control — not a nice-to-have. The core topics:</p>
   <ul>
    <li><b>Social engineering</b> — manipulating people to bypass technology: <b>phishing</b> (email), <b>vishing</b> (voice), <b>pretexting</b> (a fake story), <b>tailgating</b> (following someone through a door).</li>
@@ -2139,12 +2183,12 @@ const LABS=[
     ['🧩','OverTheWire — Bandit','Learn the Linux command line by escalating through a wargame, level by level.','f','overthewire.org','b'],
     ['🐧','Linux Journey','Structured, free Linux fundamentals from filesystem to networking.','f','linuxjourney.com','b']
   ]},
-  {cat:'Blue team & defense',dom:'D2 · D5',items:[
+  {cat:'Blue team & defense',dom:'D5',items:[
     ['🛡️','TryHackMe — SOC Level 1','Guided defensive path: SIEM, log analysis, threat intel, incident handling.','p','tryhackme.com','i'],
     ['🔍','Blue Team Labs Online','Investigation-style challenges: phishing, forensics, IR scenarios.','p','blueteamlabs.online','i'],
     ['📊','LetsDefend','Browser-based SOC analyst simulator with a live alert queue.','p','letsdefend.io','i']
   ]},
-  {cat:'Web & offensive (authorized only)',dom:'D4',items:[
+  {cat:'Web & offensive (authorized only)',dom:'D5',items:[
     ['🎯','TryHackMe — Pre-Security / Jr Pentester','Gentle on-ramp into offensive concepts in sandboxed rooms.','p','tryhackme.com','b'],
     ['🕸️','PortSwigger Web Security Academy','The definitive free web-vuln labs from the makers of Burp Suite.','f','portswigger.net/web-security','i'],
     ['💀','Hack The Box','Vulnerable machines and Academy modules for hands-on attack practice.','p','hackthebox.com','a']
@@ -2161,10 +2205,10 @@ const CERTS=[
      tagline:'The widely-recognized on-ramp: baseline security + network security. Strong for DoD-aligned roles.',
      aud:'Sysadmins, junior analysts, helpdesk',pre:'None (Network+ or ~2 yrs IT recommended)',
      doms:['General Security Concepts','Threats, Vulnerabilities & Mitigations','Security Architecture','Security Operations','Program Management & Oversight']},
-    {name:'ISC2 Certified in Cybersecurity (CC)',issuer:'ISC2',target:true,key:'cc',outline:'Exam outline — effective Oct 1, 2025',asOf:'2025-10-01',url:'https://www.isc2.org/certifications/cc/cc-certification-exam-outline',
+    {name:'ISC2 Certified in Cybersecurity (CC)',issuer:'ISC2',target:true,key:'cc',outline:'Exam outline — effective Sep 1, 2026',asOf:'2026-09-01',url:'https://www.isc2.org/certifications/cc/cc-certification-exam-outline',
      tagline:'Your current target. The accessible ISC2 gateway that opens the SSCP → CISSP path.',
      aud:'Career changers, grads, entry-level IT',pre:'None',
-     doms:['Security Principles','BC/DR & Incident Response','Access Controls','Network Security','Security Operations']}
+     doms:['Security Principles','Security Governance','Identity & Access Management','Networking & Cloud Security','Security Operations & Incident Response']}
   ]},
   {tier:'Intermediate & mid-career',lvl:'i',blurb:'A few years in. Specialize toward defense or offense.',items:[
     {name:'CompTIA CySA+',issuer:'CompTIA',target:false,key:'cysa',outline:'CS0-003',asOf:'2023-06-06',url:'https://www.comptia.org/certifications/cybersecurity-analyst',
@@ -2199,118 +2243,118 @@ const CERTS=[
 ];
 
 const QUIZ=[
-  {d:'Domain 1 · Security Principles',q:'A hospital encrypts patient records so only authorized staff can read them. Which part of the CIA triad does this primarily protect?',
+  {d:'d1',q:'A hospital encrypts patient records so only authorized staff can read them. Which part of the CIA triad does this primarily protect?',
    o:['Integrity','Confidentiality','Availability','Non-repudiation'],a:1,
    e:'Encryption that limits who can read data protects <b>confidentiality</b>. Integrity is about data not being altered; availability is about access when needed.'},
-  {d:'Domain 1 · Security Principles',q:'Which control type is a security awareness training program best classified as?',
+  {d:'d1',q:'Which control type is a security awareness training program best classified as?',
    o:['Technical control','Physical control','Administrative (managerial) control','Compensating control'],a:2,
    e:'Policies, procedures, and training are <b>administrative</b> controls. Firewalls are technical; locks and fences are physical.'},
-  {d:'Domain 1 · Security Principles',q:'In risk management, what is the correct order of the core process?',
+  {d:'d1',q:'In risk management, what is the correct order of the core process?',
    o:['Treat → Identify → Assess','Identify → Assess → Treat','Assess → Treat → Identify','Identify → Treat → Assess'],a:1,
    e:'You must <b>identify</b> a risk, <b>assess</b> its likelihood and impact, then <b>treat</b> it (accept, avoid, mitigate, or transfer).'},
-  {d:'Domain 2 · BC/DR/IR',q:'RPO (Recovery Point Objective) answers which question?',
+  {d:'d2',q:'RPO (Recovery Point Objective) answers which question?',
    o:['How fast must we restore service?','How much data loss can we tolerate?','Who declares the disaster?','Where is the alternate site?'],a:1,
    e:'<b>RPO</b> = acceptable data loss, measured backward in time to the last good backup. RTO is about how fast you restore.'},
-  {d:'Domain 2 · BC/DR/IR',q:'During a ransomware incident, what should happen before you wipe and rebuild an infected host?',
+  {d:'d5',q:'During a ransomware incident, what should happen before you wipe and rebuild an infected host?',
    o:['Pay the ransom to be safe','Preserve evidence / forensic image','Email all staff the details','Disable logging to save space'],a:1,
    e:'<b>Preserve evidence</b> first. Rebuilding destroys artifacts needed for investigation and potential legal action.'},
-  {d:'Domain 3 · Access Controls',q:'A new intern is granted full domain-admin rights "to save time." Which principle is violated?',
+  {d:'d3',q:'A new intern is granted full domain-admin rights "to save time." Which principle is violated?',
    o:['Defense in depth','Least privilege','Non-repudiation','Fail-secure'],a:1,
    e:'<b>Least privilege</b>: give only the access needed for the role. Admin rights for an intern is a textbook violation.'},
-  {d:'Domain 3 · Access Controls',q:'In which model are permissions assigned to job functions, and users inherit them by being assigned a function?',
+  {d:'d3',q:'In which model are permissions assigned to job functions, and users inherit them by being assigned a function?',
    o:['DAC','MAC','RBAC','Rule-based ACL'],a:2,
    e:'<b>RBAC</b> (role-based) ties permissions to roles. DAC lets owners grant access; MAC uses system-enforced labels/clearances.'},
-  {d:'Domain 3 · Access Controls',q:'Requiring two different people to complete a sensitive financial transaction is an example of:',
+  {d:'d3',q:'Requiring two different people to complete a sensitive financial transaction is an example of:',
    o:['Least privilege','Separation of duties','Mandatory access control','Single sign-on'],a:1,
    e:'<b>Separation (segregation) of duties</b> splits a critical task so no one person can complete it alone, reducing fraud risk.'},
-  {d:'Domain 4 · Network Security',q:'Which device decides whether to allow or block traffic based on a defined ruleset?',
+  {d:'d4',q:'Which device decides whether to allow or block traffic based on a defined ruleset?',
    o:['Switch','Firewall','Repeater','Load balancer'],a:1,
    e:'A <b>firewall</b> permits or denies traffic by rule. A switch forwards frames; a repeater regenerates signal.'},
-  {d:'Domain 4 · Network Security',q:'"Never trust, always verify" — even inside the network perimeter — is the core idea of:',
+  {d:'d4',q:'"Never trust, always verify" — even inside the network perimeter — is the core idea of:',
    o:['DMZ design','Zero Trust','Port forwarding','Spanning Tree'],a:1,
    e:'<b>Zero Trust</b> removes implicit trust based on network location; every request is authenticated and authorized.'},
-  {d:'Domain 4 · Network Security',q:'Which port is the default for HTTPS?',
+  {d:'d4',q:'Which port is the default for HTTPS?',
    o:['21','22','80','443'],a:3,
    e:'<b>443</b> is HTTPS. 80 is HTTP, 22 is SSH, 21 is FTP control.'},
-  {d:'Domain 5 · Security Operations',q:'Hashing a file before and after transfer to confirm it wasn\'t changed protects which property?',
+  {d:'d5',q:'Hashing a file before and after transfer to confirm it wasn\'t changed protects which property?',
    o:['Confidentiality','Availability','Integrity','Anonymity'],a:2,
    e:'Matching hashes prove the data is unchanged — that\'s <b>integrity</b>. Hashing is one-way and is not encryption.'},
-  {d:'Domain 5 · Security Operations',q:'Per modern guidance (and the password tool in this app), the strongest practical defense for a memorized secret is:',
+  {d:'d2',q:'Per modern guidance (and the password tool in this app), the strongest practical defense for a memorized secret is:',
    o:['Frequent forced rotation','Maximum special characters','Length — a long passphrase','A 6-digit PIN'],a:2,
    e:'<b>Length</b> wins. A long passphrase resists brute force far better than a short, complex string, and is easier to remember.'},
-  {d:'Domain 5 · Security Operations',q:'A SIEM mainly helps a SOC analyst by:',
+  {d:'d5',q:'A SIEM mainly helps a SOC analyst by:',
    o:['Encrypting all endpoints','Aggregating and correlating logs/events','Replacing firewalls','Patching servers automatically'],a:1,
    e:'A <b>SIEM</b> centralizes logs and correlates events to surface incidents and reduce alert fatigue.'},
-  {d:'Domain 5 · Security Operations',q:'An employee pastes confidential source code into a public chatbot. The CC outline frames this primarily as:',
+  {d:'d5',q:'An employee pastes confidential source code into a public chatbot. This is primarily an example of:',
    o:['A hardware failure','Data leakage risk','A DDoS attack','A compliance bonus'],a:1,
    e:'This is <b>data leakage</b> into a public LLM. Acting as the "human firewall" means recognizing and preventing it.'},
-  {d:'Domain 4 · Network · Beg',q:'How many usable host addresses does a /26 subnet provide?',
+  {d:'d4',q:'How many usable host addresses does a /26 subnet provide?',
    o:['30','62','126','254'],a:1,
    e:'2^(32−26) − 2 = 64 − 2 = <b>62</b> usable hosts (network + broadcast are not usable).'},
-  {d:'Domain 4 · Network · Beg',q:'Which of these is a private (RFC 1918) address range?',
+  {d:'d4',q:'Which of these is a private (RFC 1918) address range?',
    o:['8.8.8.0/24','172.16.0.0/12','203.0.113.0/24','1.1.1.0/24'],a:1,
    e:'<b>172.16.0.0/12</b> is private, alongside 10.0.0.0/8 and 192.168.0.0/16.'},
-  {d:'Domain 4 · Network · Beg',q:'PAT (Port Address Translation) lets an organization:',
+  {d:'beyond',q:'PAT (Port Address Translation) lets an organization:',
    o:['Encrypt all traffic by default','Map many internal hosts to one public IP using ports','Route between VLANs','Sign DNS records'],a:1,
    e:'<b>PAT</b> (NAT overload) multiplexes many private hosts onto a single public IP by tracking source ports.'},
-  {d:'Domain 4 · Network · Int',q:'A VLAN primarily provides:',
+  {d:'d4',q:'A VLAN primarily provides:',
    o:['Physical cabling','Logical segmentation of a switched network','Password hashing','Disk encryption'],a:1,
    e:'A <b>VLAN</b> logically splits one physical switch into separate broadcast domains, limiting lateral movement.'},
-  {d:'Domain 4 · Network · Int',q:'Which tool captures and dissects packet-level traffic from a PCAP?',
+  {d:'beyond',q:'Which tool captures and dissects packet-level traffic from a PCAP?',
    o:['Wireshark','Nikto','Hydra','John the Ripper'],a:0,
    e:'<b>Wireshark</b> (and tcpdump) capture and analyze packets; the others are scanning or password-cracking tools.'},
-  {d:'Domain 4 · Network · Int',q:'A stateful firewall differs from a stateless one because it:',
+  {d:'d4',q:'A stateful firewall differs from a stateless one because it:',
    o:['Only checks source IP','Tracks connection state and context','Cannot be bypassed','Encrypts every packet'],a:1,
    e:'A <b>stateful</b> firewall tracks the state of connections, so it can allow return traffic for sessions it has already seen.'},
-  {d:'Domain 4 · Network · Adv',q:'Regular outbound DNS queries carrying encoded subdomains most likely indicate:',
+  {d:'beyond',q:'Regular outbound DNS queries carrying encoded subdomains most likely indicate:',
    o:['Normal caching','DNS tunneling / covert C2 exfiltration','A DHCP renewal','An ARP broadcast'],a:1,
    e:'Encoded data in DNS subdomains at beacon-like intervals is classic <b>DNS tunneling</b> for covert command-and-control or exfiltration.'},
-  {d:'Domain 4 · Network · Adv',q:'RPKI is deployed primarily to defend against:',
+  {d:'beyond',q:'RPKI is deployed primarily to defend against:',
    o:['SQL injection','BGP route hijacking','Phishing emails','Weak passwords'],a:1,
    e:'<b>RPKI</b> cryptographically validates which networks may originate a route, mitigating <b>BGP route hijacking</b>.'},
-  {d:'Domain 1 · Security Principles',q:'Which principle ensures a user cannot credibly deny an action they performed?',
+  {d:'d1',q:'Which principle ensures a user cannot credibly deny an action they performed?',
    o:['Confidentiality','Non-repudiation','Availability','Least privilege'],a:1,
    e:'<b>Non-repudiation</b>, achieved with digital signatures and solid logging, makes an action undeniable.'},
-  {d:'Domain 1 · Security Principles',q:'Buying cyber-insurance to cover breach costs is which risk treatment?',
+  {d:'d1',q:'Buying cyber-insurance to cover breach costs is which risk treatment?',
    o:['Mitigate','Accept','Transfer','Avoid'],a:2,
    e:'Shifting the financial impact to a third party is <b>transfer</b>. Mitigate reduces it; accept lives with it; avoid stops the activity.'},
-  {d:'Domain 1 · Security Principles',q:'Which governance document is high-level, mandatory, and approved by leadership?',
+  {d:'d1',q:'Which governance document is high-level, mandatory, and approved by leadership?',
    o:['Guideline','Procedure','Policy','Standard'],a:2,
    e:'A <b>policy</b> states mandatory high-level intent. Standards and procedures implement it; guidelines are only recommended.'},
-  {d:'Domain 1 · Security Principles',q:'Multi-factor authentication requires factors from which categories?',
+  {d:'d1',q:'Multi-factor authentication requires factors from which categories?',
    o:['Two different passwords','Something you know, have, and/or are','Two usernames','Two security questions'],a:1,
    e:'<b>MFA</b> combines distinct factor types — know / have / are. Two passwords are the same factor, so that is not MFA.'},
-  {d:'Domain 2 · BC/DR/IR',q:'RTO (Recovery Time Objective) measures:',
+  {d:'d2',q:'RTO (Recovery Time Objective) measures:',
    o:['Tolerable data loss','How fast you must restore service','Number of backups kept','Backup file size'],a:1,
    e:'<b>RTO</b> is the target time to restore service. RPO is the tolerable amount of data loss.'},
-  {d:'Domain 2 · BC/DR/IR',q:'A fully-equipped, running recovery site enabling near-instant failover is a:',
+  {d:'d2',q:'A fully-equipped, running recovery site enabling near-instant failover is a:',
    o:['Cold site','Warm site','Hot site','Offsite locker'],a:2,
    e:'A <b>hot site</b> mirrors production and can take over almost immediately — the fastest and costliest option.'},
-  {d:'Domain 2 · BC/DR/IR',q:'The 3-2-1 backup rule means:',
+  {d:'d2',q:'The 3-2-1 backup rule means:',
    o:['3 servers, 2 admins, 1 password','3 copies, on 2 media types, with 1 offsite','3 backups every day','3 encryption keys'],a:1,
    e:'<b>3-2-1</b>: three copies, two media types, one offsite — resilience against local disasters and ransomware.'},
-  {d:'Domain 2 · BC/DR/IR',q:'A Business Impact Analysis (BIA) primarily identifies:',
+  {d:'d2',q:'A Business Impact Analysis (BIA) primarily identifies:',
    o:['Employee salaries','Critical functions and how long they can be down','The marketing plan','Office furniture needs'],a:1,
    e:'A <b>BIA</b> pinpoints critical functions and their maximum tolerable downtime, driving continuity priorities.'},
-  {d:'Domain 3 · Access Controls',q:'In Mandatory Access Control (MAC), access decisions are based on:',
+  {d:'d3',q:'In Mandatory Access Control (MAC), access decisions are based on:',
    o:['Owner discretion','System-enforced labels and clearances','The user choosing for themselves','Time of day'],a:1,
    e:'<b>MAC</b> enforces access through system-assigned labels/clearances — the owner cannot override it, unlike DAC.'},
-  {d:'Domain 3 · Access Controls',q:'Granting elevated rights only for a short, defined window is called:',
+  {d:'d3',q:'Granting elevated rights only for a short, defined window is called:',
    o:['Privilege creep','Just-in-time access','Single sign-on','Federation'],a:1,
    e:'<b>Just-in-time</b> access issues elevated rights temporarily, then revokes them — shrinking standing privilege.'},
-  {d:'Domain 3 · Access Controls',q:'An employee keeps accumulating permissions across role changes. This is:',
+  {d:'d3',q:'An employee keeps accumulating permissions across role changes. This is:',
    o:['Least privilege','Privilege creep','Separation of duties','Need-to-know'],a:1,
    e:'<b>Privilege creep</b> is unaudited permission buildup — audit regularly and strip what a role no longer needs.'},
-  {d:'Domain 3 · Access Controls',q:'The component that mediates every access request and cannot be bypassed is the:',
+  {d:'d3',q:'The component that mediates every access request and cannot be bypassed is the:',
    o:['Firewall','Reference monitor','Load balancer','Proxy'],a:1,
    e:'The <b>reference monitor</b> checks every subject-to-object request against the rules and is tamper-proof.'},
-  {d:'Domain 5 · Security Operations',q:'Securely wiping or shredding media at end of retention primarily prevents:',
+  {d:'d5',q:'Securely wiping or shredding media at end of retention primarily prevents:',
    o:['Power loss','Recovery of sensitive data from discarded media','Slow networks','High CPU usage'],a:1,
    e:'Secure destruction stops <b>data remanence</b> — recovering sensitive data from disposed drives or media.'},
-  {d:'Domain 5 · Security Operations',q:'Symmetric encryption uses:',
+  {d:'d5',q:'Symmetric encryption uses:',
    o:['A public/private key pair','The same key to encrypt and decrypt','No keys at all','Only a hash function'],a:1,
    e:'<b>Symmetric</b> crypto uses one shared key for both directions — fast, but key distribution is the challenge.'},
-  {d:'Domain 5 · Security Operations',q:'System hardening includes:',
+  {d:'d5',q:'System hardening includes:',
    o:['Adding extra admin accounts','Applying baselines, patching, and disabling unneeded services','Opening all ports','Sharing passwords for convenience'],a:1,
    e:'<b>Hardening</b> shrinks the attack surface: enforce a secure baseline, patch, and disable services you do not need.'}
 ];
@@ -2498,13 +2542,14 @@ mastering a glossary term in a lesson quiz files a card there for you.`}
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
+const quizScore=a=>state.domQuiz[a.quiz]||0;
 function domainPct(d){
   const total=d.learn.length;
   let done=0;
-  d.learn.forEach((_,i)=>{if(state.objectives[d.id+'_'+i])done++;});
+  d.learn.forEach(t=>{if(state.objectives[t[0]])done++;});
   const learnPart=total?(done/total)*70:0;        // objectives
   const drillPart=state.drills[d.drill]?15:0;      // hands-on drill cleared
-  const quizPart=(state.domQuiz[d.id]||0)>=80?15:0;// domain quiz passed at 80%
+  const quizPart=quizScore(d)>=80?15:0;// domain quiz passed at 80%
   return Math.min(100,Math.round(learnPart+drillPart+quizPart));
 }
 function vocabPct(){const t=Object.keys(GLOSSARY).length;const m=Object.keys(state.termsMastered||{}).length;return t?Math.round(m/t*100):0;}
@@ -2593,38 +2638,39 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)sw
    ============================================================ */
 function buildDomains(){
   const sel=$('#domSelect');const panels=$('#domPanels');
-  DOMAINS.forEach((d,i)=>{
+  AREAS.forEach((d,i)=>{
     const b=document.createElement('button');b.className='dom-tab'+(i===0?' active':'');
-    b.innerHTML=`Domain ${d.code}<small>${d.name.toUpperCase()}</small>`;
+    b.innerHTML=d.code?`Domain ${d.code}<small>${d.name.toUpperCase()}</small>`:`${d.name}<small>NOT ON THE EXAM OUTLINE</small>`;
     b.onclick=()=>selectDomain(i);sel.appendChild(b);
 
     const pn=document.createElement('div');pn.className='dom-panel'+(i===0?' active':'');pn.dataset.idx=i;
     pn.innerHTML=`
       <div class="card">
         <div class="dom-head">
-          <div class="num">${d.code}</div>
-          <div><span class="eyebrow">CC Domain ${d.code}</span><h3 style="font-size:22px;margin-top:5px">${d.name}</h3></div>
+          <div class="num">${d.code||'+'}</div>
+          <div><span class="eyebrow">${d.code?'CC Domain '+d.code:'Not on the exam outline'}</span><h3 style="font-size:22px;margin-top:5px">${d.name}</h3></div>
         </div>
         <div class="three-col">
           <div class="lp-card lp-learn">
             <h4><span class="lp-ico">📖</span> Learn</h4>
             <p class="k">Tap <b style="color:var(--cyan)">Learn ›</b> to read the lesson, then tick.</p>
-            <ul class="obj-list">${d.learn.map((o,j)=>{const key=d.id+'_'+j;const hasL=!!LESSONS[key];return `<li data-lvl="${o[1]}"><label class="obj" data-obj="${key}"><input type="checkbox"><span>${o[0]}</span><span class="lvl ${o[1]}">${LVL_NAME[o[1]]}</span>${hasL?`<button class="learn-btn" type="button" data-lesson="${key}">Learn ›</button>`:''}</label></li>`;}).join('')}</ul>
-            <div class="ai-note"><b>AI in this domain</b>${d.ai}</div>
+            <ul class="obj-list">${d.learn.map(([key,...o])=>{const hasL=!!LESSONS[key];return `<li data-lvl="${o[1]}"><label class="obj" data-obj="${key}"><input type="checkbox"><span>${o[0]}</span><span class="lvl ${o[1]}">${LVL_NAME[o[1]]}</span>${hasL?`<button class="learn-btn" type="button" data-lesson="${key}">Learn ›</button>`:''}</label></li>`;}).join('')}</ul>
+            ${d.missing?`<div class="soon"><h5>On the exam, not in AEGIS yet</h5><ul>${d.missing.map(t=>`<li>${t}</li>`).join('')}</ul><p>These do not count in any percentage.</p></div>`:''}
+            ${d.ai?`<div class="ai-note"><b>AI in this domain</b>${d.ai}</div>`:''}
             ${d.scope?`<div class="ai-note" style="background:rgba(232,176,75,.06);border-color:rgba(232,176,75,.22)"><b style="color:var(--gold)">Scope note</b>${d.scope}</div>`:''}
           </div>
-          <div class="lp-card lp-drill">
+          ${d.drill?`<div class="lp-card lp-drill">
             <h4><span class="lp-ico">⚡</span> Drill</h4>
             <p class="k">Hands-on practice in The Range.</p>
             <div style="flex:1"></div>
             <button class="btn cyan" data-drill="${d.drill}">${d.drillLabel} →</button>
             <div style="margin-top:10px;font-size:11px" class="muted mono" data-drillstate="${d.drill}"></div>
-          </div>
+          </div>`:''}
           <div class="lp-card lp-prove">
             <h4><span class="lp-ico">🎯</span> Prove</h4>
-            <p class="k">Pass this domain's quiz at <b style="color:var(--gold)">80%</b>, then test yourself for real.</p>
+            <p class="k">${d.code?`Pass this domain's quiz at <b style="color:var(--gold)">80%</b>, then test yourself for real.`:'A short quiz for practice. It does not count toward readiness.'}</p>
             <div style="flex:1">${d.res.map(r=>`<div class="res-link"><span class="tag">${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
-            <button class="btn ghost sm" data-drill="quiz" data-dom="${d.id}" style="margin-top:12px">Take Domain ${d.code} quiz →</button>
+            <button class="btn ghost sm" data-drill="quiz" data-dom="${d.id}" style="margin-top:12px">${d.code?`Take Domain ${d.code} quiz`:'Take the quiz'} →</button>
             <div class="mono" style="font-size:11px;margin-top:8px" data-quizstate="${d.id}"></div>
           </div>
         </div>
@@ -2663,8 +2709,8 @@ function selectDomain(i){
   $$('.dom-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
   $$('.dom-panel').forEach(p=>p.classList.toggle('active',+p.dataset.idx===i));
   // sync checkbox states
-  DOMAINS.forEach(d=>d.learn.forEach((_,j)=>{
-    const key=d.id+'_'+j;const cb=$(`.obj[data-obj="${key}"] input`);
+  AREAS.forEach(d=>d.learn.forEach(([key])=>{
+    const cb=$(`.obj[data-obj="${key}"] input`);
     if(cb){cb.checked=!!state.objectives[key];cb.closest('.obj').classList.toggle('done',cb.checked);}
     const lb=$(`.learn-btn[data-lesson="${key}"]`);
     if(lb&&state.objectives[key]){lb.classList.add('read');lb.textContent='Reread ›';}
@@ -2677,10 +2723,10 @@ function selectDomain(i){
    ============================================================ */
 const TRAINERS=[
   {id:'quiz',ico:'🎯',name:'CC Exam Bank',desc:'A 12-question mixed exam across all five domains. Per-domain quizzes (80% to pass) live on each domain in the Domains tab.',dom:'All',lvl:'b',off:false},
-  {id:'phish',ico:'🎣',name:'Phishing Triage',desc:'Be the human firewall. Flag phishing vs legitimate mail and name the red flags.',dom:'D5',lvl:'b',off:false},
+  {id:'phish',ico:'🎣',name:'Phishing Triage',desc:'Be the human firewall. Flag phishing vs legitimate mail and name the red flags.',dom:'D2',lvl:'b',off:false},
   {id:'acl',ico:'🔑',name:'Least-Privilege Workshop',desc:'Provision a new analyst with exactly the access they need. No more.',dom:'D3',lvl:'b',off:false},
   {id:'ethicsjudge',ico:'⚖️',name:'Ethics Tribunal',desc:'Gray-area scenarios. Identify which canon governs and resolve conflicts.',dom:'D1',lvl:'b',off:false},
-  {id:'ir',ico:'🚨',name:'Incident Response Sim',desc:'A branching ransomware scenario. Make the calls a responder makes — in order.',dom:'D2',lvl:'i',off:false},
+  {id:'ir',ico:'🚨',name:'Incident Response Sim',desc:'A branching ransomware scenario. Make the calls a responder makes — in order.',dom:'D5',lvl:'i',off:false},
   {id:'subnet',ico:'🧮',name:'Subnet & CIDR Trainer',desc:'Compute network/broadcast addresses, host counts, and masks from CIDR. Real IP math, fresh each run.',dom:'D4',lvl:'i',off:false},
   {id:'terminal',ico:'⌨️',name:'SOC Terminal',desc:'A simulated Linux shell. Hunt a threat in the auth log and verify file integrity.',dom:'D5',lvl:'i',off:false}
 ];
@@ -2853,13 +2899,12 @@ function initTerminal(){
 
 /* ---------- Quiz ---------- */
 let quiz;
-function qDom(q){const m=q.d.match(/Domain\s+(\d)/);return m?'d'+m[1]:null;}
 function initQuiz(domId){
-  const idxs=[...QUIZ.keys()].filter(i=>!domId||qDom(QUIZ[i])===domId);
+  const idxs=[...QUIZ.keys()].filter(i=>domId?QUIZ[i].d===domId:QUIZ[i].d!=='beyond') /* the mixed exam is CC topics only */;
   const size=domId?Math.min(idxs.length,6):12;
   quiz={i:0,score:0,dom:domId||null,order:idxs.sort(()=>Math.random()-.5).slice(0,size)};
   const t=$('#quizTitle');
-  if(t)t.textContent=domId?(DOMAINS.find(d=>d.id===domId).name+' — Quiz'):'CC Exam Bank · all domains';
+  if(t)t.textContent=domId?(areaById(domId).name+' — Quiz'):'CC Exam Bank · all domains';
   renderQ();
 }
 function renderQ(){
@@ -2867,15 +2912,15 @@ function renderQ(){
   if(quiz.i>=quiz.order.length){
     const pct=Math.round(quiz.score/quiz.order.length*100);
     const passed=pct>=80;
-    if(quiz.dom){state.domQuiz[quiz.dom]=Math.max(state.domQuiz[quiz.dom]||0,pct);}
+    if(quiz.dom){const a=areaById(quiz.dom);state.domQuiz[a.quiz]=Math.max(quizScore(a),pct);}
     else{const b=state.quizBest.quiz||0;if(pct>b)state.quizBest.quiz=pct;if(passed)completeDrill('quiz');}
     bumpActivity();
     w.innerHTML=`<div class="q-card" style="text-align:center">
-      <div class="q-domain">${quiz.dom?DOMAINS.find(d=>d.id===quiz.dom).name:'CC Exam Bank'} · Result</div>
+      <div class="q-domain">${quiz.dom?areaById(quiz.dom).name:'CC Exam Bank'} · Result</div>
       <div style="font-family:var(--disp);font-size:48px;font-weight:700;color:${passed?'var(--green)':'var(--alert)'}">${pct}%</div>
       <p class="muted">${quiz.score} of ${quiz.order.length} correct</p>
       <div style="text-align:center;margin-top:8px"><span class="pill ${passed?'cyan':'alert'}">${passed?'PASSED · 80% cleared ✓':'Below 80% — not passed yet'}</span></div>
-      ${passed&&quiz.dom?`<p class="muted" style="font-size:12.5px;margin-top:10px">Counts toward Domain ${DOMAINS.find(d=>d.id===quiz.dom).code} completion.</p>`:''}
+      ${passed&&areaById(quiz.dom)?.code?`<p class="muted" style="font-size:12.5px;margin-top:10px">Counts toward Domain ${areaById(quiz.dom).code} completion.</p>`:''}
       <div style="display:flex;gap:10px;justify-content:center;margin-top:18px">
         <button class="btn" id="qAgain">Retake</button>
         <button class="btn ghost" data-back>Back to Range</button>
@@ -2886,7 +2931,7 @@ function renderQ(){
   const q=QUIZ[quiz.order[quiz.i]];
   w.innerHTML=`<div class="q-meta"><span>Question ${quiz.i+1} / ${quiz.order.length}</span><span>Score ${quiz.score}</span></div>
     <div class="q-card">
-      <div class="q-domain">${q.d}</div>
+      <div class="q-domain">${areaLabel(areaById(q.d))}</div>
       <div class="q-text">${q.q}</div>
       <div id="opts">${q.o.map((o,j)=>`<button class="opt" data-i="${j}"><span class="key">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
       <div class="explain" id="qExplain"><b>Why:</b> ${q.e}</div>
@@ -3124,102 +3169,102 @@ function renderSubnet(){
    GLOSSARY — terms, auto-highlighting, tooltip, term pages
    ============================================================ */
 const GLOSSARY={
- cia:{t:'CIA Triad',aka:['CIA'],d:'Domain 1',def:`The three core goals of security — Confidentiality, Integrity, and Availability.`,why:`It's the lens for every security decision; nearly every control and every attack maps to one of the three.`,ex:`Encryption protects confidentiality, a hash protects integrity, and backups protect availability.`},
- confidentiality:{t:'Confidentiality',aka:[],d:'Domain 1',def:`Ensuring only authorized people can read data.`,why:`A breach is a confidentiality failure — it's what most people picture when they think "hack."`,ex:`Encrypting a database so a stolen copy is unreadable.`},
- integrity:{t:'Integrity',aka:[],d:'Domain 1',def:`Ensuring data is accurate and hasn't been altered, and that you'd know if it were.`,why:`Tampered data can be more dangerous than stolen data — you act on it believing it's true.`,ex:`Comparing a file's hash before and after transfer to prove it wasn't changed.`},
- availability:{t:'Availability',aka:[],d:'Domain 1',def:`Ensuring systems and data are accessible when authorized users need them.`,why:`Security that makes a system unusable has failed the business; uptime is part of security.`,ex:`Redundant servers keep a hospital records system online during an outage.`},
- authentication:{t:'Authentication',aka:['authenticate'],d:'Domain 1',def:`Proving you are who you claim to be.`,why:`It's the gate before authorization — get it wrong and everything downstream is exposed.`,ex:`Logging in with a password plus a code from your phone.`},
- authorization:{t:'Authorization',aka:[],d:'Domain 3',def:`Deciding what an authenticated subject is allowed to do.`,why:`Authentication proves identity; authorization enforces limits — confusing the two creates holes.`,ex:`A logged-in user can read a file but is denied permission to delete it.`},
- nonrepudiation:{t:'Non-repudiation',aka:[],d:'Domain 1',def:`Assurance that someone cannot credibly deny an action they took.`,why:`It underpins accountability and holds up in investigations and disputes.`,ex:`A digital signature ties a specific person to an approved transaction.`},
- mfa:{t:'Multi-Factor Authentication',aka:['MFA','two-factor authentication','2FA'],d:'Domain 1',def:`Requiring two or more different types of proof (know / have / are) to sign in.`,why:`It's the single most effective defense against stolen passwords.`,ex:`A password (know) plus a code from an authenticator app (have).`},
- privacy:{t:'Privacy',aka:[],d:'Domain 1',def:`An individual's control over their personal information.`,why:`It drives major laws and shapes how much data you're even allowed to collect.`,ex:`Collecting only the personal data a service truly needs, per GDPR.`},
- pii:{t:'PII',aka:['personally identifiable information'],d:'Domain 5',def:`Personally Identifiable Information — data that can identify a specific person.`,why:`It's the crown-jewel data attackers want and regulators protect most fiercely.`,ex:`Names, Social Security numbers, and addresses in a customer database.`},
- risk:{t:'Risk',aka:[],d:'Domain 1',def:`The likelihood and impact of a threat exploiting a vulnerability.`,why:`Security is risk management; you can't protect everything, so you prioritize by risk.`,ex:`Unencrypted laptops (vulnerability) plus theft (threat) = high risk to customer data.`},
- threat:{t:'Threat',aka:[],d:'Domain 1',def:`Anything that could cause harm — a person, event, or code.`,why:`Naming the threat tells you what you're defending against.`,ex:`Ransomware, a malicious insider, or a flood in the server room.`},
- vulnerability:{t:'Vulnerability',aka:['vulnerabilities'],d:'Domain 1',def:`A weakness a threat can exploit.`,why:`Threats are constant; reducing vulnerabilities is where you actually have control.`,ex:`Unpatched software or a password reused across sites.`},
- residualrisk:{t:'Residual Risk',aka:[],d:'Domain 1',def:`The risk that remains after controls are applied.`,why:`No control is perfect — someone must consciously accept what's left.`,ex:`After full-disk encryption, the small chance a device is compromised while unlocked.`},
- leastprivilege:{t:'Least Privilege',aka:['principle of least privilege'],d:'Domain 3',def:`Granting a subject only the access it needs to do its job — and no more.`,why:`It shrinks the blast radius when an account is compromised.`,ex:`A helpdesk tech can reset passwords but can't read the CEO's mailbox.`},
- needtoknow:{t:'Need-to-Know',aka:[],d:'Domain 3',def:`Restricting data access to those whose role genuinely requires it.`,why:`It limits exposure of sensitive information even among trusted staff.`,ex:`Only HR can see salary records, even though many have system access.`},
- sod:{t:'Separation of Duties',aka:['segregation of duties'],d:'Domain 3',def:`Splitting a critical task so no single person can complete it alone.`,why:`It prevents fraud and catches errors by requiring a second party.`,ex:`One employee requests a payment; another must approve it.`},
- privilegecreep:{t:'Privilege Creep',aka:[],d:'Domain 3',def:`The gradual buildup of access rights as a person changes roles.`,why:`It quietly erodes least privilege until accounts are dangerously over-permissioned.`,ex:`A worker who moved from finance to IT still has access to both systems.`},
- dac:{t:'DAC',aka:['discretionary access control'],d:'Domain 3',def:`Discretionary Access Control — the data owner decides who gets access.`,why:`It's flexible but risky, since owners can grant access freely.`,ex:`A file owner sharing a document with whomever they choose.`},
- mac:{t:'MAC',aka:['mandatory access control'],d:'Domain 3',def:`Mandatory Access Control — the system enforces access via labels and clearances.`,why:`Owners can't override it, making it strong for high-security environments.`,ex:`A "Top Secret" file is unreadable without matching clearance, regardless of the owner.`},
- rbac:{t:'RBAC',aka:['role-based access control'],d:'Domain 3',def:`Role-Based Access Control — permissions attach to roles, and users inherit them.`,why:`It scales cleanly: manage a few roles instead of thousands of individual grants.`,ex:`Anyone assigned the "SOC Analyst" role automatically gets alert-dashboard access.`},
- referencemonitor:{t:'Reference Monitor',aka:[],d:'Domain 3',def:`The tamper-proof gatekeeper that checks every access request against the rules.`,why:`It's the theoretical heart of access control — it can't be bypassed.`,ex:`The OS component that validates each file open against permissions.`},
- governance:{t:'Governance',aka:[],d:'Domain 1',def:`The structure of rules and accountability that directs security.`,why:`It answers who decides, who's accountable, and what you must comply with.`,ex:`A security policy approved by leadership that all standards flow from.`},
- policy:{t:'Policy',aka:[],d:'Domain 1',def:`A high-level, mandatory statement of security intent.`,why:`It's the top of the document hierarchy that standards and procedures implement.`,ex:`"All customer data must be encrypted at rest."`},
- encryption:{t:'Encryption',aka:['encrypt','encrypted'],d:'Domain 5',def:`Scrambling data so only someone with the key can read it.`,why:`It's the primary technical control for confidentiality.`,ex:`HTTPS encrypts web traffic so eavesdroppers see only ciphertext.`},
- symmetric:{t:'Symmetric Encryption',aka:[],d:'Domain 5',def:`Encryption that uses the same key to encrypt and decrypt.`,why:`It's fast, but securely sharing the single key is the challenge.`,ex:`AES protecting files on a disk.`},
- asymmetric:{t:'Asymmetric Encryption',aka:['public key encryption'],d:'Domain 5',def:`Encryption using a public/private key pair — encrypt with one, decrypt with the other.`,why:`It solves key distribution and enables digital signatures.`,ex:`Someone encrypts a message with your public key; only your private key opens it.`},
- hashing:{t:'Hashing',aka:['hash'],d:'Domain 5',def:`A one-way function turning data into a fixed fingerprint.`,why:`It verifies integrity and safely stores passwords — it is not encryption (can't be reversed).`,ex:`Matching SHA-256 hashes confirm a downloaded file wasn't altered.`},
- digitalsignature:{t:'Digital Signature',aka:[],d:'Domain 1',def:`A cryptographic stamp proving who sent data and that it wasn't changed.`,why:`It delivers both integrity and non-repudiation at once.`,ex:`A signed software update your device can verify came from the vendor.`},
- firewall:{t:'Firewall',aka:[],d:'Domain 4',def:`A device or software that allows or blocks traffic by a defined ruleset.`,why:`It's the classic policy-enforcement point at network boundaries.`,ex:`Blocking all inbound traffic except web requests on port 443.`},
- ids:{t:'IDS',aka:['intrusion detection system'],d:'Domain 4',def:`Intrusion Detection System — monitors traffic and alerts on suspicious activity.`,why:`It gives visibility, catching what slips past prevention.`,ex:`Flagging a port scan sweeping the internal network.`},
- ips:{t:'IPS',aka:['intrusion prevention system'],d:'Domain 4',def:`Intrusion Prevention System — like an IDS, but it can block the threat in real time.`,why:`It shifts from alerting to actively stopping attacks inline.`,ex:`Dropping packets that match a known exploit signature.`},
- vlan:{t:'VLAN',aka:['virtual LAN'],d:'Domain 4',def:`A logical segment of a switched network, separate from others.`,why:`It contains breaches by isolating groups of devices without new hardware.`,ex:`Putting guest Wi-Fi on its own VLAN, walled off from internal systems.`},
- subnet:{t:'Subnet',aka:['subnetting','subnet mask'],d:'Domain 4',def:`A slice of an IP network defined by splitting addresses into network and host parts.`,why:`Subnets are your segmentation boundaries — where firewalls and trust zones live.`,ex:`192.168.1.0/24 holds hosts .1 through .254.`},
- cidr:{t:'CIDR',aka:[],d:'Domain 4',def:`Classless Inter-Domain Routing — the "/24" notation for the network portion of an address.`,why:`It's the shorthand you must read fluently to reason about subnets.`,ex:`/26 means the first 26 bits are the network, leaving 62 usable hosts.`},
- nat:{t:'NAT',aka:['network address translation'],d:'Domain 4',def:`Rewriting IP addresses as traffic crosses a boundary, often to share one public IP.`,why:`It conserves public addresses and hides internal structure.`,ex:`Your home router mapping many devices to one public IP.`},
- pat:{t:'PAT',aka:['port address translation'],d:'Domain 4',def:`NAT overload — many private hosts share one public IP, distinguished by port number.`,why:`It's how a whole household or office reaches the internet through a single address.`,ex:`Two laptops browsing at once, told apart by source port.`},
- dns:{t:'DNS',aka:['domain name system'],d:'Domain 4',def:`The system that resolves human names to IP addresses.`,why:`It's foundational to the internet — and a common vector for tunneling and hijacking.`,ex:`Turning example.com into 93.184.216.34.`},
- dhcp:{t:'DHCP',aka:[],d:'Domain 4',def:`Dynamic Host Configuration Protocol — hands out IP settings automatically.`,why:`It configures devices at scale; a rogue DHCP server can redirect traffic.`,ex:`A laptop joining Wi-Fi and instantly receiving an IP and gateway.`},
- arp:{t:'ARP',aka:[],d:'Domain 4',def:`Address Resolution Protocol — maps an IP address to a hardware (MAC) address on a LAN.`,why:`It's essential locally and abusable via spoofing for man-in-the-middle attacks.`,ex:`Finding which physical device owns 192.168.1.10.`},
- icmp:{t:'ICMP',aka:[],d:'Domain 4',def:`The protocol behind diagnostics like ping and traceroute.`,why:`Useful for troubleshooting, but also a channel for covert data exfiltration.`,ex:`Pinging a server to check if it's reachable.`},
- ssh:{t:'SSH',aka:[],d:'Domain 4',def:`Secure Shell — encrypted remote administration on port 22.`,why:`It replaced plaintext tools like Telnet; credentials never cross the wire in the clear.`,ex:`Logging into a Linux server securely from your laptop.`},
- https:{t:'HTTPS',aka:[],d:'Domain 4',def:`Encrypted web traffic (HTTP over TLS) on port 443.`,why:`It protects data in transit; plain HTTP exposes everything to eavesdroppers.`,ex:`The padlock in your browser when banking online.`},
- vpn:{t:'VPN',aka:['virtual private network'],d:'Domain 4',def:`An encrypted tunnel that carries traffic securely across an untrusted network.`,why:`It extends a private network safely over the public internet.`,ex:`A remote worker reaching the office network from a coffee shop.`},
- zerotrust:{t:'Zero Trust',aka:['ZTNA'],d:'Domain 4',def:`"Never trust, always verify" — no implicit trust based on network location.`,why:`It counters the flat-network problem where one breach means total access.`,ex:`Re-authenticating and authorizing every request, even from inside the LAN.`},
- dmz:{t:'DMZ',aka:['demilitarized zone'],d:'Domain 4',def:`A buffer network zone that exposes public-facing services while shielding the internal network.`,why:`It contains a compromised public server from reaching internal systems.`,ex:`A web server sitting in the DMZ, separated from the internal database.`},
- defenseindepth:{t:'Defense in Depth',aka:[],d:'Domain 4',def:`Layering multiple, overlapping controls so no single failure is catastrophic.`,why:`Any one control can fail; layers ensure an attacker must beat several.`,ex:`A firewall, plus IDS, plus segmentation, plus endpoint protection.`},
- siem:{t:'SIEM',aka:[],d:'Domain 5',def:`Security Information and Event Management — centralizes and correlates logs to surface incidents.`,why:`It turns a flood of raw logs into actionable alerts for analysts.`,ex:`Correlating failed logins across servers to spot a brute-force attack.`},
- hardening:{t:'System Hardening',aka:['hardening'],d:'Domain 5',def:`Reducing a system's attack surface via baselines, patching, and disabling unneeded services.`,why:`Fewer exposed services and known holes mean fewer ways in.`,ex:`Closing unused ports and removing default accounts on a new server.`},
- phishing:{t:'Phishing',aka:[],d:'Domain 5',def:`Fraudulent messages that trick people into revealing credentials or installing malware.`,why:`It's the most common entry point for breaches — people, not tech, are targeted.`,ex:`A fake "reset your password" email linking to a lookalike login page.`},
- socialengineering:{t:'Social Engineering',aka:[],d:'Domain 5',def:`Manipulating people into bypassing security, rather than attacking technology.`,why:`The strongest tech fails if a human is talked into opening the door.`,ex:`A caller impersonating IT to talk an employee out of their password.`},
- malware:{t:'Malware',aka:[],d:'Domain 5',def:`Malicious software — viruses, worms, trojans, spyware, and more.`,why:`It's the payload most attacks aim to deliver and run.`,ex:`A trojan hidden in a cracked app that opens a backdoor.`},
- ransomware:{t:'Ransomware',aka:[],d:'Domain 2',def:`Malware that encrypts your data and demands payment to unlock it.`,why:`It's a top business-continuity threat; offline backups are the real defense.`,ex:`Files renamed with a .locked extension and a ransom note on the desktop.`},
- incidentresponse:{t:'Incident Response',aka:['IR'],d:'Domain 2',def:`The structured process of detecting, containing, eradicating, and recovering from an attack.`,why:`A calm, rehearsed playbook limits damage when — not if — something happens.`,ex:`Isolating an infected host before wiping and restoring from clean backups.`},
- bc:{t:'Business Continuity',aka:['BC'],d:'Domain 2',def:`Keeping the critical parts of the business running during and after a disruption.`,why:`It's broader than IT — people, process, and comms all keep functioning.`,ex:`Staff working remotely and payroll still running after an office flood.`},
- dr:{t:'Disaster Recovery',aka:['DR'],d:'Domain 2',def:`The IT-focused work of restoring systems and data after an incident.`,why:`It's the technical subset of continuity, driven by RTO and RPO targets.`,ex:`Failing over to a hot site within minutes of an outage.`},
- rto:{t:'RTO',aka:['recovery time objective'],d:'Domain 2',def:`Recovery Time Objective — how fast you must restore a service.`,why:`It sets how much you invest in recovery speed.`,ex:`A 1-hour RTO means the system must be back within an hour.`},
- rpo:{t:'RPO',aka:['recovery point objective'],d:'Domain 2',def:`Recovery Point Objective — how much data loss you can tolerate.`,why:`It dictates how often you back up.`,ex:`A 24-hour RPO means nightly backups are acceptable.`},
- backup:{t:'Backup',aka:['backups'],d:'Domain 2',def:`A recoverable copy of data, ideally following 3-2-1 with an offline copy.`,why:`An offline, tested backup is the difference between recovering and paying a ransom.`,ex:`Three copies, two media types, one kept offsite and offline.`},
- osi:{t:'OSI Model',aka:['OSI'],d:'Domain 4',def:`A 7-layer model of how data moves across a network.`,why:`Naming the layer of a control or attack tells you where to defend.`,ex:`A firewall filtering IPs works at Layer 3 (Network).`},
- dataleakage:{t:'Data Leakage',aka:['DLP'],d:'Domain 5',def:`Sensitive data escaping to an unauthorized place, deliberately or by accident.`,why:`A fast-growing risk as staff paste confidential data into public AI tools.`,ex:`An employee pasting source code into a public chatbot.`},
- dos:{t:'DoS',aka:['denial of service','denial-of-service'],d:'Domain 4',def:`A Denial-of-Service attack floods a system to make it unavailable to legitimate users.`,why:`It attacks availability directly — the "A" of the CIA triad.`,ex:`Overwhelming a website with junk traffic until it crashes.`},
- ddos:{t:'DDoS',aka:['distributed denial of service'],d:'Domain 4',def:`A Distributed Denial-of-Service attack — a DoS launched from many machines at once, often a botnet.`,why:`Its scale makes it far harder to block than a single-source attack.`,ex:`Thousands of hijacked devices hitting one server at the same time.`},
- gdpr:{t:'GDPR',aka:[],d:'Domain 1',def:`The EU's General Data Protection Regulation governing personal-data privacy.`,why:`It sets strict, globally influential rules with heavy fines for mishandling personal data.`,ex:`Requiring consent before collecting personal data, and honoring deletion requests.`},
- hipaa:{t:'HIPAA',aka:[],d:'Domain 1',def:`A U.S. law protecting the privacy and security of health information.`,why:`It's the benchmark regulation for safeguarding medical data.`,ex:`A hospital encrypting patient records and limiting who can view them.`},
- pcidss:{t:'PCI-DSS',aka:[],d:'Domain 1',def:`Payment Card Industry Data Security Standard — rules for handling credit-card data.`,why:`Any business taking card payments must comply or risk fines and losing card privileges.`,ex:`Never storing full card numbers in plaintext.`},
- aes:{t:'AES',aka:[],d:'Domain 5',def:`Advanced Encryption Standard — the widely used symmetric encryption algorithm.`,why:`It's the modern default for protecting data at rest and in transit.`,ex:`AES-256 encrypting a laptop's hard drive.`},
- tls:{t:'TLS',aka:['SSL','SSL/TLS'],d:'Domain 4',def:`Transport Layer Security — encrypts data in transit (the "S" in HTTPS). SSL is its older name.`,why:`It secures nearly all sensitive internet traffic.`,ex:`Protecting the connection between your browser and a bank.`},
- pki:{t:'PKI',aka:['public key infrastructure'],d:'Domain 5',def:`Public Key Infrastructure — the system of keys and certificates that makes asymmetric encryption trustworthy.`,why:`It's how the internet verifies a public key really belongs to who it claims.`,ex:`A certificate authority issuing the certificate behind a site's padlock.`},
- aaa:{t:'AAA',aka:[],d:'Domain 1',def:`Authentication, Authorization, and Accounting — the three pillars of access management.`,why:`Together they answer who you are, what you may do, and what you did.`,ex:`Logging in, being allowed to edit, and having the action logged.`},
- iam:{t:'IAM',aka:['identity and access management'],d:'Domain 3',def:`Identity and Access Management — managing digital identities and what they can reach.`,why:`It's the backbone of enforcing least privilege at scale.`,ex:`Central control of joiner/mover/leaver accounts across every app.`},
- soc:{t:'SOC',aka:['security operations center'],d:'Domain 5',def:`Security Operations Center — the team and facility that monitors and responds to threats.`,why:`It's the front line of detection and incident response.`,ex:`Analysts watching SIEM alerts around the clock.`},
- mitm:{t:'MITM',aka:['man-in-the-middle','man in the middle'],d:'Domain 4',def:`A Man-in-the-Middle attack secretly intercepts communication between two parties.`,why:`It breaks confidentiality and integrity by sitting invisibly between victims.`,ex:`An attacker on public Wi-Fi relaying and reading your traffic.`},
+ cia:{t:'CIA Triad',aka:['CIA'],d:'d1',def:`The three core goals of security — Confidentiality, Integrity, and Availability.`,why:`It's the lens for every security decision; nearly every control and every attack maps to one of the three.`,ex:`Encryption protects confidentiality, a hash protects integrity, and backups protect availability.`},
+ confidentiality:{t:'Confidentiality',aka:[],d:'d1',def:`Ensuring only authorized people can read data.`,why:`A breach is a confidentiality failure — it's what most people picture when they think "hack."`,ex:`Encrypting a database so a stolen copy is unreadable.`},
+ integrity:{t:'Integrity',aka:[],d:'d1',def:`Ensuring data is accurate and hasn't been altered, and that you'd know if it were.`,why:`Tampered data can be more dangerous than stolen data — you act on it believing it's true.`,ex:`Comparing a file's hash before and after transfer to prove it wasn't changed.`},
+ availability:{t:'Availability',aka:[],d:'d1',def:`Ensuring systems and data are accessible when authorized users need them.`,why:`Security that makes a system unusable has failed the business; uptime is part of security.`,ex:`Redundant servers keep a hospital records system online during an outage.`},
+ authentication:{t:'Authentication',aka:['authenticate'],d:'d1',def:`Proving you are who you claim to be.`,why:`It's the gate before authorization — get it wrong and everything downstream is exposed.`,ex:`Logging in with a password plus a code from your phone.`},
+ authorization:{t:'Authorization',aka:[],d:'d3',def:`Deciding what an authenticated subject is allowed to do.`,why:`Authentication proves identity; authorization enforces limits — confusing the two creates holes.`,ex:`A logged-in user can read a file but is denied permission to delete it.`},
+ nonrepudiation:{t:'Non-repudiation',aka:[],d:'d1',def:`Assurance that someone cannot credibly deny an action they took.`,why:`It underpins accountability and holds up in investigations and disputes.`,ex:`A digital signature ties a specific person to an approved transaction.`},
+ mfa:{t:'Multi-Factor Authentication',aka:['MFA','two-factor authentication','2FA'],d:'d1',def:`Requiring two or more different types of proof (know / have / are) to sign in.`,why:`It's the single most effective defense against stolen passwords.`,ex:`A password (know) plus a code from an authenticator app (have).`},
+ privacy:{t:'Privacy',aka:[],d:'d1',def:`An individual's control over their personal information.`,why:`It drives major laws and shapes how much data you're even allowed to collect.`,ex:`Collecting only the personal data a service truly needs, per GDPR.`},
+ pii:{t:'PII',aka:['personally identifiable information'],d:'d5',def:`Personally Identifiable Information — data that can identify a specific person.`,why:`It's the crown-jewel data attackers want and regulators protect most fiercely.`,ex:`Names, Social Security numbers, and addresses in a customer database.`},
+ risk:{t:'Risk',aka:[],d:'d1',def:`The likelihood and impact of a threat exploiting a vulnerability.`,why:`Security is risk management; you can't protect everything, so you prioritize by risk.`,ex:`Unencrypted laptops (vulnerability) plus theft (threat) = high risk to customer data.`},
+ threat:{t:'Threat',aka:[],d:'d1',def:`Anything that could cause harm — a person, event, or code.`,why:`Naming the threat tells you what you're defending against.`,ex:`Ransomware, a malicious insider, or a flood in the server room.`},
+ vulnerability:{t:'Vulnerability',aka:['vulnerabilities'],d:'d1',def:`A weakness a threat can exploit.`,why:`Threats are constant; reducing vulnerabilities is where you actually have control.`,ex:`Unpatched software or a password reused across sites.`},
+ residualrisk:{t:'Residual Risk',aka:[],d:'d1',def:`The risk that remains after controls are applied.`,why:`No control is perfect — someone must consciously accept what's left.`,ex:`After full-disk encryption, the small chance a device is compromised while unlocked.`},
+ leastprivilege:{t:'Least Privilege',aka:['principle of least privilege'],d:'d3',def:`Granting a subject only the access it needs to do its job — and no more.`,why:`It shrinks the blast radius when an account is compromised.`,ex:`A helpdesk tech can reset passwords but can't read the CEO's mailbox.`},
+ needtoknow:{t:'Need-to-Know',aka:[],d:'d3',def:`Restricting data access to those whose role genuinely requires it.`,why:`It limits exposure of sensitive information even among trusted staff.`,ex:`Only HR can see salary records, even though many have system access.`},
+ sod:{t:'Separation of Duties',aka:['segregation of duties'],d:'d3',def:`Splitting a critical task so no single person can complete it alone.`,why:`It prevents fraud and catches errors by requiring a second party.`,ex:`One employee requests a payment; another must approve it.`},
+ privilegecreep:{t:'Privilege Creep',aka:[],d:'d3',def:`The gradual buildup of access rights as a person changes roles.`,why:`It quietly erodes least privilege until accounts are dangerously over-permissioned.`,ex:`A worker who moved from finance to IT still has access to both systems.`},
+ dac:{t:'DAC',aka:['discretionary access control'],d:'d3',def:`Discretionary Access Control — the data owner decides who gets access.`,why:`It's flexible but risky, since owners can grant access freely.`,ex:`A file owner sharing a document with whomever they choose.`},
+ mac:{t:'MAC',aka:['mandatory access control'],d:'d3',def:`Mandatory Access Control — the system enforces access via labels and clearances.`,why:`Owners can't override it, making it strong for high-security environments.`,ex:`A "Top Secret" file is unreadable without matching clearance, regardless of the owner.`},
+ rbac:{t:'RBAC',aka:['role-based access control'],d:'d3',def:`Role-Based Access Control — permissions attach to roles, and users inherit them.`,why:`It scales cleanly: manage a few roles instead of thousands of individual grants.`,ex:`Anyone assigned the "SOC Analyst" role automatically gets alert-dashboard access.`},
+ referencemonitor:{t:'Reference Monitor',aka:[],d:'d3',def:`The tamper-proof gatekeeper that checks every access request against the rules.`,why:`It's the theoretical heart of access control — it can't be bypassed.`,ex:`The OS component that validates each file open against permissions.`},
+ governance:{t:'Governance',aka:[],d:'d1',def:`The structure of rules and accountability that directs security.`,why:`It answers who decides, who's accountable, and what you must comply with.`,ex:`A security policy approved by leadership that all standards flow from.`},
+ policy:{t:'Policy',aka:[],d:'d1',def:`A high-level, mandatory statement of security intent.`,why:`It's the top of the document hierarchy that standards and procedures implement.`,ex:`"All customer data must be encrypted at rest."`},
+ encryption:{t:'Encryption',aka:['encrypt','encrypted'],d:'d5',def:`Scrambling data so only someone with the key can read it.`,why:`It's the primary technical control for confidentiality.`,ex:`HTTPS encrypts web traffic so eavesdroppers see only ciphertext.`},
+ symmetric:{t:'Symmetric Encryption',aka:[],d:'d5',def:`Encryption that uses the same key to encrypt and decrypt.`,why:`It's fast, but securely sharing the single key is the challenge.`,ex:`AES protecting files on a disk.`},
+ asymmetric:{t:'Asymmetric Encryption',aka:['public key encryption'],d:'d5',def:`Encryption using a public/private key pair — encrypt with one, decrypt with the other.`,why:`It solves key distribution and enables digital signatures.`,ex:`Someone encrypts a message with your public key; only your private key opens it.`},
+ hashing:{t:'Hashing',aka:['hash'],d:'d5',def:`A one-way function turning data into a fixed fingerprint.`,why:`It verifies integrity and safely stores passwords — it is not encryption (can't be reversed).`,ex:`Matching SHA-256 hashes confirm a downloaded file wasn't altered.`},
+ digitalsignature:{t:'Digital Signature',aka:[],d:'d1',def:`A cryptographic stamp proving who sent data and that it wasn't changed.`,why:`It delivers both integrity and non-repudiation at once.`,ex:`A signed software update your device can verify came from the vendor.`},
+ firewall:{t:'Firewall',aka:[],d:'d4',def:`A device or software that allows or blocks traffic by a defined ruleset.`,why:`It's the classic policy-enforcement point at network boundaries.`,ex:`Blocking all inbound traffic except web requests on port 443.`},
+ ids:{t:'IDS',aka:['intrusion detection system'],d:'d4',def:`Intrusion Detection System — monitors traffic and alerts on suspicious activity.`,why:`It gives visibility, catching what slips past prevention.`,ex:`Flagging a port scan sweeping the internal network.`},
+ ips:{t:'IPS',aka:['intrusion prevention system'],d:'d4',def:`Intrusion Prevention System — like an IDS, but it can block the threat in real time.`,why:`It shifts from alerting to actively stopping attacks inline.`,ex:`Dropping packets that match a known exploit signature.`},
+ vlan:{t:'VLAN',aka:['virtual LAN'],d:'d4',def:`A logical segment of a switched network, separate from others.`,why:`It contains breaches by isolating groups of devices without new hardware.`,ex:`Putting guest Wi-Fi on its own VLAN, walled off from internal systems.`},
+ subnet:{t:'Subnet',aka:['subnetting','subnet mask'],d:'d4',def:`A slice of an IP network defined by splitting addresses into network and host parts.`,why:`Subnets are your segmentation boundaries — where firewalls and trust zones live.`,ex:`192.168.1.0/24 holds hosts .1 through .254.`},
+ cidr:{t:'CIDR',aka:[],d:'d4',def:`Classless Inter-Domain Routing — the "/24" notation for the network portion of an address.`,why:`It's the shorthand you must read fluently to reason about subnets.`,ex:`/26 means the first 26 bits are the network, leaving 62 usable hosts.`},
+ nat:{t:'NAT',aka:['network address translation'],d:'beyond',def:`Rewriting IP addresses as traffic crosses a boundary, often to share one public IP.`,why:`It conserves public addresses and hides internal structure.`,ex:`Your home router mapping many devices to one public IP.`},
+ pat:{t:'PAT',aka:['port address translation'],d:'beyond',def:`NAT overload — many private hosts share one public IP, distinguished by port number.`,why:`It's how a whole household or office reaches the internet through a single address.`,ex:`Two laptops browsing at once, told apart by source port.`},
+ dns:{t:'DNS',aka:['domain name system'],d:'d4',def:`The system that resolves human names to IP addresses.`,why:`It's foundational to the internet — and a common vector for tunneling and hijacking.`,ex:`Turning example.com into 93.184.216.34.`},
+ dhcp:{t:'DHCP',aka:[],d:'d4',def:`Dynamic Host Configuration Protocol — hands out IP settings automatically.`,why:`It configures devices at scale; a rogue DHCP server can redirect traffic.`,ex:`A laptop joining Wi-Fi and instantly receiving an IP and gateway.`},
+ arp:{t:'ARP',aka:[],d:'d4',def:`Address Resolution Protocol — maps an IP address to a hardware (MAC) address on a LAN.`,why:`It's essential locally and abusable via spoofing for man-in-the-middle attacks.`,ex:`Finding which physical device owns 192.168.1.10.`},
+ icmp:{t:'ICMP',aka:[],d:'d4',def:`The protocol behind diagnostics like ping and traceroute.`,why:`Useful for troubleshooting, but also a channel for covert data exfiltration.`,ex:`Pinging a server to check if it's reachable.`},
+ ssh:{t:'SSH',aka:[],d:'d4',def:`Secure Shell — encrypted remote administration on port 22.`,why:`It replaced plaintext tools like Telnet; credentials never cross the wire in the clear.`,ex:`Logging into a Linux server securely from your laptop.`},
+ https:{t:'HTTPS',aka:[],d:'d4',def:`Encrypted web traffic (HTTP over TLS) on port 443.`,why:`It protects data in transit; plain HTTP exposes everything to eavesdroppers.`,ex:`The padlock in your browser when banking online.`},
+ vpn:{t:'VPN',aka:['virtual private network'],d:'d4',def:`An encrypted tunnel that carries traffic securely across an untrusted network.`,why:`It extends a private network safely over the public internet.`,ex:`A remote worker reaching the office network from a coffee shop.`},
+ zerotrust:{t:'Zero Trust',aka:['ZTNA'],d:'d4',def:`"Never trust, always verify" — no implicit trust based on network location.`,why:`It counters the flat-network problem where one breach means total access.`,ex:`Re-authenticating and authorizing every request, even from inside the LAN.`},
+ dmz:{t:'DMZ',aka:['demilitarized zone'],d:'d4',def:`A buffer network zone that exposes public-facing services while shielding the internal network.`,why:`It contains a compromised public server from reaching internal systems.`,ex:`A web server sitting in the DMZ, separated from the internal database.`},
+ defenseindepth:{t:'Defense in Depth',aka:[],d:'d4',def:`Layering multiple, overlapping controls so no single failure is catastrophic.`,why:`Any one control can fail; layers ensure an attacker must beat several.`,ex:`A firewall, plus IDS, plus segmentation, plus endpoint protection.`},
+ siem:{t:'SIEM',aka:[],d:'d5',def:`Security Information and Event Management — centralizes and correlates logs to surface incidents.`,why:`It turns a flood of raw logs into actionable alerts for analysts.`,ex:`Correlating failed logins across servers to spot a brute-force attack.`},
+ hardening:{t:'System Hardening',aka:['hardening'],d:'d5',def:`Reducing a system's attack surface via baselines, patching, and disabling unneeded services.`,why:`Fewer exposed services and known holes mean fewer ways in.`,ex:`Closing unused ports and removing default accounts on a new server.`},
+ phishing:{t:'Phishing',aka:[],d:'d2',def:`Fraudulent messages that trick people into revealing credentials or installing malware.`,why:`It's the most common entry point for breaches — people, not tech, are targeted.`,ex:`A fake "reset your password" email linking to a lookalike login page.`},
+ socialengineering:{t:'Social Engineering',aka:[],d:'d2',def:`Manipulating people into bypassing security, rather than attacking technology.`,why:`The strongest tech fails if a human is talked into opening the door.`,ex:`A caller impersonating IT to talk an employee out of their password.`},
+ malware:{t:'Malware',aka:[],d:'d5',def:`Malicious software — viruses, worms, trojans, spyware, and more.`,why:`It's the payload most attacks aim to deliver and run.`,ex:`A trojan hidden in a cracked app that opens a backdoor.`},
+ ransomware:{t:'Ransomware',aka:[],d:'d5',def:`Malware that encrypts your data and demands payment to unlock it.`,why:`It's a top business-continuity threat; offline backups are the real defense.`,ex:`Files renamed with a .locked extension and a ransom note on the desktop.`},
+ incidentresponse:{t:'Incident Response',aka:['IR'],d:'d5',def:`The structured process of detecting, containing, eradicating, and recovering from an attack.`,why:`A calm, rehearsed playbook limits damage when — not if — something happens.`,ex:`Isolating an infected host before wiping and restoring from clean backups.`},
+ bc:{t:'Business Continuity',aka:['BC'],d:'d2',def:`Keeping the critical parts of the business running during and after a disruption.`,why:`It's broader than IT — people, process, and comms all keep functioning.`,ex:`Staff working remotely and payroll still running after an office flood.`},
+ dr:{t:'Disaster Recovery',aka:['DR'],d:'d2',def:`The IT-focused work of restoring systems and data after an incident.`,why:`It's the technical subset of continuity, driven by RTO and RPO targets.`,ex:`Failing over to a hot site within minutes of an outage.`},
+ rto:{t:'RTO',aka:['recovery time objective'],d:'d2',def:`Recovery Time Objective — how fast you must restore a service.`,why:`It sets how much you invest in recovery speed.`,ex:`A 1-hour RTO means the system must be back within an hour.`},
+ rpo:{t:'RPO',aka:['recovery point objective'],d:'d2',def:`Recovery Point Objective — how much data loss you can tolerate.`,why:`It dictates how often you back up.`,ex:`A 24-hour RPO means nightly backups are acceptable.`},
+ backup:{t:'Backup',aka:['backups'],d:'d2',def:`A recoverable copy of data, ideally following 3-2-1 with an offline copy.`,why:`An offline, tested backup is the difference between recovering and paying a ransom.`,ex:`Three copies, two media types, one kept offsite and offline.`},
+ osi:{t:'OSI Model',aka:['OSI'],d:'d4',def:`A 7-layer model of how data moves across a network.`,why:`Naming the layer of a control or attack tells you where to defend.`,ex:`A firewall filtering IPs works at Layer 3 (Network).`},
+ dataleakage:{t:'Data Leakage',aka:['DLP'],d:'d5',def:`Sensitive data escaping to an unauthorized place, deliberately or by accident.`,why:`A fast-growing risk as staff paste confidential data into public AI tools.`,ex:`An employee pasting source code into a public chatbot.`},
+ dos:{t:'DoS',aka:['denial of service','denial-of-service'],d:'d4',def:`A Denial-of-Service attack floods a system to make it unavailable to legitimate users.`,why:`It attacks availability directly — the "A" of the CIA triad.`,ex:`Overwhelming a website with junk traffic until it crashes.`},
+ ddos:{t:'DDoS',aka:['distributed denial of service'],d:'d4',def:`A Distributed Denial-of-Service attack — a DoS launched from many machines at once, often a botnet.`,why:`Its scale makes it far harder to block than a single-source attack.`,ex:`Thousands of hijacked devices hitting one server at the same time.`},
+ gdpr:{t:'GDPR',aka:[],d:'d1',def:`The EU's General Data Protection Regulation governing personal-data privacy.`,why:`It sets strict, globally influential rules with heavy fines for mishandling personal data.`,ex:`Requiring consent before collecting personal data, and honoring deletion requests.`},
+ hipaa:{t:'HIPAA',aka:[],d:'d1',def:`A U.S. law protecting the privacy and security of health information.`,why:`It's the benchmark regulation for safeguarding medical data.`,ex:`A hospital encrypting patient records and limiting who can view them.`},
+ pcidss:{t:'PCI-DSS',aka:[],d:'d1',def:`Payment Card Industry Data Security Standard — rules for handling credit-card data.`,why:`Any business taking card payments must comply or risk fines and losing card privileges.`,ex:`Never storing full card numbers in plaintext.`},
+ aes:{t:'AES',aka:[],d:'d5',def:`Advanced Encryption Standard — the widely used symmetric encryption algorithm.`,why:`It's the modern default for protecting data at rest and in transit.`,ex:`AES-256 encrypting a laptop's hard drive.`},
+ tls:{t:'TLS',aka:['SSL','SSL/TLS'],d:'d4',def:`Transport Layer Security — encrypts data in transit (the "S" in HTTPS). SSL is its older name.`,why:`It secures nearly all sensitive internet traffic.`,ex:`Protecting the connection between your browser and a bank.`},
+ pki:{t:'PKI',aka:['public key infrastructure'],d:'d5',def:`Public Key Infrastructure — the system of keys and certificates that makes asymmetric encryption trustworthy.`,why:`It's how the internet verifies a public key really belongs to who it claims.`,ex:`A certificate authority issuing the certificate behind a site's padlock.`},
+ aaa:{t:'AAA',aka:[],d:'d1',def:`Authentication, Authorization, and Accounting — the three pillars of access management.`,why:`Together they answer who you are, what you may do, and what you did.`,ex:`Logging in, being allowed to edit, and having the action logged.`},
+ iam:{t:'IAM',aka:['identity and access management'],d:'d3',def:`Identity and Access Management — managing digital identities and what they can reach.`,why:`It's the backbone of enforcing least privilege at scale.`,ex:`Central control of joiner/mover/leaver accounts across every app.`},
+ soc:{t:'SOC',aka:['security operations center'],d:'d5',def:`Security Operations Center — the team and facility that monitors and responds to threats.`,why:`It's the front line of detection and incident response.`,ex:`Analysts watching SIEM alerts around the clock.`},
+ mitm:{t:'MITM',aka:['man-in-the-middle','man in the middle'],d:'d4',def:`A Man-in-the-Middle attack secretly intercepts communication between two parties.`,why:`It breaks confidentiality and integrity by sitting invisibly between victims.`,ex:`An attacker on public Wi-Fi relaying and reading your traffic.`},
  sqli:{t:'SQL Injection',aka:['SQLi'],d:null,def:`Injecting malicious SQL into an app's input to manipulate its database.`,why:`A classic, high-impact web flaw that can dump or destroy whole databases.`,ex:`Typing a crafted value into a login box to bypass the check.`},
  xss:{t:'XSS',aka:['cross-site scripting'],d:null,def:`Cross-Site Scripting — injecting scripts that run in other users' browsers on a trusted site.`,why:`It can steal sessions and credentials from users of a legitimate site.`,ex:`A comment field that runs attacker JavaScript when others view it.`},
- c2:{t:'C2',aka:['command and control','command-and-control'],d:'Domain 4',def:`Command and Control — the channel malware uses to receive orders from an attacker.`,why:`Spotting C2 traffic is key to catching an active intrusion.`,ex:`Malware "beaconing" out to an attacker's server every minute.`},
- rpki:{t:'RPKI',aka:[],d:'Domain 4',def:`Resource Public Key Infrastructure — validates which networks may announce which routes.`,why:`It defends the internet's routing against BGP hijacking.`,ex:`Rejecting a forged route that tries to divert a bank's traffic.`},
- dnssec:{t:'DNSSEC',aka:[],d:'Domain 4',def:`DNS Security Extensions — cryptographically signs DNS records to prevent tampering.`,why:`It stops attackers from forging DNS answers to redirect victims.`,ex:`Verifying a domain's IP wasn't spoofed in transit.`},
- sdn:{t:'SDN',aka:['software-defined networking'],d:'Domain 4',def:`Software-Defined Networking — controlling the network centrally through software.`,why:`It enables fine-grained microsegmentation and rapid policy changes.`,ex:`Instantly isolating a compromised segment with a software rule.`},
- sase:{t:'SASE',aka:[],d:'Domain 4',def:`Secure Access Service Edge — cloud-delivered networking and security combined.`,why:`It fits remote-first work by applying Zero Trust from the cloud edge.`,ex:`A traveling employee's traffic secured through a nearby cloud node.`},
- nac:{t:'NAC',aka:['network access control'],d:'Domain 4',def:`Network Access Control — checking a device's identity and health before letting it on the network.`,why:`It keeps unmanaged or non-compliant devices off the LAN.`,ex:`Blocking a laptop that lacks current patches from connecting.`},
- radius:{t:'RADIUS',aka:[],d:'Domain 4',def:`A protocol that centrally authenticates users connecting to a network.`,why:`It centralizes credentials instead of storing them on each device.`,ex:`Authenticating Wi-Fi logins against one central server.`},
- bgp:{t:'BGP',aka:['border gateway protocol'],d:'Domain 4',def:`Border Gateway Protocol — how independent networks exchange routing across the internet.`,why:`It directs global traffic; hijacking it can reroute entire services.`,ex:`Two ISPs advertising which addresses they can reach.`},
- ospf:{t:'OSPF',aka:[],d:'Domain 4',def:`Open Shortest Path First — a protocol routers use to find the best path within a network.`,why:`It keeps internal routing efficient and self-healing.`,ex:`Traffic automatically rerouting when a link goes down.`},
- bia:{t:'BIA',aka:['business impact analysis'],d:'Domain 2',def:`Business Impact Analysis — identifies critical functions and how long they can be down.`,why:`It's the foundation that sets recovery priorities, RTOs, and RPOs.`,ex:`Finding that order processing can't be down more than two hours.`},
- tcpip:{t:'TCP/IP',aka:['TCP/IP model'],d:'Domain 4',def:`The 4-layer model (Link, Internet, Transport, Application) that runs the internet.`,why:`It's the practical stack every packet travels — the OSI model's real-world cousin.`,ex:`A request wrapped in TCP, then IP, then a link-layer frame.`},
- port:{t:'Port',aka:[],d:'Domain 4',def:`A numbered endpoint (0–65535) where a service listens for traffic.`,why:`Knowing default ports lets you spot the odd service out in a scan or log.`,ex:`HTTPS on 443, SSH on 22, DNS on 53.`},
+ c2:{t:'C2',aka:['command and control','command-and-control'],d:'d5',def:`Command and Control — the channel malware uses to receive orders from an attacker.`,why:`Spotting C2 traffic is key to catching an active intrusion.`,ex:`Malware "beaconing" out to an attacker's server every minute.`},
+ rpki:{t:'RPKI',aka:[],d:'beyond',def:`Resource Public Key Infrastructure — validates which networks may announce which routes.`,why:`It defends the internet's routing against BGP hijacking.`,ex:`Rejecting a forged route that tries to divert a bank's traffic.`},
+ dnssec:{t:'DNSSEC',aka:[],d:'beyond',def:`DNS Security Extensions — cryptographically signs DNS records to prevent tampering.`,why:`It stops attackers from forging DNS answers to redirect victims.`,ex:`Verifying a domain's IP wasn't spoofed in transit.`},
+ sdn:{t:'SDN',aka:['software-defined networking'],d:'beyond',def:`Software-Defined Networking — controlling the network centrally through software.`,why:`It enables fine-grained microsegmentation and rapid policy changes.`,ex:`Instantly isolating a compromised segment with a software rule.`},
+ sase:{t:'SASE',aka:[],d:'d4',def:`Secure Access Service Edge — cloud-delivered networking and security combined.`,why:`It fits remote-first work by applying Zero Trust from the cloud edge.`,ex:`A traveling employee's traffic secured through a nearby cloud node.`},
+ nac:{t:'NAC',aka:['network access control'],d:'beyond',def:`Network Access Control — checking a device's identity and health before letting it on the network.`,why:`It keeps unmanaged or non-compliant devices off the LAN.`,ex:`Blocking a laptop that lacks current patches from connecting.`},
+ radius:{t:'RADIUS',aka:[],d:'beyond',def:`A protocol that centrally authenticates users connecting to a network.`,why:`It centralizes credentials instead of storing them on each device.`,ex:`Authenticating Wi-Fi logins against one central server.`},
+ bgp:{t:'BGP',aka:['border gateway protocol'],d:'beyond',def:`Border Gateway Protocol — how independent networks exchange routing across the internet.`,why:`It directs global traffic; hijacking it can reroute entire services.`,ex:`Two ISPs advertising which addresses they can reach.`},
+ ospf:{t:'OSPF',aka:[],d:'beyond',def:`Open Shortest Path First — a protocol routers use to find the best path within a network.`,why:`It keeps internal routing efficient and self-healing.`,ex:`Traffic automatically rerouting when a link goes down.`},
+ bia:{t:'BIA',aka:['business impact analysis'],d:'d2',def:`Business Impact Analysis — identifies critical functions and how long they can be down.`,why:`It's the foundation that sets recovery priorities, RTOs, and RPOs.`,ex:`Finding that order processing can't be down more than two hours.`},
+ tcpip:{t:'TCP/IP',aka:['TCP/IP model'],d:'d4',def:`The 4-layer model (Link, Internet, Transport, Application) that runs the internet.`,why:`It's the practical stack every packet travels — the OSI model's real-world cousin.`,ex:`A request wrapped in TCP, then IP, then a link-layer frame.`},
+ port:{t:'Port',aka:[],d:'d4',def:`A numbered endpoint (0–65535) where a service listens for traffic.`,why:`Knowing default ports lets you spot the odd service out in a scan or log.`,ex:`HTTPS on 443, SSH on 22, DNS on 53.`},
  iot:{t:'IoT',aka:['internet of things'],d:null,def:`Internet of Things — everyday devices (cameras, sensors, appliances) connected to networks.`,why:`They're often poorly secured, making them easy footholds and botnet recruits.`,ex:`A cheap smart camera conscripted into a DDoS botnet.`},
  apt:{t:'APT',aka:['advanced persistent threat'],d:null,def:`Advanced Persistent Threat — a skilled, well-resourced attacker who stays hidden long-term.`,why:`APTs pursue espionage or sabotage while evading normal defenses.`,ex:`A nation-state group quietly inside a network for months.`},
- bruteforce:{t:'Brute Force',aka:['brute-force'],d:'Domain 5',def:`Trying many passwords or keys until one works.`,why:`It's why length and lockouts matter — they make brute force impractical.`,ex:`Automated tools guessing thousands of passwords per second.`},
- sso:{t:'SSO',aka:['single sign-on'],d:'Domain 3',def:`Single Sign-On — one login grants access to many connected systems.`,why:`Great for usability, but a compromised SSO account is high-impact.`,ex:`Signing in once to reach email, chat, and files.`},
- waf:{t:'WAF',aka:['web application firewall'],d:'Domain 4',def:`Web Application Firewall — filters malicious web requests before they reach an app.`,why:`It blocks common web attacks like SQL injection and XSS.`,ex:`Dropping a request that contains an obvious injection payload.`},
- ftp:{t:'FTP',aka:[],d:'Domain 4',def:`File Transfer Protocol — moves files over a network, unencrypted, on port 21.`,why:`Its plaintext nature makes secure alternatives (SFTP/FTPS) preferable.`,ex:`Legacy systems still transferring files in the clear.`},
- acl:{t:'ACL',aka:['access control list'],d:'Domain 4',def:`Access Control List — a ruleset stating who or what is allowed access.`,why:`It's the concrete form access decisions take on files and network gear.`,ex:`A router ACL permitting only certain IPs to reach a server.`},
- ipsec:{t:'IPsec',aka:[],d:'Domain 4',def:`A protocol suite that encrypts and authenticates IP traffic, often for VPNs.`,why:`It secures site-to-site and remote-access tunnels at the network layer.`,ex:`Linking two offices over an encrypted IPsec tunnel.`},
- dpi:{t:'DPI',aka:['deep packet inspection'],d:'Domain 4',def:`Deep Packet Inspection — examining full packet contents, not just headers.`,why:`It enables advanced filtering and threat detection, and raises privacy questions.`,ex:`A firewall inspecting payloads to block hidden malware.`}
+ bruteforce:{t:'Brute Force',aka:['brute-force'],d:'d5',def:`Trying many passwords or keys until one works.`,why:`It's why length and lockouts matter — they make brute force impractical.`,ex:`Automated tools guessing thousands of passwords per second.`},
+ sso:{t:'SSO',aka:['single sign-on'],d:'d3',def:`Single Sign-On — one login grants access to many connected systems.`,why:`Great for usability, but a compromised SSO account is high-impact.`,ex:`Signing in once to reach email, chat, and files.`},
+ waf:{t:'WAF',aka:['web application firewall'],d:'d4',def:`Web Application Firewall — filters malicious web requests before they reach an app.`,why:`It blocks common web attacks like SQL injection and XSS.`,ex:`Dropping a request that contains an obvious injection payload.`},
+ ftp:{t:'FTP',aka:[],d:'d4',def:`File Transfer Protocol — moves files over a network, unencrypted, on port 21.`,why:`Its plaintext nature makes secure alternatives (SFTP/FTPS) preferable.`,ex:`Legacy systems still transferring files in the clear.`},
+ acl:{t:'ACL',aka:['access control list'],d:'d4',def:`Access Control List — a ruleset stating who or what is allowed access.`,why:`It's the concrete form access decisions take on files and network gear.`,ex:`A router ACL permitting only certain IPs to reach a server.`},
+ ipsec:{t:'IPsec',aka:[],d:'d4',def:`A protocol suite that encrypts and authenticates IP traffic, often for VPNs.`,why:`It secures site-to-site and remote-access tunnels at the network layer.`,ex:`Linking two offices over an encrypted IPsec tunnel.`},
+ dpi:{t:'DPI',aka:['deep packet inspection'],d:'beyond',def:`Deep Packet Inspection — examining full packet contents, not just headers.`,why:`It enables advanced filtering and threat detection, and raises privacy questions.`,ex:`A firewall inspecting payloads to block hidden malware.`}
 };
 
 let GLOSS_RE=null; const GLOSS_LOOKUP={};
@@ -3238,7 +3283,7 @@ function linkifyGlossary(root,opts){
     if(!node.nodeValue||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
     let p=node.parentNode;
     while(p&&p!==root){const tag=p.nodeName.toLowerCase();
-      if(tag==='a'||tag==='code'||tag==='button'||(p.classList&&(p.classList.contains('gloss')||p.classList.contains('l-diagram'))))return NodeFilter.FILTER_REJECT;
+      if(tag==='a'||tag==='code'||tag==='button'||(p.classList&&(p.classList.contains('gloss')||p.classList.contains('l-eyebrow')||p.classList.contains('l-diagram'))))return NodeFilter.FILTER_REJECT;
       p=p.parentNode;}
     return NodeFilter.FILTER_ACCEPT;
   }});
@@ -3263,14 +3308,15 @@ function linkifyDomains(){
   $$('#domPanels .obj-list, #domPanels .ai-note').forEach(el=>linkifyGlossary(el));
 }
 function hideGlossTip(){const t=document.getElementById('glossTip');if(t){t.classList.remove('show');t.style.display='none';}}
+const termArea=g=>{const a=areaById(g.d);return a.code?'Domain '+a.code:a.name;};
 function openTerm(slug){
   hideGlossTip();
   const g=GLOSSARY[slug];if(!g)return;
   $('#termContent').innerHTML=`<span class="l-eyebrow">Glossary term</span>
-    <h3>${g.t}${g.d?` <span class="term-dom">${g.d}</span>`:''}</h3>
+    <h3>${g.t}${g.d?` <span class="term-dom">${termArea(g)}</span>`:''}</h3>
     <div class="term-sec"><h4>Definition</h4><p>${g.def}</p></div>
     <div class="term-sec"><h4>Why it matters</h4><p>${g.why}</p></div>
-    ${g.d?`<div class="term-sec"><h4>Where it fits</h4><p>${g.d} of the ISC2 CC exam.</p></div>`:''}
+    ${g.d?`<div class="term-sec"><h4>Where it fits</h4><p>${g.d==='beyond'?'Not on the ISC2 CC exam outline. Useful for the certifications after it.':areaLabel(areaById(g.d))+', on the ISC2 CC exam.'}</p></div>`:''}
     <div class="term-sec"><h4>Example</h4><p>${g.ex}</p></div>`;
   $$('#termContent .term-sec p').forEach(p=>linkifyGlossary(p,{skip:slug}));
   $('#termOverlay').classList.add('show');document.body.style.overflow='hidden';
@@ -3359,7 +3405,7 @@ function buildGlossaryList(filter){
   if(!entries.length){list.innerHTML=`<p class="muted" style="font-size:13px">No terms match your search.</p>`;return;}
   const groups={};entries.forEach(([slug,g])=>{const L=g.t[0].toUpperCase();(groups[L]=groups[L]||[]).push([slug,g]);});
   list.innerHTML=Object.keys(groups).sort().map(L=>`<div class="gloss-group"><div class="gl-letter">${L}</div>${
-    groups[L].map(([slug,g])=>`<div class="gloss-item" data-open="${slug}"><div class="gi-main"><div class="gi-term">${g.t}${state.termsMastered[slug]?'<span class="gi-check">✓</span>':''}</div><div class="gi-def">${g.def}</div></div>${g.d?`<span class="gi-dom">${g.d}</span>`:''}</div>`).join('')
+    groups[L].map(([slug,g])=>`<div class="gloss-item" data-open="${slug}"><div class="gi-main"><div class="gi-term">${g.t}${state.termsMastered[slug]?'<span class="gi-check">✓</span>':''}</div><div class="gi-def">${g.def}</div></div>${g.d?`<span class="gi-dom">${termArea(g)}</span>`:''}</div>`).join('')
   }</div>`).join('');
   list.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openTerm(el.dataset.open));
 }
@@ -3425,7 +3471,7 @@ function openLesson(key){
   $('#lessonOverlay').classList.remove('guessing');
   currentLesson=key;
   const done=!!state.objectives[key];
-  $('#lessonContent').innerHTML=`<span class="l-eyebrow">${L.dom} · Lesson</span>
+  $('#lessonContent').innerHTML=`<span class="l-eyebrow">${areaLabel(areaOfTopic(key))} · Lesson</span>
     <h3>${L.title} <span class="lvl ${L.lvl}">${LVL_NAME[L.lvl]}</span></h3>${L.html}`;
   linkifyGlossary($('#lessonContent'));
   const lc=$('#lessonContent');
@@ -3449,7 +3495,7 @@ function openLessonGuess(key,mid){
   const L=LESSONS[key];currentLesson=null;
   const ov=$('#lessonOverlay');ov.classList.add('guessing','show');
   document.body.style.overflow='hidden';
-  arcDrawGuess($('#lessonContent'),mid,`<span class="l-eyebrow">${L.dom} · Lesson</span><h3>${L.title}</h3>`,()=>openLesson(key),'Now read the lesson →');
+  arcDrawGuess($('#lessonContent'),mid,`<span class="l-eyebrow">${areaLabel(areaOfTopic(key))} · Lesson</span><h3>${L.title}</h3>`,()=>openLesson(key),'Now read the lesson →');
   ov.scrollTop=0;
 }
 function closeLesson(){$('#lessonOverlay').classList.remove('show');document.body.style.overflow='';currentLesson=null;}
@@ -3615,14 +3661,14 @@ function renderProgress(){
   const objDone=Object.values(state.objectives).filter(Boolean).length;
   const drillsDone=Object.values(state.drills).filter(Boolean).length;
   const best=state.quizBest.quiz||0;
-  const passed=DOMAINS.filter(d=>(state.domQuiz[d.id]||0)>=80).length;
+  const passed=DOMAINS.filter(d=>quizScore(d)>=80).length;
   const mastered=Object.keys(state.termsMastered||{}).length;
   const cards=[['Overall',overallPct()+'%'],['Objectives',objDone],['Drills cleared',drillsDone+'/7'],['Quizzes ≥80%',passed+'/5'],['Terms mastered',mastered+'/'+Object.keys(GLOSSARY).length]];
   const pc=$('#progCards');if(pc){pc.innerHTML=cards.map(c=>`<div class="pc"><div class="v">${c[1]}</div><div class="l">${c[0]}</div></div>`).join('');}
   // best badges on trainer cards
   $$('[data-best]').forEach(el=>{el.textContent=state.drills[el.dataset.best]?'cleared ✓':'';});
   $$('[data-drillstate]').forEach(el=>{el.textContent=state.drills[el.dataset.drillstate]?'✓ cleared':'not yet';el.style.color=state.drills[el.dataset.drillstate]?'var(--green)':'';});
-  $$('[data-quizstate]').forEach(el=>{const b=state.domQuiz[el.dataset.quizstate]||0;
+  $$('[data-quizstate]').forEach(el=>{const b=quizScore(areaById(el.dataset.quizstate));
     el.textContent=b?('Best '+b+'%'+(b>=80?' · passed ✓':' · need 80%')):'Not attempted';
     el.style.color=b>=80?'var(--green)':(b?'var(--muted)':'');});
   renderSRS();
@@ -3813,7 +3859,7 @@ function renderArc(){
   if(s.state==='CONSOLIDATION_PENDING')s=arcTick(id);
   // The phase line below carries the state; a second badge in the header only
   // ever contradicts it (it said "gate" while the body said "result").
-  const head=`<span class="l-eyebrow">${escHtml(m.domain)}</span><h3>${escHtml(m.content.title)}</h3>`;
+  const head=`<span class="l-eyebrow">${escHtml(moduleLabel(m))}</span><h3>${escHtml(m.content.title)}</h3>`;
 
   if(s.state==='LOCKED'){
     const ok=arcPrereqsMet(id);
@@ -4069,7 +4115,7 @@ function renderArcStatus(){
   const sec=(k,t,body)=>`<section class="arc-st" data-sec="${k}"><h4>${t}</h4>${body}</section>`;
   // The step screen already offers the reading when it is the next thing to do.
   const reread=s.state!=='PHASE_1_CHUNK'&&s.state!=='PHASE_0_PREQUESTION';
-  c.innerHTML=`<span class="l-eyebrow">${escHtml(m.domain)}</span><h3>${escHtml(m.content.title)}</h3>
+  c.innerHTML=`<span class="l-eyebrow">${escHtml(moduleLabel(m))}</span><h3>${escHtml(m.content.title)}</h3>
     <div class="arc-next" id="arcStand" data-state="${s.state}">${nx.phase?`<div class="arc-phase">${nx.phase}</div>`:''}<b>${escHtml(nx.title)}</b><p>${escHtml(nx.sub)}</p>
       ${nx.count?`<div class="arc-count">${nx.count}</div>`:''}
       ${nx.label?`<button class="btn" type="button" id="arcStatusGo">${escHtml(nx.label)}</button>`:''}
@@ -4088,7 +4134,7 @@ function renderArcStatus(){
 }
 /* The reading on its own, open in every state. The guess still comes first. */
 function arcShowReading(id){
-  const m=arcModule(id),c=$('#arcContent'),head=`<span class="l-eyebrow">${escHtml(m.domain)}</span><h3>${escHtml(m.content.title)}</h3>`;
+  const m=arcModule(id),c=$('#arcContent'),head=`<span class="l-eyebrow">${escHtml(moduleLabel(m))}</span><h3>${escHtml(m.content.title)}</h3>`;
   if(arcGuessPending(id)){arcDrawGuess(c,id,head,()=>arcShowReading(id),'Now read the lesson →');return;}
   c.innerHTML=head+`<div class="arc-phase">Reading</div>${arcMd(m.content.reading_markdown)}
     <div class="arc-foot"><span></span><button class="btn" type="button" id="arcBackStatus">Back to status →</button></div>`;

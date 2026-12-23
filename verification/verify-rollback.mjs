@@ -67,7 +67,8 @@ const built = await page.evaluate(async () => {
   arcStep(mid, { type: 'DRILL', q: 5, next_interval_days: 90 });
   // classic-side data too, so we can prove the rollback touches neither
   enqueueCard('Default port for SSH?', '22', 'test:ssh');
-  state.objectives.d1_1 = true; state.termsMastered.cia = true; state.notes = 'do not lose me';
+  state.domQuiz.netcloud = 100; state.domQuiz.d2 = 90;   // v1.11.0 names a new score, beside an old one
+  state.objectives.d2_3 = true; state.objectives.d1_1 = true; state.termsMastered.cia = true; state.notes = 'do not lose me';
   save();
   return { arcState: arcCfg().fsm[mid].state, srs: state.srs.length, ver: APP_VERSION };
 });
@@ -102,6 +103,7 @@ const after = await page.evaluate(() => ({
   notes: state.notes,
   objectives: state.objectives.d1_1,
   terms: state.termsMastered.cia,
+  ir: state.objectives.d2_3, quiz: JSON.stringify([state.domQuiz.netcloud, state.domQuiz.d2]),
   // the key question: did the old build preserve state it does not understand?
   arcSurvived: !!(state.arc && state.arc.fsm && state.arc.fsm['isc2.cc.d1.cia-triad']),
   arcMastered: state.arc?.fsm?.['isc2.cc.d1.cia-triad']?.state,
@@ -117,6 +119,8 @@ ok('rollback: the card keeps its new shape',
    && after.card.a === '22' && !('step' in after.card), JSON.stringify(after.card));
 ok('rollback: notes survive', after.notes === 'do not lose me', after.notes);
 ok('rollback: objectives survive', after.objectives === true);
+ok('rollback: a tick on a topic that moved domain survives', after.ir === true);
+ok('rollback: old and new quiz scores survive', after.quiz === '[100,90]', after.quiz);
 ok('rollback: mastered terms survive', after.terms === true);
 ok('rollback: ARC PROGRESS IS PRESERVED, not deleted', after.arcSurvived === true, JSON.stringify(after));
 ok('rollback: the mastered module is still recorded', after.arcMastered === 'MASTERED', String(after.arcMastered));
@@ -156,12 +160,13 @@ const back = await page.evaluate(async () => {
   await loadArcCorpus();
   const mid = 'isc2.cc.d1.cia-triad';
   return { ver: APP_VERSION, enabled: arcCfg().enabled, state: arcCfg().fsm[mid]?.state,
-           corpus: ARC.status, srs: state.srs.length };
+           ticks: state.objectives.d2_3 && state.objectives.d1_1, quiz: JSON.stringify([state.domQuiz.netcloud, state.domQuiz.d2]), corpus: ARC.status, srs: state.srs.length };
 });
 ok('roll forward: back on the new version', back.ver === NEW_V, back.ver);
 ok('roll forward: the beta is still enabled', back.enabled === true);
 ok('roll forward: the mastered module is still mastered', back.state === 'MASTERED', String(back.state));
 ok('roll forward: the corpus loads again', back.corpus === 'ready', back.corpus);
+ok('roll forward: ticks and quiz scores are still there', back.ticks === true && back.quiz === '[100,90]', JSON.stringify(back));
 ok('roll forward: SRS cards still there', back.srs >= 1, String(back.srs));
 ok('roll forward: no page errors', errors.length === 0, errors.join(' | '));
 

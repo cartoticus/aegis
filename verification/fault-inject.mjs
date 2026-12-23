@@ -22,7 +22,7 @@ import { join } from 'node:path';
 const REPO = join(import.meta.dirname, '..');
 const SRC = readFileSync(join(REPO, 'index.html'), 'utf8');
 const LOOP = 'verification/verify-arc-loop.mjs', UI = 'verification/verify-mobile-ui.mjs', STEPA = 'verification/verify-step-a.mjs', P2S = 'verification/verify-phase2.mjs', ISS = 'verification/verify-engine-issues.mjs', REL = 'verification/verify-arc-release.mjs';
-const GS = 'verification/verify-guess-status.mjs', PROBE = 'verification/arc-module-probe.mjs';
+const GS = 'verification/verify-guess-status.mjs', PROBE = 'verification/arc-module-probe.mjs', OUT = 'verification/verify-outline.mjs';
 const LP_MOD = 'modules/d3-01-least-privilege.arc-module.json';
 
 // The last release that shipped the reorder bug. Pinned, so this fault keeps
@@ -189,6 +189,21 @@ const FAULTS = [
   ['B6',  'CIA drill back to four wrong options',   PROBE, s => { const o = s.replace(/,\s*"Hashing each lab result to detect changes",\s*"Masking patient names on shared screens",\s*"An audit trail of who opened each record"/, ''); if (o === s) throw new Error('pattern not found: added options'); return o; }, 'modules/d1-00-cia-triad.arc-module.json'],
   ['B7',  'baseline lines run together on the gate', P2S, sub(';white-space:pre-line">${escHtml(gate.prompt)}', '">${escHtml(gate.prompt)}')],
   ['B8',  'a module cites an unregistered source',  PROBE, sub('"nist-sp800-128"', '"nist-sp800-999"'), 'modules/d5-03-system-hardening.arc-module.json'],
+  // ── v1.11.0 · the Sep 2026 outline (outline suite) ──
+  ['N1',  'topic keys go back to list position',    OUT, both(sub('${d.learn.map(([key,...o])=>{const hasL', "${d.learn.map(([,...o],j)=>{const key=d.id+'_'+j;const hasL"), sub('d.learn.forEach(t=>{if(state.objectives[t[0]])done++;})', "d.learn.forEach((_,j)=>{if(state.objectives[d.id+'_'+j])done++;})"))],
+  ['N2',  'a topic is listed in two domains',       OUT, sub("     ['d5_3',", "     ['d5_1','Security awareness training: social engineering & password protection','b'],\n     ['d5_3',")],
+  ['N3',  'a module shows its stored label',        OUT, s => sub("return a?areaLabel(a):m.domain;", "return 'Domain 2 · '+m.domain;")(s)],
+  ['N3b', 'a moved topic keeps its old lesson label', OUT, sub('${areaLabel(areaOfTopic(key))} · Lesson', "${areaLabel(areaById(key.slice(0,2)))} · Lesson")],
+  ['N4',  'Beyond the CC counts toward readiness',  OUT, sub('DOMAINS.forEach(d=>s+=domainPct(d));const dom=Math.round(s/DOMAINS.length)', 'AREAS.forEach(d=>s+=domainPct(d));const dom=Math.round(s/AREAS.length)')],
+  ['N5',  'missing topics count in the percentage', OUT, sub('const total=d.learn.length;', 'const total=d.learn.length+(d.missing||[]).length;')],
+  ['N6',  'an old quiz pass still counts',          OUT, sub('state.domQuiz[a.quiz]||0;', 'state.domQuiz[a.quiz]||state.domQuiz[a.id]||0;')],
+  ['N6b', 'the Domain 1 pass is lost',              OUT, sub("quiz:'d1'", "quiz:'principles'")],
+  ['N7',  'the mixed exam asks beyond the CC',      OUT, sub("QUIZ[i].d===domId:QUIZ[i].d!=='beyond'", 'QUIZ[i].d===domId:true')],
+  ['N8',  'the Today order ignores the new domains', OUT, both(sub("  d2_3:'isc2.cc.d2.incident-response',\n", ''), sub("  d2_5:'isc2.cc.d2.rto-rpo',\n", "  d2_3:'isc2.cc.d2.incident-response',\n  d2_5:'isc2.cc.d2.rto-rpo',\n"))],
+  ['N9',  'the app still claims the 2025 outline',  OUT, sub("asOf:'2026-09-01'", "asOf:'2025-10-01'")],
+  ['N10', 'the domain label becomes a glossary link', OUT, sub("p.classList.contains('l-eyebrow')||", '')],
+  ['N11', 'a long label runs under the close button', OUT, sub('display:block;padding-right:44px;', '')],
+  ['N12', 'a missing topic gets a tick box',        OUT, sub('${d.missing.map(t=>`<li>${t}</li>`)', '${d.missing.map(t=>`<li><input type="checkbox">${t}</li>`)')],
 ];
 
 const only = process.argv.slice(2);

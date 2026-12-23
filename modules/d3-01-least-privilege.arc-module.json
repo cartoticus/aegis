@@ -1,7 +1,7 @@
 {
   "id": "isc2.cc.d3.least-privilege",
   "version": "1.0.0",
-  "domain": "ISC2 Certified in Cybersecurity — Domain 3: Access Controls Concepts",
+  "domain": "Identity & Access Management",
   "dag_branch": "cc.d3.access-controls",
   "profile": "CONCEPT",
   "prerequisites": [

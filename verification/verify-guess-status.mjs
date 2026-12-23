@@ -317,11 +317,15 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
   await ctx.close();
 
   const grab = async file => { const { ctx, page } = await open({ file, arc: false });
-    const r = await page.evaluate(() => { const out = { dom: document.getElementById('domPanels').innerHTML };
-      for (const k of Object.keys(LESSONS)) { openLesson(k); out[k] = document.getElementById('lessonContent').innerHTML + document.getElementById('lessonDone').textContent + getComputedStyle(document.querySelector('#lessonOverlay .lesson-foot')).display; closeLesson(); } return out; });
+    const r = await page.evaluate(() => { const out = {};
+      // The source, and what is on screen without the domain label and the terms
+      // box: v1.11.0 changed the label, and terms are no longer linked inside it.
+      for (const k of Object.keys(LESSONS)) { openLesson(k); const c = document.getElementById('lessonContent').cloneNode(true), l = LESSONS[k];
+        const label = c.querySelector('.l-eyebrow').textContent; c.querySelectorAll('.l-eyebrow, .lesson-terms').forEach(x => x.remove()); c.querySelectorAll('.gloss').forEach(x => x.replaceWith(x.textContent)); c.normalize();
+        out[k] = [l.title, l.lvl, l.html, c.innerHTML, label.includes('Lesson'), document.getElementById('lessonDone').textContent, getComputedStyle(document.querySelector('#lessonOverlay .lesson-foot')).display].join('\n'); closeLesson(); } return out; });
     await ctx.close(); return r; };
   const [now, then] = [await grab('index.html'), await grab('v183.html')];
-  ok('O: ARC off, 19 lessons compared (precondition)', Object.keys(now).length === 20, Object.keys(now).length);
+  ok('O: ARC off, 19 lessons compared (precondition)', Object.keys(now).length === 19, Object.keys(now).length);
   // v1.9.1 corrected two sentences in the ethics lesson. Only those may differ.
   const ETHICS_EDITS = [
     ["and they're listed in <b>priority order</b>: when two conflict", 'and they come in a <b>fixed order</b>. Exam prep treats that order as a ranking: when two conflict'],
@@ -330,8 +334,8 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
   ];
   const ek = 'd1_3';
   ok('O: v1.8.3 holds the ethics sentences v1.9.1 corrected (precondition)', ETHICS_EDITS.every(([o]) => then[ek]?.includes(o)));
-  for (const [o, c] of ETHICS_EDITS) then[ek] = then[ek].replace(o, c);
-  ok('O: ARC off, Domains and every lesson are exactly v1.8.3, bar the v1.9.1 ethics corrections', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
+  for (const [o, c] of ETHICS_EDITS) then[ek] = then[ek].replaceAll(o, c);
+  ok('O: ARC off, every lesson reads exactly as v1.8.3, bar the v1.9.1 ethics corrections', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
 }
 
 /* == E. Code of ethics corrections (v1.9.1) ==
