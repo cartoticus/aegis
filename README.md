@@ -18,6 +18,9 @@ It's an installable **Progressive Web App**: add it to your phone's home screen 
 full-screen and **offline**. No build step, no runtime dependencies, no accounts. Progress
 saves on the device.
 
+AEGIS teaches to the ISC2 CC outline. Its topics have not yet been checked against the full
+Security+ objectives (SY0-801), so don't rely on it alone for that exam.
+
 **Live:** <https://cartoticus.github.io/aegis/>
 
 ---

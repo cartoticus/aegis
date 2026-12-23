@@ -32,7 +32,7 @@ const V110 = execFileSync('git', ['-C', REPO, 'show', `${V110_COMMIT}:index.html
 const V111_COMMIT = '93af406';   // v1.11.0, the last release before the eight topics
 const V111 = execFileSync('git', ['-C', REPO, 'show', `${V111_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
-const V112_COMMIT = '1b22980';   // v1.12.0, the last release before the six modules
+const V112_COMMIT = '1b22980';   // v1.12.0: the last release that showed Security+ SY0-701, and before the six modules
 const V112 = execFileSync('git', ['-C', REPO, 'show', `${V112_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
 const server = createServer((req, res) => {
@@ -198,6 +198,48 @@ await part(async () => {
   const o = await open({ file: 'v110.html' });
   ok('T outline check: … and a phone still on v1.10.0 is told to update', await o.page.evaluate(async () => { await checkOutlines(true); const b = document.querySelector('.cur-badge[data-currency="cc"]'); return /^Update/.test(b.textContent) && /v1\.11\.0/.test(b.parentElement.parentElement.querySelector('.cur-note').textContent); }));
   await o.ctx.close();
+});
+
+/* ══ S. Security+ SY0-801 (v1.12.1) ═════════════════════════════════════════ */
+await part(async () => {
+  const card = page => page.evaluate(() => { const b = document.querySelector('.cur-badge[data-currency="secplus"]'), c = b.closest('.cert'); return { text: c.textContent, badge: b.textContent, note: (c.querySelector('.cur-note') || {}).textContent || '', edition: c.querySelector('.cur-v').textContent, link: c.querySelector('.cur-foot a').href }; });
+  const old = await open({ file: 'v112.html' });
+  await old.page.evaluate(() => checkOutlines(true));
+  const was = await card(old.page);
+  ok('S: v1.12.0 showed SY0-701 (precondition)', /SY0-701/.test(was.edition), was.edition);
+  ok('S: a phone still on v1.12.0 is told about SY0-801', /^Update · SY0-801/.test(was.badge) && /June 11, 2027/.test(was.note), was);
+  await old.ctx.close();
+
+  const { ctx, page } = await open();
+  await page.evaluate(() => checkOutlines(true));
+  const now = await card(page);
+  ok('S: online, SY0-801 is the edition and reads as current', now.edition === 'SY0-801 (V8)' && /^Current ✓ · as of 2026-11-17/.test(now.badge) && !now.note, now);
+  ok('S: the card names the attacks domain, not mitigations', /Vulnerabilities & Attacks/.test(now.text) && !/Mitigations/.test(now.text));
+  ok('S: the card gives the SY0-701 end date and does not claim full coverage', /11 June 2027/.test(now.text) && /has not been checked against all the SY0-801 objectives/.test(now.text) && !/AEGIS aligned to/.test(now.text), now.text);
+  ok('S: the link goes to the V8 page', /\/security\/v8\/$/.test(now.link), now.link);
+  const both = await page.evaluate(() => CERTS.flatMap(t => t.items).map(c => [c.key, c.outline, c.asOf, (outlineRemote.certs[c.key] || {}).outline, (outlineRemote.certs[c.key] || {}).asOf]));
+  ok('S: the app and outline-versions.json agree on every certification', both.length === 8 && both.every(([, o, d, ro, rd]) => o === ro && d === rd), both.filter(([, o, d, ro, rd]) => o !== ro || d !== rd));
+  ok('S: only the CC claims that AEGIS is aligned to it', await page.evaluate(() => [...document.querySelectorAll('.cert')].filter(c => /AEGIS aligned to/.test(c.textContent)).map(c => c.querySelector('h4').textContent).join()) === 'ISC2 Certified in Cybersecurity (CC)');
+  await ctx.close();
+
+  const off = await open();
+  await off.page.route('**/outline-versions.json*', r => r.abort());
+  await off.page.reload();
+  await off.page.evaluate(() => checkOutlines(true));
+  ok('S: the version list really was unreachable (precondition)', await off.page.evaluate(() => outlineRemote === null || outlineRemote === undefined));
+  const o = await card(off.page);
+  ok('S: with no connection the built-in edition is SY0-801', o.edition === 'SY0-801 (V8)' && o.badge === 'as of 2026-11-17', o);
+  await off.ctx.close();
+
+  const cols = await (async () => { const w = await open({ width: 1280 }); const n = await w.page.evaluate(() => { document.querySelector('[data-view="certs"]').click(); const g = document.querySelector('.cert-grid'); return getComputedStyle(g).gridTemplateColumns.split(' ').length; }); await w.ctx.close(); return n; })();
+  ok('S 1280px: the Cert Map keeps two columns on a wide screen', cols === 2, cols);
+  for (const width of [300, 320, 360, 390]) {
+    const w = await open({ width });
+    const fit = await w.page.evaluate(() => { document.querySelector('[data-view="certs"]').click();
+      const s = document.querySelector('.cur-scope'), r = s.getBoundingClientRect(), c = s.closest('.cert').getBoundingClientRect(); return { h: r.height, in: r.left >= c.left && r.right <= c.right && s.scrollWidth <= s.clientWidth, page: document.documentElement.scrollWidth <= innerWidth }; });
+    ok(`S ${width}px: the SY0-701 line stays inside the card, and the Cert Map does not scroll sideways`, fit.h > 0 && fit.in && fit.page, fit);
+    await w.ctx.close();
+  }
 });
 
 /* ══ B. ARC off: the Domains page, pinned ═══════════════════════════════════

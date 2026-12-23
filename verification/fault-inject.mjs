@@ -234,6 +234,14 @@ const FAULTS = [
   ['Z7c', 'cameras are listed as a barrier',        OUT, sub("guards. Cameras record who came in, but on their own they don't stop anyone.", 'guards, cameras.')],
   ['Z7d', 'the legal hold is gone from the lesson', OUT, sub(' The exception is a <b>legal hold</b>: evidence for a court case or investigation must be kept until the hold is lifted.', '')],
   ['Z8',  'the plain lesson no longer answers its guess', OUT, sub("\n  <p>A password alone doesn't protect a stolen laptop. The thief can read the disk from another computer, unless the disk is <b>encrypted</b>.</p>", '')],
+  // ── v1.12.1 · Security+ SY0-801 ──
+  ['Y1',  'the app still shows SY0-701',            OUT, sub("outline:'SY0-801 (V8)',asOf:'2026-11-17'", "outline:'SY0-701 (2026 objectives)',asOf:'2026-07-01'")],
+  ['Y2',  'the version list is not updated',        OUT, sub('"outline": "SY0-801 (V8)", "asOf": "2026-11-17"', '"outline": "SY0-701 (2026 objectives)", "asOf": "2026-07-01"'), 'outline-versions.json'],
+  ['Y3',  'app and list disagree on another cert',  OUT, sub('"CEH v13"', '"CEH v14"'), 'outline-versions.json'],
+  ['Y4',  'the Security+ card claims full alignment', OUT, sub("${c.target?'AEGIS aligned to':'Current exam edition'}", 'AEGIS aligned to')],
+  ['Y5',  'the SY0-701 and coverage line is gone',  OUT, sub('${c.scope?`<div class="cur-scope">${c.scope}</div>`:\'\'}', '')],
+  ['Y6',  'the scope line runs off a phone',        OUT, sub('.cur-scope{', '.cur-scope{white-space:nowrap;')],
+  ['Y7',  'the Cert Map keeps two columns on a phone', OUT, sub('@media(max-width:640px){.cert-grid{grid-template-columns:minmax(0,1fr)}}\n', '')],
 ];
 
 const only = process.argv.slice(2);

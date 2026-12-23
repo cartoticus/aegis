@@ -135,6 +135,7 @@ li.hidden{display:none}
 .cert-tier .tier-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .cert-tier .tier-head h3{font-size:17px}
 .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.cert-grid{grid-template-columns:minmax(0,1fr)}}
 .cert{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;position:relative}
 .cert.target{border-color:var(--gold);box-shadow:0 0 0 1px rgba(232,176,75,.25)}
 .cert .cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
@@ -158,6 +159,7 @@ li.hidden{display:none}
 .cur-badge.current{color:var(--green);border-color:rgba(91,214,160,.4);background:rgba(91,214,160,.08)}
 .cur-badge.update{color:var(--gold);border-color:rgba(232,176,75,.45);background:rgba(232,176,75,.1)}
 .cur-badge.upcoming{color:var(--steel);border-color:rgba(127,162,224,.45);background:rgba(127,162,224,.1)}
+.cur-scope{font-size:11.5px;color:var(--muted);margin:0 0 9px;line-height:1.5}
 .cur-note{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.5}
 /* in-app lessons */
 .learn-btn{flex:none;background:rgba(79,215,201,.1);border:1px solid rgba(79,215,201,.35);color:var(--cyan);
@@ -870,7 +872,7 @@ li.hidden{display:none}
       <div style="max-width:560px">
         <span class="eyebrow">Outline currency</span>
         <h3 style="font-size:16px;margin-top:6px">Are these outlines still current?</h3>
-        <p class="muted" style="font-size:13px;margin:7px 0 0">AEGIS shows the exam edition each cert is aligned to and checks a maintained version list for newer outlines. Vendors don't offer a live feed, so always confirm on the official page (one tap per cert below).</p>
+        <p class="muted" style="font-size:13px;margin:7px 0 0">AEGIS shows each cert's exam edition and checks a maintained version list for newer outlines. Vendors don't offer a live feed, so always confirm on the official page (one tap per cert below).</p>
       </div>
       <div style="text-align:right">
         <button class="btn sm" id="checkOutlinesBtn">Check for updates</button>
@@ -1074,6 +1076,12 @@ const CHANGELOG=[
    '<b>Five short lessons are clearer.</b> A backup does not undo a theft. Cameras record, but do not stop anyone. A password alone does not protect a stolen laptop. The most sensitive part decides how a file is handled, and a legal hold pauses destruction.',
    'The quizzes for Domains 2, 3 and 5 have three new questions, and one explanation about backups and ransomware is corrected.',
    'Your readiness percentage does not change. Neither do your ticks, ARC progress, review schedule and cleared gates.',
+ ]},
+ {v:'1.12.1',date:'Dec 2026',items:[
+   '<b>The Security+ entry now shows the current exam, SY0-801.</b> CompTIA launched it on 17 November 2026. AEGIS was still showing SY0-701, which can be taken in English until 11 June 2027.',
+   'The Cert Map now says plainly that AEGIS teaches to the ISC2 CC outline. Its topics have not been checked against the full Security+ objectives yet.',
+   'On phones, the Cert Map shows one certification per row. The second column used to run off the screen.',
+   'No lessons, questions or gates changed. Your progress and review schedule are the same.',
  ]},
  {v:'1.12.0',date:'Dec 2026',items:[
    '<b>Eight exam topics that were missing are here.</b> Governance, risk and compliance; measuring effectiveness; identity lifecycle; cloud models; shared responsibility; threat actors and intelligence; security testing; and asset lifecycle. ARC now covers 26 topics.',
@@ -2235,10 +2243,11 @@ const LABS=[
 
 const CERTS=[
   {tier:'Entry & foundational',lvl:'b',blurb:'No experience required. Prove you belong in the room.',items:[
-    {name:'CompTIA Security+',issuer:'CompTIA',target:false,key:'secplus',outline:'SY0-701 (2026 objectives)',asOf:'2026-07-01',url:'https://www.comptia.org/certifications/security',
+    {name:'CompTIA Security+',issuer:'CompTIA',target:false,key:'secplus',outline:'SY0-801 (V8)',asOf:'2026-11-17',url:'https://www.comptia.org/en-us/certifications/security/v8/',
+     scope:'SY0-701 can still be taken in English until 11 June 2027. AEGIS follows the ISC2 CC outline and has not been checked against all the SY0-801 objectives.',
      tagline:'The widely-recognized on-ramp: baseline security + network security. Strong for DoD-aligned roles.',
      aud:'Sysadmins, junior analysts, helpdesk',pre:'None (Network+ or ~2 yrs IT recommended)',
-     doms:['General Security Concepts','Threats, Vulnerabilities & Mitigations','Security Architecture','Security Operations','Program Management & Oversight']},
+     doms:['General Security Concepts','Threats, Vulnerabilities & Attacks','Security Architecture','Security Operations','Program Management & Oversight']},
     {name:'ISC2 Certified in Cybersecurity (CC)',issuer:'ISC2',target:true,key:'cc',outline:'Exam outline — effective Sep 1, 2026',asOf:'2026-09-01',url:'https://www.isc2.org/certifications/cc/cc-certification-exam-outline',
      tagline:'Your current target. The accessible ISC2 gateway that opens the SSCP → CISSP path.',
      aud:'Career changers, grads, entry-level IT',pre:'None',
@@ -3723,7 +3732,8 @@ function buildCerts(){
           <div class="doms-label">Core domains</div>
           <div class="doms">${c.doms.map(d=>`<span>${d}</span>`).join('')}</div>
           <div class="cert-currency">
-            <div class="cur-line"><span class="cur-k">AEGIS aligned to</span><span class="cur-v">${c.outline||'—'}</span></div>
+            <div class="cur-line"><span class="cur-k">${c.target?'AEGIS aligned to':'Current exam edition'}</span><span class="cur-v">${c.outline||'—'}</span></div>
+            ${c.scope?`<div class="cur-scope">${c.scope}</div>`:''}
             <div class="cur-foot">
               <span class="cur-badge" data-currency="${c.key||''}">as of ${c.asOf||'—'}</span>
               ${c.url?`<a href="${c.url}" target="_blank" rel="noopener">Official outline ↗</a>`:''}

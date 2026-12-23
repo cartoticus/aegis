@@ -10,6 +10,13 @@ Generated from the in-app **What’s New** list in `index.html` (`npm run change
 - The quizzes for Domains 2, 3 and 5 have three new questions, and one explanation about backups and ransomware is corrected.
 - Your readiness percentage does not change. Neither do your ticks, ARC progress, review schedule and cleared gates.
 
+## v1.12.1 — Dec 2026
+
+- **The Security+ entry now shows the current exam, SY0-801.** CompTIA launched it on 17 November 2026. AEGIS was still showing SY0-701, which can be taken in English until 11 June 2027.
+- The Cert Map now says plainly that AEGIS teaches to the ISC2 CC outline. Its topics have not been checked against the full Security+ objectives yet.
+- On phones, the Cert Map shows one certification per row. The second column used to run off the screen.
+- No lessons, questions or gates changed. Your progress and review schedule are the same.
+
 ## v1.12.0 — Dec 2026
 
 - **Eight exam topics that were missing are here.** Governance, risk and compliance; measuring effectiveness; identity lifecycle; cloud models; shared responsibility; threat actors and intelligence; security testing; and asset lifecycle. ARC now covers 26 topics.
