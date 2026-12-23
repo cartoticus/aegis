@@ -2,6 +2,13 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.9.1 — Dec 2026
+
+- **Correction — who can complain under the Code of Ethics.** AEGIS said only other members may report a Canon IV breach. ISC2 accepts complaints from other certified or licensed professionals who also follow a code of ethics, and they do not have to be ISC2 members.
+- **Correction — the order of the canons.** AEGIS said ISC2 states the canons are not equal. The current Code does not say that, or how to settle a conflict between them. “Lower number wins” is a study convention, and the lesson now says so.
+- Staying silent about another member's breach *may* be treated as a Canon IV breach. AEGIS said it always is one.
+- No correct answers changed. Your progress, schedule and cleared gates are unchanged.
+
 ## v1.9.0 — Dec 2026
 
 - **With ARC mode on, every topic now starts with a guess.** Learn › used to open the lesson straight away. It now asks one quick question first, and "Not sure" always lets you through. It is never scored.

@@ -656,7 +656,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.9.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.9.1</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -883,7 +883,7 @@ li.hidden{display:none}
     <div>
       <span class="eyebrow">ISC2 Code of Ethics · a condition of certification</span>
       <h2>The four canons</h2>
-      <p class="lead">Every ISC2 credential — CC through CISSP — requires you to commit to this code. The canons are listed in order of importance: when two conflict, the lower-numbered one wins. Society before self, integrity before client.</p>
+      <p class="lead">Every ISC2 credential — CC through CISSP — requires you to commit to this code. The canons have a fixed order, and exam prep treats it as a ranking: when two conflict, the lower-numbered one wins. The Code itself does not rank them. Society before self, integrity before client.</p>
     </div>
   </div>
   <div class="preamble">
@@ -904,7 +904,7 @@ li.hidden{display:none}
 
   <div class="card" style="margin-top:16px">
     <span class="eyebrow">How it's enforced</span>
-    <p class="muted" style="font-size:13.5px;margin:9px 0 0">Members who knowingly violate any canon face a peer-review panel that can revoke certification. Standing to complain follows the canons: <b style="color:var(--text)">anyone</b> may report a Canon I or II breach, only <b style="color:var(--text)">principals</b> (employers/clients) may report Canon III, and only <b style="color:var(--text)">other members</b> may report Canon IV. Observing a violation and staying silent is itself a Canon IV breach.</p>
+    <p class="muted" style="font-size:13.5px;margin:9px 0 0">Members who knowingly violate any canon face a peer-review panel that can revoke certification. Who may complain depends on the canon: <b style="color:var(--text)">any member of the public</b> for Canon I or II, only <b style="color:var(--text)">principals</b> (employers/clients) for Canon III, and <b style="color:var(--text)">other certified or licensed professionals who also follow a code of ethics</b> for Canon IV. ISC2 accepts complaints only from people who say the behavior harmed them. Members are required to report a breach they see another member commit, and staying silent may itself be treated as a Canon IV breach.</p>
   </div>
 </section>
 
@@ -1058,8 +1058,14 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 const CHANGELOG=[
+ {v:'1.9.1',date:'Dec 2026',items:[
+   '<b>Correction — who can complain under the Code of Ethics.</b> AEGIS said only other members may report a Canon IV breach. ISC2 accepts complaints from other certified or licensed professionals who also follow a code of ethics, and they do not have to be ISC2 members.',
+   '<b>Correction — the order of the canons.</b> AEGIS said ISC2 states the canons are not equal. The current Code does not say that, or how to settle a conflict between them. &ldquo;Lower number wins&rdquo; is a study convention, and the lesson now says so.',
+   'Staying silent about another member\'s breach <i>may</i> be treated as a Canon IV breach. AEGIS said it always is one.',
+   'No correct answers changed. Your progress, schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.9.0',date:'Dec 2026',items:[
    '<b>With ARC mode on, every topic now starts with a guess.</b> Learn › used to open the lesson straight away. It now asks one quick question first, and "Not sure" always lets you through. It is never scored.',
    '<b>You see why your guess was wrong, or right, before you read.</b> All 11 ARC topics have a new explanation. The governance and risk questions were reworded, so guesses you made on those two before are not shown.',
@@ -1916,14 +1922,14 @@ const LESSONS={
   <div class="l-eg"><b>Worked example</b>Protecting a server room needs all three types: a least-privilege policy (administrative), a badge reader on the door (physical), and disk encryption on the servers (technical). Remove any one and there's an obvious hole.</div>`},
 
  d1_3:{title:'The ISC2 Code of Ethics',dom:'Domain 1 · Security Principles',lvl:'b',html:`
-  <p>Ethics isn't a footnote in this field — it's a <b>condition of certification</b>. Every ISC2 credential requires you to commit to four canons, and they're listed in <b>priority order</b>: when two conflict, the lower-numbered one wins.</p>
+  <p>Ethics isn't a footnote in this field — it's a <b>condition of certification</b>. Every ISC2 credential requires you to commit to four canons, and they come in a <b>fixed order</b>. Exam prep treats that order as a ranking: when two conflict, the lower-numbered one wins. The Code itself doesn't rank them.</p>
   <ul>
    <li><b>Canon I</b> — Protect society, the common good, and the infrastructure. <i>(Public safety first.)</i></li>
    <li><b>Canon II</b> — Act honorably, honestly, justly, responsibly, and legally.</li>
    <li><b>Canon III</b> — Provide diligent and competent service to principals (employers/clients).</li>
    <li><b>Canon IV</b> — Advance and protect the profession.</li>
   </ul>
-  <p>The ordering is the whole point: society before self, integrity before the client's wishes.</p>
+  <p>The usual ordering in short: society before self, integrity before the client's wishes.</p>
   <div class="l-eg"><b>Go deeper</b>The full canons, how they're enforced, and who can file complaints live on the <b>Code of Ethics</b> tab — and the <b>Ethics Tribunal</b> trainer drills the gray-area judgment calls.</div>`},
 
  d1_4:{title:'The Risk Management Lifecycle',dom:'Domain 1 · Security Principles',lvl:'i',html:`
@@ -2102,8 +2108,8 @@ const LESSONS={
 };
 
 const CANONS=[
-  {rom:'I',prio:'Highest priority',title:'Protect society, the common good, necessary public trust and confidence, and the infrastructure.',
-   body:'Public safety comes before everything else. Promote safe practices; never exploit a vulnerability for personal gain.'},
+  {rom:'I',prio:'1st',title:'Protect society, the common good, necessary public trust and confidence, and the infrastructure.',
+   body:'Public safety comes first in the list. Promote safe practices; never exploit a vulnerability for personal gain.'},
   {rom:'II',prio:'2nd',title:'Act honorably, honestly, justly, responsibly, and legally.',
    body:'Personal integrity over client demands. When laws conflict across jurisdictions, favor the one where services are delivered. Don\'t peddle fear, uncertainty, and doubt.'},
   {rom:'III',prio:'3rd',title:'Provide diligent and competent service to principals.',
@@ -2366,19 +2372,19 @@ const PHISH=[
 const ETHICS_CASES=[
   {text:'You discover a serious flaw in a widely used medical-device firmware. The vendor ignores your reports for months while patients remain at risk. The canon that most directly compels you to keep pressing for a fix is:',
    o:['Canon I','Canon II','Canon III','Canon IV'],a:0,
-   e:'<b>Canon I</b> — protect society and the infrastructure. Public safety outranks the vendor relationship, so you must act to get the flaw fixed (responsibly).'},
+   e:'<b>Canon I</b> — protect society and the infrastructure. Public safety is normally weighed above the vendor relationship, so you must act to get the flaw fixed (responsibly).'},
   {text:'A client pressures you to overstate their security posture in an audit report to win a contract. Refusing this aligns most with:',
    o:['Canon I','Canon II','Canon III','Canon IV'],a:1,
-   e:'<b>Canon II</b> — act honestly and legally. Personal integrity outranks the client\'s demand (which also touches Canon III, but honesty is the direct conflict).'},
+   e:'<b>Canon II</b> — act honestly and legally. Personal integrity is normally weighed above the client\'s demand (which also touches Canon III, but honesty is the direct conflict).'},
   {text:'You take on a penetration test in a specialized cloud environment you\'ve never worked in, knowing you\'re not yet qualified, and you don\'t disclose this. The canon at stake is:',
    o:['Canon I','Canon II','Canon III','Canon IV'],a:2,
    e:'<b>Canon III</b> — provide diligent and competent service to principals. Taking work beyond your competence without disclosure breaches your duty to the client.'},
   {text:'A peer offers to sell you leaked copies of an ISC2 exam question bank. Declining and reporting it upholds:',
    o:['Canon I','Canon II','Canon III','Canon IV'],a:3,
-   e:'<b>Canon IV</b> — advance and protect the profession. Exam cheating harms the credential\'s integrity; observing it and staying silent is itself a Canon IV breach.'},
-  {text:'Two canons appear to conflict: doing what your employer wants (III) would put the public at mild risk (I). Which takes precedence?',
+   e:'<b>Canon IV</b> — advance and protect the profession. Exam cheating harms the credential\'s integrity; staying silent about a fellow member\'s breach may itself count as a Canon IV breach.'},
+  {text:'Two canons appear to conflict: doing what your employer wants (III) would put the public at mild risk (I). By the usual ordering, which takes precedence?',
    o:['Canon I — society first','Canon III — the client pays you','Whichever is cheaper','They are equal'],a:0,
-   e:'<b>Canon I</b>. The canons are in priority order; a lower-numbered canon always wins. Society and the common good come before duty to principals.'}
+   e:'<b>Canon I</b>. By the usual ordering, a lower-numbered canon wins. Society and the common good come before duty to principals.'}
 ];
 
 const TEMPLATES={
@@ -3002,7 +3008,7 @@ function renderEJ(){
     if(ejScore>=4)completeDrill('ethicsjudge');else bumpActivity();
     w.innerHTML=`<div class="scn-stage" style="text-align:center"><div class="scn-phase">Verdict</div>
       <div style="font-family:var(--disp);font-size:42px;font-weight:700;color:var(--gold)">${ejScore}/${ETHICS_CASES.length}</div>
-      <p class="muted">${ejScore>=4?'You can reason with the canons ✓':'Re-read the four canons and their priority order.'}</p>
+      <p class="muted">${ejScore>=4?'You can reason with the canons ✓':'Re-read the four canons and their usual order.'}</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:16px"><button class="btn" id="ejAgain">Retry</button><button class="btn ghost" data-back>Back to Range</button></div></div>`;
     $('#ejAgain').onclick=initEthicsJudge;return;
   }

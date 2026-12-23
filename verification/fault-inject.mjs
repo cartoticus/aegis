@@ -38,6 +38,7 @@ const both = (...fs) => s => fs.reduce((acc, f) => f(acc), s);
 
 const ROOM = '.sub-tag,.streak-unit,.rank-chip .rk-name{display:none}';
 const HOVER_JS = "if(!matchMedia('(hover: hover)').matches)return;";
+const ETH_MOD = 'modules/d1-03-code-of-ethics.arc-module.json';
 const RISK_MOD = 'modules/d1-04-risk-lifecycle.arc-module.json';
 const HOVER_CSS = '@media(hover:none){#glossTip{display:none!important}}';
 
@@ -168,6 +169,12 @@ const FAULTS = [
   ['G19', 'review mistakes listed on the page',     GS, sub('raw_accuracy: scored.raw_accuracy, passed: ARC.engine.isPassed(scored, drill.pass_threshold),', 'raw_accuracy: scored.raw_accuracy, passed: ARC.engine.isPassed(scored, drill.pass_threshold), missed: arcMissed(drill, draft),')],
   ['G20', 'status text shares an element id',       GS, sub('id="arcStand"', 'id="arcStatus"')],
   ['G21', 'long answers pushed off a narrow phone', GS, both(sub('.arc-st-row span{min-width:0;overflow-wrap:anywhere}', '.arc-st-row span{white-space:nowrap}'), sub('text-align:right;max-width:58%}', 'text-align:right}'))],
+  // ── v1.9.1 · code of ethics corrections ──
+  ['ET1', 'the tab says only members may report Canon IV', GS, sub('other certified or licensed professionals who also follow a code of ethics</b>', 'other members</b>')],
+  ['ET2', 'the reading says only members may report Canon IV', GS, sub('other certified or licensed professionals who also follow a code of ethics**', 'other members**'), ETH_MOD],
+  ['ET3', 'the reading says ISC2 ranks the canons',  GS, sub("ISC2's published Code does not rank the canons", 'ISC2 states that the canons are not equal'), ETH_MOD],
+  ['ET4', 'the Tribunal calls silence a breach outright', GS, sub('may itself count as a Canon IV breach', 'is itself a Canon IV breach')],
+  ['ET5', 'the classic lesson changes beyond the correction', GS, sub('The usual ordering in short: society', 'The ordering is the whole point: society')],
 ];
 
 const only = process.argv.slice(2);

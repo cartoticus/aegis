@@ -1,6 +1,6 @@
 {
   "id": "isc2.cc.d1.code-of-ethics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "domain": "ISC2 Certified in Cybersecurity — Domain 1: Security Principles",
   "dag_branch": "cc.d1.principles",
   "profile": "CONCEPT",
@@ -25,15 +25,15 @@
         "Not sure"
       ],
       "answer": 1,
-      "why": "Protecting society ranks above serving the people who employ you, so the public comes first when the two conflict.",
+      "why": "Protecting society is the first canon, and it is normally weighed above serving the people who employ you, so the public comes first when the two conflict.",
       "why_not": [
-        "You do owe your employer diligent service, but that duty ranks below protecting society.",
+        "You do owe your employer diligent service, but that duty is normally weighed below protecting society.",
         null,
-        "Convenience does not settle it. The code of ethics puts its duties in priority order, and that order does.",
+        "Convenience does not settle it. The usual approach weighs the duties in the order the code lists them.",
         null
       ]
     },
-    "reading_markdown": "## Ethics is a condition of certification\n\nEvery ISC2 credential, CC through CISSP, requires you to commit to four canons. Violating one can cost you the certification through a peer-review panel. This is not a footnote — it is enforceable.\n\n## The four canons, in priority order\n\n1. **Canon I** — Protect society, the common good, necessary public trust and confidence, and the infrastructure.\n2. **Canon II** — Act honourably, honestly, justly, responsibly and legally.\n3. **Canon III** — Provide diligent and competent service to principals (your employers and clients).\n4. **Canon IV** — Advance and protect the profession.\n\n**The order matters.** ISC2 publishes four *mandatory* canons in this fixed sequence and states that they are not equal — where they conflict, you resolve it by giving more weight to the higher-ranked one. Society before your client. Your own integrity before what your client would prefer. If you remember one thing, remember that Canon I outranks Canon III; that single relationship settles most of the hard cases.\n\nWorth knowing precisely: the published Code does not spell out a numbered precedence *rule*, so treat \"lower number wins\" as the resolution method ISC2 expects and the exam tests, rather than as a line you can quote from the Code itself.\n\nAnd keep two different questions apart. **Which canon is this situation about?** is classification — answered by subject matter. **Which canon wins?** is conflict resolution — answered by rank, and only when two canons demand different actions. Refusing to falsify an audit report is *about* your own honesty (II); it does not become Canon I merely because audit reports also support public trust.\n\n## What each one actually asks of you\n\n**Canon I** is about consequences beyond the contract: report the dangerous flaw, do not sit on it because disclosure is awkward. **Canon II** is about your own conduct wherever you are: do not lie, do not break the law, and do not peddle fear, uncertainty and doubt to make a sale. **Canon III** is about what you owe the people who hired you: work within your qualifications, say so when you are out of your depth, avoid conflicts of interest, and protect their confidentiality. **Canon IV** is about the field itself: keep your skills current, mentor, and do not associate with people who damage the profession — exam cheating is the standard example.\n\n## Who can complain\n\nStanding follows the canons. **Anyone** may report a Canon I or II breach. Only **principals** — employers and clients — may report Canon III. Only **other members** may report Canon IV. And observing a violation and staying silent is itself a Canon IV breach.\n\n## Worked example\n\nA vendor ignores your reports of a flaw in medical-device firmware while patients remain at risk. Canon III says serve your client; Canon I says protect the public. Canon I is lower-numbered, so it wins: you keep pressing, responsibly, until it is fixed."
+    "reading_markdown": "## Ethics is a condition of certification\n\nEvery ISC2 credential, CC through CISSP, requires you to commit to four canons. Violating one can cost you the certification through a peer-review panel. This is not a footnote — it is enforceable.\n\n## The four canons, in order\n\n1. **Canon I** — Protect society, the common good, necessary public trust and confidence, and the infrastructure.\n2. **Canon II** — Act honourably, honestly, justly, responsibly and legally.\n3. **Canon III** — Provide diligent and competent service to principals (your employers and clients).\n4. **Canon IV** — Advance and protect the profession.\n\n**The order is a useful tool.** ISC2 lists four *mandatory* canons in a fixed sequence. Exam prep commonly teaches that sequence as a ranking: when two canons pull in different directions, give more weight to the earlier one. Society before your client. Your own integrity before what your client would prefer. If you remember one thing, remember Canon I before Canon III; that single relationship settles most of the hard cases.\n\nWorth knowing precisely: ISC2's published Code does not rank the canons or say how to settle a conflict between them. Treat \"lower number wins\" as a study convention, not as a line you can quote from the Code.\n\nAnd keep two different questions apart. **Which canon is this situation about?** is classification — answered by subject matter. **Which canon wins?** is conflict resolution — answered by the usual ordering, and only when two canons demand different actions. Refusing to falsify an audit report is *about* your own honesty (II); it does not become Canon I merely because audit reports also support public trust.\n\n## What each one actually asks of you\n\n**Canon I** is about consequences beyond the contract: report the dangerous flaw, do not sit on it because disclosure is awkward. **Canon II** is about your own conduct wherever you are: do not lie, do not break the law, and do not peddle fear, uncertainty and doubt to make a sale. **Canon III** is about what you owe the people who hired you: work within your qualifications, say so when you are out of your depth, avoid conflicts of interest, and protect their confidentiality. **Canon IV** is about the field itself: keep your skills current, mentor, and do not associate with people who damage the profession — exam cheating is the standard example.\n\n## Who can complain\n\nWho may complain depends on the canon. **Any member of the public** may complain about Canon I or II. Only **principals** (employers and clients) may complain about Canon III. Canon IV is open to **other certified or licensed professionals who also follow a code of ethics**; they do not have to be ISC2 members. ISC2 accepts complaints only from people who say the behaviour harmed them.\n\nIf you are an ISC2 member and see another member break the Code, you are required to use the complaint process. Staying silent may itself be treated as a Canon IV breach.\n\n## Worked example\n\nA vendor ignores your reports of a flaw in medical-device firmware while patients remain at risk. Canon III says serve your client; Canon I says protect the public. By the usual ordering, Canon I comes first: you keep pressing, responsibly, until it is fixed."
   },
   "gate": {
     "type": "CLASSIFY",
@@ -77,7 +77,7 @@
   "analog_synthesis": {
     "taxonomy_type": "COMPARATIVE",
     "prompt": "Away from the screen, take a case where two canons genuinely pull against each other. Use this one, or your own: a client leans on you to overstate their security posture in an audit report — that is your own honesty (II) against what you owe the principal who hired you (III), and because third parties will rely on that report, arguably public trust (I) as well. On paper: name every canon in play, state what each demands, decide which wins and why, and write the sentence you would actually say to the client. Do not consult the lesson.",
-    "calibration_question": "Before checking: did you resolve the conflict by the canons' priority order, or by which choice was less uncomfortable — and would your answer change if the public risk were severe rather than mild?",
+    "calibration_question": "Before checking: did you resolve the conflict by the canons' usual priority order, or by which choice was less uncomfortable — and would your answer change if the public risk were severe rather than mild?",
     "accessible_equivalent": "Talk the same case through aloud as a recorded or transcribed response, or debate it with a partner reading the four canons from the printed list."
   },
   "drills": [
@@ -121,7 +121,7 @@
         }
       },
       "accessible_equivalent": "The same four phrases as a screen-reader accessible select-one list drawn from {Canon I, Canon II, Canon III, Canon IV}.",
-      "explanation": "The numbering is not arbitrary — it is the priority order, so knowing which is which is what lets you resolve a conflict."
+      "explanation": "The numbers follow the order ISC2 lists the canons in. That order is what the usual method for resolving a conflict relies on."
     },
     {
       "id": "isc2.cc.d1.ethics.d7.order",
@@ -133,7 +133,7 @@
         "min_correct": 6,
         "item_count": 6
       },
-      "prompt": "Put the four canons in the order ISC2 gives them — highest priority first. When two conflict, the earlier one wins.",
+      "prompt": "Put the four canons in the order ISC2 lists them, first to last.",
       "validation_payload": {
         "accuracy_metric": "kendall_tau",
         "correct": [
@@ -144,7 +144,7 @@
         ]
       },
       "accessible_equivalent": "The four canons as a keyboard-reorderable list with 'move up' / 'move down' controls and screen-reader-announced positions; scored identically as kendall_tau.",
-      "explanation": "Society, then your own integrity, then your client, then the profession. Every conflict question in the exam bank resolves by reading this order off."
+      "explanation": "Society, then your own integrity, then your client, then the profession. When two conflict, the usual approach gives the earlier one more weight."
     },
     {
       "id": "isc2.cc.d1.ethics.d30.freerecall",
@@ -156,7 +156,7 @@
         "min_correct": 5,
         "item_count": 7
       },
-      "prompt": "Without notes: state all four canons in priority order; explain what the ordering is for and give a case where Canon I overrides Canon III; and say who has standing to report a breach of each canon.",
+      "prompt": "Without notes: state all four canons in their usual priority order; explain what the ordering is for and give a case where Canon I overrides Canon III; and say who has standing to report a breach of each canon.",
       "validation_payload": {
         "accuracy_metric": "keyword_density",
         "required_keywords": [

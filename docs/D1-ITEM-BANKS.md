@@ -191,15 +191,15 @@ Items marked ⚑ were flagged by both cooperative classifiers and kept under a *
 
 **Analog / synthesis** (COMPARATIVE). Away from the screen, take a case where two canons genuinely pull against each other. Use this one, or your own: a client leans on you to overstate their security posture in an audit report — that is your own honesty (II) against what you owe the principal who hired you (III), and because third parties will rely on that report, arguably public trust (I) as well. On paper: name every canon in play, state what each demands, decide which wins and why, and write the sentence you would actually say to the client. Do not consult the lesson.
 
-**Calibration question.** Before checking: did you resolve the conflict by the canons' priority order, or by which choice was less uncomfortable — and would your answer change if the public risk were severe rather than mild?
+**Calibration question.** Before checking: did you resolve the conflict by the canons' usual priority order, or by which choice was less uncomfortable — and would your answer change if the public risk were severe rather than mild?
 
 **Drills**
 
 | tier | type | threshold | prompt |
 |---|---|---|---|
 | RECOGNITION | `CLOZE` | 3/4 | Complete the canon each phrase belongs to, by number (I, II, III or IV): protect society and the infrastr… |
-| APPLICATION | `ORDER_SEQUENCE` | 6/6 | Put the four canons in the order ISC2 gives them — highest priority first. When two conflict, the earlier… |
-| GENERATIVE | `FREE_RECALL` | 5/7 | Without notes: state all four canons in priority order; explain what the ordering is for and give a case … |
+| APPLICATION | `ORDER_SEQUENCE` | 6/6 | Put the four canons in the order ISC2 lists them, first to last. |
+| GENERATIVE | `FREE_RECALL` | 5/7 | Without notes: state all four canons in their usual priority order; explain what the ordering is for and give … |
 
 ---
 

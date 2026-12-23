@@ -322,7 +322,40 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
     await ctx.close(); return r; };
   const [now, then] = [await grab('index.html'), await grab('v183.html')];
   ok('O: ARC off, 19 lessons compared (precondition)', Object.keys(now).length === 20, Object.keys(now).length);
-  ok('O: ARC off, Domains and every lesson are exactly v1.8.3', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
+  // v1.9.1 corrected two sentences in the ethics lesson. Only those may differ.
+  const ETHICS_EDITS = [
+    ["and they're listed in <b>priority order</b>: when two conflict", 'and they come in a <b>fixed order</b>. Exam prep treats that order as a ranking: when two conflict'],
+    ['the lower-numbered one wins.</p>', "the lower-numbered one wins. The Code itself doesn't rank them.</p>"],
+    ['The ordering is the whole point: society', 'The usual ordering in short: society'],
+  ];
+  const ek = 'd1_3';
+  ok('O: v1.8.3 holds the ethics sentences v1.9.1 corrected (precondition)', ETHICS_EDITS.every(([o]) => then[ek]?.includes(o)));
+  for (const [o, c] of ETHICS_EDITS) then[ek] = then[ek].replace(o, c);
+  ok('O: ARC off, Domains and every lesson are exactly v1.8.3, bar the v1.9.1 ethics corrections', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
+}
+
+/* == E. Code of ethics corrections (v1.9.1) ==
+   Checked against isc2.org/ethics on 23 Dec 2026. Read from what the app shows,
+   in the reading, the Ethics tab, the classic lesson and the Tribunal. */
+{
+  const { ctx, page } = await open({ arc: false });
+  const t = await page.evaluate(() => {
+    const m = ARC.modules.find(x => x.id === 'isc2.cc.d1.code-of-ethics') || null;
+    const el = document.createElement('div'); el.innerHTML = LESSONS.d1_3.html || LESSONS.d1_3.body || JSON.stringify(LESSONS.d1_3);
+    return { module: m && JSON.stringify(m), tab: document.querySelector('#view-ethics').textContent, lesson: el.textContent };
+  });
+  t.module = t.module || readFileSync(ROOT + 'modules/d1-03-code-of-ethics.arc-module.json', 'utf8');
+  t.tribunal = readFileSync(ROOT + 'index.html', 'utf8').match(/You discover a serious flaw[\s\S]*?duty to principals/)?.[0] || '';
+  const RETIRED = [/other members\W* may/i, /not equal/i, /is itself a Canon IV breach/i, /ISC2 expects/i, /the exam tests/i, /in priority order: when|canons are in priority order/i, /exam bank/i];
+  const stale = s => RETIRED.filter(r => r.test(s)).map(String);
+  for (const [k, s] of Object.entries(t)) {
+    ok(`E: the ${k} text was found (precondition)`, s.length > 200, s.length);
+    ok(`E: the ${k} makes none of the retired claims`, stale(s).length === 0, stale(s).join(' '));
+  }
+  ok('E: the retired-claim check fires on the v1.9.0 wording (checker discriminates)', stale('only other members may report Canon IV. Staying silent is itself a Canon IV breach. They are not equal.').length === 3);
+  for (const k of ['module', 'tab']) ok(`E: the ${k} opens Canon IV to other certified or licensed professionals`, /other certified or licensed professionals who also follow a code of ethics/.test(t[k]));
+  ok('E: the reading says the Code does not rank the canons', /does not rank the canons/.test(t.module));
+  await ctx.close();
 }
 
 /* ══ W. Phone widths ════════════════════════════════════════════════════════ */
