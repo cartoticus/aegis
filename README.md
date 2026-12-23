@@ -2,7 +2,7 @@
 
 ![AEGIS](docs/screenshot.png)
 
-![Version](https://img.shields.io/badge/version-1.12.0-E8B04B)
+![Version](https://img.shields.io/badge/version-1.12.1-E8B04B)
 ![PWA](https://img.shields.io/badge/PWA-installable-E8B04B)
 ![Works offline](https://img.shields.io/badge/works-offline-4FD7C9)
 ![No build](https://img.shields.io/badge/build-none-5BD6A0)
@@ -17,6 +17,9 @@ with mastery you actually have to demonstrate.
 It's an installable **Progressive Web App**: add it to your phone's home screen and it runs
 full-screen and **offline**. No build step, no runtime dependencies, no accounts. Progress
 saves on the device.
+
+AEGIS teaches to the ISC2 CC outline. Its topics have not yet been checked against the full
+Security+ objectives (SY0-801), so don't rely on it alone for that exam.
 
 **Live:** <https://cartoticus.github.io/aegis/>
 

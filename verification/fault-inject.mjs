@@ -221,6 +221,14 @@ const FAULTS = [
   ['Q12', 'the wrong module is accepted',           OUT, sub("got.id===mid&&", '')],
   ['Q13', 'every module is fetched for one reading', OUT, sub("  let m=null;\n  try{", "  let m=null;\n  try{await loadArcCorpus();")],
   ['Q14', 'a new sorting gate lets two misses through', P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/cc-security-testing.arc-module.json'],
+  // ── v1.12.1 · Security+ SY0-801 ──
+  ['Y1',  'the app still shows SY0-701',            OUT, sub("outline:'SY0-801 (V8)',asOf:'2026-11-17'", "outline:'SY0-701 (2026 objectives)',asOf:'2026-07-01'")],
+  ['Y2',  'the version list is not updated',        OUT, sub('"outline": "SY0-801 (V8)", "asOf": "2026-11-17"', '"outline": "SY0-701 (2026 objectives)", "asOf": "2026-07-01"'), 'outline-versions.json'],
+  ['Y3',  'app and list disagree on another cert',  OUT, sub('"CEH v13"', '"CEH v14"'), 'outline-versions.json'],
+  ['Y4',  'the Security+ card claims full alignment', OUT, sub("${c.target?'AEGIS aligned to':'Current exam edition'}", 'AEGIS aligned to')],
+  ['Y5',  'the SY0-701 and coverage line is gone',  OUT, sub('${c.scope?`<div class="cur-scope">${c.scope}</div>`:\'\'}', '')],
+  ['Y6',  'the scope line runs off a phone',        OUT, sub('.cur-scope{', '.cur-scope{white-space:nowrap;')],
+  ['Y7',  'the Cert Map keeps two columns on a phone', OUT, sub('@media(max-width:640px){.cert-grid{grid-template-columns:minmax(0,1fr)}}\n', '')],
 ];
 
 const only = process.argv.slice(2);
