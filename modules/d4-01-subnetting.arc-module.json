@@ -21,12 +21,20 @@
   "content": {
     "title": "IP Addressing & Subnetting",
     "prequestion": {
-      "prompt": "Before reading: how many devices can be given an address on a /24 network?",
+      "prompt": "Before reading: how many devices can be given an address on an IPv4 /24 network?",
       "options": [
         "256",
         "255",
         "254",
         "Not sure"
+      ],
+      "answer": 2,
+      "why": "A /24 leaves 8 host bits, which makes 256 addresses. The network and broadcast addresses cannot belong to a device, so 254 are left.",
+      "why_not": [
+        "That counts every address, including the network and broadcast addresses, which cannot belong to any one device.",
+        "That takes away only one of the two reserved addresses. Both the network and the broadcast address are off limits.",
+        null,
+        null
       ]
     },
     "reading_markdown": "## Addresses have two halves\n\nAn IPv4 address is **32 bits**, written as four numbers from 0 to 255 (octets), like 10.20.30.40. The **prefix** — the /n after the address — says how many of those bits, counting from the left, name the **network**. The rest name a **host** on that network.\n\nThe **subnet mask** says the same thing in dotted form: 1-bits for the network part, 0-bits for the host part. /24 is 255.255.255.0; /16 is 255.255.0.0.\n\n## The method: find the block size\n\nMost exam problems split inside one octet. Work in that octet only:\n\n- **Host bits** = 32 minus the prefix. For /27 that is 5; the other 3 bits of the last octet belong to the network.\n- **Block size** = 256 minus the mask value in that octet. The mask octets go 128, 192, 224, 240, 248, 252 for 1 to 6 network bits.\n- Networks start at **multiples of the block size**: 0, block, 2 x block, and so on.\n\nFrom there:\n\n- **Network address** — the multiple of the block size at or just below your address. All host bits 0.\n- **Broadcast address** — the next network address minus one. All host bits 1.\n- **Usable hosts** — 2 to the power of the host bits, minus 2. The network address names the subnet itself and the broadcast address reaches every host on it at once, so neither can belong to a single device.\n\n## Worked example: 10.20.30.77/27\n\n```\n/27 -> 3 network bits in the last octet\nmask      255.255.255.224   (256 - 224 = block size 32)\nblocks    0, 32, 64, 96 ...  77 falls in the 64 block\nnetwork   10.20.30.64\nbroadcast 10.20.30.95       (96 - 1)\nusable    2^5 - 2 = 30 hosts  (.65 to .94)\n```\n\nCheck yourself: the network and broadcast addresses should differ by block size minus one (95 - 64 = 31). If they do not, you picked the wrong block.\n\n## Private ranges\n\nThree ranges are reserved for internal networks and are not routed on the public internet: **10.0.0.0/8**, **172.16.0.0/12** and **192.168.0.0/16**. IPv6 uses 128-bit addresses and was designed in part because the 32-bit space was running out.\n\n## Why a security professional cares\n\nSubnets are where networks are cut into trust zones. Firewall rules, access lists and segmentation are all written in terms of these ranges. A rule meant for one /27 that is accidentally written as a /24 opens the door to eight times as many hosts."

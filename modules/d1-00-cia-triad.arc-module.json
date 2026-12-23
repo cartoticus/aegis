@@ -21,6 +21,14 @@
         "Integrity",
         "Availability",
         "Not sure"
+      ],
+      "answer": 2,
+      "why": "Staff need the records and cannot get to them. Losing access is an availability failure.",
+      "why_not": [
+        "Encryption makes this feel like a secrecy problem, but nobody has to read the records for the attack to work. Confidentiality fails when someone sees what they should not.",
+        "Encryption does change the files, but the main harm is that staff cannot reach the records, not that they are relying on altered ones.",
+        null,
+        null
       ]
     },
     "reading_markdown": "## The lens for every control\n\nEvery security control that has ever existed protects at least one of three properties. Learn these and you have the lens you will use to reason about all of security.\n\n- **Confidentiality** — only authorised people can read the data. Broken by a breach or eavesdropping. Protected by encryption and access controls.\n- **Integrity** — data is accurate and unaltered, and you would know if it changed. Broken by tampering. Protected by hashing, checksums and digital signatures.\n- **Availability** — the data or service is there when authorised users need it. Broken by ransomware or a denial-of-service attack. Protected by backups, redundancy and DoS defences.\n\n## Worked example\n\nA hospital records system: encryption keeps records **confidential**; a hash confirms a lab result was not altered (**integrity**); redundant servers keep it reachable during an outage (**availability**). Any attack or defence you meet maps back to which leg it hits.\n\n## Why it matters\n\nWhen you cannot tell what a control is *for*, ask which leg of the triad it protects. It is the first question in the field and on the exam.\n\nA common trap: ransomware feels like a confidentiality attack because it involves encryption. It is not. The attacker encrypts data *you already hold* and does not necessarily read it — what you lose is **access**. That is availability. Confidentiality fails when someone reads what they should not."

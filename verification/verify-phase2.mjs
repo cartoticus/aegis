@@ -206,9 +206,11 @@ for (const [key, id] of Object.entries(KEYS)) {
   await page.evaluate(k => { switchView('domains'); selectDomain(+k[1] - 1); }, key);
   await tap(page, `#domPanels [data-arc="${id}"]`, `${short}: ARC button`);
   ok(`${short}: LOCKED with prerequisite met → Begin`, await st(page, id) === undefined || await st(page, id) === 'LOCKED');
-  await tap(page, '#arcGo', `${short}: Begin`);
-  ok(`${short}: Phase 0 prequestion shown`, /phase 0/i.test(await page.locator('#arcContent').innerText()), await st(page, id));
+  await tap(page, '#arcStatusGo', `${short}: Begin`);
+  ok(`${short}: Phase 0 prequestion shown`, /guess first/i.test(await page.locator('#arcContent').innerText()) && await st(page, id) === 'PHASE_0_PREQUESTION', await st(page, id));
   await tap(page, '#arcPQ .choice', `${short}: answer prequestion`);
+  ok(`${short}: the explanation comes before the reading`, await st(page, id) === 'PHASE_0_PREQUESTION' && await page.locator('#arcWhy').count() === 1 && await page.locator('#arcRead').count() === 0);
+  await tap(page, '#arcGuessNext', `${short}: on to the reading`);
   ok(`${short}: Phase 1 reading`, await st(page, id) === 'PHASE_1_CHUNK');
   await tap(page, '#arcRead', `${short}: I've read it`);
   ok(`${short}: at the gate`, await st(page, id) === 'PHASE_2_GATE');

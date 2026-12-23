@@ -571,6 +571,40 @@ li.hidden{display:none}
 .arc-exits .btn{justify-content:flex-start;text-align:left;white-space:normal}
 .arc-block{background:rgba(127,162,224,.07);border:1px solid rgba(127,162,224,.3);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--muted);margin-top:12px}
 .arc-foot.wrap-ok{flex-wrap:wrap}
+/* ---- v1.9.0 guess first + module status ---- */
+.lesson-overlay.guessing .lesson-foot{display:none}
+.lesson-content .arc-guess{list-style:none;padding:0;margin:14px 0;display:flex;flex-direction:column;gap:8px}
+.lesson-content .arc-guess li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--ink-2);color:var(--text);font-size:14px}
+.lesson-content .arc-guess li::before{content:none}
+.arc-guess li span{min-width:0;overflow-wrap:anywhere}
+.lesson-content .arc-guess li b{flex:none;max-width:42%;font-size:12px;text-align:right;color:var(--muted)}
+.lesson-content .arc-guess li.right{border-color:var(--green);background:rgba(91,214,160,.08)}
+.lesson-content .arc-guess li.right b{color:var(--green)}
+.lesson-content .arc-guess li.wrong{border-color:var(--alert);background:rgba(240,88,107,.08)}
+.lesson-content .arc-guess li.wrong b{color:#FF8C9A}
+.arc-why{background:var(--ink-2);border:1px solid var(--line-soft);border-radius:11px;padding:14px 16px;margin-top:10px}
+.lesson-content .arc-why h4,.lesson-content .arc-st h4{font-family:var(--disp);font-size:15.5px;letter-spacing:0;text-transform:none;color:var(--text);margin:0 0 8px}
+.lesson-content .arc-why p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
+.arc-next{display:flex;flex-direction:column;gap:9px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.arc-next>b{font-family:var(--disp);font-size:17px;line-height:1.3}
+.lesson-content .arc-next p,.lesson-content .arc-st p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.arc-next>.btn{justify-content:center;text-align:center;white-space:normal;min-height:44px}
+.arc-st{border-top:1px solid var(--line-soft);margin-top:18px;padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.arc-st-row{display:flex;justify-content:space-between;gap:14px;font-size:14px;line-height:1.5}
+.arc-st-row span{min-width:0;overflow-wrap:anywhere}
+.arc-st-row span:last-child{color:var(--muted);text-align:right;max-width:58%}
+.arc-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.arc-steps li{display:flex;align-items:center;gap:12px;min-height:34px;font-size:14px;color:var(--muted)}
+.arc-steps li>span{flex:1}
+.arc-steps i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted-2);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#06231f}
+.arc-steps em{font-style:normal;font-size:12.5px;color:var(--gold)}
+.arc-steps .done{color:var(--text)}.arc-steps .done i{background:var(--green);border-color:var(--green)}
+.arc-steps .now{color:var(--text);font-weight:600}.arc-steps .now i{background:var(--gold);border-color:var(--gold)}
+.arc-miss{display:flex;flex-direction:column;gap:5px;background:var(--ink-2);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px}
+.arc-miss b{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.arc-ideas{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.arc-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.arc-chip{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--ink-2);color:var(--text);border-radius:8px;padding:5px 10px;font-size:13px;line-height:1.4}
 /* ---------- v1.6.1 · phone + narrow-column layout ---------- */
 .wordmark .sub{white-space:nowrap}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -622,7 +656,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.8.3</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.9.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -1024,8 +1058,15 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.8.3';
+const APP_VERSION='1.9.0';
 const CHANGELOG=[
+ {v:'1.9.0',date:'Dec 2026',items:[
+   '<b>With ARC mode on, every topic now starts with a guess.</b> Learn › used to open the lesson straight away. It now asks one quick question first, and "Not sure" always lets you through. It is never scored.',
+   '<b>You see why your guess was wrong, or right, before you read.</b> All 11 ARC topics have a new explanation. The governance and risk questions were reworded, so guesses you made on those two before are not shown.',
+   '<b>New: a status page for each ARC module.</b> The ARC › button opens it. It shows what is next, where you are, your reviews, what you got wrong and the terms you missed. The lesson can be reread from there at any time.',
+   'After a failed gate, AEGIS names the ideas to go back over. The questions you missed and their answers appear once you pass.',
+   'Missed gate questions and terms are recorded from this version on. Your progress, schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.8.3',date:'Dec 2026',items:[
    'Learning engine updated to <b>ARC 4.4.0</b>. On questions that ask you to pick a set, a wrong pick now cancels a right one when the engine decides a pass, so ticking everything can never clear a gate. No AEGIS gate could be cleared that way; this closes it for future ones.',
    'Your progress, schedule and cleared gates are unchanged.',
@@ -1126,7 +1167,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 function loadState(){
   const s=Store.get(KEY)||{};
   return Object.assign({objectives:{},drills:{},quizBest:{},domQuiz:{},streak:{count:0,last:null},
-    ethicsAccepted:false,notes:'',srs:[],weekStart:today(),weekCount:0,lastSeenVersion:null,lastWelcomeSeen:null,termsMastered:{},
+    ethicsAccepted:false,notes:'',srs:[],weekStart:today(),weekCount:0,lastSeenVersion:null,lastWelcomeSeen:null,termsMastered:{},termsMissed:{},
     arc:{enabled:false,fsm:{},cards:{},log:[]}},s);
 }
 let state=loadState();
@@ -1564,6 +1605,7 @@ function arcSubmitGate() {
     feedback_at: new Date().toISOString(),
     calibration_error: cal.calibration_error, calibration_alert: cal.alert,
     state_after: after.state,
+    missed: arcMissed(gate, ARC_UI.draft),   // v1.9.0: read after step(), so it can never affect the verdict
   });
   if (arcCfg().attempts) delete arcCfg().attempts[m.id];   // submitted: the next showing is a new attempt
   save();
@@ -1571,6 +1613,102 @@ function arcSubmitGate() {
   ARC_UI.feedbackShown = true;
   ARC_UI.result = { scored, passed, q, cal, state: after.state };
   return ARC_UI.result;
+}
+
+/* ---- what a gate attempt got wrong (v1.9.0) ----
+   Display data only. Drills are not covered: each review stage has one fixed
+   question, so listing its mistakes would give away the next review. */
+function arcMissed(spec, draft) {
+  const vp = spec.validation_payload, metric = vp.accuracy_metric, d = draft || {};
+  const norm = x => ARC.engine.normalise(x ?? '', vp.normalisation || {});
+  if (metric === 'bucket_assignment')
+    return Object.entries(vp.buckets).flatMap(([b, items]) => items.filter(it => d[it] !== b).map(it => ({ item: it, chose: d[it] })));
+  if (metric === 'correct_slot_ratio')
+    return vp.accept.flatMap((list, i) => list.some(a => norm(a) === norm(d[i])) ? [] : [{ slot: i, chose: String(d[i] ?? '') }]);
+  if (metric === 'set_f1') {
+    const picks = Array.isArray(draft) ? draft : [];
+    return [...picks.filter(x => !vp.correct_set.includes(x)).map(item => ({ item, extra: true })),
+      ...vp.correct_set.filter(x => !picks.includes(x)).map(item => ({ item, missing: true }))];
+  }
+  if (metric === 'kendall_tau')
+    return vp.correct.every((x, i) => d[i] === x) ? [] : [{ order: [...draft] }];
+  return [];
+}
+/* Before a pass, a miss is described by IDEA, never by item or answer: every
+   gate asks the same fixed questions, so naming the item would let a retry be
+   passed from memory. A mix-up names both categories, in the gate's own order,
+   so it does not say which way round. `gate.revisit` overrides where even that
+   would tell (two categories, a yes/no slot, an ordering). */
+function arcMissIdeas(m, missed) {
+  if (!missed || !missed.length) return [];
+  const g = m.gate, vp = g.validation_payload, rv = g.revisit;
+  if (typeof rv === 'string') return [rv];
+  const uniq = a => [...new Set(a.filter(Boolean))];
+  let out = [];
+  if (vp.accuracy_metric === 'bucket_assignment')
+    out = Object.keys(vp.buckets).filter(b => missed.some(x => x.chose === b || (vp.buckets[b] || []).includes(x.item)));
+  if (vp.accuracy_metric === 'correct_slot_ratio')
+    out = uniq(missed.map(x => (Array.isArray(rv) ? rv : vp.slot_labels || [])[x.slot]));
+  if (vp.accuracy_metric === 'set_f1' && rv)
+    out = uniq([missed.some(x => x.missing) && rv.missing, missed.some(x => x.extra) && rv.extra]);
+  return out.length ? out : [m.content.title];
+}
+function arcIdeasHTML(m, missed) {
+  const ideas = arcMissIdeas(m, missed);
+  return ideas.length ? `<div class="arc-ideas"><span>Ideas to go back over:</span><div class="arc-chips">${ideas.map(t => `<span class="arc-chip">${escHtml(t)}</span>`).join('')}</div></div>` : '';
+}
+/* Right answers show only while the gate stands passed. A lapse hides them again. */
+function arcAnswersOpen(id) {
+  return ['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING', 'PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(arcCfg().fsm[id]?.state);
+}
+
+/* ---- guess first (v1.9.0) ----
+   One guess per topic, shared by Learn and the ARC loop. The first answer
+   stands. It is never scored and never moves the module. */
+function arcGuess(id) {
+  const p = arcModule(id)?.content?.prequestion;
+  if (!p) return null;
+  // Entries before v1.9.0 carry no prompt; they count unless the question has been reworded since.
+  return (arcCfg().log || []).find(e => e.module_id === id && e.site === 'prequestion' &&
+    (e.prompt !== undefined ? e.prompt === p.prompt : !p.reworded)) || null;
+}
+function arcGuessExplained(id) {
+  const p = arcModule(id)?.content?.prequestion;
+  return !!(p && p.why && (p.options || [])[p.answer] !== undefined);
+}
+/* Is there still a guess to make, or an explanation not yet read, before the reading? */
+function arcGuessPending(id) {
+  const p = arcModule(id)?.content?.prequestion, st = arcCfg().fsm[id]?.state || 'LOCKED';
+  if (!p || !(p.options || []).length || !['LOCKED', 'PHASE_0_PREQUESTION'].includes(st)) return false;
+  const g = arcGuess(id);
+  return !g || (!g.seen && arcGuessExplained(id));
+}
+function arcDrawGuess(root, id, head, next, nextLabel) {
+  const p = arcModule(id).content.prequestion, g = arcGuess(id);
+  if (!g) {
+    root.innerHTML = head + `<div class="arc-phase">Guess first</div>
+      <p class="muted" style="font-size:13px">Commit to an answer before you read. A wrong guess costs nothing and is never scored. It is what makes the reading stick.</p>
+      <div class="q-text" style="font-size:17px">${escHtml(p.prompt)}</div>
+      <div id="arcPQ">${(p.options || []).map((o, i) => `<button class="choice" type="button" data-i="${i}">${escHtml(o)}</button>`).join('')}</div>`;
+    root.querySelectorAll('#arcPQ .choice').forEach(b => b.onclick = () => {
+      if (arcGuess(id)) return;   // the first answer stands
+      arcCfg().log.push({ module_id: id, site: 'prequestion', ts: new Date().toISOString(), answer: +b.dataset.i, prompt: p.prompt });
+      save();
+      if (arcGuessExplained(id)) { arcDrawGuess(root, id, head, next, nextLabel); root.querySelector('#arcGuessNext').focus({ preventScroll: true }); root.parentElement.parentElement.scrollTop = 0; }
+      else next();
+    });
+    return;
+  }
+  if (!arcGuessExplained(id)) { next(); return; }
+  const mine = g.answer, right = p.answer, whyNot = (p.why_not || [])[mine];
+  root.innerHTML = head + `<div class="arc-phase">Your guess</div>
+    <div class="q-text" style="font-size:17px">${escHtml(p.prompt)}</div>
+    <ul class="arc-guess" id="arcGuessResult">${p.options.map((o, i) => (o === 'Not sure' && i !== mine) ? '' :
+      `<li class="${i === right ? 'right' : i === mine && whyNot ? 'wrong' : ''}"><span>${escHtml(o)}</span>${i === mine || i === right ? `<b>${i === mine && i === right ? 'Your guess, and right' : i === mine ? 'Your guess' : 'Answer'}</b>` : ''}</li>`).join('')}</ul>
+    ${whyNot ? `<div class="arc-why" id="arcWhyNot"><h4>Why your guess doesn't fit</h4><p>${escHtml(whyNot)}</p></div>` : ''}
+    <div class="arc-why" id="arcWhy"><h4>Why this is the answer</h4><p>${escHtml(p.why)}</p></div>
+    <div class="arc-foot"><span></span><button class="btn" id="arcGuessNext" type="button">${nextLabel}</button></div>`;
+  root.querySelector('#arcGuessNext').onclick = () => { g.seen = true; save(); next(); root.parentElement.parentElement.scrollTop = 0; };
 }
 
 /* ---- Phase 4: drills, scheduled by the v1.5.0 FSRS engine ---- */
@@ -2486,7 +2624,7 @@ function buildDomains(){
     const lb=e.target.closest('.learn-btn');
     if(lb){e.preventDefault();e.stopPropagation();openLesson(lb.dataset.lesson);return;}
     const ab=e.target.closest('[data-arc]');
-    if(ab){e.preventDefault();e.stopPropagation();if(!ab.disabled)openArcModule(ab.dataset.arc);return;}
+    if(ab){e.preventDefault();e.stopPropagation();if(!ab.disabled)openArcStatus(ab.dataset.arc);return;}
     const b=e.target.closest('[data-drill]');
     if(b){switchView('range');openTrainer(b.dataset.drill,b.dataset.dom);}
   });
@@ -3172,6 +3310,11 @@ function startTermQuiz(slugs,mount,mode){
       mount.querySelectorAll('#tqOpts .opt').forEach(x=>{x.disabled=true;
         if(+x.dataset.i===q.ans)x.classList.add('correct');
         if(+x.dataset.i===pick&&pick!==q.ans)x.classList.add('wrong');});
+      // v1.9.0: a missed term is remembered (with its lesson) until it is answered right.
+      const tm=state.termsMissed=state.termsMissed||{};
+      if(pick===q.ans)delete tm[q.slug];
+      else if(currentLesson&&!(tm[q.slug]||[]).includes(currentLesson))tm[q.slug]=[...(tm[q.slug]||[]),currentLesson];
+      save();
       if(pick===q.ans){score++;
         if(!state.termsMastered[q.slug]){
           state.termsMastered[q.slug]=true;state.weekCount++;gained++;
@@ -3252,7 +3395,13 @@ function initWhatsNew(){
    ============================================================ */
 let currentLesson=null;
 function openLesson(key){
-  const L=LESSONS[key];if(!L)return;currentLesson=key;
+  const L=LESSONS[key];if(!L)return;
+  // v1.9.0: with ARC on, the guess comes before the reading here too. It never
+  // blocks: every answer, "Not sure" included, leads on to the lesson.
+  const mid=arcLive()?ARC_OBJECTIVE_MAP[key]:null;
+  if(mid&&arcModule(mid)&&arcGuessPending(mid)){openLessonGuess(key,mid);return;}
+  $('#lessonOverlay').classList.remove('guessing');
+  currentLesson=key;
   const done=!!state.objectives[key];
   $('#lessonContent').innerHTML=`<span class="l-eyebrow">${L.dom} · Lesson</span>
     <h3>${L.title} <span class="lvl ${L.lvl}">${LVL_NAME[L.lvl]}</span></h3>${L.html}`;
@@ -3272,6 +3421,14 @@ function openLesson(key){
   $('#lessonOverlay').classList.add('show');
   document.body.style.overflow='hidden';
   $('#lessonContent').parentElement.scrollTop=0;
+}
+/* The guess in front of a lesson. The module itself does not start or move. */
+function openLessonGuess(key,mid){
+  const L=LESSONS[key];currentLesson=null;
+  const ov=$('#lessonOverlay');ov.classList.add('guessing','show');
+  document.body.style.overflow='hidden';
+  arcDrawGuess($('#lessonContent'),mid,`<span class="l-eyebrow">${L.dom} · Lesson</span><h3>${L.title}</h3>`,()=>openLesson(key),'Now read the lesson →');
+  ov.scrollTop=0;
 }
 function closeLesson(){$('#lessonOverlay').classList.remove('show');document.body.style.overflow='';currentLesson=null;}
 function initLessons(){
@@ -3533,12 +3690,15 @@ function arcMd(md){
 }
 const CONF_LABELS={1:'Guessing',2:'Shaky',3:'Fairly sure',4:'Confident',5:'Certain'};
 
-function openArcModule(id){
+/* openArcModule goes straight to the next step (Today card, exits, tests).
+   openArcStatus shows where the module stands first (the ARC button). */
+function openArcModule(id){ arcOpenShell(id); renderArc(); }
+function openArcStatus(id){ arcOpenShell(id); renderArcStatus(); }
+function arcOpenShell(id){
   ARC_UI.moduleId=id; ARC_UI.module=arcModule(id);
   ARC_UI.draft=null; ARC_UI.draftFor=null; ARC_UI.confidence=null; ARC_UI.confidenceAt=null;
   ARC_UI.feedbackShown=false; ARC_UI.result=null; ARC_UI.revealed=false;
   $('#arcOverlay').classList.add('show'); document.body.style.overflow='hidden';
-  renderArc();
 }
 function closeArc(){ $('#arcOverlay').classList.remove('show'); document.body.style.overflow=''; ARC_UI.moduleId=null; render(); }
 
@@ -3648,19 +3808,15 @@ function renderArc(){
     return;
   }
   if(s.state==='PHASE_0_PREQUESTION'){
-    const p=m.content.prequestion;
-    c.innerHTML=head+`<div class="arc-phase">Phase 0 · Prequestion</div>
-      <p class="muted" style="font-size:13px">Commit to an answer before you read. Being wrong here is useful — it is what makes the reading stick.</p>
-      <div class="q-text" style="font-size:17px">${escHtml(p.prompt)}</div>
-      <div id="arcPQ">${(p.options||[]).map((o,i)=>`<button class="choice" data-i="${i}">${escHtml(o)}</button>`).join('')}</div>`;
-    c.querySelectorAll('#arcPQ .choice').forEach(b=>b.onclick=()=>{
-      arcCfg().log.push({module_id:id,site:'prequestion',ts:new Date().toISOString(),answer:+b.dataset.i});
-      arcStep(id,{type:'PREQUESTION_DONE'});renderArc();});
+    arcDrawGuess(c,id,head,()=>{arcStep(id,{type:'PREQUESTION_DONE'});renderArc();},'Now read the lesson →');
     return;
   }
   if(s.state==='PHASE_1_CHUNK'){
     const words=m.content.reading_markdown.trim().split(/\s+/).length;
-    c.innerHTML=head+`<div class="arc-phase">Phase 1 · Read</div>${arcMd(m.content.reading_markdown)}
+    const lastGate=(arcCfg().log||[]).filter(e=>e.module_id===id&&e.site==='gate').at(-1);
+    const sentBack=lastGate&&lastGate.state_after==='PHASE_1_CHUNK'
+      ?`<div class="arc-block" id="arcSentBack"><b>Back to the reading after ${m.remediation_threshold||3} misses in a row.</b> The gate opens again when you have read it.${arcIdeasHTML(m,lastGate.missed)}</div>`:'';
+    c.innerHTML=head+`<div class="arc-phase">Phase 1 · Read</div>${sentBack}${arcMd(m.content.reading_markdown)}
       <div class="arc-foot"><span class="muted mono" style="font-size:11px">${words} words</span><button class="btn" id="arcRead">I've read it →</button></div>`;
     const t0=Date.now();
     $('#arcRead').onclick=()=>{
@@ -3728,10 +3884,12 @@ function renderArc(){
         ${isSet?`${right} of ${r.scored.item_count} needed selected${extra?`, plus ${extra} that should not be there`:''}`:`${r.scored.correct_count} of ${r.scored.item_count} correct`} — this gate needs ${need}.
         ${notFluent?`<div id="arcNotFluent" style="margin-top:6px">All correct, but a skill gate also has to be fluent: no hint revealed and within ${Math.round(gate.expected_duration_s/60)} minutes. This attempt ${last.hints_used?'used a hint':''}${last.hints_used&&last.latency_ms>gate.expected_duration_s*1000?' and ':''}${last.latency_ms>gate.expected_duration_s*1000?`took ${Math.ceil(last.latency_ms/60000)} minutes`:''}. Run it again — fluency is the point.</div>`:''}
         ${cleared?'':'<div style="margin-top:6px">Nothing is lost — the reading stays open and you can try again. Three misses in a row send you back to re-read.</div>'}
+        ${cleared?'':arcIdeasHTML(m,last.missed)}
       </div>
       ${r.cal.alert==='OVERCONFIDENCE'?`<div class="arc-alert over"><b>Illusion of competence detected.</b> You said ${CONF_LABELS[r.cal===null?3:ARC_UI.confidence].toLowerCase()} and the answer did not hold up. That gap is the single most useful signal here — it is exactly what re-reading hides from you.</div>`:''}
       ${r.cal.alert==='UNDERCONFIDENCE'?`<div class="arc-alert under"><b>You knew that better than you thought.</b> Worth noticing: under-confidence makes people re-study things they already have.</div>`:''}
-      <div class="arc-foot"><button class="btn" id="arcNext">Continue →</button></div>`;
+      <div class="arc-foot wrap-ok"><button class="btn ghost" id="arcToStatus">Module status</button><button class="btn" id="arcNext">Continue →</button></div>`;
+    $('#arcToStatus').onclick=()=>openArcStatus(id);
     $('#arcNext').onclick=()=>{ARC_UI.feedbackShown=false;ARC_UI.draft=null;ARC_UI.draftFor=null;ARC_UI.confidence=null;ARC_UI.result=null;renderArc();};
     return;
   }
@@ -3745,33 +3903,11 @@ function renderArc(){
     $('#arcRefl').onclick=()=>{arcStep(id,{type:'REFLECTION_DONE'});renderArc();};
     return;
   }
-  if(s.state==='CONSOLIDATION_PENDING'){
-    const ms=arcConsolidationRemainingMs(id),h=Math.floor(ms/3600000),mi=Math.round(ms%3600000/60000);
-    c.innerHTML=head+`<div class="arc-phase">Consolidating</div>
-      <p>You have done the work. Sleep is the next step, and that is not a figure of speech — the 24-hour wait is what turns this into spaced retrieval rather than a same-day repeat.</p>
-      <div class="arc-count">${h}h ${mi}m</div>
-      <p class="muted" style="font-size:13px">The first review unlocks then. Nothing you do here can shorten it.</p>
-      ${arcWaitExitsHTML(id)}
-      <div class="arc-foot"><button class="btn ghost" id="arcClose2">Close</button></div>`;
-    $('#arcClose2').onclick=closeArc;
-    arcWireWaitExits(c);
-    return;
-  }
+  if(s.state==='CONSOLIDATION_PENDING'){renderArcStatus();return;}
   if(s.state==='PHASE_4_SPACED_QUEUE'||s.state==='MASTERED'){
     const card=arcCfg().cards[id];
     const due=card?Date.parse(card.due):0, ready=!card||due<=Date.now();
-    if(s.state==='MASTERED'&&!ready){
-      c.innerHTML=head+`<div class="arc-phase">Mastered</div>
-        <p>Interval is ${s.interval_days} days — past the 60-day mark this profile calls mastery. It will keep coming back, just rarely.</p>
-        <div class="arc-foot"><button class="btn ghost" id="arcClose3">Close</button></div>`;
-      $('#arcClose3').onclick=closeArc; return;
-    }
-    if(!ready){
-      const d=Math.ceil((due-Date.now())/864e5);
-      c.innerHTML=head+`<div class="arc-phase">Phase 4 · Scheduled</div><p>Next retrieval in ${d} day${d===1?'':'s'}.</p>
-        <div class="arc-foot"><button class="btn ghost" id="arcClose4">Close</button></div>`;
-      $('#arcClose4').onclick=closeArc; return;
-    }
+    if(!ready){renderArcStatus();return;}
     const drill=arcDrillFor(id);
     arcDraftSite('drill:'+drill.id);
     c.innerHTML=head+`<div class="arc-phase">Phase 4 · ${drill.interval_tier.toLowerCase()} retrieval</div>
@@ -3787,12 +3923,155 @@ function renderArc(){
       c.innerHTML=head+`<div class="arc-phase">Phase 4 · Result</div>
         <div class="scn-feedback show ${r.q>=3?'good':'bad'}"><h4>${r.q>=3?'✓ Recalled':'✗ Lapsed'}</h4>
         ${escHtml(drill.explanation||'')}<div style="margin-top:6px">Next review in ${r.interval} day${r.interval===1?'':'s'}.</div></div>
-        <div class="arc-foot"><button class="btn ghost" id="arcClose5">Close</button></div>`;
+        <div class="arc-foot wrap-ok"><button class="btn ghost" id="arcToStatus">Module status</button><button class="btn ghost" id="arcClose5">Close</button></div>`;
+      $('#arcToStatus').onclick=()=>openArcStatus(id);
       $('#arcClose5').onclick=closeArc;};
     return;
   }
   c.innerHTML=head+`<p class="muted">State: ${s.state}</p><div class="arc-foot"><button class="btn ghost" id="arcClose6">Close</button></div>`;
   $('#arcClose6').onclick=closeArc;
+}
+
+/* ============================================================
+   MODULE STATUS (v1.9.0) — where a module stands and what comes next.
+   Read-only: opening it starts nothing, scores nothing and moves nothing, so
+   it reads a.fsm directly (arcFsm() would create an entry) and leaves the
+   consolidation tick and the gate clock to the step screens.
+   ============================================================ */
+const ARC_STEPS=['Guess','Read','Pass the gate','Do it on paper','Wait 24 hours','Reviews','Mastered'];
+const ARC_STEP_AT={LOCKED:0,PHASE_0_PREQUESTION:0,PHASE_1_CHUNK:1,PHASE_2_GATE:2,NEEDS_RECALIBRATION:2,PHASE_3_SYNTHESIS:3,CONSOLIDATION_PENDING:4,PHASE_4_SPACED_QUEUE:5,MASTERED:6};
+const arcPlural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const arcRow=(a,b)=>`<div class="arc-st-row"><span>${escHtml(a)}</span><span>${escHtml(b)}</span></div>`;
+function arcDueElsewhere(id){
+  const a=arcCfg();
+  return arcAllModuleIds().filter(x=>x!==id&&arcModule(x)&&['PHASE_4_SPACED_QUEUE','MASTERED'].includes(a.fsm[x]?.state)
+    &&(!a.cards[x]||Date.parse(a.cards[x].due)<=Date.now()))
+    .sort((x,y)=>(a.cards[x]?Date.parse(a.cards[x].due):Infinity)-(a.cards[y]?Date.parse(a.cards[y].due):Infinity));
+}
+/* {title, sub, label, go}: the one next action. No label means nothing to press. */
+function arcNextAction(id,s){
+  const m=arcModule(id),a=arcCfg(),go=()=>openArcModule(id);
+  const begun=arcGuess(id)?'Read the lesson →':'Make your guess →';
+  if(s.state==='LOCKED'){
+    if(!arcPrereqsMet(id)){
+      const need=(m.prerequisites||[]).find(p=>!['PHASE_4_SPACED_QUEUE','MASTERED','NEEDS_RECALIBRATION'].includes(a.fsm[p]?.state));
+      const t=arcModule(need)?.content.title||'its prerequisite';
+      return{title:`Locked until ${t} is in review`,sub:'That topic has to pass its gate and its 24-hour wait first. You can still read this lesson now.',label:`Open ${t} →`,go:()=>openArcStatus(need)};
+    }
+    const gate=arcOverdueBlocksNewMaterial(),worst=gate.blocked?arcMostOverdue():null;
+    if(gate.blocked)return{title:'New material is paused',sub:`Because ${gate.reason}. Clear your due reviews first. Reading stays open.`,
+      label:worst?`Review ${arcModule(worst.id).content.title} →`:null,go:()=>openArcModule(worst.id)};
+    return{title:'Ready to start',sub:arcGuess(id)?'Your guess is in. The reading comes next.':'It opens with one quick guess, then the reading.',label:'Begin →',
+      go:()=>{arcStep(id,{type:'PREREQ_RESOLVED'});openArcModule(id);}};
+  }
+  if(s.state==='PHASE_0_PREQUESTION')return{title:arcGuess(id)?'Next: see why, then read':'Next: make your guess',sub:'One question before the reading. It is never scored.',label:begun,go};
+  if(s.state==='PHASE_1_CHUNK')return{title:'Next: read the lesson',sub:'The gate opens when you have read it.',label:'Read the lesson →',go};
+  if(s.state==='PHASE_2_GATE'||s.state==='NEEDS_RECALIBRATION'){
+    const f=s.consecutive_failures||0,left=(m.remediation_threshold||3)-f,n=(s.gate_attempts||0)+1,open=!!a.attempts?.[id];
+    const miss=f?`${f} miss${f===1?'':'es'} so far. ${left===1?'One more sends':`${left} more in a row send`} you back to the reading.`:'';
+    const again=s.state==='NEEDS_RECALIBRATION';
+    return{title:again?'Next: pass the gate again':f?'Next: try the gate again':'Next: pass the gate',
+      sub:[again?'A missed review reopened it.':'',miss].filter(Boolean).join(' ')||'A short task you have to get right.',
+      label:`${open?'Continue':'Start'} attempt ${n} →`,go};
+  }
+  if(s.state==='PHASE_3_SYNTHESIS')return{title:'Next: do it on paper',sub:'You passed the gate. Now do it once away from the screen.',label:'See the task →',go};
+  if(s.state==='CONSOLIDATION_PENDING'){
+    const ms=arcConsolidationRemainingMs(id);
+    if(!ms)return{title:'Your first review is ready',sub:'The 24-hour wait is over.',label:'Start the review →',go};
+    return{phase:'Consolidating',title:'Next: your first review',count:`${Math.floor(ms/3600000)}h ${Math.floor(ms%3600000/60000)}m`,
+      sub:'It unlocks after the 24-hour wait. Sleep is what turns today’s work into long-term memory. Nothing you do here can shorten it.',exits:true};
+  }
+  const card=a.cards[id],due=card?Date.parse(card.due):0;
+  if(!card||due<=Date.now())return{title:card?'Your review is due':'Your first review is ready',sub:'Answer it from memory.',label:'Start the review →',go};
+  const d=Math.ceil((due-Date.now())/864e5),other=arcDueElsewhere(id);
+  return{title:`Next review in ${arcPlural(d,'day')}`,sub:'Nothing is due in this module today.',
+    label:other.length?`Go to ${arcPlural(other.length,'review')} due elsewhere →`:null,go:()=>openArcModule(other[0])};
+}
+function arcStepsHTML(id,s){
+  const at=ARC_STEP_AT[s.state]??0,guessed=!!arcGuess(id),mastered=s.state==='MASTERED';
+  const early=s.state==='LOCKED'||s.state==='PHASE_0_PREQUESTION';
+  return`<ol class="arc-steps">${ARC_STEPS.map((n,i)=>{
+    const done=early?(i===0&&guessed):(i<at||mastered), now=!mastered&&(early?(s.state!=='LOCKED'&&i===(guessed?1:0)):i===at);
+    return`<li class="${done?'done':now?'now':''}"><i aria-hidden="true">${done?'✓':''}</i><span>${n}</span><em>${done?'<span class="sr-only">Done</span>':now?'You are here':''}</em></li>`;}).join('')}</ol>`;
+}
+function arcGateScore(m,e){
+  const vp=m.gate.validation_payload,pt=m.gate.pass_threshold;
+  if(e.passed&&!['PHASE_3_SYNTHESIS','PHASE_4_SPACED_QUEUE'].includes(e.state_after))return'All right, but not fluent';
+  if(vp.accuracy_metric==='set_f1'){
+    if(!e.missed)return`${Math.round(e.raw_accuracy*100)}%`;
+    const extra=e.missed.filter(x=>x.extra).length,right=vp.correct_set.length-e.missed.filter(x=>x.missing).length;
+    return`${right} of ${vp.correct_set.length}${extra?`, plus ${extra} extra`:''}`;
+  }
+  if(vp.accuracy_metric==='kendall_tau')return`${e.correct_count} of ${e.item_count} pairs in order`;
+  return`${e.correct_count} of ${e.item_count}${pt.min_correct!==undefined?`, needs ${pt.min_correct}`:''}`;
+}
+function arcWrongHTML(id){
+  const m=arcModule(id),vp=m.gate.validation_payload,gates=(arcCfg().log||[]).filter(e=>e.module_id===id&&e.site==='gate'),last=gates.at(-1);
+  if(!last)return'<p>No gate attempts yet.</p>';
+  const old='Details of attempts made before v1.9.0 were not recorded.';
+  if(!arcAnswersOpen(id)){
+    const fluent=last.passed&&last.missed&&!last.missed.length;
+    return arcRow('Latest gate attempt',arcGateScore(m,last))+(last.missed?arcIdeasHTML(m,last.missed):`<p>${old}</p>`)
+      +(fluent?'':'<p>You will see each question you missed, and its answer, once you pass.</p>');
+  }
+  // Passed: every question missed on the way, with the latest wrong answer to it.
+  const seen=new Map();
+  gates.forEach(e=>(e.missed||[]).forEach(x=>seen.set(x.order?'order':x.item??x.slot,x)));
+  const box=(t,rows)=>`<div class="arc-miss"><b>${escHtml(t)}</b>${rows}</div>`;
+  const items=[...seen.values()].map(x=>{
+    if(x.order)return`<div class="arc-miss"><b>The right order</b>${vp.accuracy_metric==='kendall_tau'?vp.correct.map((t,i)=>arcRow(`${i+1}. ${t}`,x.order[i]===t?'':`you put it ${x.order.indexOf(t)+1}`)).join(''):''}</div>`;
+    if(x.slot!==undefined)return vp.accept?.[x.slot]?box((vp.slot_labels||[])[x.slot]||`Blank ${x.slot+1}`,arcRow('You wrote',x.chose)+arcRow('Answer',vp.accept[x.slot][0])):'';
+    if(x.extra||x.missing)return box(x.item,arcRow('You',x.extra?'selected it':'left it out')+arcRow('Answer',x.extra?'Not part of the set':'Part of the set'));
+    const b=Object.keys(vp.buckets||{}).find(k=>vp.buckets[k].includes(x.item));
+    return b?box(x.item,arcRow('You chose',x.chose)+arcRow('Answer',b)):'';
+  }).join('');
+  const unknown=gates.some(e=>!e.missed);
+  return arcRow('Gate passed',arcGateScore(m,last))+(items?`<p>What you missed along the way:</p>${items}<p>Answers are hidden again if a missed review reopens the gate.</p>`:unknown?'':'<p>Nothing. You got every part right.</p>')
+    +(unknown?`<p>${old}</p>`:'');
+}
+function arcReviewsHTML(id,s){
+  const m=arcModule(id),a=arcCfg(),ids=new Set(m.drills.map(d=>d.id));
+  const past=(a.log||[]).filter(e=>e.module_id===id&&ids.has(e.site)),n=past.length;
+  if(!n&&(ARC_STEP_AT[s.state]??0)<5)return'<p>These start after the gate, the paper step and the 24-hour wait.</p>';
+  const goal=m.mastery_interval_days??ARC.engine.PROFILE_DEFAULTS[m.profile].mastery_interval_days;
+  return past.slice(-5).reverse().map((e,i)=>arcRow(`Review ${n-i}, ${new Date(e.ts).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`,`${e.computed_q>=3?'Recalled':'Lapsed'}, ${Math.round(e.raw_accuracy*100)}%`)).join('')
+    +`<p>${s.state==='MASTERED'?`Mastered: the gap between reviews reached ${goal} days. It keeps coming back, just rarely.`:`Mastered when the gap between reviews reaches ${goal} days.${n?` It is ${arcPlural(s.interval_days||0,'day')} now.`:''}`}</p>`;
+}
+function renderArcStatus(){
+  const id=ARC_UI.moduleId;if(!id)return;
+  const m=ARC_UI.module,a=arcCfg(),s=a.fsm[id]||ARC.engine.initialState('LOCKED'),c=$('#arcContent');
+  const nx=arcNextAction(id,s),g=arcGuess(id),p=m.content.prequestion||{};
+  const key=Object.keys(ARC_OBJECTIVE_MAP).find(k=>ARC_OBJECTIVE_MAP[k]===id);
+  const terms=Object.keys(state.termsMissed||{}).filter(t=>GLOSSARY[t]&&(state.termsMissed[t]||[]).includes(key));
+  const oldGuess=!g&&(a.log||[]).some(e=>e.module_id===id&&e.site==='prequestion');
+  const sec=(k,t,body)=>`<section class="arc-st" data-sec="${k}"><h4>${t}</h4>${body}</section>`;
+  // The step screen already offers the reading when it is the next thing to do.
+  const reread=s.state!=='PHASE_1_CHUNK'&&s.state!=='PHASE_0_PREQUESTION';
+  c.innerHTML=`<span class="l-eyebrow">${escHtml(m.domain)}</span><h3>${escHtml(m.content.title)}</h3>
+    <div class="arc-next" id="arcStand" data-state="${s.state}">${nx.phase?`<div class="arc-phase">${nx.phase}</div>`:''}<b>${escHtml(nx.title)}</b><p>${escHtml(nx.sub)}</p>
+      ${nx.count?`<div class="arc-count">${nx.count}</div>`:''}
+      ${nx.label?`<button class="btn" type="button" id="arcStatusGo">${escHtml(nx.label)}</button>`:''}
+      ${reread?`<button class="btn ghost" type="button" id="arcReread">${s.state==='LOCKED'?'Read the lesson':'Reread the lesson'}</button>`:''}
+      ${nx.exits?arcWaitExitsHTML(id):''}</div>
+    ${sec('steps','Where you are',arcStepsHTML(id,s))}
+    ${sec('reviews','Reviews',arcReviewsHTML(id,s))}
+    ${sec('wrong','What you got wrong',arcWrongHTML(id))}
+    ${LESSONS[key]?sec('terms','Terms you missed',terms.length?`<div class="arc-chips">${terms.map(t=>`<button class="lt-chip" type="button" data-term="${escHtml(t)}">${GLOSSARY[t].t}</button>`).join('')}</div><p>From the terms quiz in the Learn lesson. A term leaves this list when you get it right.</p>`:'<p>None on record. The terms quiz is at the end of the Learn lesson.</p>'):''}
+    ${sec('guess','Your first guess',g?arcRow('You said',p.options[g.answer]??'')+(arcGuessExplained(id)?arcRow('Answer',p.options[p.answer]):''):`<p>${oldGuess?'You answered an earlier version of this question.':'Not made yet.'}</p>`)}`;
+  if(nx.label)$('#arcStatusGo').onclick=nx.go;
+  if(reread)$('#arcReread').onclick=()=>arcShowReading(id);
+  if(nx.exits)arcWireWaitExits(c);
+  c.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>openTerm(b.dataset.term));
+  $('#arcOverlay').scrollTop=0;
+}
+/* The reading on its own, open in every state. The guess still comes first. */
+function arcShowReading(id){
+  const m=arcModule(id),c=$('#arcContent'),head=`<span class="l-eyebrow">${escHtml(m.domain)}</span><h3>${escHtml(m.content.title)}</h3>`;
+  if(arcGuessPending(id)){arcDrawGuess(c,id,head,()=>arcShowReading(id),'Now read the lesson →');return;}
+  c.innerHTML=head+`<div class="arc-phase">Reading</div>${arcMd(m.content.reading_markdown)}
+    <div class="arc-foot"><span></span><button class="btn" type="button" id="arcBackStatus">Back to status →</button></div>`;
+  $('#arcBackStatus').onclick=()=>openArcStatus(id);
+  $('#arcOverlay').scrollTop=0;
 }
 
 /* The ARC entry points are added to the DOM only while the beta is on, and
@@ -3956,8 +4235,10 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <p>AEGIS separates three things that most study apps blur together.</p>
   <h4>Reading is a bookmark</h4>
   <p><b>Learn ›</b> opens a lesson and ticks the objective once you have read it. That tells you what you have <i>covered</i>. It says nothing about what you can still recall next week, so on its own it earns no completion.</p>
+  <h4>Guess before you read</h4>
+  <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus five objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus five objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

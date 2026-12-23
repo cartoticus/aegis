@@ -17,12 +17,21 @@
   "content": {
     "title": "Governance: Policies, Standards, Procedures & Laws",
     "prequestion": {
-      "prompt": "Before reading: \"Data at rest must be encrypted with AES-256.\" Is that a policy?",
+      "prompt": "Before reading: \"All laptops must use the WireGuard VPN for remote access.\" Is that a policy?",
       "options": [
         "Yes — it is mandatory and comes from leadership",
         "No — it names a specific technology, so it is a standard",
         "No — it is a procedure",
         "Not sure"
+      ],
+      "reworded": "1.9.0",
+      "answer": 1,
+      "why": "It is mandatory and it names a specific technology. That makes it a standard.",
+      "why_not": [
+        "Policies are mandatory too, but they state the goal and leave the technology out.",
+        null,
+        "A procedure lists the steps to follow in order. This states a requirement and gives no steps.",
+        null
       ]
     },
     "reading_markdown": "## Who decides, who is accountable, what you must follow\n\nGovernance is the structure of rules that directs security. Internally it forms a hierarchy from broad intent down to exact steps, and each layer answers a different question.\n\n- **Policy** — high-level intent. Mandatory, approved by leadership, deliberately technology-free so it survives the next decade. *\"We protect customer data.\"*\n- **Standard** — specific mandatory requirements that implement a policy. Names technologies, versions, settings. *\"Data at rest is encrypted with AES-256.\"*\n- **Procedure** — the exact step-by-step how-to, for the person doing the task. *\"1. Open the console. 2. Select Enrol device...\"*\n- **Guideline** — recommended, **not** mandatory. Advice for cases the standard cannot anticipate. *\"Where practical, prefer passphrases of four or more words.\"*\n\nThe reliable test is not tone but **specificity and force**. If it states *what we want* without naming how, it is a policy. If it is mandatory and names the how, it is a standard. If it is a sequence of actions to perform, it is a procedure. If you could decline to follow it without breaking a rule, it is a guideline.\n\n## Above all of it: law and regulation\n\nExternal **laws and regulations** sit above the whole internal hierarchy and are not optional: **HIPAA** for health data, **GDPR** for EU personal data, **PCI-DSS** for payment cards. You do not get to write a policy that contradicts them.\n\nAnd compliance is the **floor, not the ceiling**. A system can be fully compliant and still insecure — the regulation encodes the minimum that everyone must do, not the right amount for your particular risk.\n\n## Worked example\n\nA password **policy** mandates multi-factor authentication because the organisation has decided credentials must be protected. The **standard** names the approved authenticator app and the minimum passphrase length. The **procedure** walks a new hire through enrolling their device, screen by screen. A **guideline** suggests reviewing saved passwords each quarter. Four documents, four levels of specificity, one intent — and above them all, the regulation that made it non-negotiable in the first place."

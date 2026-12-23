@@ -22,6 +22,7 @@ import { join } from 'node:path';
 const REPO = join(import.meta.dirname, '..');
 const SRC = readFileSync(join(REPO, 'index.html'), 'utf8');
 const LOOP = 'verification/verify-arc-loop.mjs', UI = 'verification/verify-mobile-ui.mjs', STEPA = 'verification/verify-step-a.mjs', P2S = 'verification/verify-phase2.mjs', ISS = 'verification/verify-engine-issues.mjs', REL = 'verification/verify-arc-release.mjs';
+const GS = 'verification/verify-guess-status.mjs', PROBE = 'verification/arc-module-probe.mjs';
 const LP_MOD = 'modules/d3-01-least-privilege.arc-module.json';
 
 // The last release that shipped the reorder bug. Pinned, so this fault keeps
@@ -44,7 +45,7 @@ const FAULTS = [
   // ── v1.6.1 · reorder drills (loop suite, section D2) ──
   ['A',  'drill reset back to draft=null',          LOOP, sub("arcDraftSite('drill:'+drill.id);", 'ARC_UI.draft=null;')],
   ['B',  'drill rerender back to full renderArc',   LOOP, sub("{const w=$('#arcWidget');arcWireWidget(drill,w,()=>arcRedrawWidget(drill,w));}", "arcWireWidget(drill,$('#arcWidget'),()=>renderArc());")],
-  ['C',  'the exact v1.6.0 index.html',             LOOP, () => v160()],
+  ['C',  'the exact v1.6.0 index.html',             LOOP, () => sub('./arc-core.mjs', './arc/engine/arc-core.mjs')(v160())],
   ['D',  'gate rerender back to full renderArc',    LOOP, sub('arcWireWidget(gate,w,()=>arcRedrawWidget(gate,w));', 'arcWireWidget(gate,w,()=>{renderArc();});')],
   ['E',  'arcDraftSite clears unconditionally',     LOOP, sub('if(ARC_UI.draftFor===key)return;', '')],
   ['F',  'focus restoration removed',               LOOP, sub('if(b)b.focus();', '')],
@@ -86,7 +87,7 @@ const FAULTS = [
   ['S13', 'blocked Begin left enabled',              STEPA, sub("${ok&&!gateNew.blocked?'':'disabled'}", "${ok?'':'disabled'}")],
   ['S14', 'blocked state offers no way out',         STEPA, sub('const worst=gateNew.blocked?arcMostOverdue():null;', 'const worst=null;')],
   ['S15', 'unloaded module card can lock you out',   STEPA, sub('card&&arcModule(id)&&Date.parse(card.due)<=now', 'card&&Date.parse(card.due)<=now')],
-  ['S16', 'consolidation exits removed',             STEPA, sub('      ${arcWaitExitsHTML(id)}\n', '')],
+  ['S16', 'consolidation exits removed',             STEPA, sub("${nx.exits?arcWaitExitsHTML(id):''}", '')],
   ['S17', 'while-you-wait ignores unlocked modules', STEPA, sub("if(st==='LOCKED')return arcPrereqsMet(id);", "if(st==='LOCKED')return false;")],
   ['S18', 'explainer re-open link removed',          STEPA, both(sub('<a href="#" id="explainerLink"', '<a href="#" id="explainerLinkGone"'), sub("$('#explainerLink').onclick=", "($('#explainerLink')||{}).onclick="))],
   ['W1',  'welcome row forced onto one line',        UI, both(sub('justify-content:space-between;flex-wrap:wrap;gap:12px}\n.welcome-card .wc-main', 'justify-content:space-between;flex-wrap:nowrap;gap:12px}\n.welcome-card .wc-main'), sub('.welcome-card .wc-main{min-width:0;flex:1 1 220px}', '.welcome-card .wc-main{flex:1 0 220px}'))],
@@ -144,6 +145,29 @@ const FAULTS = [
   ['R3a', 'the engine is edited inside AEGIS',      REL, sub('event.q >= 3', 'event.q >= 2'), 'arc/engine/arc-core.mjs'],
   ['R3b', 'the inline FSRS code drifts',            REL, sub('1.8722', '1.8723')],
   ['R3c', 'the module index names another release', REL, sub('"spec_version": "4.4.0"', '"spec_version": "4.3.1"'), 'modules/index.json'],
+  // ── v1.9.0 · guess first, explained guesses, module status ──
+  ['G1',  'Learn skips the guess',                  GS, sub('if(mid&&arcModule(mid)&&arcGuessPending(mid)){', 'if(0){')],
+  ['G2',  '"Not sure" does not count as an answer', GS, sub('if (arcGuess(id)) return;   //', "if (arcGuess(id) || b.textContent === 'Not sure') return;   //")],
+  ['G3',  'the ARC loop asks the guess again',      GS, sub("arcDrawGuess(c,id,head,()=>{arcStep(id,{type:'PREQUESTION_DONE'})", "arcCfg().log=arcCfg().log.filter(e=>e.site!=='prequestion'||e.module_id!==id||!e.seen);arcDrawGuess(c,id,head,()=>{arcStep(id,{type:'PREQUESTION_DONE'})")],
+  ['G4',  'Learn starts the module',                GS, sub("const L=LESSONS[key];currentLesson=null;", "const L=LESSONS[key];currentLesson=null;arcStep(mid,{type:'PREREQ_RESOLVED'});")],
+  ['G5',  'the reading comes before the explanation', GS, sub('if (arcGuessExplained(id)) { arcDrawGuess(root, id, head, next, nextLabel); root.querySelector', 'if (0) { root.querySelector')],
+  ['G6',  'the guess points at the wrong answer',   PROBE, sub('"answer": 2,', '"answer": 1,'), 'modules/d1-00-cia-triad.arc-module.json'],
+  ['G7',  'answers shown before a pass',            GS, sub("if(!arcAnswersOpen(id)){", 'if(0){')],
+  ['G8',  'answers still shown after a lapse',      GS, sub("'PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(arcCfg().fsm[id]?.state);", "'PHASE_4_SPACED_QUEUE', 'MASTERED', 'NEEDS_RECALIBRATION'].includes(arcCfg().fsm[id]?.state);")],
+  ['G9',  'the yes/no finding is named alone',      GS, sub('(Array.isArray(rv) ? rv : vp.slot_labels || [])', '(vp.slot_labels || [])')],
+  ['G9b', '… and the module check notices it too',  PROBE, s => { const i = s.lastIndexOf('"Time span and outcome"'); if (i < 0) throw new Error('pattern not found: revisit'); return s.slice(0, i) + '"Whether it succeeded"' + s.slice(i + 23); }, 'modules/d5-02-logging-monitoring.arc-module.json'],
+  ['G10', 'opening the status page starts the gate clock', GS, sub('function openArcStatus(id){ arcOpenShell(id);', 'function openArcStatus(id){ arcOpenShell(id); arcGateAttempt(id);')],
+  ['G11', 'opening the status page creates a record', GS, sub("s=a.fsm[id]||ARC.engine.initialState('LOCKED'),c=$('#arcContent');", "s=arcFsm(id),c=$('#arcContent');")],
+  ['G12', 'recording a miss changes the score',     GS, sub("missed: arcMissed(gate, ARC_UI.draft),   //", "missed: (scored.correct_count -= arcMissed(gate, ARC_UI.draft).length, arcMissed(gate, ARC_UI.draft)),   //")],
+  ['G13', 'phishing miss names both categories',    GS, sub("if (typeof rv === 'string') return [rv];", '')],
+  ['G14', 'result screen names the missed items',   GS, sub("${cleared?'':arcIdeasHTML(m,last.missed)}", "${cleared?'':arcIdeasHTML(m,last.missed)+escHtml(JSON.stringify(last.missed))}")],
+  ['G15', 'a right answer does not clear the term', GS, sub('if(pick===q.ans)delete tm[q.slug];', 'if(pick===q.ans);')],
+  ['G16', 'guess asked with ARC off',               GS, sub('const mid=arcLive()?ARC_OBJECTIVE_MAP[key]:null;', 'const mid=ARC_OBJECTIVE_MAP[key];')],
+  ['G17', 'a reworded question replays the old guess', GS, sub('e.prompt === p.prompt : !p.reworded', 'e.prompt === p.prompt : true')],
+  ['G18', 'the explanation is lost on reopening',   GS, sub('return !g || (!g.seen && arcGuessExplained(id));', 'return !g;')],
+  ['G19', 'review mistakes listed on the page',     GS, sub('raw_accuracy: scored.raw_accuracy, passed: ARC.engine.isPassed(scored, drill.pass_threshold),', 'raw_accuracy: scored.raw_accuracy, passed: ARC.engine.isPassed(scored, drill.pass_threshold), missed: arcMissed(drill, draft),')],
+  ['G20', 'status text shares an element id',       GS, sub('id="arcStand"', 'id="arcStatus"')],
+  ['G21', 'long answers pushed off a narrow phone', GS, both(sub('.arc-st-row span{min-width:0;overflow-wrap:anywhere}', '.arc-st-row span{white-space:nowrap}'), sub('text-align:right;max-width:58%}', 'text-align:right}'))],
 ];
 
 const only = process.argv.slice(2);

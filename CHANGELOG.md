@@ -2,6 +2,14 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.9.0 — Dec 2026
+
+- **With ARC mode on, every topic now starts with a guess.** Learn › used to open the lesson straight away. It now asks one quick question first, and "Not sure" always lets you through. It is never scored.
+- **You see why your guess was wrong, or right, before you read.** All 11 ARC topics have a new explanation. The governance and risk questions were reworded, so guesses you made on those two before are not shown.
+- **New: a status page for each ARC module.** The ARC › button opens it. It shows what is next, where you are, your reviews, what you got wrong and the terms you missed. The lesson can be reread from there at any time.
+- After a failed gate, AEGIS names the ideas to go back over. The questions you missed and their answers appear once you pass.
+- Missed gate questions and terms are recorded from this version on. Your progress, schedule and cleared gates are unchanged.
+
 ## v1.8.3 — Dec 2026
 
 - Learning engine updated to **ARC 4.4.0**. On questions that ask you to pick a set, a wrong pick now cancels a right one when the engine decides a pass, so ticking everything can never clear a gate. No AEGIS gate could be cleared that way; this closes it for future ones.

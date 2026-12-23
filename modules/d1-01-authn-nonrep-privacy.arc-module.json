@@ -23,6 +23,14 @@
         "No — both are the same kind of factor",
         "Only if the second password is longer",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "Both passwords are something you know. Multi-factor needs different categories, such as a password plus a smart card.",
+      "why_not": [
+        "Two secrets of the same kind are one factor used twice, and one phishing page can capture both.",
+        null,
+        "Length makes a password harder to guess, but it does not change what kind of factor it is.",
+        null
       ]
     },
     "reading_markdown": "## Three ideas about *who* is acting\n\nThese three govern identity and accountability. They are separate questions, and mixing them up is one of the most common Domain 1 errors.\n\n## Authentication — proving identity\n\nYou prove who you are using one or more **factors**:\n\n- Something you **know** — a password, a PIN, an answer to a security question.\n- Something you **have** — a phone, a hardware token, a smart card.\n- Something you **are** — a fingerprint, a face, an iris.\n\nCombining factors from **different categories** is **multi-factor authentication (MFA)**. Two passwords are not MFA — they are the same factor twice, and one phishing page captures both. A password plus a code from your phone is MFA, because stealing the password alone gets the attacker nowhere.\n\nDo not confuse authentication with **authorization**. Authentication asks *who are you*; authorization asks *what are you allowed to do*, and it happens afterwards. A correctly authenticated user can still be denied.\n\n## Non-repudiation — you cannot deny it\n\nNon-repudiation is the assurance that someone cannot credibly deny an action they took. It is built from **digital signatures** and trustworthy, tamper-evident **logging**. This is what makes accountability real: without it, every investigation ends in \"prove it was me.\"\n\n## Privacy — control over personal data\n\nPrivacy is an individual's control over their own personal information. It drives law — GDPR, HIPAA — and one practical principle above all: **collect only the data you actually need**. Data you never collected cannot be breached, subpoenaed or leaked. Privacy and security overlap but are not the same: a system can be perfectly secure and still invade privacy by hoovering up data it has no business holding.\n\n## Worked example\n\nYou sign in with a password *and* a code from your phone — two different factors, so this is **authentication** by MFA. The system signs and logs your approval of a payment, so you cannot later deny it — **non-repudiation**. And it stored only the fields the payment actually required — **privacy**."

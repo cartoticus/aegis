@@ -23,6 +23,14 @@
         "Detective",
         "Both — those answer different questions",
         "Not sure"
+      ],
+      "answer": 2,
+      "why": "Physical is its type, meaning how it works. Detective is a function, meaning when it acts. One control has both.",
+      "why_not": [
+        "True, but that is its type. It also has a function: it notices what happens.",
+        "True, but detecting is a function. It also has a type: it does its job by watching over a physical space.",
+        null,
+        null
       ]
     },
     "reading_markdown": "## Two questions, not one\n\nEvery safeguard can be described two ways, and confusing them is the classic Domain 1 trap.\n\n- **Type** asks *how the control does its job* — through technology, through people and process, or through the physical world.\n- **Function** asks *when it acts* — before, during or after the event.\n\nA CCTV camera is a **physical** control by type and both **deterrent** and **detective** by function. Neither answer is wrong; they answer different questions. When an exam item asks for the *type*, give the type.\n\n## The three types\n\n- **Technical** (also called *logical*) — enforced by technology, with no human in the loop at the moment of enforcement: firewalls, encryption, access-control lists, antivirus, MFA systems.\n- **Administrative** (also called *managerial*) — the rules that govern people and process: policies, procedures, security awareness training, background checks, separation of duties.\n- **Physical** — protects the tangible world and controls access to bodies and hardware: locks, fences, guards, bollards, mantraps.\n\n## The functions, briefly\n\n**Preventive** stops it happening. **Detective** notices that it happened. **Corrective** fixes it afterwards. **Deterrent** discourages the attempt. **Compensating** stands in when the control you really wanted is not feasible.\n\n## Why the split matters\n\nStrong security uses all three types together — this is **defence in depth**. Each type fails differently, so each covers the others' blind spots. The best firewall in the world does not stop someone walking out of the building with a server, and the strongest lock does not stop a phished password.\n\n## Worked example\n\nProtecting a server room takes all three. A least-privilege **policy** decides who may enter at all (administrative). A locked door enforces it against bodies (physical). Full-disk **encryption** on the servers means that even a stolen drive gives up nothing (technical). Remove any one of the three and there is an obvious way in."

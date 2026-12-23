@@ -17,12 +17,20 @@
   "content": {
     "title": "The ISC2 Code of Ethics",
     "prequestion": {
-      "prompt": "Before reading: your employer asks you to stay quiet about a flaw that puts the public at mild risk. Whose interest wins?",
+      "prompt": "Before reading: your employer asks you to stay quiet about a flaw that puts the public at risk. Under a security professional's code of ethics, whose interest comes first?",
       "options": [
-        "The employer's — they are your principal and they pay you",
-        "The public's — society outranks duty to principals",
+        "The employer's — they hired you and they pay you",
+        "The public's — protecting society outranks duty to an employer",
         "Whichever causes less disruption",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "Protecting society ranks above serving the people who employ you, so the public comes first when the two conflict.",
+      "why_not": [
+        "You do owe your employer diligent service, but that duty ranks below protecting society.",
+        null,
+        "Convenience does not settle it. The code of ethics puts its duties in priority order, and that order does.",
+        null
       ]
     },
     "reading_markdown": "## Ethics is a condition of certification\n\nEvery ISC2 credential, CC through CISSP, requires you to commit to four canons. Violating one can cost you the certification through a peer-review panel. This is not a footnote — it is enforceable.\n\n## The four canons, in priority order\n\n1. **Canon I** — Protect society, the common good, necessary public trust and confidence, and the infrastructure.\n2. **Canon II** — Act honourably, honestly, justly, responsibly and legally.\n3. **Canon III** — Provide diligent and competent service to principals (your employers and clients).\n4. **Canon IV** — Advance and protect the profession.\n\n**The order matters.** ISC2 publishes four *mandatory* canons in this fixed sequence and states that they are not equal — where they conflict, you resolve it by giving more weight to the higher-ranked one. Society before your client. Your own integrity before what your client would prefer. If you remember one thing, remember that Canon I outranks Canon III; that single relationship settles most of the hard cases.\n\nWorth knowing precisely: the published Code does not spell out a numbered precedence *rule*, so treat \"lower number wins\" as the resolution method ISC2 expects and the exam tests, rather than as a line you can quote from the Code itself.\n\nAnd keep two different questions apart. **Which canon is this situation about?** is classification — answered by subject matter. **Which canon wins?** is conflict resolution — answered by rank, and only when two canons demand different actions. Refusing to falsify an audit report is *about* your own honesty (II); it does not become Canon I merely because audit reports also support public trust.\n\n## What each one actually asks of you\n\n**Canon I** is about consequences beyond the contract: report the dangerous flaw, do not sit on it because disclosure is awkward. **Canon II** is about your own conduct wherever you are: do not lie, do not break the law, and do not peddle fear, uncertainty and doubt to make a sale. **Canon III** is about what you owe the people who hired you: work within your qualifications, say so when you are out of your depth, avoid conflicts of interest, and protect their confidentiality. **Canon IV** is about the field itself: keep your skills current, mentor, and do not associate with people who damage the profession — exam cheating is the standard example.\n\n## Who can complain\n\nStanding follows the canons. **Anyone** may report a Canon I or II breach. Only **principals** — employers and clients — may report Canon III. Only **other members** may report Canon IV. And observing a violation and staying silent is itself a Canon IV breach.\n\n## Worked example\n\nA vendor ignores your reports of a flaw in medical-device firmware while patients remain at risk. Canon III says serve your client; Canon I says protect the public. Canon I is lower-numbered, so it wins: you keep pressing, responsibly, until it is fixed."

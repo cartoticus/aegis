@@ -27,6 +27,14 @@
         "Give only what today's tasks need, and add rights when a task needs them",
         "Copy the permissions of the person they replaced",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "If the account is stolen, the thief can reach whatever the account can reach, so keep that small. Add rights when a task calls for them.",
+      "why_not": [
+        "It saves a ticket, but it gives anyone who steals the account full control from day one.",
+        null,
+        "That also copies every right the last person collected and no longer needed.",
+        null
       ]
     },
     "reading_markdown": "## The rule\n\n**Least privilege**: every account — a person, a service, a script — gets the minimum access its job needs, and nothing more. **Need-to-know** is the same idea applied to information: even someone cleared for a kind of data only sees the records their work actually requires.\n\n## Why it matters: blast radius\n\nAccounts get compromised. A password is phished, a laptop is stolen, an insider turns. When that happens, the attacker can reach exactly what that account could reach. A tightly scoped account turns a breach into an annoyance; an over-provisioned one turns it into a headline. Least privilege is the control that is already working on the day everything else has failed.\n\n## How access goes wrong\n\n- **Convenience grants.** \"Just give them admin so they stop asking.\" Every one is a door left open for whoever steals the account.\n- **Privilege creep.** Someone moves from payroll to marketing and keeps their payroll access. Repeat over five years and a mid-level account can reach half the company. Regular access reviews strip what is no longer needed.\n- **Copying a colleague.** Cloning the predecessor's permissions inherits all of their creep too.\n\n## Two techniques\n\n- **Just-in-time access** — elevated rights are granted for a task and expire afterwards, so nobody holds admin rights while reading email.\n- **Separate admin accounts** — administrators use an ordinary account day to day and a separate privileged one only for admin work.\n\n## Destructive and self-approving rights\n\nSome permissions are dangerous out of proportion to how often they are used: deleting audit logs, changing production firewall rules, managing every user account. A right that lets someone approve their own work, or erase the record of what they did, also breaks **separation of duties**. Those should sit with a small number of people, and never with someone whose job does not require them.\n\n## Worked example\n\nA hospital porter needs to see which ward a patient is on so they can move them. They do not need diagnoses, medication or billing. The porter role gets *location only*. If that login is phished, the attacker learns where patients are — not why they are there."
@@ -62,7 +70,11 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "Multi-select list of the nine permissions with screen-reader labels; scored identically as set_f1, where every extra permission granted lowers the score as much as a missing one."
+    "accessible_equivalent": "Multi-select list of the nine permissions with screen-reader labels; scored identically as set_f1, where every extra permission granted lowers the score as much as a missing one.",
+    "revisit": {
+      "missing": "Access the job needs",
+      "extra": "Rights beyond the job"
+    }
   },
   "analog_synthesis": {
     "taxonomy_type": "REDUCTIVE",

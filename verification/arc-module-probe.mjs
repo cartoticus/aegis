@@ -33,7 +33,7 @@ import { join, resolve } from 'node:path';
 const argv = process.argv.slice(2);
 const flag = (name, dflt) => { const i = argv.indexOf(name); return i === -1 ? dflt : argv[i + 1]; };
 const DIR = resolve(argv.find(a => !a.startsWith('--') && argv[argv.indexOf(a) - 1]?.startsWith('--') !== true)
-  || import.meta.dirname + '/../modules/');
+  || (process.env.APP_ROOT ? process.env.APP_ROOT + 'modules/' : import.meta.dirname + '/../modules/'));
 const ENGINE = resolve(flag('--engine', import.meta.dirname + '/../arc/engine/arc-core.mjs'));
 const SCHEMA = resolve(flag('--schema', import.meta.dirname + '/../arc/schema/arc-module.schema.json'));
 const BLIND_OUT = flag('--blind', null);
@@ -126,6 +126,25 @@ for (const [i, m] of corpus.entries()) {
   ok(`${L}: schema`, se.length === 0, se.join('; '));
   const sem = validateSemantics(m, corpus);
   ok(`${L}: semantics V1-V15`, sem.length === 0, sem.join('; '));
+
+  // v1.9.0: the explained guess. AEGIS-only fields, so the ARC schema cannot see them.
+  const pq = m.content.prequestion || {}, opts = pq.options || [], words = t => String(t || '').trim().split(/\s+/).length;
+  ok(`${L}: guess ends on "Not sure"`, opts.at(-1) === 'Not sure' && opts.filter(o => o === 'Not sure').length === 1);
+  ok(`${L}: guess answer points at a real option`, Number.isInteger(pq.answer) && pq.answer >= 0 && pq.answer < opts.length - 1, String(pq.answer));
+  ok(`${L}: guess has a why, 60 words at most`, !!pq.why && words(pq.why) <= 60);
+  ok(`${L}: every wrong option, and only those, has a why_not of 60 words at most`, Array.isArray(pq.why_not) && pq.why_not.length === opts.length
+    && opts.every((o, j) => (j === pq.answer || o === 'Not sure') ? pq.why_not[j] === null : !!pq.why_not[j] && words(pq.why_not[j]) <= 60));
+  const gvp = m.gate.validation_payload, flat = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const gateItems = [...Object.values(gvp.buckets || {}).flat(), ...(gvp.correct || []), ...(gvp.correct_set || [])].map(flat);
+  const guessText = flat([pq.prompt, ...opts, pq.why, ...(pq.why_not || [])].join(' '));
+  ok(`${L}: the guess quotes no gate item`, gateItems.every(g => !guessText.includes(g)), gateItems.find(g => guessText.includes(g)));
+  // Where naming the category or the slot would give the answer, the module must say what to show instead.
+  const rv = m.gate.revisit;
+  if (Object.keys(gvp.buckets || {}).length === 2 || gvp.accuracy_metric === 'kendall_tau') ok(`${L}: gate.revisit is one line`, typeof rv === 'string' && !!rv);
+  if (gvp.accuracy_metric === 'set_f1') ok(`${L}: gate.revisit names missing and extra`, !!rv?.missing && !!rv?.extra);
+  if (gvp.accuracy_metric === 'correct_slot_ratio' && gvp.accept.some(a => a.every(x => /^(yes|no)$/i.test(x))))
+    ok(`${L}: a yes/no slot is never named alone`, Array.isArray(rv) && rv.length === gvp.accept.length
+      && gvp.accept.every((a, j) => !a.every(x => /^(yes|no)$/i.test(x)) || rv.filter(x => x === rv[j]).length > 1));
 
   for (const { what, o } of [{ what: 'gate', o: m.gate }, ...m.drills.map(d => ({ what: d.id, o: d }))]) {
     const vp = o.validation_payload, b = build[vp.accuracy_metric];

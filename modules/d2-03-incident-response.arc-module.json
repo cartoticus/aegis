@@ -28,6 +28,14 @@
         "Take it off the network and keep it running",
         "Restore the files from last night's backup",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "Isolating it stops the spread, and leaving it on keeps the evidence held in memory.",
+      "why_not": [
+        "This may stop the encryption, but it also wipes the memory, and with it the evidence of running processes and live connections.",
+        null,
+        "While the attacker still has a foothold, restored files can simply be hit again. Containing the attack comes first.",
+        null
       ]
     },
     "reading_markdown": "## Why a lifecycle at all\n\nAn incident is the worst time to invent a process. People are stressed, information is partial, and the obvious move is often the wrong one. Incident response (IR) gives the team an order of work agreed in advance, so the first hour is spent executing rather than debating.\n\n## The four phases the exam tests\n\n```\nPREPARATION -> DETECTION & -> CONTAINMENT, ERADICATION -> POST-INCIDENT\n                ANALYSIS        & RECOVERY                 ACTIVITY\n     ^                                                         |\n     +---------------- lessons learned feed back --------------+\n```\n\n- **Preparation** — before anything happens: the plan, the playbooks, the contact list, the tools, the practice runs.\n- **Detection & analysis** — notice something, confirm it is a real incident rather than noise, work out its scope and how serious it is.\n- **Containment, eradication & recovery** — stop it spreading, remove the cause, then return systems to normal service.\n- **Post-incident activity** — the lessons-learned review. What worked, what did not, and what changes in the plan, backed by measurements such as how long the incident took to detect and to contain.\n\nThe arrow back to preparation is the point: every incident should leave the next response better than this one.\n\n## The order inside the third phase matters\n\n**Contain first.** Cutting a compromised machine off the network stops it spreading and stops the attacker steering it. Leave it **powered on** if you can: memory holds running processes and live connections, and that evidence disappears the moment the power goes.\n\n**Eradicate before you recover.** If the attacker still has a foothold — a hidden account, a scheduled task, a second infected host — anything you restore can simply be compromised again. Clean first, then rebuild.\n\n**Recover from something you trust.** A backup is only useful if it predates the compromise and has been checked. Copies kept offline are the ones an attacker could not reach.\n\n## Playbooks\n\nA **playbook** is the plan for one kind of incident — ransomware, a lost laptop, a compromised mailbox — written as concrete steps with owners. The lifecycle is the shape every playbook follows; the playbook is what a responder actually reads at 3 a.m.\n\n## A note on the source\n\nThis four-phase lifecycle comes from NIST SP 800-61 Revision 2 (2012), and it is the model the certification exams test. In April 2025 NIST replaced that guide with **Revision 3**, which no longer presents a stand-alone cycle: it maps incident response onto the six functions of the Cybersecurity Framework 2.0 (Govern, Identify, Protect, Detect, Respond, Recover). The work is the same; the framing is broader. Learn the four phases for the exam, and recognise the CSF framing when you meet it at work.\n\n## Worked example\n\nA finance manager's mailbox signs in from two countries an hour apart. **Detection & analysis:** the alert is checked against the user, who was at their desk all day, so it is real. **Containment:** the session is revoked and the password reset. **Eradication:** a hidden rule silently forwarding invoices to an outside address is found and deleted. **Recovery:** the account is re-enabled with MFA and watched for a week. **Post-incident:** the review asks why MFA was not on already, and the mailbox playbook gains a step to check forwarding rules."
@@ -55,7 +63,8 @@
         "Hold a review of what happened and write the improvements into the response plan"
       ]
     },
-    "accessible_equivalent": "The same five steps as a keyboard-reorderable list with 'move up' / 'move down' controls and a screen-reader-announced position ('step 2 of 5'); scored identically as kendall_tau."
+    "accessible_equivalent": "The same five steps as a keyboard-reorderable list with 'move up' / 'move down' controls and a screen-reader-announced position ('step 2 of 5'); scored identically as kendall_tau.",
+    "revisit": "The order of the response steps"
   },
   "analog_synthesis": {
     "taxonomy_type": "SEQUENTIAL",

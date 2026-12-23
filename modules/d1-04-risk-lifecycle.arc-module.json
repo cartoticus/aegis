@@ -21,9 +21,18 @@
       "options": [
         "Yes — transferring the risk reduces the chance it happens",
         "No — the cost is covered, but the attacker is unaffected",
-        "Only if the insurer requires security controls",
+        "Only if the insurance covers the full cost",
         "Not sure"
-      ]
+      ],
+      "answer": 1,
+      "why": "Insurance moves the financial cost. It does nothing to stop an attacker.",
+      "why_not": [
+        "Transferring a risk changes who pays for the damage, not how likely the damage is.",
+        null,
+        "However much it pays, insurance only covers the damage. It does not make a breach less likely.",
+        null
+      ],
+      "reworded": "1.9.0"
     },
     "reading_markdown": "## Three words people mix up\n\n- **Threat** — what could go wrong: a thief, ransomware, a flood, a careless employee.\n- **Vulnerability** — the weakness it could exploit: an unlocked door, unpatched software, a reused password.\n- **Risk** — the *combination*: how likely a threat is to exploit a vulnerability, and how badly it would hurt.\n\nAn unpatched server is not a risk. It is a **vulnerability**. It becomes a risk once you name what could exploit it and what that would cost you. Getting this vocabulary right is not pedantry — a register full of \"risks\" that are actually vulnerabilities cannot be ranked, because nothing in it has a likelihood or an impact.\n\n## The process\n\n```\nIDENTIFY  ->  ASSESS  ->  TREAT\n(asset,      (likelihood   (choose a\n threat,      x impact)     response)\n vuln)\n```\n\n**Identify** the asset, the threats to it, and the vulnerabilities those threats could use. **Assess** each risk on likelihood x impact so you can rank them. Then **treat** the ones that matter. You will never treat all of them, and pretending otherwise is how a security programme spends its budget on trivia while the real exposure sits untouched.\n\n## The four treatments\n\n- **Mitigate** — add a control that reduces likelihood or impact. The usual answer.\n- **Transfer** — move the *financial* impact elsewhere: insurance, or a contractual liability clause.\n- **Avoid** — stop doing the risky thing at all.\n- **Accept** — knowingly live with it, documented and signed off.\n\nThe trap: **transfer does not reduce the chance of a breach.** Cyber-insurance pays for the damage; it does not deter the attacker. Only *mitigate* and *avoid* change likelihood. And accepting a risk is a perfectly legitimate choice — but only when it is a decision on the record with a name against it, not a shrug.\n\nChoosing the treatment is not the end of it. A control that was bought but never switched on, or switched on but never checked, has changed nothing. **Apply it, then verify it actually works** — the encryption is enforced on every laptop, not just available on them.\n\n## Residual risk\n\nWhatever remains after your controls is **residual risk**. There is always some. Someone with authority must accept it explicitly. Unowned residual risk is how an organisation discovers, in the post-incident review, that nobody ever actually decided.\n\n## Worked example\n\nLaptops get stolen (threat) and their disks are unencrypted (vulnerability). Assessed: moderate likelihood, high impact, because they hold customer data. You **mitigate** with full-disk encryption. The remaining chance that a laptop is taken while unlocked and logged in is **residual risk** — which the head of IT formally accepts, in writing."
   },
@@ -50,7 +59,8 @@
         "Document the residual risk and have it formally accepted"
       ]
     },
-    "accessible_equivalent": "The same five steps as a keyboard-reorderable list with 'move up' / 'move down' controls and a screen-reader-announced position ('step 2 of 5'); scored identically as kendall_tau."
+    "accessible_equivalent": "The same five steps as a keyboard-reorderable list with 'move up' / 'move down' controls and a screen-reader-announced position ('step 2 of 5'); scored identically as kendall_tau.",
+    "revisit": "The order of the risk steps"
   },
   "analog_synthesis": {
     "taxonomy_type": "SEQUENTIAL",
