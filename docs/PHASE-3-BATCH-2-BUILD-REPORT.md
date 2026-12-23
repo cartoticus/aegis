@@ -2,8 +2,8 @@
 
 **Status: SHIPPED on 23 Dec 2026.**
 **Brief:** `PHASE-3-BATCH-2-BUILD-BRIEF.md`, approved by Wayne the same day, decisions A to D as recommended.
-**Commit:** @@COMMIT@@ on `main`.
-**Deploy:** @@DEPLOY@@
+**Commit:** `1b22980` on `main`.
+**Deploy:** Pages run `51431951569` green on 23 Dec 2026. All 35 live files checked (app, service worker, modules, engine) match the commit.
 
 ## What changed
 
