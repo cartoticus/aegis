@@ -1,0 +1,640 @@
+{
+ "reviewer": "A",
+ "items": {
+  "isc2.cc.grc-planning::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::gate": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Compliance",
+    "3": "Risk management",
+    "4": "Compliance",
+    "5": "Governance",
+    "6": "Risk management",
+    "7": "Governance",
+    "8": "Governance",
+    "9": "Risk management"
+   },
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "2 took a second look (it could feel like spotting a danger), but comparing with a law is compliance under the prompt's definition."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d1.cloze": {
+   "answer": [
+    "governance",
+    "appetite",
+    "compliance"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d7.classify": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Risk management",
+    "3": "Risk management",
+    "4": "Governance",
+    "5": "Compliance",
+    "6": "Governance",
+    "7": "Risk management",
+    "8": "Compliance",
+    "9": "Governance"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d30.freerecall": {
+   "answer": "Governance decides who is in charge and where the organisation is heading. Risk management works out what could go wrong, how likely and harmful it is, and what to do about it. Compliance checks whether laws, contracts and internal policies are being followed, and keeps proof. Passing an audit only shows that you met certain requirements when the auditor looked. Those rules are written for many organisations, so they may miss a danger that is special to yours, and things can change afterwards. A gap is the difference between what you do today and where you want to be. You close the biggest gaps first, judged by risk.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear. It quietly rules out line D as a useful figure in the gate, which is acceptable."
+  },
+  "isc2.cc.measuring-effectiveness::gate": {
+   "answer": [
+    "90",
+    "no",
+    "3",
+    "yes",
+    "C"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Last blank: line B (phishing click rate) is often used as a risk indicator too, since it hints at future trouble. C is still clearly the best answer because it is forward-looking and has a warning limit; 'best fits' wording would remove the doubt."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d1.cloze": {
+   "answer": [
+    "performance",
+    "risk",
+    "trend"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d7.classify": {
+   "answer": {
+    "1": "Performance (KPI)",
+    "2": "Risk (KRI)",
+    "3": "Risk (KRI)",
+    "4": "Risk (KRI)",
+    "5": "Performance (KPI)",
+    "6": "Performance (KPI)",
+    "7": "Risk (KRI)",
+    "8": "Performance (KPI)"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d30.freerecall": {
+   "answer": "Forty thousand blocked attacks sounds impressive, but it only shows that the tool is busy. It doesn't say how many attacks got through, or whether things are better than before. I would need a target, last month's figure counted the same way, and the total number of attacks, and I would ask what decision the number helps us make. A KPI shows how well we did against a goal, such as the share of staff trained on time. A KRI warns that trouble may be coming, such as systems only one person can repair. When a figure passes its agreed limit, a person chosen in advance has to act.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::gate": {
+   "answer": [
+    "B",
+    "D",
+    "H",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d1.cloze": {
+   "answer": [
+    "provisioning",
+    "creep",
+    "disabled"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d7.classify": {
+   "answer": {
+    "1": "Joiner",
+    "2": "Leaver",
+    "3": "Mover",
+    "4": "Joiner",
+    "5": "Leaver",
+    "6": "Joiner",
+    "7": "Mover",
+    "8": "Leaver",
+    "9": "Mover"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 1 never says the person is new. A mover's manager is also asked what the new role calls for, so Mover is defensible; adding 'for a new starter' would fix it."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d30.freerecall": {
+   "answer": "When someone joins, their manager asks for access, their identity is confirmed, and they get only what the job needs. When they move, you add what the new job needs and remove everything it doesn't. Moves go wrong because people ask for missing access but nobody complains about having too much, so old access piles up. When someone leaves, the account is disabled at once so nobody can sign in. It is deleted later because files may need handing over, or records may be needed for an investigation or by law. An access review is where managers check who has what and confirm or remove it, which catches mistakes the process missed.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::gate": {
+   "answer": {
+    "1": "PaaS",
+    "2": "IaaS",
+    "3": "PaaS",
+    "4": "SaaS",
+    "5": "IaaS",
+    "6": "IaaS",
+    "7": "SaaS",
+    "8": "SaaS",
+    "9": "PaaS"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::isc2.cc.cloud.d1.cloze": {
+   "answer": [
+    "self-service",
+    "elasticity",
+    "pooling"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::isc2.cc.cloud.d7.classify": {
+   "answer": {
+    "1": "Private",
+    "2": "Hybrid",
+    "3": "Public",
+    "4": "Public",
+    "5": "Hybrid",
+    "6": "Private",
+    "7": "Community",
+    "8": "Community"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::isc2.cc.cloud.d30.freerecall": {
+   "answer": "With infrastructure as a service, the provider looks after the hardware and I look after the operating system, applications and data, for example a rented virtual computer running my own game server. With platform as a service, I bring my application and data, and the provider runs the operating system and everything below, for example a service where I upload my club's booking app. With software as a service, the provider supplies the finished application, and I manage settings, users and data, for example online email. A public cloud is open to any customer. A private cloud is for one organisation only, even if another company runs it or it sits in someone else's building.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.shared-responsibility::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.shared-responsibility::gate": {
+   "answer": {
+    "1": "Always the customer",
+    "2": "Always the customer",
+    "3": "Always the provider",
+    "4": "Always the customer",
+    "5": "Depends on the service",
+    "6": "Depends on the service",
+    "7": "Always the customer",
+    "8": "Always the provider",
+    "9": "Depends on the service",
+    "10": "Always the provider"
+   },
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Clean, but the lesson lists nearly every duty under the matching heading, so a careful reader can recall most answers instead of reasoning them out."
+  },
+  "isc2.cc.shared-responsibility::isc2.cc.shared.d1.cloze": {
+   "answer": [
+    "customer",
+    "provider",
+    "customer"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Only two possible words per blank, so guessing does fairly well."
+  },
+  "isc2.cc.shared-responsibility::isc2.cc.shared.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "J",
+    "K"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "L (software that runs the virtual machines) is not mentioned in the lesson, so a beginner has to infer that it is the provider's."
+  },
+  "isc2.cc.shared-responsibility::isc2.cc.shared.d30.freerecall": {
+   "answer": "Moving to the cloud shares the security work; it doesn't hand it all over. The provider secures the cloud itself, and we secure what we put in it. Two duties are always ours: deciding what data we store, and controlling who can sign in, including removing leavers. Guarding the buildings and equipment is always the provider's job. Patching the operating system depends on the service: we do it with IaaS, but the provider does it with PaaS and SaaS. We can pay someone to do the work, but we stay accountable. If our customers' details leak, they and the regulator will come to us, because it is our data.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::gate": {
+   "answer": {
+    "1": "Activist",
+    "2": "Insider",
+    "3": "Insider",
+    "4": "Insider",
+    "5": "Activist",
+    "6": "State-backed",
+    "7": "Criminal",
+    "8": "State-backed",
+    "9": "Criminal",
+    "10": "Criminal"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d1.cloze": {
+   "answer": [
+    "indicator",
+    "technique",
+    "attribution"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d7.classify": {
+   "answer": {
+    "1": "Security tools",
+    "2": "Analysts",
+    "3": "Leaders",
+    "4": "Leaders",
+    "5": "Analysts",
+    "6": "Security tools",
+    "7": "Security tools",
+    "8": "Analysts",
+    "9": "Leaders"
+   },
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d30.freerecall": {
+   "answer": "Criminals want money. State-backed groups want secrets, influence or the ability to disrupt another country. Activists want attention for a cause. Insiders already have access; some want revenge or gain, while others are just careless or curious. A report about an attack on another company can warn us, because the same attackers may try the same trick here. We can check whether we would notice it and warn staff before it happens. A list of bad addresses goes out of date quickly, because an attacker can change address in minutes. Their habits, such as ringing the help desk and pretending to be a supplier, are much harder to change.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::gate": {
+   "answer": {
+    "1": "Dynamic analysis",
+    "2": "Vulnerability scan",
+    "3": "Vulnerability scan",
+    "4": "Vulnerability scan",
+    "5": "Dynamic analysis",
+    "6": "Penetration test",
+    "7": "Penetration test",
+    "8": "Static analysis",
+    "9": "Penetration test",
+    "10": "Static analysis"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d1.cloze": {
+   "answer": [
+    "static",
+    "dynamic",
+    "engagement"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d7.classify": {
+   "answer": {
+    "1": "Purple team",
+    "2": "Purple team",
+    "3": "Purple team",
+    "4": "Red team",
+    "5": "Blue team",
+    "6": "Red team",
+    "7": "Red team",
+    "8": "Blue team",
+    "9": "Blue team"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d30.freerecall": {
+   "answer": "A vulnerability scan is an automated tool that checks many systems against a list of known weaknesses. It is quick and cheap but doesn't break in. In a penetration test, skilled people try to get in and combine weaknesses to show what an attacker could really reach. You need both because a scan is wide but shallow, and a penetration test is deep but narrow, slow and costly. Regular scans clear the easy problems first. Static analysis reads source code without running it. Dynamic analysis tests an application from the outside while it runs. Before any test you need written permission from someone with authority, with rules of engagement saying what, when and how.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::gate": {
+   "answer": {
+    "1": "Keep",
+    "2": "Replace",
+    "3": "Retire",
+    "4": "Keep",
+    "5": "Keep",
+    "6": "Keep",
+    "7": "Replace",
+    "8": "Replace",
+    "9": "Retire",
+    "10": "Retire"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The prompt states all three rules with an exact date, so every statement can be solved by reading and comparing dates without the lesson. The extra details (scratched, fast, never had a fault) do test the main misconception a little. Sanitising and inventory are not tested here."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d1.cloze": {
+   "answer": [
+    "inventory",
+    "support",
+    "sanitising"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 2: 'life' is a natural answer because the lesson says some makers call it end of life; accept it or give feedback. Blank 3: accept sanitizing/sanitization spellings."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d7.constructset": {
+   "answer": [
+    "A",
+    "C",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d30.freerecall": {
+   "answer": "If a device isn't in the inventory, nobody knows to patch it, watch it or check it when a new flaw is announced. Each entry should record what the asset is, where it is, who owns it, what it is for and when support ends. A device that still works may need replacing because, after support ends, the maker issues no more security updates and new weaknesses stay open. Deleting files isn't enough for an old disk. I would overwrite a working magnetic disk, use the built-in secure erase on an SSD, or have the device shredded. Then I would check it worked, record it and update the inventory.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_grc": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_metrics": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_identity_lifecycle": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_cloud_models": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_shared_responsibility": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_threat_intel": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_security_testing": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_asset_lifecycle": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::d2_4": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.grc-planning::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Asking what the task produces (a decision, an estimate, proof) helps without naming a bucket."
+  },
+  "isc2.cc.grc-planning::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Stops me sorting by job title or topic; close to the lesson's 'don't go by the topic' but more practical."
+  },
+  "isc2.cc.measuring-effectiveness::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes me pair each figure with its target, limit or earlier value; doesn't do the sums."
+  },
+  "isc2.cc.measuring-effectiveness::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Aimed at one blank and steers away from line D, but I still have to understand looking ahead."
+  },
+  "isc2.cc.identity-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A bit abstract for a beginner, but it points me at needs versus current access and away from the old job."
+  },
+  "isc2.cc.identity-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "A matching procedure that nearly solves the item mechanically, though I must still work out the direction. 'Columns' are really two bullet lists."
+  },
+  "isc2.cc.cloud-models::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Drawing the line between layers is a useful method and names no model."
+  },
+  "isc2.cc.cloud-models::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A good way to test two candidate models against the customer's wishes."
+  },
+  "isc2.cc.shared-responsibility::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Looking for a counter-example is a real method; similar to the lesson's three-model test."
+  },
+  "isc2.cc.shared-responsibility::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Warns against thinking of one product; overlaps with hint 0 and the lesson but still useful."
+  },
+  "isc2.cc.threat-actors-intelligence::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives the right order, access before motive, which sorts out the insider cases."
+  },
+  "isc2.cc.threat-actors-intelligence::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Focuses me on evidence rather than drama."
+  },
+  "isc2.cc.security-testing::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Three facts to note for each need; close to the lesson's questions, but makes me apply them."
+  },
+  "isc2.cc.security-testing::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful tie-breaker between a scan and a penetration test."
+  },
+  "isc2.cc.asset-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Checking 'needed?' first settles the unneeded items such as 10; helpful, but the rules already say it."
+  },
+  "isc2.cc.asset-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Removing details like age and speed strips out the distractors, leaving only date comparison."
+  }
+ }
+}

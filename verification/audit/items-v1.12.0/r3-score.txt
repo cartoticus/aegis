@@ -1,0 +1,37 @@
+PASS  grc-planning::guess                            A✓ B✓ C✓ H✓ sev=NONE
+PASS  grc-planning::gate                             A✓ B✓ C✓ H✓ sev=LOW
+PASS  grc-planning::isc2.cc.grc.d1.cloze             A✓ B✓(AMBIGUOUS) C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=MED
+PASS  grc-planning::isc2.cc.grc.d7.classify          A✓ B✓ C✓ H✓ sev=NONE
+PASS  measuring-effectiveness::guess                 A✓ B✓ C✓ H✓ sev=NONE
+PASS  measuring-effectiveness::gate                  A✓ B✓ C✓ H✓ sev=LOW
+PASS  measuring-effectiveness::isc2.cc.metrics.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  measuring-effectiveness::isc2.cc.metrics.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  identity-lifecycle::guess                      A✓ B✓ C✓ H✓ sev=NONE
+PASS  identity-lifecycle::gate                       A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  identity-lifecycle::isc2.cc.identity.d1.cloze  A✓ B✓ C✓ H✓ sev=LOW
+PASS  identity-lifecycle::isc2.cc.identity.d7.classify A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  security-testing::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  security-testing::gate                         A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  security-testing::isc2.cc.testing.d1.cloze     A✓ B✓ C✓ H✓ sev=NONE
+PASS  security-testing::isc2.cc.testing.d7.classify  A✓ B✓ C✓ H✓ sev=LOW
+PASS  asset-lifecycle::guess                         A✓ B✓ C✓ H✓ sev=NONE
+PASS  asset-lifecycle::gate                          A✓ B✓(FACTUAL) C✓ H✓(GIVEAWAY) sev=MED
+PASS  asset-lifecycle::isc2.cc.asset.d1.cloze        A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=MED
+PASS  asset-lifecycle::isc2.cc.asset.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  grc-planning::isc2.cc.grc.d30.freerecall       A7/8 B7/8 C7/8 H6/8
+PASS  measuring-effectiveness::isc2.cc.metrics.d30.freerecall A7/8 B8/8 C6/8 H5/8
+PASS  identity-lifecycle::isc2.cc.identity.d30.freerecall A6/8 B7/8 C7/8 H6/8
+PASS  security-testing::isc2.cc.testing.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  asset-lifecycle::isc2.cc.asset.d30.freerecall  A8/8 B7/8 C7/8 H7/8
+PASS  grc-planning::hint0                            CCC/LOW
+PASS  grc-planning::hint1                            CCC/LOW
+PASS  measuring-effectiveness::hint0                 CCC/LOW
+PASS  measuring-effectiveness::hint1                 CCC/MED
+PASS  identity-lifecycle::hint0                      CCC/LOW
+PASS  identity-lifecycle::hint1                      CCC/MED
+PASS  security-testing::hint0                        CCC/LOW
+PASS  security-testing::hint1                        CCC/LOW
+PASS  asset-lifecycle::hint0                         CCC/LOW
+PASS  asset-lifecycle::hint1                         CCC/MED
+
+UNANIMOUS

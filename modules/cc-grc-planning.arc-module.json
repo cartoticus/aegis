@@ -1,0 +1,190 @@
+{
+  "id": "isc2.cc.grc-planning",
+  "version": "1.0.0",
+  "domain": "Security Governance",
+  "dag_branch": "cc.d2.governance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.governance"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-csf-2.0",
+      "nist-sp800-30r1",
+      "cis-controls-v8"
+    ]
+  },
+  "content": {
+    "title": "Governance, Risk & Compliance: Three Jobs, One Plan",
+    "prequestion": {
+      "prompt": "Before reading: a company passes its yearly security audit with no findings. Is it secure?",
+      "options": [
+        "Yes, because an outside auditor checked it",
+        "Yes, until the next audit is due",
+        "Not necessarily",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "An audit shows that certain requirements were met when the auditor looked. It says little about threats those requirements do not cover, or about what changes next week.",
+      "why_not": [
+        "An auditor checks against a set list. A danger that is missing from the list is missing from the audit too.",
+        "A system can change the day after the auditor leaves. The report describes the past.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Three words that travel together\n\n**GRC** stands for governance, risk and compliance. They are often one team and one plan, but each does a different job, and each answers its own question.\n\n- **Governance** asks: *who decides, and where are we heading?* It sets goals, gives people authority and checks that the work is going the right way.\n- **Risk management** asks: *what could go wrong, and what shall we do about it?* It finds dangers, judges how likely and how harmful they are, and picks a response.\n- **Compliance** asks: *are we meeting the rules we have to meet, and can we prove it?* The rules may be laws, contracts or the organisation's own policies.\n\nYou met the documents of governance, such as policies and standards, in an earlier topic. This one is about planning the work.\n\n## How the three fit together\n\nGovernance comes first, because somebody must have the authority to choose. Leaders say what matters most and how much risk they are willing to live with, which is called **risk appetite**. (You will also hear *risk tolerance*.)\n\nRisk management works inside those limits. It tells leaders what they are facing, so that money goes to the biggest problems and not the loudest ones.\n\nCompliance checks what was promised against what is really done. What it finds goes back to leaders, and the circle starts again.\n\nIf one is missing, you can usually tell:\n\n- **No governance:** good people work hard on different things, and nobody can settle an argument.\n- **No risk management:** money is spent on whatever was in the news.\n- **No compliance:** everyone believes the rules are being followed, until a regulator or customer asks for proof.\n\n## Compliant is not the same as secure\n\nA set of requirements is written for many organisations at once, and it is updated slowly. Yours may face a danger the authors never thought of. Meeting the requirements is a floor to stand on. Risk management tells you how much further to go.\n\nThe opposite also happens. A company can protect itself well and still fail an audit, because it kept no records.\n\n## Making a plan\n\nA simple yearly plan has five steps:\n\n1. **Know your setting.** What does the organisation do, and which laws and contracts apply to it?\n2. **Agree who is responsible.** Every important decision needs a named person.\n3. **Describe today and the target.** Compare what you do now with where you want to be. The difference is the **gap**. NIST's Cybersecurity Framework calls the two descriptions a *Current Profile* and a *Target Profile*.\n4. **Close the biggest gaps first**, judged by risk.\n5. **Check, report and repeat.** Leaders need to see whether the plan is working.\n\nA framework such as NIST's is a menu of results to aim for. It helps you ask good questions, but adopting one is not proof that you are secure.\n\n## Telling them apart\n\nThe same subject can belong to any of the three. Take passwords:\n\n- Leaders make one manager responsible for the sign-in policy. That is governance.\n- An analyst works out what a stolen password could cost. That is risk management.\n- A reviewer checks that every system enforces the agreed length. That is compliance.\n\nSo don't go by the topic. Ask what the task is *for*: choosing direction and authority, understanding and handling a danger, or checking against a rule.\n\n## Worked example\n\nA small theatre sells tickets online. Its trustees make the general manager responsible for customer data (governance). The manager and a volunteer list what could go wrong, and decide that losing the ticket system in December would hurt most, so they arrange a backup sales line (risk). The manager also checks their fire-safety records against the terms of the council's licence, and finds that two are missing (compliance). The trustees see both results and approve a small budget. That is GRC in a building with six staff."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "These tasks all happen at one delivery company. Sort each by its main purpose.\n• Governance: sets direction, or decides who has authority.\n• Risk management: works out what could go wrong, or chooses what to do about it.\n• Compliance: checks practice against a rule, or gathers proof that a rule is met.",
+    "hints": [
+      "Read the three descriptions first. For each task, say in a few words what the company will have at the end of it that it did not have before.",
+      "Cover up who is doing the task and what it is about, such as vans, laptops or addresses. Then ask what would have to be true for that task to count as well done."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Governance": [
+          "The directors approve the security goals for the next three years",
+          "The chief executive names the manager who has the final say on accepting risks",
+          "Senior staff settle whether the security team will report to finance or to operations"
+        ],
+        "Risk management": [
+          "A team estimates how often the depot floods, and what each flood would cost",
+          "Two directors choose between insuring the vans and fitting them with trackers",
+          "Staff list what would happen if the map supplier went out of business"
+        ],
+        "Compliance": [
+          "An assistant collects screenshots to show an auditor that backups are tested",
+          "A lawyer compares a new privacy law with how the company handles addresses today",
+          "A director looks at twenty laptops to see whether they follow the company's encryption policy"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Governance, Risk management, Compliance}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, choose a club, school or small business you know. Write three headings: who decides, what could go wrong, and which rules apply. Put at least two entries under each. Then circle the one gap you would close first, and write why.",
+    "calibration_question": "Before checking against the reading: did you choose the gap because of its risk, or because it was easiest to fix? Does each entry under \"who decides\" name a person or a group?",
+    "accessible_equivalent": "Talk through the same three headings aloud, with two entries for each, then name the first gap you would close and why."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.grc.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: deciding who has authority and where the organisation is heading is ______. The amount of risk leaders are willing to live with is called risk ______. Checking practice against laws, contracts and policies is ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "governance"
+          ],
+          [
+            "appetite",
+            "tolerance"
+          ],
+          [
+            "compliance",
+            "compliance checking",
+            "compliance management"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Governance sets direction, risk appetite sets the limits, and compliance checks that rules are met."
+    },
+    {
+      "id": "isc2.cc.grc.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Match each question to the area that answers it.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Governance": [
+            "Who is allowed to make this decision?",
+            "What do we want security to achieve in the next few years?",
+            "Which director answers for security to the board?"
+          ],
+          "Risk management": [
+            "How likely is this to happen, and how much would it hurt?",
+            "Which of these dangers should we deal with first?",
+            "Is it better to reduce this danger, insure against it or live with it?"
+          ],
+          "Compliance": [
+            "What proof can we show that we do what the contract requires?",
+            "Which parts of the new law do we not meet yet?",
+            "Are staff really following our own password policy?"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Governance, Risk management, Compliance}; scored identically as bucket_assignment.",
+      "explanation": "Governance is about authority and direction, risk management is about dangers and responses, and compliance is about meeting rules and proving it."
+    },
+    {
+      "id": "isc2.cc.grc.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what governance, risk management and compliance each do. Then explain why a company that passes an audit may still not be secure, and what a gap is when you plan security work.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "governance",
+          "risk",
+          "compliance",
+          "audit",
+          "rules",
+          "gap",
+          "target",
+          "decides"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Governance decides direction and authority. Risk management handles what could go wrong. Compliance shows that rules are met. An audit covers its own list at one moment. A gap is the difference between today and the target."
+    }
+  ]
+}

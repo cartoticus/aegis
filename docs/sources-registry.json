@@ -1,6 +1,6 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.2.0",
+  "registry_version": "1.3.0",
   "last_reviewed": "2026-12-23",
   "sources": [
     {
@@ -155,16 +155,17 @@
     },
     {
       "id": "cis-controls-v8",
-      "title": "CIS Critical Security Controls v8",
+      "title": "CIS Critical Security Controls v8.1",
       "publisher": "Center for Internet Security",
       "url": "https://www.cisecurity.org/controls",
       "tier": "B",
       "license": "Free to use with attribution; CIS license has non-commercial conditions — check current terms before use",
       "domains": [
         "cc.d1.principles",
-        "cc.d3.access-controls"
+        "cc.d3.access-controls",
+        "cc.d5.security-ops"
       ],
-      "notes": "18-control structure, useful as a secondary triangulation source alongside NIST SP 800-53."
+      "notes": "18-control structure, useful as a secondary triangulation source alongside NIST SP 800-53. Now at version 8.1 (checked 23 Dec 2026): the same 18 controls, so earlier citations still hold. The id keeps its old name."
     },
     {
       "id": "aws-security-docs",
@@ -322,7 +323,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d3.access-controls"
+        "cc.d3.access-controls",
+        "cc.d5.security-ops"
       ],
       "notes": "Why one trusted person should not hold a whole sensitive process; paraphrase only."
     },
@@ -433,6 +435,126 @@
         "cc.d5.security-ops"
       ],
       "notes": "Final August 2024. Quantum-resistant key agreement; used only for the look-ahead note."
+    },
+    {
+      "id": "nist-sp800-55v1",
+      "title": "NIST SP 800-55 Vol. 1 — Measurement Guide for Information Security: Identifying and Selecting Measures",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/55/v1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d2.governance"
+      ],
+      "notes": "Final December 2024. Measures and metrics, the four kinds of measure, KPI and KRI definitions."
+    },
+    {
+      "id": "nist-sp800-55v2",
+      "title": "NIST SP 800-55 Vol. 2 — Measurement Guide for Information Security: Developing an Information Security Measurement Program",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/55/v2/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d2.governance"
+      ],
+      "notes": "Final December 2024. How managers use measures to make decisions."
+    },
+    {
+      "id": "nist-sp800-145",
+      "title": "NIST SP 800-145 — The NIST Definition of Cloud Computing",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "Final September 2011 and still current. Five characteristics, three service models, four deployment models."
+    },
+    {
+      "id": "nsa-cloud-security-basics",
+      "title": "NSA — Cloud Security Basics",
+      "publisher": "NSA",
+      "url": "https://www.nsa.gov/Portals/70/documents/what-we-do/cybersecurity/professional-resources/csi-cloud-security-basics.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "August 2018. NSA alone is accepted as Tier A (Wayne, 23 Dec 2026)."
+    },
+    {
+      "id": "nsa-cloud-shared-responsibility",
+      "title": "NSA — Uphold the Cloud Shared Responsibility Model",
+      "publisher": "NSA",
+      "url": "https://media.defense.gov/2024/Mar/07/2003407863/-1/-1/0/CSI-CloudTop10-Shared-Responsibility-Model.PDF",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "March 2024. Who does what under IaaS, PaaS and SaaS. NSA alone is accepted as Tier A (Wayne, 23 Dec 2026)."
+    },
+    {
+      "id": "nist-sp800-150",
+      "title": "NIST SP 800-150 — Guide to Cyber Threat Information Sharing",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/150/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final October 2016. Indicators, TTPs, threat intelligence and careful sharing."
+    },
+    {
+      "id": "nist-sp800-115",
+      "title": "NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final September 2008 and still current. Use for concepts (scan limits, penetration test phases, rules of engagement), not for tools."
+    },
+    {
+      "id": "owasp-devguide",
+      "title": "OWASP Developer Guide — static analysis and DAST pages",
+      "publisher": "OWASP Foundation",
+      "url": "https://devguide.owasp.org/",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike 4.0",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "What static and dynamic analysis can and cannot see. Paraphrase; attribute OWASP."
+    },
+    {
+      "id": "owasp-threat-modeling",
+      "title": "OWASP Threat Modeling Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike 4.0",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "The four questions and when to ask them. NIST SP 800-154 is still a 2016 draft: do not cite it."
+    },
+    {
+      "id": "nist-sp800-88r2",
+      "title": "NIST SP 800-88 Rev. 2 — Guidelines for Media Sanitization",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d5.security-ops"
+      ],
+      "notes": "Final September 2025; replaces Rev. 1. Clear, purge, destroy, cryptographic erase; overwriting and degaussing do not suit flash storage."
     }
   ],
   "restricted_do_not_source": [

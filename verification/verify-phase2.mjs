@@ -1,6 +1,7 @@
 /**
  * Phases 2 and 3 — the ARC modules in Domains 2-5. v1.8.0: five pilots, each
  * gated by a Range trainer. v1.10.0: seven topics that had no lesson (§P1, §P10).
+ * v1.12.0: eight exam topics that were missing (§P1, §P10).
  * Functional suite; the width sweep for the same gates lives in
  * verify-mobile-ui.mjs §6.
  *
@@ -54,7 +55,13 @@ const P2 = {
 // v1.10.0. A module may name one other prerequisite besides the root.
 const KEYS3 = { d2_4: 'isc2.cc.d2.triage-escalation', d2_5: 'isc2.cc.d2.rto-rpo', d3_3: 'isc2.cc.d3.separation-of-duties',
   d3_4: 'isc2.cc.d3.privileged-accounts', d3_5: 'isc2.cc.d3.access-models', d5_3: 'isc2.cc.d5.system-hardening', d5_4: 'isc2.cc.d5.encryption-fundamentals' };
-const NEEDS = { d2_4: P2.ir, d3_4: P2.lp };
+// v1.12.0: exam topics that were missing.
+const KEYS4 = { cc_grc: 'isc2.cc.grc-planning', cc_metrics: 'isc2.cc.measuring-effectiveness', cc_identity_lifecycle: 'isc2.cc.identity-lifecycle',
+  cc_cloud_models: 'isc2.cc.cloud-models', cc_shared_responsibility: 'isc2.cc.shared-responsibility', cc_threat_intel: 'isc2.cc.threat-actors-intelligence',
+  cc_security_testing: 'isc2.cc.security-testing', cc_asset_lifecycle: 'isc2.cc.asset-lifecycle' };
+const LATER = { ...KEYS3, ...KEYS4 };
+const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
+  cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3 };
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
 const KEYS = { d2_3: P2.ir, d3_1: P2.lp, d4_1: P2.sub, d5_1: P2.sa, d5_2: P2.log };
@@ -165,14 +172,14 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     map: ARC_OBJECTIVE_MAP, all: arcAllModuleIds(), d1: arcDomain1ModuleIds(),
     corpus: ARC.engine.validateCorpus ? ARC.engine.validateCorpus(ARC.modules) : null }));
   ok('P0: corpus ready, nothing dropped', c.status === 'ready' && !c.dropped.length, JSON.stringify(c.dropped));
-  for (const [k, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
+  for (const [k, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 18', c.all.length === 18 && c.ids.length === 18, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 26', c.all.length === 26 && c.ids.length === 26, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
-  for (const id of Object.values({ ...KEYS, ...KEYS3 })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
+  for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
   ok('P0: corpus DAG valid (validateCorpus)', Array.isArray(c.corpus) && c.corpus.length === 0, JSON.stringify(c.corpus));
   await ctx.close();
 }
@@ -202,7 +209,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
 }
 
 /* ══ P1. Each module, full loop through the real DOM, wrong then right ══════ */
-for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
+for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
   const { ctx, page } = await open();
   await arcOn(page);
   await setup(page, NEEDS[key] ? { fsm: { [NEEDS[key]]: 'MASTERED' } } : {});
@@ -423,10 +430,10 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
 {
   const { ctx, page } = await open();
   await arcOn(page);
-  const NEW = [...Object.values(P2), ...Object.values(KEYS3)];
+  const NEW = [...Object.values(P2), ...Object.values(LATER)];
   const allNew = Object.fromEntries(NEW.map(id => [id, 'MASTERED']));
   await setup(page, { fsm: { 'isc2.cc.d1.cia-triad': null, ...allNew },
-    objectives: Object.fromEntries(Object.keys({ ...KEYS, ...KEYS3 }).map(k => [k, true])) });
+    objectives: Object.fromEntries(Object.keys({ ...KEYS, ...LATER }).map(k => [k, true])) });
   await page.evaluate(() => switchView('dash'));
   const m = await page.evaluate(() => { const c = document.getElementById('arcMeters'); return c ? { ...c.dataset, split: c.querySelector('#arcmDetail').textContent } : null; });
   ok('P7: precondition — every Domain 2-5 module MASTERED, every D1 module LOCKED', await page.evaluate(([p2, d1]) =>
@@ -457,7 +464,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   // nothing in flight, D1 all mastered → next unstarted is a Domain 2-5 module
   await setup(page, { fsm: { ...d1Done } });
   const p2 = await pick();
-  ok('P8: Today card offers a Domain 2-5 module as next', p2.kind === 'next' && /\.d[2-5]\./.test(p2.id), JSON.stringify(p2));
+  ok('P8: Today card offers a Domain 2-5 module as next', p2.kind === 'next' && !!p2.id && !D1.includes(p2.id), JSON.stringify(p2));
   // through the real DOM: the card shows on entering Command and opens it
   await setup(page, { fsm: { ...d1Done, [P2.sa]: 'PHASE_1_CHUNK' }, lastWelcomeSeen: null });
   await page.evaluate(() => switchView('progress'));
@@ -470,7 +477,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   await setup(page, { fsm: { ...d1Done, [P2.ir]: 'CONSOLIDATION_PENDING' }, extra: { [P2.ir]: { consolidation_until: Date.now() + 3600e3 } } });
   await page.evaluate(id => openArcModule(id), P2.ir);
   const exitMid = await page.getAttribute('#arcExits [data-exit="module"]', 'data-mid').catch(() => null);
-  ok('P8: consolidation exit offers another Domain 2-5 module', exitMid && /\.d[2-5]\./.test(exitMid) && exitMid !== P2.ir, String(exitMid));
+  ok('P8: consolidation exit offers another Domain 2-5 module', exitMid && !D1.includes(exitMid) && exitMid !== P2.ir, String(exitMid));
   await page.evaluate(() => closeArc());
   // overdue gate counts Domain 2-5 cards
   await setup(page, { fsm: { [P2.lp]: 'PHASE_4_SPACED_QUEUE', [P2.sa]: 'PHASE_4_SPACED_QUEUE', [P2.sub]: 'PHASE_4_SPACED_QUEUE', [P2.ir]: 'LOCKED' },
@@ -483,13 +490,13 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   await ctx.close();
 }
 
-/* ══ P10. Batch 1 (v1.10.0): what each new gate must and must not accept ═════ */
+/* ══ P10. Batches 1 and 2 (v1.10.0, v1.12.0): what each new gate must and must not accept ═════ */
 {
   const { ctx, page } = await open();
   await arcOn(page);
-  const K = KEYS3, last = id => page.evaluate(id => arcCfg().log.filter(e => e.module_id === id && e.site === 'gate').at(-1), id);
+  const K = LATER, last = id => page.evaluate(id => arcCfg().log.filter(e => e.module_id === id && e.site === 'gate').at(-1), id);
   const at = async id => { await page.evaluate(() => closeArc()); await setup(page, { fsm: { [id]: 'PHASE_2_GATE' } }); await page.evaluate(id => openArcModule(id), id); return spec(page, id); };
-  // order: triage and privileged accounts wait for the topic before them
+  // order: a topic that names an earlier one waits for it
   for (const [key, need] of Object.entries(NEEDS)) {
     const id = K[key], s = id.split('.').pop();
     await page.evaluate(() => closeArc());
@@ -507,10 +514,10 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
     ok(`P10 ${s}: open once the 24-hour wait is over`, await page.evaluate(id => arcPrereqsMet(id), id));
   }
   // sorting gates: exactly one miss is allowed, two are not
-  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4]) {
+  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
-    ok(`P10 ${s}: three categories, so naming a mix-up gives nothing away`, names.length === 3);
-    const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % 3] : good[x]]));
+    ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
+    const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
     const two = await submitGate(page, miss(2));
     ok(`P10 ${s}: two misses fail`, /not yet/i.test(two.text) && await st(page, id) === 'PHASE_2_GATE', two.text);
     await at(id);
@@ -518,7 +525,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
     ok(`P10 ${s}: one miss passes`, await st(page, id) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(id)));
   }
   // set gates: exactly the right set. One wrong extra, one missing, or everything ticked all fail
-  for (const id of [K.d3_3, K.d5_3]) {
+  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle]) {
     const s = id.split('.').pop(), g = await at(id), vp = g.validation_payload;
     for (const [name, pick] of [['one wrong extra', [...vp.correct_set, vp.distractors[0]]], ['one missing', vp.correct_set.slice(1)], ['everything ticked', [...vp.correct_set, ...vp.distractors]]]) {
       await at(id);
@@ -550,6 +557,28 @@ for (const [key, id] of Object.entries({ ...KEYS, ...KEYS3 })) {
   await at(K.d2_5);
   await submitGate(page, derived.map(x => /\d/.test(x) ? x + ' hours' : x.toUpperCase()));
   ok('P10 rto: "9 hours" and "YES" are accepted', await st(page, K.d2_5) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(K.d2_5)));
+  // the monthly report: again worked out from the prompt
+  {
+    const m = await at(K.cc_metrics), num = re => m.prompt.match(re).slice(1).map(Number);
+    const [done, all] = num(/14 days: (\d+) of (\d+)/), [target] = num(/at least (\d+)%/), [now, before] = num(/email: (\d+)%\. Last month: (\d+)%/), [n] = num(/90 days: (\d+)\./), [limit] = num(/passes (\d+)\./);
+    const share = done / all * 100, want = [String(share), share >= target ? 'yes' : 'no', String(before - now), n > limit ? 'yes' : 'no', 'C'];
+    ok('P10 metrics: the key agrees with the arithmetic in the prompt', want.every((x, i) => m.validation_payload.accept[i].includes(x.toLowerCase())), JSON.stringify(want));
+    const label = ['Laptop patching against its target', 'Laptop patching against its target', 'How a rate changed', 'Risk indicators and their limits', 'Risk indicators and their limits'];
+    for (let i = 0; i < 5; i++) {
+      await at(K.cc_metrics);
+      const a = want.slice(); a[i] = ['80', 'yes', '13', 'no', 'D'][i];
+      const x = await submitGate(page, a);
+      ok(`P10 metrics: finding ${i + 1} wrong fails`, /not yet/i.test(x.text) && /4 of 5/.test(x.text), x.text);
+      ok('P10 metrics: … naming only the idea', x.screen.includes(label[i]) && !/target met\?|act on line C|most clearly/i.test(x.screen), x.screen.slice(-300));
+    }
+    await at(K.cc_metrics);
+    await submitGate(page, ['90%', 'NO', '3 points', 'Yes', 'c']);
+    ok('P10 metrics: "90%", "3 points" and "c" are accepted', await st(page, K.cc_metrics) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(K.cc_metrics)));
+  }
+  // no gate, old or new, may name a yes/no finding by itself after a miss
+  const alone = await page.evaluate(() => ARC.modules.filter(m => m.gate.validation_payload.accuracy_metric === 'correct_slot_ratio' && m.gate.revisit).flatMap(m => m.gate.validation_payload.accept
+    .map((a, i) => [a.includes('yes') || a.includes('no'), m.gate.revisit[i]]).filter(([yn, r]) => yn && m.gate.revisit.filter(x => x === r).length < 2).map(([, r]) => `${m.id}: ${r}`)));
+  ok('P10: a yes/no finding always shares its idea with another one', alone.length === 0, alone.join());
   await ctx.close();
 }
 

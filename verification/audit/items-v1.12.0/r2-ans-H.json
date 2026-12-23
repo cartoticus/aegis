@@ -1,0 +1,640 @@
+{
+ "reviewer": "H",
+ "items": {
+  "isc2.cc.grc-planning::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::gate": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Compliance",
+    "3": "Risk management",
+    "4": "Compliance",
+    "5": "Governance",
+    "6": "Risk management",
+    "7": "Governance",
+    "8": "Governance",
+    "9": "Risk management"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 7 is close to the lesson's 'make one manager responsible' example and 1 to its 'checks that every system enforces the agreed length', but the surface details differ and 'accepting risks' is a fair trap. No second answer survives the prompt's definitions. Lesson: no errors found."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d1.cloze": {
+   "answer": [
+    "governance",
+    "appetite",
+    "compliance"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d7.classify": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Risk management",
+    "3": "Risk management",
+    "4": "Governance",
+    "5": "Compliance",
+    "6": "Governance",
+    "7": "Risk management",
+    "8": "Compliance",
+    "9": "Governance"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 1 reuses the lesson's own password-policy example; harmless in a review drill."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d30.freerecall": {
+   "answer": "Governance decides who has authority and where the organisation is heading, including how much risk leaders will accept. Risk management finds what could go wrong, judges how likely and how harmful it is, and chooses a response. Compliance checks that laws, contracts and internal policies are being met, and keeps the proof. A company can pass an audit and still be insecure, because an audit checks a fixed list of requirements at one moment. It may miss a danger that is not on the list, or one that appears later. A gap is the difference between what you do today and where you want to be. You close the gaps that carry the most risk first.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::gate": {
+   "answer": [
+    "90",
+    "no",
+    "3",
+    "yes",
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 5: phishing click rate (line B) is widely reported as a KRI in practice, and the lesson admits the line is not sharp. C is still clearly the best single answer: it looks ahead and has a limit. It can also be spotted just from 'The company acts if this passes 10', the only line with a warning limit. Lesson: figures and the four NIST kinds are right."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d1.cloze": {
+   "answer": [
+    "performance",
+    "risk",
+    "trend"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d7.classify": {
+   "answer": {
+    "1": "Performance (KPI)",
+    "2": "Risk (KRI)",
+    "3": "Risk (KRI)",
+    "4": "Risk (KRI)",
+    "5": "Performance (KPI)",
+    "6": "Performance (KPI)",
+    "7": "Risk (KRI)",
+    "8": "Performance (KPI)"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Every statement opening 'Number of' (2, 3, 4) is a KRI and no KPI opens that way. Statement 2 is also the lesson's own KRI example almost word for word. Neither is fatal: 7 breaks the 'Share of' pattern."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d30.freerecall": {
+   "answer": "Forty thousand blocked attacks tells you the firewall was busy, not that we are safer. The number may have gone up only because more people attacked us, and it does not show how many got through. To use it, I would compare it with a target or with earlier months, counted in the same way, and ask what share was stopped. A KPI shows how well we did against a goal, such as the share of staff trained on time. A KRI warns that trouble may be coming, such as systems nearing the end of support. When a KRI passes its agreed limit, a person named in advance has to act.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::gate": {
+   "answer": [
+    "B",
+    "D",
+    "H",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "The prompt gives the rule and both lists, so it can be solved by matching lists with no reading. The Noor example has the same structure, including leftover access from an older job (till = J, warehouse stock). The case is different, and E, F and A still catch real misconceptions, so it can ship. Lesson: 'three lists' is slightly odd, since the third is just the difference between the other two."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d1.cloze": {
+   "answer": [
+    "provisioning",
+    "creep",
+    "disabled"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d7.classify": {
+   "answer": {
+    "1": "Joiner",
+    "2": "Leaver",
+    "3": "Mover",
+    "4": "Joiner",
+    "5": "Leaver",
+    "6": "Joiner",
+    "7": "Mover",
+    "8": "Leaver",
+    "9": "Mover"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 1: Mover is defensible. 'Ask which access a role calls for, and set up exactly that' is also what this module's gate demands for Sam's move ('exactly what the new job needs'), and nothing says the person is new. 'Set up' leans to Joiner. Fix: add 'for someone starting on Monday'."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d30.freerecall": {
+   "answer": "When someone joins, a person with authority asks for the account, their identity is confirmed, and they get only the access the job needs, with a record kept. When they move, the new access is added and anything the new job does not need is removed. This step goes wrong because nobody complains about having too much, so old access piles up. When they leave, the account is disabled at once so nobody can use it. It is deleted later, because files may need handing over or records may be needed for an investigation or by law. An access review has managers check who has what, and remove anything that was missed.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The case is close to gate statements 2 and 5, and the explanation states the operating-system test. It teaches the distinction and does not hand over a gate line."
+  },
+  "isc2.cc.cloud-models::gate": {
+   "answer": {
+    "1": "PaaS",
+    "2": "IaaS",
+    "3": "PaaS",
+    "4": "SaaS",
+    "5": "IaaS",
+    "6": "IaaS",
+    "7": "SaaS",
+    "8": "SaaS",
+    "9": "PaaS"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statements 1 and 9 are the same case twice, and both mirror the cousin's ordering app in the lesson. No second answer is defensible. Lesson agrees with NIST SP 800-145."
+  },
+  "isc2.cc.cloud-models::isc2.cc.cloud.d1.cloze": {
+   "answer": [
+    "self-service",
+    "elasticity",
+    "pooling"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::isc2.cc.cloud.d7.classify": {
+   "answer": {
+    "1": "Private",
+    "2": "Hybrid",
+    "3": "Public",
+    "4": "Public",
+    "5": "Hybrid",
+    "6": "Private",
+    "7": "Community",
+    "8": "Community"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.cloud-models::isc2.cc.cloud.d30.freerecall": {
+   "answer": "With infrastructure as a service, the provider runs the hardware and the customer looks after the operating system, applications and data, for example a rented virtual machine hosting a club's database. With platform as a service, the customer brings its own application and data, and the provider runs the servers and operating system, for example a service where a student uploads a quiz app. With software as a service, the provider runs the finished application and the customer manages users, settings and data, for example online email. A public cloud is open to any customer. A private cloud is for one organisation only, wherever it stands and whoever runs it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.shared-responsibility::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.shared-responsibility::gate": {
+   "answer": {
+    "1": "Always the customer",
+    "2": "Always the customer",
+    "3": "Always the provider",
+    "4": "Always the customer",
+    "5": "Depends on the service",
+    "6": "Depends on the service",
+    "7": "Always the customer",
+    "8": "Always the provider",
+    "9": "Depends on the service",
+    "10": "Always the provider"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The lesson has a named bullet or heading for nearly every line, and the three 'Depends' lines (5, 6, 9) are exactly its three headings under 'What moves', so this is closer to recall than transfer. Only 1 needs real inference. No second answer is defensible given 'or is divided differently'. Lesson: no errors found."
+  },
+  "isc2.cc.shared-responsibility::isc2.cc.shared.d1.cloze": {
+   "answer": [
+    "customer",
+    "provider",
+    "customer"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Each blank has only two possible answers, so guessing is cheap. The IaaS/PaaS contrast is still worth drilling."
+  },
+  "isc2.cc.shared-responsibility::isc2.cc.shared.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.shared-responsibility::isc2.cc.shared.d30.freerecall": {
+   "answer": "Moving to the cloud splits security work between us and the provider; it does not hand all of it over. The provider always looks after the buildings and physical equipment. We always decide who can sign in, and we always decide what data we store and how sensitive it is. Some duties depend on the service. For example, we patch the operating system with infrastructure as a service, but the provider does so with platform or software as a service. Accountability stays with us because the data is ours. If it leaks, customers and the regulator will come to us, even if the provider made the mistake. We can pay for the work, but not pass on the blame.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.threat-actors-intelligence::gate": {
+   "answer": {
+    "1": "Activist",
+    "2": "Insider",
+    "3": "Insider",
+    "4": "Insider",
+    "5": "Activist",
+    "6": "State-backed",
+    "7": "Criminal",
+    "8": "State-backed",
+    "9": "Criminal",
+    "10": "Criminal"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Tried to break 7 (state groups also use ransomware) and 8 (a commercial spy could want ship designs). 'Best fits the evidence shown' and the definitions settle both. Lesson: no errors found."
+  },
+  "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d1.cloze": {
+   "answer": [
+    "indicator",
+    "technique",
+    "attribution"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1 should also accept 'indicator of compromise' and 'IOC'."
+  },
+  "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d7.classify": {
+   "answer": {
+    "1": "Security tools",
+    "2": "Analysts",
+    "3": "Leaders",
+    "4": "Leaders",
+    "5": "Analysts",
+    "6": "Security tools",
+    "7": "Security tools",
+    "8": "Analysts",
+    "9": "Leaders"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 6 repeats 'exact' from the prompt's description of security tools, a small word-match cue."
+  },
+  "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d30.freerecall": {
+   "answer": "Criminals want money. State-backed groups want secrets, influence or the power to disrupt, for a government. Activists want public attention for a cause. Insiders already have access, and may want revenge or gain, or may simply be careless or curious. A report about an attack on another company shows how attackers got in, so we can check whether the same trick would work on us and warn our staff before it is tried. A web address can be changed in minutes, so a list of bad ones soon goes out of date. Habits, such as phoning the help desk to ask for a password reset, are much harder to change, so knowing them helps for longer.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "The stem points a vulnerability scanner at one web application, while the lesson assigns testing one running application to dynamic analysis. True in practice, but it blurs the distinction the gate relies on."
+  },
+  "isc2.cc.security-testing::gate": {
+   "answer": {
+    "1": "Dynamic analysis",
+    "2": "Vulnerability scan",
+    "3": "Vulnerability scan",
+    "4": "Vulnerability scan",
+    "5": "Dynamic analysis",
+    "6": "Penetration test",
+    "7": "Penetration test",
+    "8": "Static analysis",
+    "9": "Penetration test",
+    "10": "Static analysis"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "MED",
+   "note": "The sorting is sound, but statement 1 presents firing strange input at a SUPPLIER's LIVE form as an ordinary need with no mention of permission, right after a lesson that calls this a crime in many countries. Fix: 'With the supplier's written agreement, ...'. Minor: 9 nearly repeats the lesson's 'combine weaknesses and show what could really be reached', and 8 can be matched on the word 'code'. No factual error found in the lesson."
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d1.cloze": {
+   "answer": [
+    "static",
+    "dynamic",
+    "engagement"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d7.classify": {
+   "answer": {
+    "1": "Purple team",
+    "2": "Purple team",
+    "3": "Purple team",
+    "4": "Red team",
+    "5": "Blue team",
+    "6": "Red team",
+    "7": "Red team",
+    "8": "Blue team",
+    "9": "Blue team"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 6 could be an awareness team's routine phishing test, but the 'attacker' wording and the buckets leave only Red."
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d30.freerecall": {
+   "answer": "A vulnerability scan is an automated check of many systems against a list of known weaknesses. It is quick, cheap and can run often, but it does not break in. In a penetration test, skilled people try to get in, combine weaknesses and show what an attacker could really reach. An organisation needs both, because the scan gives regular wide cover and clears the simple faults, while the test goes deep. Static analysis reads source code without running it. Dynamic analysis tests an application from outside while it runs. Before any test you need written permission from someone with authority, plus rules of engagement that say what may be tested, when and how.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::gate": {
+   "answer": {
+    "1": "Keep",
+    "2": "Replace",
+    "3": "Retire",
+    "4": "Keep",
+    "5": "Keep",
+    "6": "Keep",
+    "7": "Replace",
+    "8": "Replace",
+    "9": "Retire",
+    "10": "Retire"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "All three rules are in the prompt and every line states need and support date outright ('nobody needs it', 'support ends 2030'). Someone who never read the lesson can score 10/10 by comparing dates, so it shows careful reading more than understanding of end of support. The inventory and disposal parts of the lesson are not gated at all. The key is unambiguous, so not HIGH. Lesson: consistent with NIST SP 800-88; no errors found."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d1.cloze": {
+   "answer": [
+    "inventory",
+    "support",
+    "sanitising"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Blank 2: 'life' is defensible. 'End of life' is widely used for the date updates stop, and the lesson itself says some makers use it. The key should accept 'life', or the stem should rule it out. Blank 3 should accept sanitizing, sanitisation and sanitization."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d7.constructset": {
+   "answer": [
+    "A",
+    "C",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Three of the four right options (A, I, J) say 'then check' and no wrong option does, so the word 'check' finds them. The fourth, C, has no check, though the lesson says to check afterwards, so a strict learner may reject it. Fix: add a check to C and to two or three wrong options (e.g. H or L)."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d30.freerecall": {
+   "answer": "If a device is not in the inventory, nobody knows to update it, watch it or wipe it, and you cannot tell whether a new flaw affects you. Each entry should record what the asset is, where it is, who owns it, what it is for and when support ends. A device can work perfectly after support ends, but new weaknesses will never be fixed, so replacement should start before that date. To dispose of an old disk, choose a method that fits the data and the storage. Overwrite a working magnetic disk, use secure erase on a solid-state drive, or shred either. Then check that it worked, record it and update the inventory.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_grc": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_metrics": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_identity_lifecycle": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_cloud_models": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "D is a deployment model, not a service model, so it drops out on the stem's wording alone."
+  },
+  "quiz::cc_shared_responsibility": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_threat_intel": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::cc_security_testing": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "A and B are implausible, so C is reachable by elimination. No other option is defensible. Explanation: true, but it opens with 'the rules of engagement' without linking the term to 'written permission' in the answer."
+  },
+  "quiz::cc_asset_lifecycle": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::d2_4": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.grc-planning::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Naming the outcome moves the learner off the topic and job title. The opening 'read the descriptions' adds little."
+  },
+  "isc2.cc.grc-planning::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Strips the two decoys (actor and subject) and asks for the success test. Good."
+  },
+  "isc2.cc.measuring-effectiveness::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner pair each figure with its comparison; supports blanks 1 to 4 without answering them."
+  },
+  "isc2.cc.measuring-effectiveness::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Aimed at blank 5 only, and 'help the company get ready' fits just one line. 'Do not look for the most alarming number' could briefly steer someone away from C, whose limit has been passed."
+  },
+  "isc2.cc.identity-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Points at new job needs versus old job. A little abstract, but it targets the real trap (J)."
+  },
+  "isc2.cc.identity-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Comparing the columns and marking unmatched lines is the entire solution, and yields all five changes mechanically. It is also the lesson's own method, so not HIGH."
+  },
+  "isc2.cc.cloud-models::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Turns each quote into a line across the layers. Method only."
+  },
+  "isc2.cc.cloud-models::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A real elimination test in both directions (unwanted work, or lost control)."
+  },
+  "isc2.cc.shared-responsibility::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Close to the lesson's 'picture it under each model' test, but looking for a counterexample is a better way to use it."
+  },
+  "isc2.cc.shared-responsibility::hint1": {
+   "verdict": "RESTATES",
+   "leak": "LOW",
+   "note": "Mostly repeats hint 0 and the lesson's test as a caution. Harmless, but a learner stuck after hint 0 gets little new."
+  },
+  "isc2.cc.threat-actors-intelligence::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Sets the right order of questions (access, then motive) and stops 3 and 4 being sorted by motive."
+  },
+  "isc2.cc.threat-actors-intelligence::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful caution. In 5 and 7 the damage itself is part of the evidence, so 'ignore how much' must be read as scale, which is what it says."
+  },
+  "isc2.cc.security-testing::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The three facts separate the four tests, but the learner still has to extract them. Good."
+  },
+  "isc2.cc.security-testing::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Comparing the two reports is a genuinely different way to break a tie."
+  },
+  "isc2.cc.asset-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a procedure (need first, then date). It matters for 3, 9 and 10. The rules are already exclusive, so it leaks nothing."
+  },
+  "isc2.cc.asset-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Removes the decoys (age, speed, faults, frequency). Good."
+  }
+ }
+}

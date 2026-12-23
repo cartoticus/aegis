@@ -1,0 +1,194 @@
+{
+  "id": "isc2.cc.threat-actors-intelligence",
+  "version": "1.0.0",
+  "domain": "Security Operations & Incident Response",
+  "dag_branch": "cc.d5.security-ops",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-150",
+      "mitre-attack",
+      "cisa-insider-threat"
+    ]
+  },
+  "content": {
+    "title": "Threat Actors & Intelligence: Know Who, Learn How",
+    "prequestion": {
+      "prompt": "Before reading: which of these attackers already has a working account and knows where the valuable data is?",
+      "options": [
+        "A criminal gang",
+        "A foreign government's hackers",
+        "An insider",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "An insider was given access to do a job. They do not have to break in, which is what makes them hard to spot.",
+      "why_not": [
+        "A gang usually has to steal or buy its way in first.",
+        "They may be skilled and patient, but they still have to find a way in.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Who is attacking?\n\nA **threat actor** is a person or group that could cause harm. You can't prepare for everyone equally, so it helps to know what each kind wants.\n\n- **Criminals** want money. They steal things they can sell, demand payment, or trick people into paying. They tend to pick easy targets, and many buy ready-made tools.\n- **State-backed groups** work for a government. They want secrets, influence, or the ability to disrupt another country. They have time and money, and often try to stay unseen for as long as possible.\n- **Insiders** already have access, because the organisation gave it to them: employees, contractors and partners. Some mean harm. Others are careless, or curious.\n- **Activists** (also called *hacktivists*) want attention for a cause. They usually want the attack to be seen.\n\nYou may also hear of thrill-seekers, who do it for fun or to show off.\n\n## Evidence, not certainty\n\nWorking out who was behind an attack is called **attribution**, and it is hard. Skilled attackers hide, and some leave false clues to point at someone else. The kinds overlap too: an employee may sell data to a gang.\n\nSo say \"this looks most like…\" and give the evidence. The useful clues are **motive** (what did they gain?), **access** (how did they get in?) and **behaviour** (did they hide, or announce themselves?). Defenders often don't need a name. Knowing the *kind* of attacker is enough to guess what they will do next.\n\n## From information to intelligence\n\nA list of ten thousand suspicious addresses is information. **Threat intelligence** is information that has been checked, put in context and made useful for a decision. It comes in different forms for different people:\n\n- **Leaders** need the big picture: which attackers are interested in organisations like ours, and what should we spend on?\n- **Analysts** need to know how attackers behave, so they can look for the same behaviour here.\n- **Security tools** need exact details they can match, such as a file's fingerprint or a web address.\n\nAn exact detail that suggests an attack is an **indicator**. Indicators are quick to use, but quick to go stale: an attacker can change address in minutes. Changing habits is much harder.\n\n## Tactics and techniques\n\nThose habits are described at three levels, known together as **TTPs**:\n\n- **Tactic** — the goal of a step, such as *getting in* or *stealing passwords*.\n- **Technique** — the way it is done, such as *a phishing email*.\n- **Procedure** — exactly how one group does it.\n\n**MITRE ATT&CK** is a free, public collection of tactics and techniques seen in real attacks. It gives everyone the same names for the same behaviour, so a report from one company makes sense in another. Teams use it to ask, \"Would we notice this one?\" It isn't a checklist to complete. Having something for every box doesn't make you safe, and most organisations will never meet every technique.\n\n## Sharing\n\nOne organisation's bad day can be another's warning. Many industries have groups that swap intelligence. Share carefully: remove personal details, follow the group's rules on who may see it, and check what you receive before you act on it. Blocking a wrong address can cut off your own customers.\n\n## Worked example\n\nA chain of vets reads a report that several animal clinics were attacked. The report gives two web addresses, and explains how the attackers worked: they rang reception, pretended to be the software supplier and asked for remote access.\n\nThe addresses go into the firewall, which takes five minutes. The second part matters more. The vets warn every receptionist and agree a call-back rule. Three weeks later the call comes, from a new number and with new addresses. The indicators would have missed it. The receptionist doesn't."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "You are reading short case notes. Choose the kind of attacker that best fits the evidence shown.\n• Insider: used access the organisation had given them, whatever the reason.\n• Criminal: an outsider after money.\n• Activist: an outsider drawing public attention to a cause.\n• State-backed: an outsider serving a government's aims.",
+    "hints": [
+      "Begin with how the attacker came to have access. Only when that is settled, move on to what they stood to gain.",
+      "For each case, underline the words that are evidence and ignore how much damage was done. Damage does not tell you who did it."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Insider": [
+          "A salesperson copies the customer list to a memory stick in the week before joining a rival",
+          "A contractor, angry about a late payment, signs in and deletes the project files",
+          "A hospital clerk looks up a famous patient out of curiosity"
+        ],
+        "Criminal": [
+          "Every file on the server is scrambled, and a note gives a price for unlocking them",
+          "Someone breaks into an online shop through an old flaw, and its customers' card numbers are on sale a week later",
+          "Someone sends a fake invoice from a lookalike email address, and gets paid"
+        ],
+        "Activist": [
+          "An oil company's home page is replaced with photographs of a spill and a call to protest",
+          "A bank's website is flooded with traffic, and a group posts that it did this because of the bank's investments"
+        ],
+        "State-backed": [
+          "Intruders copy a navy's ship designs for two years, hide every trace and never ask for anything",
+          "During a border dispute, hidden software is found in a power company. It was built to cut the electricity when ordered, and nobody has asked for money"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Insider, Criminal, Activist, State-backed}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, choose an organisation you know, such as a school, shop or clinic. For each of the four kinds of attacker, write what they might want from it and how you might notice them. Rank the four from most to least likely. Then write one thing you would watch for, because of the one you ranked first.",
+    "calibration_question": "Before checking against the reading: did you rank by how likely each one is, or by how frightening it sounds? Did you give the insider a reason other than malice?",
+    "accessible_equivalent": "Say the same four answers aloud, then your ranking and the one thing you would watch for."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.threat.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: an exact detail that suggests an attack, such as a known bad web address, is an ______. In MITRE ATT&CK, the goal of a step is a tactic, and the way it is done is a ______. Working out who was behind an attack is called ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "indicator",
+            "indicator of compromise",
+            "ioc",
+            "indicators"
+          ],
+          [
+            "technique",
+            "techniques"
+          ],
+          [
+            "attribution"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Indicators go stale quickly, techniques change slowly, and attribution is rarely certain."
+    },
+    {
+      "id": "isc2.cc.threat.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Who would use each piece of threat intelligence most directly? Leaders set priorities and budgets, analysts look for the way attackers behave, and security tools match exact details.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Leaders": [
+            "Attacks on companies in our industry have doubled in two years",
+            "Entering this new market would make us interesting to state-backed groups",
+            "Three of our rivals paid large fines after leaks this year"
+          ],
+          "Analysts": [
+            "This group rings the help desk, asks for a password reset, then looks for backups",
+            "After getting in, these attackers create an account that imitates a printer",
+            "Intruders of this kind work at weekends and wipe the logs before they leave"
+          ],
+          "Security tools": [
+            "The fingerprint of a harmful file, as a string of 64 characters",
+            "A list of 300 web addresses to block today",
+            "The exact subject line of a known scam email"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Leaders, Analysts, Security tools}; scored identically as bucket_assignment.",
+      "explanation": "Leaders use the big picture to set priorities, analysts use behaviour to know what to look for, and tools match exact details."
+    },
+    {
+      "id": "isc2.cc.threat.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: name four kinds of threat actor and say what each one wants. Then explain how a report about an attack on another company can help yours, and why knowing how attackers behave lasts longer than a list of bad addresses.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "criminals",
+          "money",
+          "state",
+          "secrets",
+          "access",
+          "activists",
+          "cause",
+          "change"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Criminals want money, state-backed groups want secrets or disruption, an insider already has access, and activists promote a cause. Attackers can change an address in minutes, but their habits change slowly."
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+ "reviewer": "B",
+ "items": {
+  "isc2.cc.grc-planning::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear and gives away no gate answer."
+  },
+  "isc2.cc.grc-planning::gate": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Compliance",
+    "3": "Risk management",
+    "4": "Compliance",
+    "5": "Governance",
+    "6": "Risk management",
+    "7": "Governance",
+    "8": "Governance",
+    "9": "Risk management"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "7 mentions risks but is about assigning authority, a fair decoy. Lesson nit: \"You will also hear risk tolerance\" reads as a synonym; in practice tolerance is often the acceptable variation around the appetite."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d1.cloze": {
+   "answer": [
+    "governance",
+    "appetite",
+    "compliance"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Blank 2: \"tolerance\" is defensible, because the lesson offers \"risk tolerance\" as another name for the same idea without separating the two. Accept both, or have the lesson distinguish them."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d7.classify": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Risk management",
+    "3": "Risk management",
+    "4": "Governance",
+    "5": "Compliance",
+    "6": "Governance",
+    "7": "Risk management",
+    "8": "Compliance",
+    "9": "Governance"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d30.freerecall": {
+   "answer": "Governance sets direction and decides who has authority, including how much risk leaders will accept. Risk management finds what could go wrong, judges how likely and harmful it is, and chooses a response. Compliance checks practice against laws, contracts and internal policies, and gathers proof. A company that passes an audit has met a set list of requirements at the time of the check. The list may leave out a danger the company really faces, and systems can change the next day, so passing is a minimum and not proof of security. When planning, a gap is the difference between what you do today and the target you want to reach. The biggest gaps, judged by risk, are closed first.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; no gate answer is given away."
+  },
+  "isc2.cc.measuring-effectiveness::gate": {
+   "answer": [
+    "90",
+    "no",
+    "3",
+    "yes",
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "B could be read as a risk signal by some teams, but \"most clearly\", the look-ahead wording and the limit make C the only sound choice. The hotel example uses the same method with different figures, which is preparation and not a leak."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d1.cloze": {
+   "answer": [
+    "performance",
+    "risk",
+    "trend"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d7.classify": {
+   "answer": {
+    "1": "Performance (KPI)",
+    "2": "Risk (KRI)",
+    "3": "Risk (KRI)",
+    "4": "Risk (KRI)",
+    "5": "Performance (KPI)",
+    "6": "Performance (KPI)",
+    "7": "Risk (KRI)",
+    "8": "Performance (KPI)"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 2 nearly repeats the lesson's own KRI example (systems only one person can repair), so it tests memory more than transfer."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d30.freerecall": {
+   "answer": "Forty thousand blocked attacks sounds impressive, but alone it only shows that the firewall is busy. The rise or fall may just reflect how many attackers there were, and it says nothing about how many got through. I would compare it with a target or with earlier months counted the same way, and ask what share of all attacks was stopped. A KPI shows how well we are doing against a goal, such as patches installed on time. A KRI shows how much risk we face and warns that trouble may be coming, such as systems about to lose support. When a figure passes its agreed limit, a person named in advance must act, not just watch it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation is true. The case (leaving finance, forgotten finance access) is close to gate options H and K, but it gives only the principle, not the hidden warehouse access."
+  },
+  "isc2.cc.identity-lifecycle::gate": {
+   "answer": [
+    "B",
+    "D",
+    "H",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Unambiguous given the stated rule. Lesson nit: for dismissals, access is normally ended at or before the moment the person is told, not just \"by the time they walk out\"."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d1.cloze": {
+   "answer": [
+    "provisioning",
+    "creep",
+    "disabled"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3: accept \"deactivated\" and \"suspended\" as well as \"disabled\"; all are used in real directories."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d7.classify": {
+   "answer": {
+    "1": "Leaver",
+    "2": "Mover",
+    "3": "Joiner",
+    "4": "Joiner",
+    "5": "Leaver",
+    "6": "Joiner",
+    "7": "Mover",
+    "8": "Leaver",
+    "9": "Mover"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d30.freerecall": {
+   "answer": "When someone joins, their manager requests access, their identity is confirmed, and they get only what the job needs, with a record kept. When they move, new access is added and anything the new job does not need is removed. The second half is often forgotten because nobody complains about having too much, so access builds up as privilege creep. When they leave, the account is disabled at once so nobody can use it, but deleted later because files may need handing over and records may be needed for an investigation or by law. In an access review, managers check who has what and confirm or remove each item, catching what the process missed.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; no gate answer is given away."
+  },
+  "isc2.cc.security-testing::gate": {
+   "answer": {
+    "1": "Vulnerability scan",
+    "2": "Vulnerability scan",
+    "3": "Vulnerability scan",
+    "4": "Dynamic analysis",
+    "5": "Penetration test",
+    "6": "Penetration test",
+    "7": "Static analysis",
+    "8": "Penetration test",
+    "9": "Static analysis",
+    "10": "Dynamic analysis"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "No second answer is defensible with the definitions given. Some rows can be matched by keyword to the prompt definitions (7 \"code\", 5 \"specialists attack\"), and 8 \"combining\" echoes the lesson, but 1, 6, 9 and 10 need real sorting."
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d1.cloze": {
+   "answer": [
+    "static",
+    "dynamic",
+    "engagement"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d7.classify": {
+   "answer": {
+    "1": "Purple team",
+    "2": "Purple team",
+    "3": "Purple team",
+    "4": "Red team",
+    "5": "Blue team",
+    "6": "Red team",
+    "7": "Red team",
+    "8": "Blue team",
+    "9": "Blue team"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d30.freerecall": {
+   "answer": "A vulnerability scan is an automated tool that checks many systems against a list of known weaknesses. It is quick and cheap, but it does not break in and can raise false alarms. In a penetration test, skilled people try to get in, combining weaknesses to show what an attacker could really reach. It is deeper but slower, costlier and narrower. An organisation needs both: regular scans clear the known problems everywhere, and testers then look for what scans cannot see. Static analysis reads source code without running it. Dynamic analysis tests an application from outside while it runs. Before any test you need written permission from someone with authority, plus rules of engagement covering scope, timing, methods and contacts.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; it teaches the principle without giving a gate answer."
+  },
+  "isc2.cc.asset-lifecycle::gate": {
+   "answer": {
+    "1": "Keep",
+    "2": "Replace",
+    "3": "Retire",
+    "4": "Keep",
+    "5": "Keep",
+    "6": "Keep",
+    "7": "Replace",
+    "8": "Replace",
+    "9": "Retire",
+    "10": "Retire"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "Items are unambiguous under the stated rules. Lesson wording: sanitising is defined as defeating recovery \"however hard someone is likely to try\", yet Clear only \"stops simple recovery\"; tie the definition to the level chosen. Destroy is described only as the device never holding data again, and should also say the data cannot be recovered. \"No more security updates\" after end of support ignores paid extended support, which is common in practice."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d1.cloze": {
+   "answer": [
+    "inventory",
+    "support",
+    "sanitising"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Blank 2: \"life\" is defensible, since \"end of life\" is widely used for this date and the lesson says some makers use it. Accept it or reword. Blank 3 should accept sanitizing, sanitisation and sanitization."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d7.constructset": {
+   "answer": [
+    "A",
+    "C",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Matches practice, given that the prompt says each result is checked and recorded."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d30.freerecall": {
+   "answer": "If a device is not in the inventory, nobody knows to patch it, watch it or replace it, and when a new flaw is announced you cannot tell whether you are affected. Each entry should record what the asset is, where it is, who owns it, what it is for and when its support ends. A device may work perfectly after support ends, but new weaknesses will never be fixed, so replacement should be planned early. To dispose of an old disk, choose a method that suits the data and storage type: overwrite a working magnetic disk, use secure erase on a solid-state drive, or shred it. Deleting files is not enough. Then check and record the result.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.grc-planning::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Turns attention from topic to outcome (a decision or authority, a view of danger, a proof), without naming which outcome maps to which area."
+  },
+  "isc2.cc.grc-planning::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Removes the job-title and topic decoys. The \"well done\" question is a little abstract, but it does separate the three purposes."
+  },
+  "isc2.cc.measuring-effectiveness::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner set up each comparison; the arithmetic and judgement are still theirs."
+  },
+  "isc2.cc.measuring-effectiveness::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Restates the look-back/look-ahead distinction as a question and warns off the 52,000 decoy; the learner must still apply it."
+  },
+  "isc2.cc.identity-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Points to the rule (needs versus has) and away from job titles. Slightly vague but useful."
+  },
+  "isc2.cc.identity-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "A mechanical list comparison that yields nearly every correct change with little understanding; the learner must still turn marks into add or remove and reject the administrator option. The gate shows two bullet lists, not \"columns\", so say \"both lists\"."
+  },
+  "isc2.cc.security-testing::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a sorting method close to the lesson's four questions, without mapping facts to tests."
+  },
+  "isc2.cc.security-testing::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A useful tie-breaker based on what each report would answer; names no test or statement."
+  },
+  "isc2.cc.asset-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner settle need before support date, which avoids misplacing unneeded items; the rules still have to be applied."
+  },
+  "isc2.cc.asset-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Strips age, condition and speed decoys by method without listing them; the date comparison is still required."
+  }
+ }
+}

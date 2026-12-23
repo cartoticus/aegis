@@ -1,0 +1,194 @@
+{
+  "id": "isc2.cc.identity-lifecycle",
+  "version": "1.0.0",
+  "domain": "Identity & Access Management",
+  "dag_branch": "cc.d3.access-controls",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d3.least-privilege"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-53r5",
+      "cis-controls-v8",
+      "cisa-iam-admins"
+    ]
+  },
+  "content": {
+    "title": "Identity Lifecycle: Joiners, Movers & Leavers",
+    "prequestion": {
+      "prompt": "Before reading: someone moves from the finance team to the marketing team. On the first day they are given everything marketing needs. What has probably been forgotten?",
+      "options": [
+        "Giving them a new user name",
+        "Taking away the finance access",
+        "Asking them to repeat their security training",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "New access gets noticed, because people ask for it. Old access is easily missed, because nobody complains about having too much.",
+      "why_not": [
+        "The same person keeps the same identity. What changes is what that identity may reach.",
+        null,
+        "Training may be useful, but it does not change what the account can open.",
+        null
+      ]
+    },
+    "reading_markdown": "## An account has a life\n\nEvery account starts, changes and ends. Managing it from first day to last is called the **identity lifecycle**. It has three moments, often known as joiner, mover and leaver.\n\nMost of the trouble comes from the second and third. A joiner who can't sign in will tell you within minutes. Nobody rings the help desk to say that they can still open something they shouldn't.\n\n## Joiners: provisioning\n\nCreating an account and giving it access is called **provisioning**. A sound process looks like this:\n\n1. **Someone with authority asks.** Usually the new person's manager, not the person.\n2. **The person is confirmed** to be who they say they are.\n3. **Access is matched to the job.** Give what the role needs, and nothing extra. Copying a colleague's account is a common shortcut, and it copies every old mistake with it.\n4. **It is recorded:** who asked, who approved and what was given.\n\nTemporary staff and contractors get an end date on the first day, so that the account switches itself off.\n\n## Movers: the forgotten step\n\nWhen someone changes jobs, access has to change in both directions: add what the new job needs, **and remove what it doesn't**. If only the first half happens, access piles up with every move. This is **privilege creep**, and people who have been around longest tend to have the most of it.\n\nThe way to get it right is to compare three lists: what the new job needs, what the person has today, and the difference between them. Notice that the *old job* isn't one of the lists. Someone may still be carrying access from two jobs ago, and only a look at what they really have will show it.\n\nIt covers more than files. Door cards, shared mailboxes, group memberships and shared passwords all belong on the list.\n\n## Leavers: disable now, delete later\n\nWhen someone leaves, their access should end at once, normally by the time they walk out. That includes remote access, phones and door cards. If they knew a shared password, change it.\n\nEnding access is usually done in two steps:\n\n- **Disable** the account straight away. Nobody can sign in, but everything in it is still there.\n- **Delete** it later, after a set period.\n\nWhy wait? Work files may need to be handed over, and records may be needed for an investigation or by law. Deleting at once can destroy them. Leaving the account active \"just in case\" is the opposite mistake. Attackers like forgotten accounts, because no one is there to notice something odd.\n\nRemoving access is called **deprovisioning**.\n\n## Reviews catch what was missed\n\nEven a good process misses things. In an **access review**, managers look through a list of who has what and confirm or remove each line. It works only if they really look. Approving the whole list with one click proves nothing.\n\nGood places to look first are accounts with no owner, accounts not used for a long time, and people who changed jobs since the last review.\n\nOne thing makes all of this easier: a reliable list of people. If the staff office tells IT the same day someone joins, moves or leaves, the accounts can follow. If IT finds out by accident, they can't.\n\n## Worked example\n\nA museum guard, Noor, becomes a tour guide. Guides need email, the tour diary and the shop's discount system. Noor has email, the camera system, the alarm codes and, from a summer job three years ago, the café till.\n\n- **Keep:** email.\n- **Add:** the tour diary and the discount system.\n- **Remove:** the camera system and the café till. The alarm codes are known by heart, so they are changed.\n\nHad the museum only looked at the guard's job, it would have missed the till."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "Sam moves from payroll clerk to event planner today. Company rule: from the first day, a person has exactly what the new job needs.\n• An event planner needs: email, expense claims, the staff handbook site, the event ticket system (ordinary user) and the marketing folder.\n• Sam has today: email, expense claims, the staff handbook site, the payroll system, the warehouse stock system, and a door card that opens the finance office.\nSelect every change that must be made today.",
+    "hints": [
+      "Set the job titles aside for a moment. Ask what the rule depends on, and what it does not depend on, before you look at any single change.",
+      "Go through both columns line by line, and mark any line that has no partner on the other side. Your marks should tell you which way each change goes."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "Remove the payroll system",
+        "Remove the warehouse stock system",
+        "Stop the door card opening the finance office",
+        "Add the event ticket system as an ordinary user",
+        "Add the marketing folder"
+      ],
+      "distractors": [
+        "Remove email, and set it up again",
+        "Remove expense claims",
+        "Remove the staff handbook site",
+        "Add administrator rights in the event ticket system",
+        "Add the finance folder",
+        "Leave the payroll system in place for a month, in case the old team needs help"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Changes the new job calls for",
+      "extra": "Changes the rule does not call for"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, think of a job, club or team you left or changed. List everything you could get into while you were there: doors, accounts, group chats, shared passwords. For each, write when it was taken away, or whether it still works. Then write the three-line checklist that would have caught what was missed.",
+    "calibration_question": "Before checking against the reading: did your list include things that are not computer accounts? Does your checklist start from what the person really had, or from what they were supposed to have?",
+    "accessible_equivalent": "Talk through the same list aloud, saying what ended, what did not, and the three checks you would add."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.identity.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: creating an account and giving it access is called ______. Access piling up as someone changes jobs is called privilege ______. On a leaver's last day the account is normally ______ at once, and deleted later.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "provisioning",
+            "account provisioning",
+            "user provisioning"
+          ],
+          [
+            "creep"
+          ],
+          [
+            "disabled",
+            "deactivated",
+            "disable",
+            "suspended",
+            "locked"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Provisioning starts an account, creep builds up when movers keep old access, and disabling first keeps the records."
+    },
+    {
+      "id": "isc2.cc.identity.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Sort each task by the moment it belongs to.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Joiner": [
+            "Confirm who a person is before their first account is created",
+            "Set an end date on a contractor's account as it is created",
+            "Give someone starting on Monday the access their manager has asked for"
+          ],
+          "Mover": [
+            "Take away the sales folder from someone who now works in design",
+            "Compare what a promoted employee has with what the new post needs",
+            "Swap a transferred nurse's ward door access for that of the new ward"
+          ],
+          "Leaver": [
+            "Collect a door card and laptop on the last day",
+            "Switch off remote access at the end of someone's final shift",
+            "Pass the work files from a disabled account to the manager"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Joiner, Mover, Leaver}; scored identically as bucket_assignment.",
+      "explanation": "Joiners are set up from what the role needs, movers gain some access and lose some, and leavers lose all of it."
+    },
+    {
+      "id": "isc2.cc.identity.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what should happen to a person's access when they join, move and leave. Say why the move is the step that goes wrong, why a leaver's account is disabled at once but often deleted later, and what an access review is for.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "job",
+          "access",
+          "add",
+          "remove",
+          "disabled",
+          "deleted",
+          "records",
+          "review"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Give access that matches the job. On a move, add the new and remove the old, which nobody asks for. A leaver's account is disabled at once and deleted later, because records may be needed. A review finds what was missed."
+    }
+  ]
+}

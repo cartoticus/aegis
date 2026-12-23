@@ -1,0 +1,192 @@
+{
+  "id": "isc2.cc.shared-responsibility",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.cloud-models"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nsa-cloud-shared-responsibility",
+      "aws-security-docs",
+      "azure-security-docs"
+    ]
+  },
+  "content": {
+    "title": "Shared Responsibility: Whose Job Is It?",
+    "prequestion": {
+      "prompt": "Before reading: a company keeps files in a cloud store. An employee sets the store to \"public\" by mistake, and the files leak. Whose job was that setting?",
+      "options": [
+        "The provider's, because the files were on its equipment",
+        "The company's",
+        "Nobody's, because it was an accident",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The provider supplies the lock. Choosing how open its own store should be was up to the company.",
+      "why_not": [
+        "The provider runs the equipment, but it cannot know which files you meant to share.",
+        null,
+        "Accidents still belong to someone. If nobody owns a setting, nobody checks it.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two halves of one job\n\nWhen you move to the cloud, the provider takes over part of the security work. The rest stays with you. This split is the **shared responsibility model**, and many cloud leaks happen because each side thought the other was looking after something.\n\nA common way to put it: the provider secures the cloud itself, and the customer secures what they put in it.\n\n## What never moves\n\nWhatever you rent, some duties always belong to **the customer**:\n\n- **Your data.** What you store, how sensitive it is, and whether it should be there at all.\n- **Accounts and access.** Who may sign in, what they may see, and removing them when they leave.\n- **Your own devices.** The laptops and phones people connect from.\n\nAnd some always belong to **the provider** in a public cloud:\n\n- **The buildings**, with their guards, power and cooling.\n- **The physical equipment:** computers, disks and cables.\n- **Keeping customers apart**, so that one can't reach into another's systems.\n\n## What moves with the service\n\nIn between are layers that change hands, depending on the service model.\n\n**The operating system.** With infrastructure as a service (IaaS), you patch it. With platform as a service (PaaS) and software as a service (SaaS), the provider does.\n\n**The application.** With IaaS and PaaS the application is yours, so its flaws are yours to fix. With SaaS, the provider wrote it and mends it.\n\n**Network controls**, such as firewall rules. With IaaS you set them. With PaaS the work is usually divided. With SaaS the provider does most of it, though you may be able to limit where people sign in from.\n\nSo if someone asks \"who patches the operating system in the cloud?\", the right answer is another question: *which kind of service?*\n\nTo test any duty, picture it under IaaS, then PaaS, then SaaS. If the answer stays the same all three times, it never moves. If it changes, it depends on the service.\n\n## The provider's tools, your settings\n\nProviders offer encryption, extra sign-in checks and activity logs. Offering isn't the same as switching on. Some are off until you choose them, or need setting up properly. A feature that nobody turned on protects nobody.\n\nThe same goes for watching. The provider looks out for attacks on its own systems. It may not notice that someone is using a password stolen from *your* employee, because to the provider that looks like a normal customer signing in.\n\n## Responsible and accountable\n\nYou can pay someone to do the work. You can't pay them to take the blame. If customers' details leak, those customers and the regulator will come to you, even when the mistake was the provider's. The work can be outsourced, but **accountability** stays with the organisation that owns the data.\n\nThat is why you check before you sign, and again afterwards:\n\n- Read the contract and the provider's own responsibility page. Providers draw the line in slightly different places.\n- If a duty isn't mentioned, ask, and get the answer in writing.\n- You usually can't inspect the provider's buildings. Look at independent audit reports instead.\n- Know how you will hear about an incident, and what you will do then.\n\n## Worked example\n\nA dental practice moves its bookings to a finished online service (SaaS). The provider updates the program and the servers. A month later, a receptionist who left in spring signs in and copies the patient list.\n\nNothing was wrong with the provider's work. Nobody at the practice had removed the account. The practice changes its leaver checklist and turns on the extra sign-in check, which had been available from the start."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "A company is comparing public cloud services: infrastructure (IaaS), platform (PaaS) and software (SaaS). Sort each duty.\n• Always the customer: the customer's job in all three.\n• Always the provider: the provider's job in all three.\n• Depends on the service: it changes hands, or is divided differently, from one model to another.",
+    "hints": [
+      "For each duty, make a first choice and then try to prove yourself wrong: look for one model in which somebody else would do it. Change your answer only if you find one.",
+      "Do not picture one particular cloud product. A duty can look settled when you think of the product you know best, and look different under another model."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Always the customer": [
+          "Deciding which employees may see the sales figures",
+          "Closing the cloud account of someone who has resigned",
+          "Choosing to leave medical records out of the service because they are too sensitive",
+          "Keeping malware off the laptops employees connect from"
+        ],
+        "Always the provider": [
+          "Controlling who can walk into the data centre",
+          "Swapping a worn-out disk in a storage rack",
+          "Making sure a break-in at one customer cannot spread to a neighbour on the same equipment"
+        ],
+        "Depends on the service": [
+          "Installing security updates for the operating system",
+          "Fixing a security flaw in the application's code",
+          "Setting the firewall rules that protect the application"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Always the customer, Always the provider, Depends on the service}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, compare owning a house, renting a flat and staying in a hotel. For each, list who fixes the roof, who locks the door, who mends the furniture and who looks after your valuables. Mark the ones that stay the same and the ones that move. Then label each kind of home with a cloud service model, and note where the match is poor.",
+    "calibration_question": "Before checking against the reading: which job was yours in all three places? If you found none, think about who decides whom to let in.",
+    "accessible_equivalent": "Describe the same three places aloud, saying for each job who does it and whether it moves."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.shared.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Who does it? Write customer or provider. With IaaS, patching the operating system is the job of the ______. With PaaS, patching the operating system is the job of the ______. With SaaS, deciding which staff can sign in is the job of the ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "customer",
+            "the customer",
+            "customers"
+          ],
+          [
+            "provider",
+            "the provider",
+            "cloud provider"
+          ],
+          [
+            "customer",
+            "the customer",
+            "customers"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The operating system changes hands between IaaS and PaaS. Deciding who may sign in never leaves the customer."
+    },
+    {
+      "id": "isc2.cc.shared.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select every duty that stays with the customer in all three service models: IaaS, PaaS and SaaS.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Choosing which staff may sign in",
+          "Deciding how sensitive each set of data is",
+          "Securing the phones staff use to connect",
+          "Taking access away from people who leave"
+        ],
+        "distractors": [
+          "Patching the operating system",
+          "Fixing flaws in the application's code",
+          "Replacing broken hardware",
+          "Guarding the data centre",
+          "Keeping customers separate from each other",
+          "Providing backup power for the building",
+          "Updating the software that runs the virtual machines",
+          "Laying the cables between the provider's servers"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Data, accounts, access and your own devices are always yours. Operating systems and applications move with the model, and buildings and hardware are the provider's."
+    },
+    {
+      "id": "isc2.cc.shared.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain the shared responsibility model to a manager who thinks the cloud provider handles all security. Name two duties that are always the customer's, one that is always the provider's and one that depends on the service, and explain why accountability stays with the organisation.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "provider",
+          "data",
+          "sign",
+          "operating",
+          "depends",
+          "service",
+          "work",
+          "accountability"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The customer always looks after its data and who may sign in. The provider always keeps buildings and hardware. Patching the operating system depends on the service. The work can be outsourced, but accountability cannot."
+    }
+  ]
+}

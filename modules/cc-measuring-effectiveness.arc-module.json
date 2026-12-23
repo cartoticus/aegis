@@ -1,0 +1,224 @@
+{
+  "id": "isc2.cc.measuring-effectiveness",
+  "version": "1.0.0",
+  "domain": "Security Governance",
+  "dag_branch": "cc.d2.governance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.risk-lifecycle"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-55v1",
+      "nist-sp800-55v2",
+      "nist-csf-2.0"
+    ]
+  },
+  "content": {
+    "title": "Measuring Security: Numbers That Mean Something",
+    "prequestion": {
+      "prompt": "Before reading: the firewall blocked 40,000 attacks last month. Does that show security is improving?",
+      "options": [
+        "Yes, 40,000 attacks were stopped",
+        "No, the number says nothing on its own",
+        "No, a good firewall would block fewer",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "There is nothing to compare it with: no target, no earlier month and no sign of how many got through. A bigger number might only mean more attackers.",
+      "why_not": [
+        "They were stopped, but you cannot tell whether that is better than before, or how many others were missed.",
+        null,
+        "Fewer blocks could mean fewer attacks, or more of them getting past. The count alone cannot tell you.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why measure at all?\n\nSecurity costs money, and leaders want to know whether it works. A useful measurement answers a question somebody has to decide: do we need more people, is the training working, is this risk growing?\n\nA **measure** is a number you get by measuring, such as \"45 of 50 servers are backed up\". A **metric** uses measures to follow progress towards a goal, such as \"90% are backed up, and our target is 98%\". People often use the two words loosely. The point is the same: a number becomes useful when it is tied to a goal.\n\n## What makes a number useful\n\nAsk four questions about any figure in a report:\n\n1. **Compared with what?** It needs a **target**, or an earlier figure to show the **trend**.\n2. **Out of how many?** \"Thirty machines missed the update\" is a disaster in an office of forty, and a small matter in a company of nine thousand. Use a share when sizes differ.\n3. **Measured the same way each time?** If you change how you count, you can't compare this month with last month.\n4. **What would we do differently?** If no answer would change a decision, stop collecting it.\n\nBig counts of blocked attacks or scanned emails usually fail the first and last questions. They show that a tool is busy.\n\n## Looking back and looking ahead\n\nTwo kinds of figure appear in most reports.\n\n- A **key performance indicator (KPI)** shows how well you are doing against a goal. Example: the share of new staff who finished security training in their first week.\n- A **key risk indicator (KRI)** shows how much risk you are facing, and warns you that trouble may be coming. Example: the number of important systems that only one person knows how to repair. Nothing has gone wrong yet, but if the number climbs, a bad day is more likely.\n\nA KRI usually has a **warning limit**, also called a threshold. While the figure stays on the safe side, you watch it. When it passes the limit, somebody must act, and it should be agreed in advance who that is.\n\nThe line between the two isn't always sharp, and organisations label them differently. A helpful test: *does this figure tell me how we did, or what may be about to happen?*\n\n## Four things worth measuring\n\nNIST groups security measures into four kinds:\n\n- **Implementation:** have we done what we said we would do?\n- **Effectiveness:** does it work?\n- **Efficiency:** is it quick enough?\n- **Impact:** what difference does it make to the organisation, in money, service or trust?\n\nNew programmes usually start with the first, because it is easiest to count. Don't stop there. Every door can have a lock, and every lock can be left open.\n\n## Percentages and points\n\nIf a rate goes from 20% to 15%, it has fallen by **5 percentage points**: subtract one from the other. It has not fallen by 5 percent, which would be a much smaller change. Reports mix these up all the time, so say which one you mean.\n\n## Reporting to a manager\n\nKeep it short. For each figure give the number, its target or limit, the direction it is moving, and what you suggest. Three figures that lead to a decision beat thirty that fill a page. And report the bad ones. A figure that is only shown when it looks good isn't a measurement.\n\n## Worked example\n\nA hotel tracks how fast it removes the accounts of staff who leave. In May, 12 of 16 were removed within a day: 75%, against a target of 90%. In April it was 60%. So the target was **missed**, but the trend is **good**, up 15 percentage points. The manager asks what changed, learns that the staff office now sends a daily list, and keeps doing it. One number, one comparison, one decision."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "prompt": "This is part of a company's monthly security report.\nA. Laptops patched within 14 days: 180 of 200. Target: at least 95%.\nB. Staff who clicked the link in the practice phishing email: 5%. Last month: 8%.\nC. Servers whose maker will stop supporting them in the next 90 days: 12. The company acts if this passes 10.\nD. Attacks blocked by the firewall: 52,000. Last month: 47,000.\nFill in the findings. Use numbers, yes / no, or a letter.",
+    "hints": [
+      "Before you answer anything, write each line of the report as two numbers side by side: the figure, and whatever it should be compared with.",
+      "For the last question, do not look for the most alarming number. Ask what each line is for: does it report on how something went, or does it help the company get ready?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "90",
+          "90%",
+          "90 %",
+          "90 percent",
+          "90 per cent",
+          "ninety",
+          "ninety percent",
+          "ninety per cent"
+        ],
+        [
+          "no",
+          "n"
+        ],
+        [
+          "3",
+          "3%",
+          "3 %",
+          "3 points",
+          "3 percentage points",
+          "3 percent",
+          "3 per cent",
+          "3pp",
+          "3 pp",
+          "three",
+          "three points",
+          "three percentage points",
+          "-3"
+        ],
+        [
+          "yes",
+          "y"
+        ],
+        [
+          "c",
+          "c.",
+          "figure c",
+          "line c",
+          "(c)"
+        ]
+      ],
+      "slot_labels": [
+        "Share of laptops patched on time, in percent",
+        "Was the laptop target met? (yes / no)",
+        "Percentage points by which the click rate fell",
+        "Should the company act on line C? (yes / no)",
+        "Which line, A to D, is most clearly a key risk indicator?"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same five findings as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+    "revisit": [
+      "Laptop patching against its target",
+      "Laptop patching against its target",
+      "How a rate changed",
+      "Risk indicators and their limits",
+      "Risk indicators and their limits"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Away from the screen, pick something you want to improve, such as sleep, spending or study. Write one figure that shows how you did, with a target. Write a second that warns you trouble may be coming, with a limit. Then write one figure that would look impressive and tell you nothing. Say what you would do if the second passed its limit.",
+    "calibration_question": "Before checking against the reading: does each of the first two have something to be compared with? Would your warning figure move before the trouble arrives, or only after?",
+    "accessible_equivalent": "Say the same three figures aloud with their target and limit, and explain why the third is useless."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.metrics.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a figure that shows how well you are doing against a goal is a key ______ indicator. A figure that warns you trouble may be coming is a key ______ indicator. The direction a figure moves in from month to month is its ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "performance"
+          ],
+          [
+            "risk"
+          ],
+          [
+            "trend",
+            "trends"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "KPIs look at results against a goal, KRIs warn about risk, and a trend needs the same measurement repeated."
+    },
+    {
+      "id": "isc2.cc.metrics.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 8
+      },
+      "prompt": "Sort each figure. Does it show how well a finished job was done (performance), or warn that trouble may be coming (risk)?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Performance (KPI)": [
+            "Share of last month's help requests that were answered within the promised hour",
+            "Share of staff who completed this year's training by the deadline",
+            "Average time taken to close the incidents of the last quarter",
+            "Share of last week's planned backups that ran"
+          ],
+          "Risk (KRI)": [
+            "Number of key suppliers expected to go out of business this year",
+            "Number of important systems that only one person can repair, and that person is about to retire",
+            "Share of server storage already used, with a limit set at 85%",
+            "Number of security certificates that will expire within 30 days"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Performance (KPI), Risk (KRI)}; scored identically as bucket_assignment.",
+      "explanation": "Performance figures describe work already done against a goal. Risk figures warn of something that has not gone wrong yet."
+    },
+    {
+      "id": "isc2.cc.metrics.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a report says \"we blocked 40,000 attacks\". Explain to a manager why that number is not useful on its own, what you would need to compare it with, the difference between a KPI and a KRI, and what happens when a figure passes its limit.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "target",
+          "goal",
+          "compare",
+          "kpi",
+          "kri",
+          "risk",
+          "limit",
+          "act"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A number needs a target or an earlier figure to compare with. A KPI shows performance against a goal. A KRI warns of risk, and when it passes its limit somebody must act."
+    }
+  ]
+}

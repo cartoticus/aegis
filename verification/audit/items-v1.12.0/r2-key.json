@@ -1,0 +1,603 @@
+{
+  "items": {
+    "isc2.cc.grc-planning::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.grc-planning::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Compliance",
+        "2": "Compliance",
+        "3": "Risk management",
+        "4": "Compliance",
+        "5": "Governance",
+        "6": "Risk management",
+        "7": "Governance",
+        "8": "Governance",
+        "9": "Risk management"
+      }
+    },
+    "isc2.cc.grc-planning::isc2.cc.grc.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "governance"
+        ],
+        [
+          "appetite"
+        ],
+        [
+          "compliance",
+          "compliance checking",
+          "compliance management"
+        ]
+      ]
+    },
+    "isc2.cc.grc-planning::isc2.cc.grc.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Compliance",
+        "2": "Risk management",
+        "3": "Risk management",
+        "4": "Governance",
+        "5": "Compliance",
+        "6": "Governance",
+        "7": "Risk management",
+        "8": "Compliance",
+        "9": "Governance"
+      }
+    },
+    "isc2.cc.measuring-effectiveness::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.measuring-effectiveness::gate": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "90",
+          "90%",
+          "90 %",
+          "90 percent",
+          "90 per cent",
+          "ninety",
+          "ninety percent",
+          "ninety per cent"
+        ],
+        [
+          "no",
+          "n"
+        ],
+        [
+          "3",
+          "3%",
+          "3 %",
+          "3 points",
+          "3 percentage points",
+          "3 percent",
+          "3 per cent",
+          "3pp",
+          "3 pp",
+          "three",
+          "three points",
+          "three percentage points",
+          "-3"
+        ],
+        [
+          "yes",
+          "y"
+        ],
+        [
+          "c",
+          "c.",
+          "figure c",
+          "line c",
+          "(c)"
+        ]
+      ]
+    },
+    "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "performance"
+        ],
+        [
+          "risk"
+        ],
+        [
+          "trend",
+          "trends"
+        ]
+      ]
+    },
+    "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Performance (KPI)",
+        "2": "Risk (KRI)",
+        "3": "Risk (KRI)",
+        "4": "Risk (KRI)",
+        "5": "Performance (KPI)",
+        "6": "Performance (KPI)",
+        "7": "Risk (KRI)",
+        "8": "Performance (KPI)"
+      }
+    },
+    "isc2.cc.identity-lifecycle::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.identity-lifecycle::gate": {
+      "kind": "SELECT",
+      "answer": [
+        "B",
+        "D",
+        "H",
+        "J",
+        "K"
+      ]
+    },
+    "isc2.cc.identity-lifecycle::isc2.cc.identity.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "provisioning",
+          "account provisioning",
+          "user provisioning"
+        ],
+        [
+          "creep"
+        ],
+        [
+          "disabled",
+          "deactivated",
+          "disable",
+          "suspended",
+          "locked"
+        ]
+      ]
+    },
+    "isc2.cc.identity-lifecycle::isc2.cc.identity.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Joiner",
+        "2": "Leaver",
+        "3": "Mover",
+        "4": "Joiner",
+        "5": "Leaver",
+        "6": "Joiner",
+        "7": "Mover",
+        "8": "Leaver",
+        "9": "Mover"
+      }
+    },
+    "isc2.cc.cloud-models::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.cloud-models::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "PaaS",
+        "2": "IaaS",
+        "3": "PaaS",
+        "4": "SaaS",
+        "5": "IaaS",
+        "6": "IaaS",
+        "7": "SaaS",
+        "8": "SaaS",
+        "9": "PaaS"
+      }
+    },
+    "isc2.cc.cloud-models::isc2.cc.cloud.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "self-service",
+          "self service",
+          "selfservice"
+        ],
+        [
+          "elasticity"
+        ],
+        [
+          "pooling"
+        ]
+      ]
+    },
+    "isc2.cc.cloud-models::isc2.cc.cloud.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Private",
+        "2": "Hybrid",
+        "3": "Public",
+        "4": "Public",
+        "5": "Hybrid",
+        "6": "Private",
+        "7": "Community",
+        "8": "Community"
+      }
+    },
+    "isc2.cc.shared-responsibility::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.shared-responsibility::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Always the customer",
+        "2": "Always the customer",
+        "3": "Always the provider",
+        "4": "Always the customer",
+        "5": "Depends on the service",
+        "6": "Depends on the service",
+        "7": "Always the customer",
+        "8": "Always the provider",
+        "9": "Depends on the service",
+        "10": "Always the provider"
+      }
+    },
+    "isc2.cc.shared-responsibility::isc2.cc.shared.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "customer",
+          "the customer",
+          "customers"
+        ],
+        [
+          "provider",
+          "the provider",
+          "cloud provider"
+        ],
+        [
+          "customer",
+          "the customer",
+          "customers"
+        ]
+      ]
+    },
+    "isc2.cc.shared-responsibility::isc2.cc.shared.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "A",
+        "B",
+        "J",
+        "K"
+      ]
+    },
+    "isc2.cc.threat-actors-intelligence::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.threat-actors-intelligence::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Activist",
+        "2": "Insider",
+        "3": "Insider",
+        "4": "Insider",
+        "5": "Activist",
+        "6": "State-backed",
+        "7": "Criminal",
+        "8": "State-backed",
+        "9": "Criminal",
+        "10": "Criminal"
+      }
+    },
+    "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "indicator",
+          "indicator of compromise",
+          "ioc",
+          "indicators"
+        ],
+        [
+          "technique",
+          "techniques"
+        ],
+        [
+          "attribution"
+        ]
+      ]
+    },
+    "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Security tools",
+        "2": "Analysts",
+        "3": "Leaders",
+        "4": "Leaders",
+        "5": "Analysts",
+        "6": "Security tools",
+        "7": "Security tools",
+        "8": "Analysts",
+        "9": "Leaders"
+      }
+    },
+    "isc2.cc.security-testing::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.security-testing::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Dynamic analysis",
+        "2": "Vulnerability scan",
+        "3": "Vulnerability scan",
+        "4": "Vulnerability scan",
+        "5": "Dynamic analysis",
+        "6": "Penetration test",
+        "7": "Penetration test",
+        "8": "Static analysis",
+        "9": "Penetration test",
+        "10": "Static analysis"
+      }
+    },
+    "isc2.cc.security-testing::isc2.cc.testing.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "static",
+          "sast",
+          "static code"
+        ],
+        [
+          "dynamic",
+          "dast"
+        ],
+        [
+          "engagement"
+        ]
+      ]
+    },
+    "isc2.cc.security-testing::isc2.cc.testing.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Purple team",
+        "2": "Purple team",
+        "3": "Purple team",
+        "4": "Red team",
+        "5": "Blue team",
+        "6": "Red team",
+        "7": "Red team",
+        "8": "Blue team",
+        "9": "Blue team"
+      }
+    },
+    "isc2.cc.asset-lifecycle::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.asset-lifecycle::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Keep",
+        "2": "Replace",
+        "3": "Retire",
+        "4": "Keep",
+        "5": "Keep",
+        "6": "Keep",
+        "7": "Replace",
+        "8": "Replace",
+        "9": "Retire",
+        "10": "Retire"
+      }
+    },
+    "isc2.cc.asset-lifecycle::isc2.cc.asset.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "inventory",
+          "asset inventory",
+          "inventory list",
+          "asset register"
+        ],
+        [
+          "support",
+          "life",
+          "service"
+        ],
+        [
+          "sanitising",
+          "sanitizing",
+          "sanitisation",
+          "sanitization",
+          "media sanitization",
+          "media sanitisation",
+          "data sanitization",
+          "data sanitisation"
+        ]
+      ]
+    },
+    "isc2.cc.asset-lifecycle::isc2.cc.asset.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "A",
+        "C",
+        "I",
+        "J"
+      ]
+    },
+    "quiz::cc_grc": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "quiz::cc_metrics": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "quiz::cc_identity_lifecycle": {
+      "kind": "SELECT",
+      "answer": [
+        "D"
+      ]
+    },
+    "quiz::cc_cloud_models": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "quiz::cc_shared_responsibility": {
+      "kind": "SELECT",
+      "answer": [
+        "D"
+      ]
+    },
+    "quiz::cc_threat_intel": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "quiz::cc_security_testing": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "quiz::cc_asset_lifecycle": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "quiz::d2_4": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    }
+  },
+  "recall": {
+    "isc2.cc.grc-planning::isc2.cc.grc.d30.freerecall": {
+      "required_keywords": [
+        "governance",
+        "risk",
+        "compliance",
+        "audit",
+        "rules",
+        "gap",
+        "target",
+        "decides"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d30.freerecall": {
+      "required_keywords": [
+        "target",
+        "goal",
+        "compare",
+        "kpi",
+        "kri",
+        "risk",
+        "limit",
+        "act"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.identity-lifecycle::isc2.cc.identity.d30.freerecall": {
+      "required_keywords": [
+        "job",
+        "access",
+        "add",
+        "remove",
+        "disabled",
+        "deleted",
+        "records",
+        "review"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.cloud-models::isc2.cc.cloud.d30.freerecall": {
+      "required_keywords": [
+        "infrastructure",
+        "platform",
+        "software",
+        "operating",
+        "application",
+        "data",
+        "public",
+        "private"
+      ],
+      "min_correct": 6
+    },
+    "isc2.cc.shared-responsibility::isc2.cc.shared.d30.freerecall": {
+      "required_keywords": [
+        "provider",
+        "data",
+        "sign",
+        "operating",
+        "depends",
+        "service",
+        "work",
+        "accountability"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.threat-actors-intelligence::isc2.cc.threat.d30.freerecall": {
+      "required_keywords": [
+        "criminals",
+        "money",
+        "state",
+        "secrets",
+        "access",
+        "activists",
+        "cause",
+        "change"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.security-testing::isc2.cc.testing.d30.freerecall": {
+      "required_keywords": [
+        "scan",
+        "known",
+        "people",
+        "static",
+        "code",
+        "dynamic",
+        "running",
+        "permission"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.asset-lifecycle::isc2.cc.asset.d30.freerecall": {
+      "required_keywords": [
+        "inventory",
+        "support",
+        "updates",
+        "weaknesses",
+        "overwrite",
+        "secure",
+        "check",
+        "record"
+      ],
+      "min_correct": 5
+    }
+  }
+}

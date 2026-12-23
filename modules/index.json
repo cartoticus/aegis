@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.11.0",
+  "generated_for": "AEGIS 1.12.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -57,21 +57,21 @@
       ]
     },
     {
-      "file": "d2-03-incident-response.arc-module.json",
-      "id": "isc2.cc.d2.incident-response",
-      "title": "Incident Response: the Lifecycle and the Playbook",
-      "dag_branch": "cc.d2.bcdr",
+      "file": "cc-grc-planning.arc-module.json",
+      "id": "isc2.cc.grc-planning",
+      "title": "Governance, Risk & Compliance: Three Jobs, One Plan",
+      "dag_branch": "cc.d2.governance",
       "prerequisites": [
-        "isc2.cc.d1.cia-triad"
+        "isc2.cc.d1.governance"
       ]
     },
     {
-      "file": "d2-04-triage-escalation.arc-module.json",
-      "id": "isc2.cc.d2.triage-escalation",
-      "title": "Triage & Escalation: Who Does What",
-      "dag_branch": "cc.d2.bcdr",
+      "file": "cc-measuring-effectiveness.arc-module.json",
+      "id": "isc2.cc.measuring-effectiveness",
+      "title": "Measuring Security: Numbers That Mean Something",
+      "dag_branch": "cc.d2.governance",
       "prerequisites": [
-        "isc2.cc.d2.incident-response"
+        "isc2.cc.d1.risk-lifecycle"
       ]
     },
     {
@@ -84,12 +84,30 @@
       ]
     },
     {
+      "file": "d5-01-security-awareness.arc-module.json",
+      "id": "isc2.cc.d5.security-awareness",
+      "title": "Security Awareness: Social Engineering & Passwords",
+      "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
       "file": "d3-01-least-privilege.arc-module.json",
       "id": "isc2.cc.d3.least-privilege",
       "title": "Least Privilege & Need-to-Know",
       "dag_branch": "cc.d3.access-controls",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-identity-lifecycle.arc-module.json",
+      "id": "isc2.cc.identity-lifecycle",
+      "title": "Identity Lifecycle: Joiners, Movers & Leavers",
+      "dag_branch": "cc.d3.access-controls",
+      "prerequisites": [
+        "isc2.cc.d3.least-privilege"
       ]
     },
     {
@@ -129,9 +147,27 @@
       ]
     },
     {
-      "file": "d5-01-security-awareness.arc-module.json",
-      "id": "isc2.cc.d5.security-awareness",
-      "title": "Security Awareness: Social Engineering & Passwords",
+      "file": "cc-cloud-models.arc-module.json",
+      "id": "isc2.cc.cloud-models",
+      "title": "Cloud Basics: What You Rent & Who Shares It",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-shared-responsibility.arc-module.json",
+      "id": "isc2.cc.shared-responsibility",
+      "title": "Shared Responsibility: Whose Job Is It?",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.cloud-models"
+      ]
+    },
+    {
+      "file": "cc-threat-actors-intelligence.arc-module.json",
+      "id": "isc2.cc.threat-actors-intelligence",
+      "title": "Threat Actors & Intelligence: Know Who, Learn How",
       "dag_branch": "cc.d5.security-ops",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
@@ -147,12 +183,48 @@
       ]
     },
     {
+      "file": "d2-03-incident-response.arc-module.json",
+      "id": "isc2.cc.d2.incident-response",
+      "title": "Incident Response: the Lifecycle and the Playbook",
+      "dag_branch": "cc.d2.bcdr",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "d2-04-triage-escalation.arc-module.json",
+      "id": "isc2.cc.d2.triage-escalation",
+      "title": "Triage & Escalation: Who Does What",
+      "dag_branch": "cc.d2.bcdr",
+      "prerequisites": [
+        "isc2.cc.d2.incident-response"
+      ]
+    },
+    {
+      "file": "cc-security-testing.arc-module.json",
+      "id": "isc2.cc.security-testing",
+      "title": "Security Testing: Scans, Code Checks & Break-in Tests",
+      "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
       "file": "d5-03-system-hardening.arc-module.json",
       "id": "isc2.cc.d5.system-hardening",
       "title": "System Hardening: Baselines, Patches & Changes",
       "dag_branch": "cc.d5.security-ops",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-asset-lifecycle.arc-module.json",
+      "id": "isc2.cc.asset-lifecycle",
+      "title": "Asset Lifecycle: From Purchase to Disposal",
+      "dag_branch": "cc.d5.security-ops",
+      "prerequisites": [
+        "isc2.cc.d5.system-hardening"
       ]
     },
     {

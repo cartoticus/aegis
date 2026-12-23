@@ -1,0 +1,11 @@
+{
+  "quiz::cc_grc": "An audit shows that set requirements were met when they were checked. New threats, and anything the requirements leave out, still need risk management.",
+  "quiz::cc_metrics": "A KRI warns of trouble that may be coming. If one of those suppliers fails, there is nobody to turn to. The training figure looks back at performance, and the other two are counts with no goal or risk attached.",
+  "quiz::cc_identity_lifecycle": "Disabling stops anyone signing in, and keeps files and records that may still be needed. Deletion follows after a set period.",
+  "quiz::cc_cloud_models": "With PaaS you bring the application, and the provider looks after everything beneath it. \"Private\" is a deployment model: it says who the cloud is for.",
+  "quiz::cc_shared_responsibility": "Accounts and access stay with the customer in every service model, and so does the data. With SaaS, the provider does the other three.",
+  "quiz::cc_threat_intel": "A tactic is what the attacker is trying to achieve, such as getting in. A technique is how they do it, such as a phishing email.",
+  "quiz::cc_security_testing": "The rules of engagement say what may be tested, when and how. Without permission, the same actions can be a crime.",
+  "quiz::cc_asset_lifecycle": "Deleting and quick formatting can leave the contents behind, and an SSD does not store data magnetically. Use its own secure erase, or destroy it.",
+  "quiz::d2_4": "Escalate as soon as the condition is met. A short handover says what is known and what is not. The details can follow."
+}

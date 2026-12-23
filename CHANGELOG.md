@@ -2,6 +2,16 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.12.0 — Dec 2026
+
+- **Eight exam topics that were missing are here.** Governance, risk and compliance; measuring effectiveness; identity lifecycle; cloud models; shared responsibility; threat actors and intelligence; security testing; and asset lifecycle. ARC now covers 26 topics.
+- **Your readiness percentage may fall, even though you did nothing.** Domains 2 to 5 now hold more topics, so the ones you have ticked are a smaller share. Domain 1 is unchanged.
+- **You can read every ARC topic without ARC.** Seventeen topics have no separate lesson, so with ARC learning mode off there was nothing to open. They now have a Learn › button that opens the reading.
+- Five of the new topics open in ARC only after an earlier one. The status page says which.
+- The quizzes for Domains 2 to 5 have nine new questions. Quizzes you have already passed still count.
+- Three exam topics are still missing: wireless security, embedded systems, and defense in depth.
+- Your ticks, ARC progress, review schedule and cleared gates are unchanged.
+
 ## v1.11.0 — Dec 2026
 
 - **AEGIS now follows the ISC2 CC exam outline that took effect on 1 September 2026.** Domains 2 to 5 have new names. Incident response and triage moved to Domain 5, and security awareness moved to Domain 2.

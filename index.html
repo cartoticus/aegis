@@ -162,6 +162,7 @@ li.hidden{display:none}
 /* in-app lessons */
 .learn-btn{flex:none;background:rgba(79,215,201,.1);border:1px solid rgba(79,215,201,.35);color:var(--cyan);
   font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:4px 9px;border-radius:7px;cursor:pointer;margin-top:1px;margin-left:8px;transition:.14s;white-space:nowrap}
+.learn-btn.off{display:none}
 .learn-btn:hover{background:rgba(79,215,201,.22)}
 .learn-btn.read{background:rgba(91,214,160,.1);border-color:rgba(91,214,160,.35);color:var(--green)}
 .lesson-overlay{position:fixed;inset:0;background:rgba(6,9,18,.8);backdrop-filter:blur(4px);z-index:100;
@@ -663,7 +664,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.11.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.12.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -974,7 +975,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">All of Domain 1 and 12 more topics so far. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">All of Domain 1 and 20 more topics so far. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1065,8 +1066,17 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.11.0';
+const APP_VERSION='1.12.0';
 const CHANGELOG=[
+ {v:'1.12.0',date:'Dec 2026',items:[
+   '<b>Eight exam topics that were missing are here.</b> Governance, risk and compliance; measuring effectiveness; identity lifecycle; cloud models; shared responsibility; threat actors and intelligence; security testing; and asset lifecycle. ARC now covers 26 topics.',
+   '<b>Your readiness percentage may fall, even though you did nothing.</b> Domains 2 to 5 now hold more topics, so the ones you have ticked are a smaller share. Domain 1 is unchanged.',
+   '<b>You can read every ARC topic without ARC.</b> Seventeen topics have no separate lesson, so with ARC learning mode off there was nothing to open. They now have a Learn › button that opens the reading.',
+   'Five of the new topics open in ARC only after an earlier one. The status page says which.',
+   'The quizzes for Domains 2 to 5 have nine new questions. Quizzes you have already passed still count.',
+   'Three exam topics are still missing: wireless security, embedded systems, and defense in depth.',
+   'Your ticks, ARC progress, review schedule and cleared gates are unchanged.',
+ ]},
  {v:'1.11.0',date:'Dec 2026',items:[
    '<b>AEGIS now follows the ISC2 CC exam outline that took effect on 1 September 2026.</b> Domains 2 to 5 have new names. Incident response and triage moved to Domain 5, and security awareness moved to Domain 2.',
    '<b>Your readiness percentage may change, even though you did nothing.</b> It now counts only the 30 topics AEGIS teaches that belong to the current exam.',
@@ -1834,24 +1844,24 @@ const DOMAINS=[
    ai:'The CIA triad applies to AI systems too. Keeping training data intact, for example, is what prevents "model poisoning."',
    drill:'ethicsjudge',drillLabel:'Ethics Tribunal'},
   {id:'d2',code:'2',name:'Security Governance',quiz:'governance',
-   learn:[['d2_0','Business Continuity (BC): keeping critical operations running','b'],
+   learn:[['cc_grc','Planning governance, risk and compliance (GRC)','i'],
+     ['cc_metrics','Measuring effectiveness: metrics and key risk indicators','i'],
+     ['d2_0','Business Continuity (BC): keeping critical operations running','b'],
      ['d2_1','Disaster Recovery (DR): restoring systems after an event','b'],
      ['d2_2','Backups — including configs and datasets, not just files','b'],
      ['d2_5','RTO vs RPO and how they drive recovery strategy','i'],
      ['d5_1','Security awareness training: social engineering & password protection','b']],
-   missing:['Planning governance, risk and compliance (GRC)',
-     'Measuring effectiveness: metrics and key risk indicators'],
    res:[['ISC2','Official CC self-paced course'],['PRACTICE','Phishing Triage in The Range'],['CONCEPT','RTO vs RPO, and why passphrase length beats complexity']],
    ai:'An AI system can quietly get worse over time ("model drift"), which is a continuity risk. Recovery includes backing up AI configurations and training datasets.',
    drill:'phish',drillLabel:'Phishing triage'},
   {id:'d3',code:'3',name:'Identity & Access Management',quiz:'iam',
    learn:[['d3_0','Subjects, objects, and the rules between them','b'],
      ['d3_1','Principle of least privilege & need-to-know','b'],
+     ['cc_identity_lifecycle','Identity lifecycle: provisioning, review and removal','b'],
      ['d3_2','Physical vs logical access controls','b'],
      ['d3_3','Segregation (separation) of duties','i'],
      ['d3_4','Privileged accounts and why they are high-risk','i'],
      ['d3_5','Models: DAC, MAC, RBAC','i']],
-   missing:['Identity lifecycle: provisioning, review and removal'],
    res:[['ISC2','Official CC self-paced course'],['PRACTICE','Least-Privilege Workshop in The Range'],['CONCEPT','DAC / MAC / RBAC compared']],
    ai:'Access-control thinking extends to AI: who and what may reach training data and model endpoints.',
    drill:'acl',drillLabel:'Least-privilege workshop'},
@@ -1862,25 +1872,25 @@ const DOMAINS=[
      ['d4_3','Network hardware & topologies: switches, routers, firewalls, access points','b'],
      ['d4_5','Firewalls & segmentation: VLANs, ACLs, DMZs, stateful vs stateless (+ IDS/IPS)','i'],
      ['d4_6','VPNs & secure tunneling: IPsec, OpenVPN, WireGuard, SSL/TLS','i'],
-     ['d4_11','Zero Trust (ZTNA) & SASE: identity-centric, continuously-verified access','a']],
-   missing:['Cloud basics: characteristics, service and deployment models',
-     'Shared responsibility in the cloud',
-     'Wireless security',
+     ['d4_11','Zero Trust (ZTNA) & SASE: identity-centric, continuously-verified access','a'],
+     ['cc_cloud_models','Cloud basics: characteristics, service and deployment models','b'],
+     ['cc_shared_responsibility','Shared responsibility in the cloud','i']],
+   missing:['Wireless security',
      'Embedded systems: industrial control systems and IoT',
      'Defense in depth'],
    res:[['ISC2','Official CC self-paced course'],['PRACTICE','Subnet & CIDR trainer in The Range'],['CONCEPT','Defense in depth & Zero Trust']],
    ai:'Segmentation isolates AI development environments from production data, and Zero Trust protects the pathways high-value training data travels.',
    drill:'subnet',drillLabel:'Subnet & CIDR trainer'},
   {id:'d5',code:'5',name:'Security Operations & Incident Response',quiz:'secops',
-   learn:[['d5_0','Data handling: classification, labeling, retention, destruction','b'],
+   learn:[['cc_threat_intel','Threat actors, threat intelligence and frameworks','b'],
+     ['d5_0','Data handling: classification, labeling, retention, destruction','b'],
      ['d5_2','Logging & monitoring of security events (SIEM)','i'],
      ['d2_3','Incident Response: the IR lifecycle and following playbooks','i'],
      ['d2_4','Roles during detection, triage, and escalation','i'],
+     ['cc_security_testing','Security testing: scans, code analysis and team exercises','i'],
      ['d5_3','System hardening: configuration management, baselines, patching','i'],
+     ['cc_asset_lifecycle','Asset lifecycle: buying, tracking, replacing and disposing','i'],
      ['d5_4','Encryption fundamentals (symmetric / asymmetric / hashing)','i']],
-   missing:['Threat actors, threat intelligence and frameworks',
-     'Security testing: scans, code analysis and team exercises',
-     'Asset lifecycle and change management'],
    res:[['ISC2','Official CC self-paced course'],['PRACTICE','SOC Terminal + IR Simulator in The Range'],['CONCEPT','Symmetric vs asymmetric encryption vs hashing']],
    ai:'SIEM tools use AI to correlate events and cut "alert fatigue." A key new risk: employees leaking data into public LLMs — you are the "human firewall."',
    drill:'ir',drillLabel:'IR simulator'}
@@ -1911,7 +1921,8 @@ const LVL_NAME={b:'Beg',i:'Int',a:'Adv'};
 /* Objective key -> ARC module id. Domain 1 since Phase 1; v1.8.0 (Phase 2) adds
    five pilot objectives across Domains 2-5, each gated by a Range trainer.
    v1.10.0 adds seven that had no lesson. Key order is the Today card's order, so
-   it follows DOMAINS (v1.11.0). Keys and module ids hold progress: never rename.
+   it follows DOMAINS (v1.11.0). v1.12.0 adds eight exam topics; their keys carry
+   no domain number, so a later outline change cannot make them wrong. Keys and module ids hold progress: never rename.
    The Domain 1 meters read ONLY the d1_* keys (arcDomain1ModuleIds); everything
    that should see every module uses arcAllModuleIds(). */
 const ARC_OBJECTIVE_MAP={
@@ -1921,17 +1932,25 @@ const ARC_OBJECTIVE_MAP={
   d1_3:'isc2.cc.d1.code-of-ethics',
   d1_4:'isc2.cc.d1.risk-lifecycle',
   d1_5:'isc2.cc.d1.governance',
+  cc_grc:'isc2.cc.grc-planning',
+  cc_metrics:'isc2.cc.measuring-effectiveness',
   d2_5:'isc2.cc.d2.rto-rpo',
   d5_1:'isc2.cc.d5.security-awareness',
   d3_1:'isc2.cc.d3.least-privilege',
+  cc_identity_lifecycle:'isc2.cc.identity-lifecycle',
   d3_3:'isc2.cc.d3.separation-of-duties',
   d3_4:'isc2.cc.d3.privileged-accounts',
   d3_5:'isc2.cc.d3.access-models',
   d4_1:'isc2.cc.d4.subnetting',
+  cc_cloud_models:'isc2.cc.cloud-models',
+  cc_shared_responsibility:'isc2.cc.shared-responsibility',
+  cc_threat_intel:'isc2.cc.threat-actors-intelligence',
   d5_2:'isc2.cc.d5.logging-monitoring',
   d2_3:'isc2.cc.d2.incident-response',
   d2_4:'isc2.cc.d2.triage-escalation',
+  cc_security_testing:'isc2.cc.security-testing',
   d5_3:'isc2.cc.d5.system-hardening',
+  cc_asset_lifecycle:'isc2.cc.asset-lifecycle',
   d5_4:'isc2.cc.d5.encryption-fundamentals',
 };
 
@@ -2356,7 +2375,34 @@ const QUIZ=[
    e:'<b>Symmetric</b> crypto uses one shared key for both directions — fast, but key distribution is the challenge.'},
   {d:'d5',q:'System hardening includes:',
    o:['Adding extra admin accounts','Applying baselines, patching, and disabling unneeded services','Opening all ports','Sharing passwords for convenience'],a:1,
-   e:'<b>Hardening</b> shrinks the attack surface: enforce a secure baseline, patch, and disable services you do not need.'}
+   e:'<b>Hardening</b> shrinks the attack surface: enforce a secure baseline, patch, and disable services you do not need.'},
+  {d:'d2',q:'A company passes its yearly compliance audit. What does that show?',
+   o:['It is safe from attack until the next audit','Its risk assessment can wait until next year','It met the audited requirements at that time','Its security is better than that of its competitors'],a:2,
+   e:'An audit shows that set requirements were met when they were checked. New threats, and anything the requirements leave out, still need <b>risk management</b>.'},
+  {d:'d2',q:'Which of these works best as a key risk indicator (KRI)?',
+   o:['The number of key suppliers for which there is no backup supplier','The number of emails the company received last year','The share of staff who completed last month\'s training','The number of security tools the company has bought'],a:0,
+   e:'A <b>KRI</b> warns of trouble that may be coming. If one of those suppliers fails, there is nobody to turn to. The training figure looks back at performance, and the other two are counts with no goal or risk attached.'},
+  {d:'d3',q:'On an employee\'s last day, what should normally happen to their account?',
+   o:['It stays active for a month, in case they are needed','It is given to the person who replaces them','It is deleted at once, with everything in it','It is disabled at once, and deleted later'],a:3,
+   e:'<b>Disabling</b> stops anyone signing in, and keeps files and records that may still be needed. Deletion follows after a set period.'},
+  {d:'d4',q:'Developers upload their own application, and the provider runs the servers and the operating system beneath it. Which cloud service model is this?',
+   o:['Infrastructure as a service (IaaS)','Platform as a service (PaaS)','Software as a service (SaaS)','A private cloud'],a:1,
+   e:'With <b>PaaS</b> you bring the application, and the provider looks after everything beneath it. "Private" is a deployment model: it says who the cloud is for.'},
+  {d:'d4',q:'With software as a service (SaaS), which job still belongs to the customer?',
+   o:['Patching the operating system','Fixing flaws in the application','Replacing failed hardware','Deciding which staff may sign in'],a:3,
+   e:'<b>Accounts and access</b> stay with the customer in every service model, and so does the data. With SaaS, the provider does the other three.'},
+  {d:'d5',q:'In MITRE ATT&CK, what is a tactic?',
+   o:['The goal of a step in an attack','The name of the group behind an attack','A web address used in an attack','A tool that blocks an attack'],a:0,
+   e:'A <b>tactic</b> is what the attacker is trying to achieve, such as getting in. A <b>technique</b> is how they do it, such as a phishing email.'},
+  {d:'d5',q:'What must be in place before a penetration test begins?',
+   o:['A finished incident report','A public announcement','Written permission that sets the limits','A clean vulnerability scan'],a:2,
+   e:'The <b>rules of engagement</b> say what may be tested, when and how. Without permission, the same actions can be a crime.'},
+  {d:'d5',q:'A solid-state drive (SSD) that held customer data is leaving the company. Which method makes the data safe?',
+   o:['Delete the files and empty the recycle bin','Run the drive\'s built-in secure erase and check it','Pass a strong magnet over the drive','Do a quick format'],a:1,
+   e:'Deleting and quick formatting can leave the contents behind, and an SSD does not store data magnetically. Use its own <b>secure erase</b>, or destroy it.'},
+  {d:'d5',q:'A first-line analyst confirms that an intruder is inside a server. The playbook says to escalate confirmed intrusions. What should the analyst do?',
+   o:['Find out everything the intruder did, then report it','Repair the server alone, and note it in the log','Pass it on now, with the facts known so far','Wait for a second alert to be sure'],a:2,
+   e:'<b>Escalate</b> as soon as the condition is met. A short handover says what is known and what is not. The details can follow.'}
 ];
 
 const IR_TREE={
@@ -2654,7 +2700,7 @@ function buildDomains(){
           <div class="lp-card lp-learn">
             <h4><span class="lp-ico">📖</span> Learn</h4>
             <p class="k">Tap <b style="color:var(--cyan)">Learn ›</b> to read the lesson, then tick.</p>
-            <ul class="obj-list">${d.learn.map(([key,...o])=>{const hasL=!!LESSONS[key];return `<li data-lvl="${o[1]}"><label class="obj" data-obj="${key}"><input type="checkbox"><span>${o[0]}</span><span class="lvl ${o[1]}">${LVL_NAME[o[1]]}</span>${hasL?`<button class="learn-btn" type="button" data-lesson="${key}">Learn ›</button>`:''}</label></li>`;}).join('')}</ul>
+            <ul class="obj-list">${d.learn.map(([key,...o])=>{const L=LESSONS[key],hasL=L||ARC_OBJECTIVE_MAP[key];return `<li data-lvl="${o[1]}"><label class="obj" data-obj="${key}"><input type="checkbox"><span>${o[0]}</span><span class="lvl ${o[1]}">${LVL_NAME[o[1]]}</span>${hasL?`<button class="learn-btn${L?'':' reading'}" type="button" data-lesson="${key}">Learn ›</button>`:''}</label></li>`;}).join('')}</ul>
             ${d.missing?`<div class="soon"><h5>On the exam, not in AEGIS yet</h5><ul>${d.missing.map(t=>`<li>${t}</li>`).join('')}</ul><p>These do not count in any percentage.</p></div>`:''}
             ${d.ai?`<div class="ai-note"><b>AI in this domain</b>${d.ai}</div>`:''}
             ${d.scope?`<div class="ai-note" style="background:rgba(232,176,75,.06);border-color:rgba(232,176,75,.22)"><b style="color:var(--gold)">Scope note</b>${d.scope}</div>`:''}
@@ -3463,7 +3509,8 @@ function initWhatsNew(){
    ============================================================ */
 let currentLesson=null;
 function openLesson(key){
-  const L=LESSONS[key];if(!L)return;
+  const L=LESSONS[key];if(!L){openReading(key);return;}
+  readingToken++;
   // v1.9.0: with ARC on, the guess comes before the reading here too. It never
   // blocks: every answer, "Not sure" included, leads on to the lesson.
   const mid=arcLive()?ARC_OBJECTIVE_MAP[key]:null;
@@ -3490,6 +3537,41 @@ function openLesson(key){
   document.body.style.overflow='hidden';
   $('#lessonContent').parentElement.scrollTop=0;
 }
+/* v1.12.0 · A topic whose only text is its ARC module. With ARC on, the module's
+   own route applies. With ARC off, fetch that one file when it is asked for and
+   show the reading: no guess, no gate, and nothing saved but the learner's tick. */
+let readingToken=0;
+async function openReading(key){
+  const mid=ARC_OBJECTIVE_MAP[key];if(!mid)return;
+  if(arcLive()&&arcModule(mid)){openArcStatus(mid);return;}
+  const token=++readingToken,box=$('#lessonContent'),btn=$('#lessonDone');
+  const area=areaOfTopic(key),[,topic,lvl]=area.learn.find(t=>t[0]===key);
+  const head=t=>`<span class="l-eyebrow">${areaLabel(area)} · Lesson</span><h3>${t}</h3>`;
+  currentLesson=null;   // until the text is on screen there is nothing to tick
+  $('#lessonOverlay').classList.remove('guessing');
+  box.innerHTML=head(topic)+'<p id="readingState" role="status">Loading the reading…</p>';
+  btn.textContent='Close';
+  $('#lessonOverlay').classList.add('show');document.body.style.overflow='hidden';
+  box.parentElement.scrollTop=0;
+  let m=null;
+  try{
+    const entry=(await fetchJSON('./modules/index.json')).modules.find(x=>x.id===mid);
+    const got=await fetchJSON('./modules/'+entry.file);
+    if(got.id===mid&&got.content.reading_markdown)m=got;
+  }catch(e){ /* m stays null, and the message below says so */ }
+  if(token!==readingToken)return;   // closed, or another lesson was opened meanwhile
+  if(!m){
+    box.innerHTML=head(topic)+`<p id="readingState" role="status">${navigator.onLine?'This reading could not be downloaded.':'You are offline, and this reading is not saved on this device yet.'} Nothing has been marked as read.</p><button class="btn cyan sm" id="readingRetry" type="button">Try again</button>`;
+    $('#readingRetry').onclick=()=>openReading(key);
+    return;
+  }
+  box.innerHTML=head(`${escHtml(m.content.title)} <span class="lvl ${lvl}">${LVL_NAME[lvl]}</span>`)
+    +`<div id="readingBody">${arcMd(m.content.reading_markdown)}</div>
+    <p class="muted" style="font-size:12.5px">To prove you know this topic, turn on ARC learning mode in the Progress tab.</p>`;
+  linkifyGlossary($('#readingBody'));
+  currentLesson=key;
+  btn.textContent=state.objectives[key]?'✓ Completed — close':'Got it — mark complete';
+}
 /* The guess in front of a lesson. The module itself does not start or move. */
 function openLessonGuess(key,mid){
   const L=LESSONS[key];currentLesson=null;
@@ -3498,7 +3580,7 @@ function openLessonGuess(key,mid){
   arcDrawGuess($('#lessonContent'),mid,`<span class="l-eyebrow">${areaLabel(areaOfTopic(key))} · Lesson</span><h3>${L.title}</h3>`,()=>openLesson(key),'Now read the lesson →');
   ov.scrollTop=0;
 }
-function closeLesson(){$('#lessonOverlay').classList.remove('show');document.body.style.overflow='';currentLesson=null;}
+function closeLesson(){readingToken++;$('#lessonOverlay').classList.remove('show');document.body.style.overflow='';currentLesson=null;}
 function initLessons(){
   $('#lessonClose').onclick=closeLesson;
   $('#lessonOverlay').addEventListener('click',e=>{if(e.target.id==='lessonOverlay')closeLesson();});
@@ -4147,6 +4229,8 @@ function arcShowReading(id){
    what it was in v1.5.1, not merely styled to look that way. */
 function syncArcButtons(){
   $$('#domPanels .arc-btn').forEach(b=>b.remove());
+  // A topic with no plain lesson has one way in: ARC while it runs, else Learn.
+  $$('#domPanels .learn-btn.reading').forEach(b=>b.classList.toggle('off',!!arcLive()&&!!arcModule(ARC_OBJECTIVE_MAP[b.dataset.lesson])));
   const a=arcCfg();
   if(!a.enabled||!(ARC.status==='ready'||ARC.status==='degraded'))return;
   Object.entries(ARC_OBJECTIVE_MAP).forEach(([key,mid])=>{
@@ -4306,7 +4390,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus 12 objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus 20 objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

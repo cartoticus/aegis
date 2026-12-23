@@ -1,0 +1,198 @@
+{
+  "id": "isc2.cc.asset-lifecycle",
+  "version": "1.0.0",
+  "domain": "Security Operations & Incident Response",
+  "dag_branch": "cc.d5.security-ops",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.system-hardening"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "cis-controls-v8",
+      "nist-sp800-88r2",
+      "nist-sp800-40r4"
+    ]
+  },
+  "content": {
+    "title": "Asset Lifecycle: From Purchase to Disposal",
+    "prequestion": {
+      "prompt": "Before reading: a company's firewall works perfectly, but its maker stopped issuing security updates last year. What should the company do?",
+      "options": [
+        "Keep it, because it still works",
+        "Keep it until it breaks, then buy a new one",
+        "Start replacing it now",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Weaknesses are still being discovered, and this device will never be fixed again. Its risk grows while it appears to work.",
+      "why_not": [
+        "It passes traffic as before, but each newly found weakness in it will stay open for good.",
+        "By then an attacker may have used it for months. A device can be unsafe long before it breaks.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Everything you own has a life\n\nAn **asset** is anything the organisation relies on: laptops, servers, phones, software, cloud services and the data they hold. Each goes through the same stages: plan and buy, record, use and look after, then retire and dispose. Security has a job in every one.\n\n## Buying\n\nThe cheapest device can be the most expensive one. Before buying, ask:\n\n- **How long will the maker issue security updates?** That is the useful life, whatever the hardware can manage.\n- **Who will look after it?** If nobody will, don't buy it.\n- **Do we need it?** Everything you add is something else to protect.\n\n## Recording: the inventory\n\nYou can't protect what you don't know you have. If a serious flaw is announced this afternoon, the first question will be \"do we have any of those?\" The **inventory** answers it.\n\nFor each asset, record what it is, where it is, **who owns it**, what it is for and when its support ends. The owner is the person who answers for it, not necessarily the one who uses it. Software belongs in the inventory too.\n\nAn inventory that is updated once a year is wrong for most of the year. Good ones are fed automatically. Compare the list with what is really on the network, too. A device that is connected but not listed may be a forgotten one, or one that somebody brought in without asking.\n\n## Support ends\n\nMakers don't support products forever. After the **end of support** date there are no more security updates. (Some makers say *end of life*. Check what they mean by it, because it can also be the date they stop selling.) The device works exactly as it did the day before, which is why this is easy to ignore. But any weakness found from then on stays open.\n\nThese dates are usually published well ahead. Replacement can take months of budget and testing, so start before the date, not on it.\n\nSometimes a device can't be replaced in time, such as a machine tool that only works with an old computer. Then reduce the risk: cut it off from the network as far as possible, watch it closely, and set a date to look at it again. This buys time. It isn't a solution.\n\n## Changes along the way\n\nYou met change control in an earlier topic. Its link with the inventory is simple: when an asset is moved, upgraded or given to someone else, the record changes too. A change that isn't recorded makes the list a little less true.\n\n## Disposal\n\nAn old disk still holds its data. Deleting files, or a quick format, only removes the *list* of what is there, and the contents can often be brought back. **Sanitising** means making the data impractical to recover, however hard someone is likely to try. NIST describes three levels:\n\n- **Clear** — wipe it with ordinary commands, such as overwriting the whole disk. This stops simple recovery, and suits a device that will be used again inside the organisation.\n- **Purge** — a stronger method that defeats even a laboratory. The device may still be usable.\n- **Destroy** — the device can never hold data again, for example because it was shredded.\n\nThe right method depends on how sensitive the data is, where the device is going and **what kind of storage it uses**:\n\n- **Magnetic hard disks** can be overwritten, if they still work.\n- **Solid-state drives (SSDs)** keep hidden spare areas that overwriting can't reach. Use the drive's own secure-erase function, or destroy it. A strong magnet does nothing to an SSD, because it doesn't store data magnetically.\n- **Encrypted from the first day?** Destroying every copy of the key makes the data unreadable. This is **cryptographic erase**. It doesn't work if data was stored before encryption was turned on.\n\nAfterwards, **check** that it worked, **record** what was done, and update the inventory. Think of the devices people forget, such as printers, copiers and phones.\n\n## Worked example\n\nA travel agency closes a branch. The inventory lists eleven devices, but the staff find twelve: a copier was never recorded. It has a disk, with four years of scanned passports. The agency asks the leasing company for a secure erase and a certificate before it lets the copier go. Then it adds copiers to its buying checklist, so that the next one is recorded on the day it arrives."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "It is 1 March 2027. A company checks its equipment against three rules.\n• Retire: nobody needs what it does any more.\n• Replace: it is still needed, and support has ended or will end by 1 September 2027.\n• Keep: it is still needed, and support lasts beyond 1 September 2027.\nDecide what happens to each item.",
+    "hints": [
+      "Apply the rules in the order they are listed, and stop at the first one that fits. Settle one question completely before you look at the next.",
+      "Cross out every detail that none of the three rules mentions. Decide from what is left."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Keep": [
+          "Main firewall: needed all day, support ends December 2028",
+          "Label printer: scratched, slow and needed daily, support ends May 2029",
+          "Loan laptop: needed about twice a year, support ends January 2028",
+          "Design computer: needed weekly, support ends 30 November 2027"
+        ],
+        "Replace": [
+          "Payroll server: fast, reliable and needed every month, support ended January 2027",
+          "Door-lock controller: needed daily, never had a fault, support ended in 2025",
+          "Meeting-room system: bought in 2024 and needed daily, support ends June 2027"
+        ],
+        "Retire": [
+          "Fax server: nobody has needed it since 2024, support ends 2030",
+          "Test server: its project is over and nobody needs it, support ended in 2026",
+          "Tablet: bought in January for an event that is now over, no further need, support ends 2031"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Keep, Replace, Retire}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, make an inventory of the devices in your home that connect to the internet. For each, write who looks after it, and whether you think it still gets updates. Then choose the oldest and write what you would do on the day you get rid of it, step by step.",
+    "calibration_question": "Before checking against the reading: did you find something you had forgotten, such as a television or an old phone in a drawer? Do your last steps include checking that the data is really gone?",
+    "accessible_equivalent": "Say the same inventory aloud, with who looks after each device, then describe the disposal steps for the oldest."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.asset.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the list of everything an organisation has, with an owner for each item, is the ______. The date after which a maker issues no more security updates is the end of ______. Making the data on a device impractical to recover is called ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "inventory",
+            "asset inventory",
+            "inventory list",
+            "asset register"
+          ],
+          [
+            "support",
+            "life",
+            "service"
+          ],
+          [
+            "sanitising",
+            "sanitizing",
+            "sanitisation",
+            "sanitization",
+            "media sanitization",
+            "media sanitisation",
+            "data sanitization",
+            "data sanitisation"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The inventory tells you what you have, the end of support tells you when to replace it, and sanitising comes before it leaves."
+    },
+    {
+      "id": "isc2.cc.asset.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A company is reusing some storage devices and getting rid of others. All of them held customer data. Afterwards, it checks and records each result. Select every method that makes the data safe.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Working magnetic disk, staying in the company: overwrite all of it",
+          "Broken magnetic disk: have it shredded",
+          "Solid-state drive: run its built-in secure erase",
+          "Drive that was encrypted before any data went on it: destroy every copy of the key"
+        ],
+        "distractors": [
+          "Working magnetic disk: delete the files and empty the recycle bin",
+          "Working magnetic disk: do a quick format",
+          "Solid-state drive: pass a strong magnet over it",
+          "Solid-state drive: copy ordinary files onto it until it is full",
+          "Broken magnetic disk: put it in the recycling, since it no longer starts",
+          "Drive that was encrypted last week, after years of use: destroy the key and do nothing else",
+          "Leased copier with a disk: send it back as it is, because the leasing company owns it",
+          "Old phone: take out the SIM card and give the phone away"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Match the method to the storage. Overwriting suits working magnetic disks, SSDs need their own secure erase or destruction, and destroying a key only helps if the data was always encrypted."
+    },
+    {
+      "id": "isc2.cc.asset.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why you cannot protect what is not in the inventory. Say what each entry should record, why a device that still works may need replacing, and how you would safely dispose of an old disk.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "inventory",
+          "support",
+          "updates",
+          "weaknesses",
+          "overwrite",
+          "secure",
+          "check",
+          "record"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The inventory tells you what you have, who owns it and when support ends. Without updates, new weaknesses stay open. Overwrite a working magnetic disk, use secure erase on an SSD, or shred it. Then check it and record it."
+    }
+  ]
+}

@@ -190,7 +190,7 @@ const FAULTS = [
   ['B7',  'baseline lines run together on the gate', P2S, sub(';white-space:pre-line">${escHtml(gate.prompt)}', '">${escHtml(gate.prompt)}')],
   ['B8',  'a module cites an unregistered source',  PROBE, sub('"nist-sp800-128"', '"nist-sp800-999"'), 'modules/d5-03-system-hardening.arc-module.json'],
   // ── v1.11.0 · the Sep 2026 outline (outline suite) ──
-  ['N1',  'topic keys go back to list position',    OUT, both(sub('${d.learn.map(([key,...o])=>{const hasL', "${d.learn.map(([,...o],j)=>{const key=d.id+'_'+j;const hasL"), sub('d.learn.forEach(t=>{if(state.objectives[t[0]])done++;})', "d.learn.forEach((_,j)=>{if(state.objectives[d.id+'_'+j])done++;})"))],
+  ['N1',  'topic keys go back to list position',    OUT, both(sub('${d.learn.map(([key,...o])=>{const L=', "${d.learn.map(([,...o],j)=>{const key=d.id+'_'+j;const L="), sub('d.learn.forEach(t=>{if(state.objectives[t[0]])done++;})', "d.learn.forEach((_,j)=>{if(state.objectives[d.id+'_'+j])done++;})"))],
   ['N2',  'a topic is listed in two domains',       OUT, sub("     ['d5_3',", "     ['d5_1','Security awareness training: social engineering & password protection','b'],\n     ['d5_3',")],
   ['N3',  'a module shows its stored label',        OUT, s => sub("return a?areaLabel(a):m.domain;", "return 'Domain 2 · '+m.domain;")(s)],
   ['N3b', 'a moved topic keeps its old lesson label', OUT, sub('${areaLabel(areaOfTopic(key))} · Lesson', "${areaLabel(areaById(key.slice(0,2)))} · Lesson")],
@@ -204,6 +204,23 @@ const FAULTS = [
   ['N10', 'the domain label becomes a glossary link', OUT, sub("p.classList.contains('l-eyebrow')||", '')],
   ['N11', 'a long label runs under the close button', OUT, sub('display:block;padding-right:44px;', '')],
   ['N12', 'a missing topic gets a tick box',        OUT, sub('${d.missing.map(t=>`<li>${t}</li>`)', '${d.missing.map(t=>`<li><input type="checkbox">${t}</li>`)')],
+  // ── v1.12.0 · eight missing topics, and readings with ARC off ──
+  ...[['grc-planning', 'd1.governance'], ['measuring-effectiveness', 'd1.risk-lifecycle'], ['identity-lifecycle', 'd3.least-privilege'], ['shared-responsibility', 'cloud-models'], ['asset-lifecycle', 'd5.system-hardening']]
+    .map(([f, need], i) => ['Q1' + 'abcde'[i], `${f} no longer waits`, P2S, sub(`"isc2.cc.${need}"`, '"isc2.cc.d1.cia-triad"'), `modules/cc-${f}.arc-module.json`]),
+  ['Q2',  'a new topic is still listed as missing', OUT, sub("missing:['Wireless security',", "missing:['Shared responsibility in the cloud','Wireless security',")],
+  ['Q3',  'a new topic has no domain',              OUT, sub("     ['cc_security_testing','Security testing: scans, code analysis and team exercises','i'],\n", '')],
+  ['Q4',  'metrics yes/no finding named alone',     P2S, s => { const o = s.replace(/"Risk indicators and their limits"/, '"Whether to act on line C"'); if (o === s) throw new Error('pattern not found: revisit'); return o; }, 'modules/cc-measuring-effectiveness.arc-module.json'],
+  ['Q4b', 'metrics key disagrees with the report',  P2S, sub('180 of 200', '170 of 200'), 'modules/cc-measuring-effectiveness.arc-module.json'],
+  ['Q5',  'the ARC-off reading records ARC progress', OUT, sub("  linkifyGlossary($('#readingBody'));", "  linkifyGlossary($('#readingBody'));(state.arc=state.arc||{enabled:false,fsm:{},cards:{},log:[]}).fsm[mid]={state:'PHASE_1_CHUNK'};save();")],
+  ['Q6',  'the ARC-off reading shows the gate',     OUT, sub('${arcMd(m.content.reading_markdown)}</div>', '${arcMd(m.content.reading_markdown)}${escHtml(m.gate.prompt)}</div>')],
+  ['Q7',  'a new topic moves a Domain 1 meter',     P2S, sub('.filter(k=>/^d1_/.test(k))', '.filter(k=>/^(d1|cc)_/.test(k))')],
+  ['Q8',  'a failed download still ticks the topic', OUT, sub("  currentLesson=null;   // until", "  currentLesson=key;   // until")],
+  ['Q9',  'a late file replaces another lesson',    OUT, sub("  if(token!==readingToken)return;", '')],
+  ['Q10', 'the reading skips the guess with ARC on', OUT, sub("  if(arcLive()&&arcModule(mid)){openArcStatus(mid);return;}", '')],
+  ['Q11', 'both buttons show with ARC on',          OUT, sub('.learn-btn.off{display:none}', '')],
+  ['Q12', 'the wrong module is accepted',           OUT, sub("got.id===mid&&", '')],
+  ['Q13', 'every module is fetched for one reading', OUT, sub("  let m=null;\n  try{", "  let m=null;\n  try{await loadArcCorpus();")],
+  ['Q14', 'a new sorting gate lets two misses through', P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/cc-security-testing.arc-module.json'],
 ];
 
 const only = process.argv.slice(2);

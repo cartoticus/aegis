@@ -1,0 +1,189 @@
+{
+  "id": "isc2.cc.cloud-models",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-145",
+      "nsa-cloud-security-basics"
+    ]
+  },
+  "content": {
+    "title": "Cloud Basics: What You Rent & Who Shares It",
+    "prequestion": {
+      "prompt": "Before reading: a team rents virtual machines from a cloud provider, then installs the operating system updates and its own software on them. Which service model is that?",
+      "options": [
+        "Software as a service",
+        "Platform as a service",
+        "Infrastructure as a service",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The team rents the basic machinery and looks after everything it puts on top, including the operating system.",
+      "why_not": [
+        "With software as a service, the program is already finished and running. The team would have nothing to install.",
+        "With a platform, the provider looks after the operating system. Here the team updates it.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## What makes something \"cloud\"\n\nPutting a server in somebody else's building isn't enough. NIST's definition, from 2011 and still the one most people use, lists five characteristics:\n\n- **On-demand self-service** — you get what you need yourself, without waiting for the provider's staff.\n- **Broad network access** — you reach it over the network, from ordinary devices.\n- **Resource pooling** — many customers share the provider's equipment, and are kept apart from each other.\n- **Rapid elasticity** — you can grow or shrink quickly, as demand changes.\n- **Measured service** — use is metered, like electricity.\n\n## Three service models: how much is done for you\n\nThe service model says where the provider's work stops and yours begins. Think of the layers of a computer system: hardware at the bottom, then the operating system, then the application, with your data on top.\n\n**Infrastructure as a service (IaaS).** You rent basic machinery: virtual computers, storage and networks. You choose the operating system, look after it, and install what you like. It gives the most control and the most work.\n\n**Platform as a service (PaaS).** You bring your own application. The provider runs everything it needs underneath, including the operating system. You never log in to a server.\n\n**Software as a service (SaaS).** You use a finished application, usually in a browser. The provider built it and runs it. You choose settings, add users and put in your data.\n\nTwo questions separate them:\n\n1. **Does the customer look after an operating system?** If so, it is IaaS.\n2. **If not, whose application is it?** If the customer brings its own, it is PaaS. If the provider supplies it, it is SaaS.\n\nWatch out for \"we don't want to manage servers\". That rules out IaaS, but it doesn't choose between the other two. Real products also blur the lines, and one provider often sells all three.\n\n## Four deployment models: who shares it\n\nThe deployment model is a separate question. It says who the cloud is for.\n\n- **Public** — open to any customer. The provider owns it.\n- **Private** — for one organisation only. It may run the cloud itself or pay someone else to, and it may be in its own building or elsewhere.\n- **Community** — shared by several organisations with the same needs, such as a group of hospitals under the same privacy law.\n- **Hybrid** — two or more of these that stay separate but are connected, so that data or work can move between them.\n\n\"Private\" is about who it is *for*, not where it stands. And using two clouds that have nothing to do with each other isn't hybrid, because nothing connects them.\n\nAny service model can go with any deployment model. \"Public or private?\" and \"IaaS or SaaS?\" are two different questions, and an exam may ask you either.\n\n## Why this matters for security\n\nThe model tells you what is left for you to protect. With IaaS, an unpatched operating system is your problem. With SaaS it isn't, but who you let in still is. The next topic looks at that split.\n\n## Worked example\n\nA bakery chain uses three services:\n\n- Its **staff rota** is a website it pays for monthly. The bakery types in the shifts, and nothing else: SaaS.\n- Its **cake-ordering app** was written by a cousin. The family uploads each new version, and a service does the rest: PaaS.\n- Its **recipe archive** runs on a rented virtual computer. The bakery set that computer up, and looks after everything on it: IaaS.\n\nAll three are public cloud, because the provider sells the same services to anyone."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Each customer describes what it wants. Choose the service model that fits best. Pay attention to what the customer wants to look after itself.",
+    "hints": [
+      "Sketch the layers from hardware up to data. For each customer, draw a line between what they will look after and what they want done for them.",
+      "If you are stuck between two models, imagine the customer has signed up for each in turn. Look for one that leaves them doing a job they wanted to hand over, or unable to do one they wanted to keep."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "IaaS": [
+          "\"We need forty bare virtual computers for a week. Everything that goes on them, from the system upwards, is our business.\"",
+          "\"Our program needs unusual operating system settings. We will manage those, but we do not want to own hardware.\"",
+          "\"We need storage and networks we can lay out as we please, and we will set up our own servers on top.\""
+        ],
+        "PaaS": [
+          "\"Our developers wrote a booking app. We will supply the code, and the provider should patch everything beneath it.\"",
+          "\"We build our own games. We want somewhere to run them without ever seeing an operating system.\"",
+          "\"We will bring our own web app and its data. Servers and system updates should be somebody else's job.\""
+        ],
+        "SaaS": [
+          "\"We want email that works in a browser today. We will only add our staff.\"",
+          "\"We need an accounting program somebody else has written, runs and updates.\"",
+          "\"We want a ready-made calendar for the whole team, and we will just change its settings.\""
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {IaaS, PaaS, SaaS}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, compare three ways to have dinner: cooking in a rented kitchen, bringing your own recipe to a cook who has everything ready, and eating at a restaurant. For each, write what you do and what is done for you. Match each to a cloud service model. Then write one place where the comparison breaks down.",
+    "calibration_question": "Before checking against the reading: in the middle one, whose recipe was it? If it was the cook's, you described the restaurant.",
+    "accessible_equivalent": "Describe the same three dinners aloud, match each to a service model, and say where the comparison fails."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.cloud.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete NIST's cloud characteristics: getting what you need yourself, without waiting for the provider's staff, is on-demand ______. Being able to grow and shrink quickly is rapid ______. Many customers sharing the provider's equipment is resource ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "self-service",
+            "self service",
+            "selfservice"
+          ],
+          [
+            "elasticity"
+          ],
+          [
+            "pooling"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The other two characteristics are broad network access and measured service."
+    },
+    {
+      "id": "isc2.cc.cloud.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 8
+      },
+      "prompt": "Which deployment model does each describe?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Public": [
+            "A provider sells the same storage service to anyone who signs up",
+            "A freelancer and a bank are both customers of the same open service"
+          ],
+          "Private": [
+            "A cloud in an outside data centre, run by a contractor and used by one company only",
+            "An airline builds a cloud in its own building for its own departments"
+          ],
+          "Community": [
+            "Six universities share a cloud built for their research rules, and nobody else may join",
+            "Several police forces use one cloud designed around the same legal duties"
+          ],
+          "Hybrid": [
+            "A shop's own cloud passes extra work to a public one in busy weeks",
+            "A company's private cloud is linked to a public one, and data moves between them"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Public, Private, Community, Hybrid}; scored identically as bucket_assignment.",
+      "explanation": "Ask who the cloud is for. Open to all is public, one organisation is private, a group with shared needs is community, and linked clouds are hybrid."
+    },
+    {
+      "id": "isc2.cc.cloud.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: name the three cloud service models. For each, say what the customer looks after and what the provider looks after, and give an example of your own. Then explain what makes a cloud public and what makes it private.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "infrastructure",
+          "platform",
+          "software",
+          "operating",
+          "application",
+          "data",
+          "public",
+          "private"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Infrastructure: you manage the operating system and everything above it. Platform: you bring the application. Software: you use a finished one and look after your data and users. Public is open to anyone, private is for one organisation."
+    }
+  ]
+}

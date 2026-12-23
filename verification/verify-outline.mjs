@@ -5,6 +5,9 @@
  * moving a topic would have handed its tick to another one. These checks compare
  * against the real v1.10.0 app, rendered from git history.
  *
+ * v1.12.0 — eight missing topics arrive. The same checks run against v1.11.0 too,
+ * and section R covers the readings that open while ARC is off.
+ *
  *   node verification/verify-outline.mjs                   # test
  *   node verification/verify-outline.mjs --write-baseline  # re-pin the Domains page,
  *                                                          # only when it changes on purpose
@@ -23,15 +26,20 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 const V110_COMMIT = '77c6384';   // v1.10.0, the last release on the Oct 2025 outline
 const V110 = execFileSync('git', ['-C', REPO, 'show', `${V110_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
+const V111_COMMIT = '93af406';   // v1.11.0, the last release before the eight topics
+const V111 = execFileSync('git', ['-C', REPO, 'show', `${V111_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
+
 const server = createServer((req, res) => {
   const n = req.url.split('?')[0].replace(/^\//, '') || 'index.html';
-  let b; try { b = n === 'v110.html' ? V110 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
+  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'Content-Type': TYPES[n.slice(n.lastIndexOf('.'))] || 'application/octet-stream' });
   res.end(b);
 }).listen(PORT);
 const BASE = `http://127.0.0.1:${PORT}/`;
 let pass = 0, fail = 0; const fails = [];
 const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d !== undefined && d !== '' ? ` — ${typeof d === 'string' ? d : JSON.stringify(d)}` : '')); } };
+/* One section that cannot go on must not hide what the others found. */
+const part = async f => { try { await f(); } catch (e) { ok('a section ran to its end', false, String(e.message).split('\n')[0]); } };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const browser = await chromium.launch();
@@ -51,10 +59,10 @@ async function open({ file = 'index.html', seed = {}, width = 390 } = {}) {
    the test does not read its expectation from the app. */
 const LAYOUT = {
   d1: ['Domain 1 · Security Principles', 'd1_0 d1_1 d1_2 d1_3 d1_4 d1_5', 0],
-  d2: ['Domain 2 · Security Governance', 'd2_0 d2_1 d2_2 d2_5 d5_1', 2],
-  d3: ['Domain 3 · Identity & Access Management', 'd3_0 d3_1 d3_2 d3_3 d3_4 d3_5', 1],
-  d4: ['Domain 4 · Networking & Cloud Security', 'd4_0 d4_1 d4_2 d4_3 d4_5 d4_6 d4_11', 5],
-  d5: ['Domain 5 · Security Operations & Incident Response', 'd5_0 d5_2 d2_3 d2_4 d5_3 d5_4', 3],
+  d2: ['Domain 2 · Security Governance', 'cc_grc cc_metrics d2_0 d2_1 d2_2 d2_5 d5_1', 0],
+  d3: ['Domain 3 · Identity & Access Management', 'd3_0 d3_1 cc_identity_lifecycle d3_2 d3_3 d3_4 d3_5', 0],
+  d4: ['Domain 4 · Networking & Cloud Security', 'd4_0 d4_1 d4_2 d4_3 d4_5 d4_6 d4_11 cc_cloud_models cc_shared_responsibility', 3],
+  d5: ['Domain 5 · Security Operations & Incident Response', 'cc_threat_intel d5_0 d5_2 d2_3 d2_4 cc_security_testing d5_3 cc_asset_lifecycle d5_4', 0],
   beyond: ['Beyond the CC', 'd4_4 d4_7 d4_8 d4_9 d4_10 d4_12 d4_13 d4_14 d5_5', 0],
 };
 const KEYS = Object.values(LAYOUT).flatMap(l => l[1].split(' '));
@@ -65,19 +73,19 @@ const ticks = list => Object.fromEntries(list.map(k => [k, true]));
 
 /* ══ K. Every tick stays on its own topic ═══════════════════════════════════ */
 const ALL39 = [6, 6, 6, 15, 6].flatMap((n, d) => Array.from({ length: n }, (_, i) => `d${d + 1}_${i}`));
-for (const [name, list] of [['every topic ticked', ALL39], ['d2_3, d5_1 and d4_7 ticked', ['d2_3', 'd5_1', 'd4_7']], ['nothing ticked', []]]) {
+for (const [from, file] of [['v1.10.0', 'v110.html'], ['v1.11.0', 'v111.html']]) for (const [name, list] of [['every topic ticked', ALL39], ['d2_3, d5_1 and d4_7 ticked', ['d2_3', 'd5_1', 'd4_7']], ['nothing ticked', []]]) await part(async () => {
   const seed = { objectives: ticks(list) };
-  const a = await open({ file: 'v110.html', seed }), b = await open({ seed });
+  const a = await open({ file, seed }), b = await open({ seed });
   const [old, now] = [await rows(a.page), await rows(b.page)];
   await a.ctx.close(); await b.ctx.close();
-  ok(`K ${name}: v1.10.0 shows 39 topics, ${list.length} ticked (precondition)`, old.length === 39 && old.filter(r => r.on).length === list.length, [old.length, old.filter(r => r.on).length]);
+  ok(`K ${name}: ${from} shows 39 topics, ${list.length} ticked (precondition)`, old.length === 39 && old.filter(r => r.on).length === list.length, [old.length, old.filter(r => r.on).length]);
   const on = r => r.filter(x => x.on).map(x => x.text).sort();
-  ok(`K ${name}: the same topics are ticked, by name`, same(on(old), on(now)), on(now).filter(t => !on(old).includes(t)));
-  ok(`K ${name}: each key still means the same topic`, now.length === 39 && old.every(o => now.find(n => n.key === o.key)?.text === o.text));
-}
+  ok(`K ${from}, ${name}: the same topics are ticked, by name`, same(on(old), on(now)), on(now).filter(t => !on(old).includes(t)));
+  ok(`K ${from}, ${name}: each key still means the same topic, beside eight new ones`, now.length === 47 && old.every(o => now.find(n => n.key === o.key)?.text === o.text));
+});
 
 /* ══ S. The rest of a v1.10.0 save is not touched ═══════════════════════════ */
-{
+await part(async () => {
   const fsm = (state, x = {}) => ({ state, gate_attempts: 1, cumulative_attempts: 2, consecutive_failures: 0, pacing_flag: false, repetitions: 1, lapses: 0, has_lapsed: false, previously_mastered: false, consolidation_until: null, interval_days: 3, ...x });
   const until = Date.now() + 9 * 3600e3, IR = 'isc2.cc.d2.incident-response', SA = 'isc2.cc.d5.security-awareness', CIA = 'isc2.cc.d1.cia-triad', RTO = 'isc2.cc.d2.rto-rpo';
   const seed = { objectives: ticks(['d2_3', 'd4_7']), domQuiz: { d1: 100, d2: 100, d5: 90 }, drills: { ir: true }, notes: 'mine', arc: { enabled: true,
@@ -95,7 +103,7 @@ for (const [name, list] of [['every topic ticked', ALL39], ['d2_3, d5_1 and d4_7
   const mods = await page.evaluate(() => Object.entries(ARC_OBJECTIVE_MAP).map(([k, id]) => { const b = document.querySelector(`#domPanels [data-arc="${id}"]`);
     openArcStatus(id); const s = document.querySelector('#arcContent .l-eyebrow').textContent; openArcModule(id); const m = document.querySelector('#arcContent .l-eyebrow').textContent; closeArc();
     return { k, id, panel: +(b?.closest('.dom-panel').dataset.idx ?? 0), row: b?.closest('.obj').dataset.obj, s, m, stored: arcModule(id).domain }; }));
-  ok('S: 18 modules checked (precondition)', mods.length === 18, mods.length);
+  ok('S: 26 modules checked (precondition)', mods.length === 26, mods.length);
   for (const x of mods) {
     ok(`T ${x.k}: ARC button sits on its own topic, in the right domain`, x.row === x.k && Object.values(LAYOUT)[x.panel][1].split(' ').includes(x.k), x);
     ok(`T ${x.k}: status page and module carry the new domain label`, x.s === labelOf(x.k) && x.m === labelOf(x.k), [x.s, x.m]);
@@ -104,45 +112,47 @@ for (const [name, list] of [['every topic ticked', ALL39], ['d2_3, d5_1 and d4_7
   ok('M: the Today card\'s order follows the domains', same(mods.map(x => x.k), CC.filter(k => mods.some(x => x.k === k))), mods.map(x => x.k));
   ok('M: the Domain 1 meters still read the six d1 modules only', await page.evaluate(() => { const i = arcDomain1ModuleIds(); return i.length === 6 && i.every(x => x.startsWith('isc2.cc.d1.')); }));
   await ctx.close();
-}
+});
 
 /* ══ L. The approved layout ═════════════════════════════════════════════════ */
-{
+await part(async () => {
   const { ctx, page } = await open();
   const r = await rows(page);
-  ok('L: 39 topics, each exactly once', r.length === 39 && new Set(r.map(x => x.key)).size === 39 && new Set(r.map(x => x.text)).size === 39, r.length);
+  ok('L: 47 topics, each exactly once', r.length === 47 && new Set(r.map(x => x.key)).size === 47 && new Set(r.map(x => x.text)).size === 47, r.length);
   for (const [i, [id, [label, keys]]] of Object.entries(LAYOUT).entries())
     ok(`L ${id}: holds its topics in order`, same(r.filter(x => x.panel === i).map(x => x.key), keys.split(' ')), r.filter(x => x.panel === i).map(x => x.key).join(' '));
   const soon = await page.evaluate(() => AREAS.map((a, i) => { const p = document.querySelectorAll('.dom-panel')[i], s = p.querySelector('.soon');
     return { id: a.id, label: areaLabel(a), n: s ? s.querySelectorAll('li').length : 0, controls: s ? s.querySelectorAll('input,button,a,.obj').length : 0, says: !!s && /not in AEGIS yet/.test(s.textContent) }; }));
   for (const s of soon) ok(`L ${s.id}: ${LAYOUT[s.id][2]} missing topics listed, with nothing to tick or press`, s.n === LAYOUT[s.id][2] && s.controls === 0 && (s.n === 0 || s.says) && s.label === LAYOUT[s.id][0], s);
-  ok('L: 11 missing topics in all', soon.reduce((t, s) => t + s.n, 0) === 11);
+  ok('L: 3 missing topics in all', soon.reduce((t, s) => t + s.n, 0) === 3);
+  const dup = await page.evaluate(() => { const words = t => t.toLowerCase().split(/\W+/).filter(w => w.length > 4), have = AREAS.flatMap(a => a.learn.map(l => l[1])); return DOMAINS.flatMap(d => d.missing || []).filter(m => have.some(h => { const a = words(m), b = words(h); return a.filter(w => b.includes(w)).length === a.length; })); });
+  ok('L: nothing AEGIS teaches is still listed as missing', dup.length === 0, dup);
   // the difficulty filter still works on moved topics
   const f = await page.evaluate(() => { document.querySelector('.lvl-chip[data-lvl="a"]').click(); const v = [...document.querySelectorAll('#domPanels li[data-lvl]')].filter(l => !l.classList.contains('hidden')).map(l => l.dataset.lvl); document.querySelector('.lvl-chip[data-lvl="all"]').click(); return v; });
   ok('L: "Advanced only" shows the six advanced topics', f.length === 6 && f.every(x => x === 'a'), f);
   await ctx.close();
-}
+});
 
 /* ══ P. Readiness ═══════════════════════════════════════════════════════════ */
-{
+await part(async () => {
   const pct = async seed => { const { ctx, page } = await open({ seed }); const r = await page.evaluate(() => ({ all: overallPct(), d: DOMAINS.map(domainPct), ring: document.getElementById('ringPct').textContent, rows: document.querySelectorAll('#dashDomains .d-row').length, quizCard: document.getElementById('progCards').textContent })); await ctx.close(); return r; };
   const zero = await pct({}), beyond = await pct({ objectives: ticks(LAYOUT.beyond[1].split(' ')), domQuiz: { beyond: 100 } }), topics = await pct({ objectives: ticks(CC) });
   ok('P: nothing ticked reads 0% (precondition)', zero.all === 0 && zero.ring === '0%', zero);
   ok('P: all nine Beyond the CC topics and their quiz add nothing', same([beyond.all, beyond.d], [0, [0, 0, 0, 0, 0]]), beyond);
   ok('P: … nor do they count as a passed quiz', /0\/5/.test(beyond.quizCard), beyond.quizCard);
-  ok('P: all 30 CC topics fill the topic share, so missing topics count in nothing', same(topics.d, [70, 70, 70, 70, 70]), topics.d);
+  ok('P: all 38 CC topics fill the topic share, so missing topics count in nothing', same(topics.d, [70, 70, 70, 70, 70]), topics.d);
   ok('P: the Command screen lists five domains', zero.rows === 5, zero.rows);
   const full = await pct({ objectives: ticks(CC), drills: { ethicsjudge: true, phish: true, acl: true, subnet: true, ir: true }, domQuiz: { d1: 80, governance: 80, iam: 80, netcloud: 80, secops: 80 } });
   ok('P: topics, drills and quizzes together reach 100% in each domain', same(full.d, [100, 100, 100, 100, 100]), full.d);
   const old = await pct({ domQuiz: { d1: 100, d2: 100, d3: 100, d4: 100, d5: 100 } });
   ok('Q: of five old quiz passes only Domain 1 counts', same(old.d, [15, 0, 0, 0, 0]) && /1\/5/.test(old.quizCard), old);
-}
+});
 
 /* ══ Q. Quizzes ═════════════════════════════════════════════════════════════ */
-{
+await part(async () => {
   const { ctx, page } = await open({ seed: { domQuiz: { d2: 100 } } });
   const n = await page.evaluate(() => { const c = {}; QUIZ.forEach(q => (c[q.d] = (c[q.d] || 0) + 1)); return c; });
-  ok('Q: all 38 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 38, n);
+  ok('Q: all 47 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 47, n);
   const taken = await page.evaluate(() => { const out = {}; for (const a of AREAS) { document.querySelector(`[data-drill="quiz"][data-dom="${a.id}"]`).click();
     const seen = [], labels = new Set(); while (quiz.i < quiz.order.length) { const q = QUIZ[quiz.order[quiz.i]]; seen.push(q.d); labels.add(document.querySelector('#quizWrap .q-domain').textContent); quiz.score++; quiz.i++; renderQ(); }
     out[a.id] = { seen: [...new Set(seen)], n: seen.length, labels: [...labels], end: document.getElementById('quizWrap').textContent }; } return { out, saved: state.domQuiz }; });
@@ -154,11 +164,11 @@ for (const [name, list] of [['every topic ticked', ALL39], ['d2_3, d5_1 and d4_7
   const mixed = await page.evaluate(() => { const s = new Set(); for (let i = 0; i < 60; i++) { initQuiz(); quiz.order.forEach(q => s.add(QUIZ[q].d)); } return [...s].sort(); });
   ok('Q: the mixed exam covers the five domains and nothing beyond them', same(mixed, ['d1', 'd2', 'd3', 'd4', 'd5']), mixed);
   await ctx.close();
-}
+});
 
 /* ══ T. No old label, and no key, on any screen ═════════════════════════════ */
-{
-  const STALE = [/BC, DR & Incident Response/, /BC\/DR/, /Access Controls Concepts/, /Domain 3 · Access Controls/, /Network Security\b/, /Domain 4 · Network(?!ing)/, /Security Operations(?! & Incident)(?=$|\n)/m, /Oct(ober)?\.? (1, )?2025/, /\bd[1-5]_\d+\b/];
+await part(async () => {
+  const STALE = [/BC, DR & Incident Response/, /BC\/DR/, /Access Controls Concepts/, /Domain 3 · Access Controls/, /Network Security\b/, /Domain 4 · Network(?!ing)/, /Security Operations(?! & Incident)(?=$|\n)/m, /Oct(ober)?\.? (1, )?2025/, /\bd[1-5]_\d+\b/, /\bcc_[a-z]+/];
   const bad = s => STALE.filter(r => r.test(s)).map(String);
   const read = async file => { const { ctx, page } = await open({ file }); const t = await page.evaluate(() => { const o = {}, text = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = []; while (w.nextNode()) a.push(w.currentNode.nodeValue.trim()); return a.filter(Boolean).join('\n'); };
       for (const v of ['dash', 'domains', 'range', 'progress', 'labs']) o[v] = text(document.getElementById('view-' + v));
@@ -182,23 +192,148 @@ for (const [name, list] of [['every topic ticked', ALL39], ['d2_3, d5_1 and d4_7
   const o = await open({ file: 'v110.html' });
   ok('T outline check: … and a phone still on v1.10.0 is told to update', await o.page.evaluate(async () => { await checkOutlines(true); const b = document.querySelector('.cur-badge[data-currency="cc"]'); return /^Update/.test(b.textContent) && /v1\.11\.0/.test(b.parentElement.parentElement.querySelector('.cur-note').textContent); }));
   await o.ctx.close();
-}
+});
 
 /* ══ B. ARC off: the Domains page, pinned ═══════════════════════════════════
    Replaces the comparisons with v1.7.1 and v1.8.3, which ended when this release
    changed the page on purpose. */
-{
+await part(async () => {
   const { ctx, page } = await open();
   const html = await page.evaluate(() => { selectDomain(1); return document.getElementById('view-domains').outerHTML; }) + '\n';
   await ctx.close();
   if (process.argv.includes('--write-baseline')) { writeFileSync(BASELINE, html); console.log('baseline written'); }
   const want = readFileSync(BASELINE, 'utf8');
   let i = 0; while (i < want.length && want[i] === html[i]) i++;
-  ok('B: ARC off, the Domains page is exactly the pinned v1.11.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
-}
+  ok('B: ARC off, the Domains page is exactly the pinned v1.12.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
+});
+
+/* ══ V. A v1.11.0 save: only the sums change, and only as promised ══════════ */
+await part(async () => {
+  const had = CC.filter(k => !k.startsWith('cc_'));
+  const seed = { objectives: ticks(had), domQuiz: { d1: 100, governance: 100, iam: 100, netcloud: 100, secops: 100 }, drills: { ethicsjudge: true, phish: true, acl: true, subnet: true, ir: true } };
+  const read = async file => { const { ctx, page } = await open({ file, seed }); const r = await page.evaluate(() => ({ d: DOMAINS.map(domainPct), done: DOMAINS.map(d => d.learn.filter(t => state.objectives[t[0]]).length), all: DOMAINS.map(d => d.learn.length), saved: state })); await ctx.close(); return r; };
+  const a = await read('v111.html'), b = await read('index.html');
+  ok('V: v1.11.0 reads 100% everywhere (precondition)', same(a.d, [100, 100, 100, 100, 100]), a.d);
+  ok('V: the topic counts are 6, 7, 7, 9 and 9', same(b.all, [6, 7, 7, 9, 9]), b.all);
+  ok('V: each percentage falls by exactly its share of new topics', b.d.every((p, i) => Math.abs(p - (30 + 70 * a.all[i] / b.all[i])) <= 0.5), b.d);
+  ok('V: Domain 1 does not move', b.d[0] === 100, b.d);
+  ok('V: the quiz passes and drills still count', same([b.saved.domQuiz, b.saved.drills], [seed.domQuiz, seed.drills]) && b.d[1] > 70);
+});
+
+/* ══ R. ARC off: a topic without a lesson opens its reading ═════════════════ */
+const ONLY_READING = { d5_2: 'd5-02-logging-monitoring', d2_3: 'd2-03-incident-response', d2_4: 'd2-04-triage-escalation', d2_5: 'd2-05-rto-rpo', d3_3: 'd3-03-separation-of-duties', d3_4: 'd3-04-privileged-accounts', d3_5: 'd3-05-access-models', d5_3: 'd5-03-system-hardening', d5_4: 'd5-04-encryption-fundamentals',
+  cc_grc: 'cc-grc-planning', cc_metrics: 'cc-measuring-effectiveness', cc_identity_lifecycle: 'cc-identity-lifecycle', cc_cloud_models: 'cc-cloud-models', cc_shared_responsibility: 'cc-shared-responsibility', cc_threat_intel: 'cc-threat-actors-intelligence', cc_security_testing: 'cc-security-testing', cc_asset_lifecycle: 'cc-asset-lifecycle' };
+const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('aegis.state.v1')));
+const goTo = (page, k) => page.evaluate(k => { window.scrollTo = () => {}; /* no smooth scroll to wait out */ selectDomain(AREAS.indexOf(areaOfTopic(k))); }, k);
+const learn = k => `#domPanels .learn-btn[data-lesson="${k}"]`;
+const shown = page => page.evaluate(() => ({ open: document.getElementById('lessonOverlay').classList.contains('show'), text: document.getElementById('lessonContent').textContent, done: document.getElementById('lessonDone').textContent, body: !!document.getElementById('readingBody') }));
+await part(async () => {
+  const { ctx, page } = await open();
+  const asked = []; page.on('request', r => { if (/\/(modules|arc)\//.test(r.url())) asked.push(r.url().split('/').pop()); });
+  const b = await page.evaluate(() => [...document.querySelectorAll('#domPanels .learn-btn')].map(x => [x.dataset.lesson, x.classList.contains('reading')]));
+  ok('R: 19 lessons and 17 readings have a Learn button', b.length === 36 && same(b.filter(x => x[1]).map(x => x[0]).sort(), Object.keys(ONLY_READING).sort()), b.length);
+  for (const [k, file] of Object.entries(ONLY_READING)) {
+    const m = JSON.parse(readFileSync(ROOT + 'modules/' + file + '.arc-module.json', 'utf8'));
+    await goTo(page, k); await page.evaluate(() => save());
+    const before = await saved(page), n = asked.length;
+    ok(`R ${k}: nothing is fetched before the tap`, n === 0 || !asked.includes(file + '.arc-module.json'));
+    await page.click(learn(k));
+    await page.waitForSelector('#readingBody').catch(() => {});
+    const s = await shown(page);
+    ok(`R ${k}: the reading opens under its own domain`, s.body && s.text.includes(m.content.title) && /Worked example/.test(s.text) && s.text.startsWith(labelOf(k) + ' · Lesson'), s.text.slice(0, 120));
+    ok(`R ${k}: only the list and this one file were fetched`, same(asked.slice(n).sort(), ['index.json', file + '.arc-module.json'].sort()), asked.slice(n));
+    const vp = m.gate.validation_payload, secret = [m.content.prequestion.prompt, ...m.content.prequestion.options.filter(o => o !== 'Not sure' && o.length > 30), m.content.prequestion.why, m.gate.prompt.split('\n')[0], ...(m.gate.hints || []), ...Object.values(vp.buckets || {}).flat(), ...(vp.correct_set || []), ...(vp.distractors || []), ...(vp.slot_labels || []), ...m.drills.map(d => d.prompt)];
+    ok(`R ${k}: no guess, gate or answer is in it`, secret.length > 8 && !secret.some(x => s.text.includes(x)) && await page.evaluate(() => !document.querySelector('#lessonContent :is(.choice,input,select,#arcPQ,#arcWidget)')), secret.find(x => s.text.includes(x)));
+    ok(`R ${k}: opening it saves nothing`, same(await saved(page), before) && await page.evaluate(() => { save(); return true; }) && same(await saved(page), before));
+    await page.click('#lessonDone');
+    const after = await saved(page), diff = Object.keys({ ...before, ...after }).filter(x => !same(before[x], after[x])).sort();
+    ok(`R ${k}: the learner's tick is all that is recorded`, after.objectives[k] === true && Object.keys(after.objectives).length === Object.keys(before.objectives || {}).length + 1 && same(after.arc, before.arc) && same(after.srs, before.srs) && diff.every(x => ['objectives', 'weekCount', 'streak', 'lastActive', 'activity', 'days', 'weekStart', 'lastDay'].includes(x)), diff);
+    ok(`R ${k}: the button now says Reread`, /Reread/.test(await page.locator(learn(k)).innerText()));
+  }
+  ok('R: the engine never started', await page.evaluate(() => ARC.status) === 'idle' && !asked.includes('arc-core.mjs'));
+  await ctx.close();
+});
+await part(async () => { // the download fails, in each way it can
+  const { ctx, page } = await open(); const k = 'cc_grc', F = '**/modules/cc-grc-planning.arc-module.json';
+  await goTo(page, k); await page.evaluate(() => save());
+  const before = await saved(page);
+  for (const [name, glob, how] of [['the file is missing', F, r => r.fulfill({ status: 404, body: 'x' })], ['the list is missing', '**/modules/index.json', r => r.abort()], ['the file is cut short', F, r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"isc2.cc.grc' })],
+    ['the wrong file arrives', F, r => r.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(ROOT + 'modules/cc-cloud-models.arc-module.json') })]]) {
+    await page.route(glob, how);
+    await page.click(learn(k)); await page.waitForSelector('#readingRetry').catch(() => {});
+    const s = await shown(page);
+    ok(`R failed, ${name}: it says so`, s.open && !s.body && /could not be downloaded/.test(s.text) && /Nothing has been marked/.test(s.text), s.text);
+    ok(`R failed, ${name}: the button only closes`, s.done === 'Close');
+    await page.click('#lessonDone');
+    ok(`R failed, ${name}: no tick, nothing saved`, same(await saved(page), before) && !(await shown(page)).open);
+    await page.unroute(glob);
+  }
+  await page.route(F, r => r.abort()); await page.click(learn(k)); await page.waitForSelector('#readingRetry').catch(() => {}); await page.unroute(F);
+  await page.click('#readingRetry').catch(() => {}); await page.waitForSelector('#readingBody').catch(() => {});
+  ok('R failed: Try again works once the file is back', (await shown(page)).body);
+  await page.click('#lessonClose');
+  // a slow file must not land on another lesson, or on a closed one
+  let go; const gate = new Promise(r => (go = r));
+  await page.route(F, async r => { await gate; r.continue(); });
+  await page.click(learn(k));
+  ok('R slow: it says it is loading, with nothing to tick', /Loading/.test((await shown(page)).text) && (await shown(page)).done === 'Close');
+  await page.click('#lessonClose'); await page.evaluate(() => openLesson('d5_0'));
+  const mine = (await shown(page)).text; go(); await page.waitForTimeout(400);
+  ok('R slow: a late file does not replace the lesson opened since', (await shown(page)).text === mine);
+  await page.click('#lessonDone');
+  const o = (await saved(page)).objectives;
+  ok('R slow: … and the tick goes to the lesson on screen', o.d5_0 === true && !o.cc_grc, o);
+  await ctx.close();
+});
+await part(async () => { // ARC on: one way in, through the guess. ARC on but not loading: the reading is still there
+  const { ctx, page } = await open({ seed: { arc: { enabled: true, fsm: {}, cards: {}, log: [] } } });
+  await page.waitForFunction(() => ARC.status === 'ready');
+  const vis = () => page.evaluate(() => [...document.querySelectorAll('#domPanels .learn-btn')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.dataset.lesson));
+  await goTo(page, 'cc_cloud_models');
+  const on = await vis();
+  ok('R ARC on: the 17 use their ARC button only, and lessons keep Learn', on.length === 19 && !on.some(k => ONLY_READING[k]), on);
+  await page.evaluate(() => openLesson('cc_cloud_models'));
+  ok('R ARC on: … and no other route skips the guess', await page.evaluate(() => document.getElementById('arcOverlay').classList.contains('show') && !document.getElementById('lessonOverlay').classList.contains('show')));
+  await page.evaluate(() => { closeArc(); switchView('progress'); }); await page.click('#arcToggle'); await goTo(page, 'cc_cloud_models');
+  ok('R: switching ARC off brings the 17 Learn buttons back', (await vis()).length === 36);
+  await ctx.close();
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  await c2.addInitScript(() => localStorage.setItem('aegis.state.v1', JSON.stringify({ lastSeenVersion: '__x', arc: { enabled: true, fsm: {}, cards: {}, log: [] } })));
+  await c2.route('**/modules/index.json', r => r.abort());
+  const p2 = await c2.newPage(); await p2.goto(BASE + 'index.html'); await p2.waitForFunction(() => ARC.status === 'unavailable');
+  ok('R ARC cannot start: the 17 Learn buttons stay', await p2.evaluate(() => { selectDomain(1); return [...document.querySelectorAll('.learn-btn.reading')].filter(b => getComputedStyle(b).display !== 'none').length; }) === 17);
+  await c2.close();
+});
+await part(async () => { // offline, through the real service worker
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); ctx.setDefaultTimeout(15000);
+  await ctx.addInitScript(() => { if (!localStorage.getItem('aegis.state.v1')) localStorage.setItem('aegis.state.v1', JSON.stringify({ lastSeenVersion: '__x' })); });
+  const page = await ctx.newPage(); await page.goto(BASE); await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForFunction(async () => !!navigator.serviceWorker.controller && !!(await caches.match('./modules/cc-asset-lifecycle.arc-module.json'))).catch(() => {});
+  await ctx.setOffline(true); await page.reload().catch(() => {});
+  await page.evaluate(() => { closeWhatsNew(); if (document.getElementById('explainerOverlay').classList.contains('show')) closeExplainer(); closeWhatsNew(); });
+  await goTo(page, 'cc_asset_lifecycle'); await page.click(learn('cc_asset_lifecycle')); await page.waitForSelector('#readingBody').catch(() => {});
+  ok('R offline: a reading saved on the device opens', (await shown(page)).body, (await shown(page)).text.slice(0, 200));
+  await page.click('#lessonClose');
+  await page.evaluate(async () => { for (const n of await caches.keys()) for (const q of await (await caches.open(n)).keys()) if (q.url.includes('cc-asset')) await (await caches.open(n)).delete(q); });
+  await page.click(learn('cc_asset_lifecycle')); await page.waitForSelector('#readingRetry').catch(() => {});
+  ok('R offline: one that is not saved says why', /You are offline/.test((await shown(page)).text), (await shown(page)).text.slice(0, 200));
+  await ctx.close();
+});
+for (const width of [300, 320, 360, 390]) await part(async () => {
+  const { ctx, page } = await open({ width });
+  for (const k of Object.keys(ONLY_READING).filter((_, i) => width === 300 || i % 3 === 0)) {
+    await goTo(page, k); await page.click(learn(k)); await page.waitForSelector('#readingBody').catch(() => {});
+    const g = await page.evaluate(() => { const vw = innerWidth, modal = document.querySelector('#lessonOverlay .lesson-modal'), x = document.getElementById('lessonClose').getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(document.querySelector('#lessonContent .l-eyebrow'));
+      return { side: modal.scrollWidth - modal.clientWidth, out: [...document.querySelectorAll('#lessonContent *')].filter(e => e.getBoundingClientRect().right > vw + 0.5).length, page: document.documentElement.scrollWidth - vw, len: document.getElementById('readingBody')?.textContent.length || 0,
+        hit: [...r.getClientRects()].filter(a => a.right > x.left && a.bottom > x.top && a.top < x.bottom).length }; });
+    ok(`R @${width} ${k}: the reading fits the screen, clear of the close button`, g.len > 1500 && g.side <= 1 && g.out === 0 && g.page <= 0 && g.hit === 0, g);
+    await page.click('#lessonClose');
+  }
+  await ctx.close();
+});
 
 /* ══ W. Phone widths ════════════════════════════════════════════════════════ */
-for (const width of [300, 320, 360, 390, 1280]) {
+for (const width of [300, 320, 360, 390, 1280]) await part(async () => {
   const { ctx, page } = await open({ width });
   for (let i = 0; i < 6; i++) {
     const w = await page.evaluate(i => { selectDomain(i); const vw = document.documentElement.clientWidth;
@@ -212,7 +347,7 @@ for (const width of [300, 320, 360, 390, 1280]) {
     return [...r.getClientRects()].filter(a => a.right > x.left && a.left < x.right && a.bottom > x.top && a.top < x.bottom).length; });
   ok(`W @${width} lesson: the longer label stays clear of the close button`, l === 0, l);
   await ctx.close();
-}
+});
 
 await browser.close(); server.close();
 ok('no page errors', errors.length === 0, errors.join(' | '));

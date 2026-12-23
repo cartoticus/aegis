@@ -1,0 +1,195 @@
+{
+  "id": "isc2.cc.security-testing",
+  "version": "1.0.0",
+  "domain": "Security Operations & Incident Response",
+  "dag_branch": "cc.d5.security-ops",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-115",
+      "nist-sp800-53r5",
+      "owasp-devguide",
+      "owasp-threat-modeling",
+      "cis-controls-v8"
+    ]
+  },
+  "content": {
+    "title": "Security Testing: Scans, Code Checks & Break-in Tests",
+    "prequestion": {
+      "prompt": "Before reading: a vulnerability scanner checks a company's servers and reports no known weaknesses. Are the servers safe?",
+      "options": [
+        "Yes, that is what the scanner is for",
+        "Not proven, because a scan only finds what it knows to look for",
+        "No, scanners always miss something serious",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A scanner compares what it sees with a list of known problems. A clean report means nothing on the list was found.",
+      "why_not": [
+        "The scanner looks for known problems. A flaw in a program the company wrote itself would not be on its list.",
+        null,
+        "It may have missed something, or there may be nothing to find. A clean scan does not prove it either way.",
+        null
+      ]
+    },
+    "reading_markdown": "## Permission first\n\nTesting security means doing some of the things attackers do. Without permission that is a crime in many countries, whatever you meant by it. So before any test, get **written permission** from someone with the authority to give it. With it goes an agreement called the **rules of engagement**, which says what may be tested, when, by which methods, and whom to call if something breaks.\n\n## Four kinds of test\n\n**Vulnerability scan.** An automated tool checks many systems against a list of known weaknesses: missing patches, old versions, default passwords. It is quick and cheap, so run it often. It doesn't break in, and it can raise false alarms. It also rates each weakness by itself, and doesn't see how two small ones could be combined.\n\n**Static analysis** (also called SAST). A tool reads the **source code** without running it. It can be used while the program is still being written, which is the cheapest time to fix a fault. It can't see problems that only appear when the program is running, or in how it was set up.\n\n**Dynamic analysis** (also called DAST). A tool tests an application **while it runs**, from the outside, by sending input and watching the response. It doesn't need the code. It can only test the parts it manages to reach.\n\n**Penetration test.** Skilled **people** try to get in, as an attacker would, within the agreed rules. They combine weaknesses and show what could really be reached. It is slower and costs more, and it shows one team's results at one time.\n\nThe names overlap in everyday use. Some people call a dynamic tool a \"web scanner\", and testers use scanners in their work. To tell them apart, ask:\n\n1. Is it reading code? *Static.*\n2. Are people trying to break in, to see how far they get? *Penetration test.*\n3. Is a tool trying out how one running application behaves? *Dynamic.*\n4. Is a tool checking systems against a list of known weaknesses? *Vulnerability scan.*\n\n## Why one isn't enough\n\nA scan is wide and shallow: it covers every system you point it at, but only for known problems. A penetration test is narrow and deep. Scan regularly and fix what you find, so that the testers' expensive days aren't spent on missing patches.\n\nWhichever you use, finding is only half of it. Rank the results by risk, fix them, and **test again** to be sure the fix worked.\n\n## Before there is anything to test\n\n**Threat modelling** happens at the design stage, with a pen and a drawing. The team asks four questions: what are we building, what could go wrong, what will we do about it, and did we do it well enough? It finds mistakes before anyone has built them.\n\n## Teams and exercises\n\nLarger organisations also test their defenders.\n\n- The **red team** plays the attacker, often without most staff being told.\n- The **blue team** defends: it watches, detects and responds.\n- In a **purple team** exercise, the two work side by side. Red shows a method, blue checks whether it was noticed, and they improve the detection together. It is a way of working more than a separate team.\n\nA **physical test** checks doors, badges and people: can a stranger with a ladder and a confident smile walk in? It needs written permission too, and testers carry a letter to prove it.\n\n## Worked example\n\nA school builds its own website for exam results. At the design stage, the team asks what could go wrong and decides that results must stay hidden until the release day. While writing, a static tool warns that one line trusts whatever the user types. When a trial copy is running, a dynamic tool finds that an error page shows too much. The weekly scan spots an outdated server. Finally two testers, with a signed letter from the head, combine a weak password and a forgotten test page, and see the results a day early. Each method found something the others had missed."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Match each need to the test that fits it best.\n• Vulnerability scan: a tool checks many systems against a list of known weaknesses.\n• Static analysis: a tool reads source code without running it.\n• Dynamic analysis: a tool tries out one running application from the outside, without its code.\n• Penetration test: people try to break in, to show how far an attacker could get.",
+    "hints": [
+      "For each need, write down three facts before you choose: what is being examined, whether it is running, and whether a tool or a person does the work.",
+      "If two tests both seem possible, imagine that each has been done and its report is on your desk. Ask which report would answer the need, and which would leave you still wondering."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Vulnerability scan": [
+          "Every Monday, look over 400 working servers for missing patches",
+          "Find which office printers still have the password they were sold with",
+          "Compare the software versions on all company laptops with a published list of known flaws"
+        ],
+        "Static analysis": [
+          "Warn developers about unsafe lines while the program is still unfinished and cannot run",
+          "Search a new app's code for passwords that somebody typed into it"
+        ],
+        "Dynamic analysis": [
+          "With a supplier's written agreement, automatically send strange input to its live web form and record how it reacts",
+          "Have a tool click through one finished website and check how it handles signing in and out"
+        ],
+        "Penetration test": [
+          "Learn whether a skilled visitor could get from the guest Wi-Fi to the payroll records",
+          "Show the directors what an intruder could reach by combining three small weaknesses",
+          "Have specialists attack the shop's systems for a week, under agreed limits, and report what they reached"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Vulnerability scan, Static analysis, Dynamic analysis, Penetration test}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, plan how you would test the security of a house. Write one check that works from a list, one that studies the building plans, one that tries the doors and windows from outside, and one where a trusted friend really tries to get in. For each, write what it would miss. Then write the permission note your friend should carry.",
+    "calibration_question": "Before checking against the reading: did each check find something the others could not? Does your note say what is allowed, when, and whom to ring?",
+    "accessible_equivalent": "Describe the same four checks aloud, what each would miss, and what the permission note must say."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.testing.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: analysis that reads the source code without running it is ______ analysis. Analysis that tests an application while it runs is ______ analysis. The written agreement on what testers may do is called the rules of ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "static",
+            "sast",
+            "static code"
+          ],
+          [
+            "dynamic",
+            "dast"
+          ],
+          [
+            "engagement"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Static reads, dynamic runs, and nobody tests anything without agreed rules of engagement."
+    },
+    {
+      "id": "isc2.cc.testing.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Sort each action by the team it shows.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Red team": [
+            "Send staff a convincing fake email, to see who lets the \"attacker\" in",
+            "Try to reach the finance server without being noticed",
+            "Copy the methods of a real criminal group during an exercise"
+          ],
+          "Blue team": [
+            "Watch the alerts and cut off a suspicious laptop",
+            "Write a new alert after noticing an unusual sign-in",
+            "Search the logs for signs of an intruder"
+          ],
+          "Purple team": [
+            "Attackers and defenders sit together, and repeat one attack until the alert works",
+            "A tester shows each step as it happens, so that the monitoring staff can check whether they saw it",
+            "Both sides compare notes after every attempt, and adjust the detection before the next one"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Red team, Blue team, Purple team}; scored identically as bucket_assignment.",
+      "explanation": "Red attacks, blue defends, and purple is the two working together to improve detection."
+    },
+    {
+      "id": "isc2.cc.testing.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain the difference between a vulnerability scan and a penetration test, and why an organisation needs both. Say what static and dynamic analysis each look at, and what you must have in writing before any test.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "scan",
+          "known",
+          "people",
+          "static",
+          "code",
+          "dynamic",
+          "running",
+          "permission"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A scan is automated and finds known weaknesses across many systems. In a penetration test, people combine weaknesses to see how far they get. Static reads code, dynamic tests a running application, and all of it needs written permission."
+    }
+  ]
+}

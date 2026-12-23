@@ -1,0 +1,798 @@
+{
+  "instructions": "see prompt",
+  "modules": [
+    {
+      "module": "isc2.cc.grc-planning",
+      "title": "Governance, Risk & Compliance: Three Jobs, One Plan",
+      "reading": "## Three words that travel together\n\n**GRC** stands for governance, risk and compliance. They are often one team and one plan, but each does a different job, and each answers its own question.\n\n- **Governance** asks: *who decides, and where are we heading?* It sets goals, gives people authority and checks that the work is going the right way.\n- **Risk management** asks: *what could go wrong, and what shall we do about it?* It finds dangers, judges how likely and how harmful they are, and picks a response.\n- **Compliance** asks: *are we meeting the rules we have to meet, and can we prove it?* The rules may be laws, contracts or the organisation's own policies.\n\nYou met the documents of governance, such as policies and standards, in an earlier topic. This one is about planning the work.\n\n## How the three fit together\n\nGovernance comes first, because somebody must have the authority to choose. Leaders say what matters most and how much risk they are willing to live with, which is called **risk appetite**. (You will also hear *risk tolerance*.)\n\nRisk management works inside those limits. It tells leaders what they are facing, so that money goes to the biggest problems and not the loudest ones.\n\nCompliance checks what was promised against what is really done. What it finds goes back to leaders, and the circle starts again.\n\nIf one is missing, you can usually tell:\n\n- **No governance:** good people work hard on different things, and nobody can settle an argument.\n- **No risk management:** money is spent on whatever was in the news.\n- **No compliance:** everyone believes the rules are being followed, until a regulator or customer asks for proof.\n\n## Compliant is not the same as secure\n\nA set of requirements is written for many organisations at once, and it is updated slowly. Yours may face a danger the authors never thought of. Meeting the requirements is a floor to stand on. Risk management tells you how much further to go.\n\nThe opposite also happens. A company can protect itself well and still fail an audit, because it kept no records.\n\n## Making a plan\n\nA simple yearly plan has five steps:\n\n1. **Know your setting.** What does the organisation do, and which laws and contracts apply to it?\n2. **Agree who is responsible.** Every important decision needs a named person.\n3. **Describe today and the target.** Compare what you do now with where you want to be. The difference is the **gap**. NIST's Cybersecurity Framework calls the two descriptions a *Current Profile* and a *Target Profile*.\n4. **Close the biggest gaps first**, judged by risk.\n5. **Check, report and repeat.** Leaders need to see whether the plan is working.\n\nA framework such as NIST's is a menu of results to aim for. It helps you ask good questions, but adopting one is not proof that you are secure.\n\n## Telling them apart\n\nThe same subject can belong to any of the three. Take passwords:\n\n- Leaders make one manager responsible for the sign-in policy. That is governance.\n- An analyst works out what a stolen password could cost. That is risk management.\n- A reviewer checks that every system enforces the agreed length. That is compliance.\n\nSo don't go by the topic. Ask what the task is *for*: choosing direction and authority, understanding and handling a danger, or checking against a rule.\n\n## Worked example\n\nA small theatre sells tickets online. Its trustees make the general manager responsible for customer data (governance). The manager and a volunteer list what could go wrong, and decide that losing the ticket system in December would hurt most, so they arrange a backup sales line (risk). The manager also checks their fire-safety records against the terms of the council's licence, and finds that two are missing (compliance). The trustees see both results and approve a small budget. That is GRC in a building with six staff.",
+      "items": [
+        {
+          "id": "isc2.cc.grc-planning::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a company passes its yearly security audit with no findings. Is it secure?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, because an outside auditor checked it"
+            },
+            {
+              "letter": "B",
+              "text": "Yes, until the next audit is due"
+            },
+            {
+              "letter": "C",
+              "text": "Not necessarily"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.grc-planning::gate",
+          "bank": "gate",
+          "prompt": "These tasks all happen at one delivery company. Sort each by its main purpose.\n• Governance: sets direction, or decides who has authority.\n• Risk management: works out what could go wrong, or chooses what to do about it.\n• Compliance: checks practice against a rule, or gathers proof that a rule is met.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Compliance",
+            "Governance",
+            "Risk management"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A director looks at twenty laptops to see whether they follow the company's encryption policy"
+            },
+            {
+              "n": 2,
+              "text": "A lawyer compares a new privacy law with how the company handles addresses today"
+            },
+            {
+              "n": 3,
+              "text": "A team estimates how often the depot floods, and what each flood would cost"
+            },
+            {
+              "n": 4,
+              "text": "An assistant collects screenshots to show an auditor that backups are tested"
+            },
+            {
+              "n": 5,
+              "text": "Senior staff settle whether the security team will report to finance or to operations"
+            },
+            {
+              "n": 6,
+              "text": "Staff list what would happen if the map supplier went out of business"
+            },
+            {
+              "n": 7,
+              "text": "The chief executive names the manager who has the final say on accepting risks"
+            },
+            {
+              "n": 8,
+              "text": "The directors approve the security goals for the next three years"
+            },
+            {
+              "n": 9,
+              "text": "Two directors choose between insuring the vans and fitting them with trackers"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.grc-planning::isc2.cc.grc.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: deciding who has authority and where the organisation is heading is ______. The amount of risk leaders are willing to live with is called risk ______. Checking practice against laws, contracts and policies is ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.grc-planning::isc2.cc.grc.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each question to the area that answers it.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Compliance",
+            "Governance",
+            "Risk management"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Are staff really following our own password policy?"
+            },
+            {
+              "n": 2,
+              "text": "How likely is this to happen, and how much would it hurt?"
+            },
+            {
+              "n": 3,
+              "text": "Is it better to reduce this danger, insure against it or live with it?"
+            },
+            {
+              "n": 4,
+              "text": "What do we want security to achieve in the next few years?"
+            },
+            {
+              "n": 5,
+              "text": "What proof can we show that we do what the contract requires?"
+            },
+            {
+              "n": 6,
+              "text": "Which director answers for security to the board?"
+            },
+            {
+              "n": 7,
+              "text": "Which of these dangers should we deal with first?"
+            },
+            {
+              "n": 8,
+              "text": "Which parts of the new law do we not meet yet?"
+            },
+            {
+              "n": 9,
+              "text": "Who is allowed to make this decision?"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.grc-planning::isc2.cc.grc.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what governance, risk management and compliance each do. Then explain why a company that passes an audit may still not be secure, and what a gap is when you plan security work.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.grc-planning::hint0",
+          "for": "gate",
+          "text": "Read the three descriptions first. For each task, say in a few words what the company will have at the end of it that it did not have before."
+        },
+        {
+          "id": "isc2.cc.grc-planning::hint1",
+          "for": "gate",
+          "text": "Cover up who is doing the task and what it is about, such as vans, laptops or addresses. Then ask what would have to be true for that task to count as well done."
+        }
+      ],
+      "explanation": [
+        "An audit shows that certain requirements were met when the auditor looked. It says little about threats those requirements do not cover, or about what changes next week.",
+        "An auditor checks against a set list. A danger that is missing from the list is missing from the audit too.",
+        "A system can change the day after the auditor leaves. The report describes the past."
+      ]
+    },
+    {
+      "module": "isc2.cc.measuring-effectiveness",
+      "title": "Measuring Security: Numbers That Mean Something",
+      "reading": "## Why measure at all?\n\nSecurity costs money, and leaders want to know whether it works. A useful measurement answers a question somebody has to decide: do we need more people, is the training working, is this risk growing?\n\nA **measure** is a number you get by measuring, such as \"45 of 50 servers are backed up\". A **metric** uses measures to follow progress towards a goal, such as \"90% are backed up, and our target is 98%\". People often use the two words loosely. The point is the same: a number becomes useful when it is tied to a goal.\n\n## What makes a number useful\n\nAsk four questions about any figure in a report:\n\n1. **Compared with what?** It needs a **target**, or an earlier figure to show the **trend**.\n2. **Out of how many?** \"Thirty machines missed the update\" is a disaster in an office of forty, and a small matter in a company of nine thousand. Use a share when sizes differ.\n3. **Measured the same way each time?** If you change how you count, you can't compare this month with last month.\n4. **What would we do differently?** If no answer would change a decision, stop collecting it.\n\nBig counts of blocked attacks or scanned emails usually fail the first and last questions. They show that a tool is busy.\n\n## Looking back and looking ahead\n\nTwo kinds of figure appear in most reports.\n\n- A **key performance indicator (KPI)** shows how well you are doing against a goal. Example: the share of new staff who finished security training in their first week.\n- A **key risk indicator (KRI)** shows how much risk you are facing, and warns you that trouble may be coming. Example: the number of important systems that only one person knows how to repair. Nothing has gone wrong yet, but if the number climbs, a bad day is more likely.\n\nA KRI usually has a **warning limit**, also called a threshold. While the figure stays on the safe side, you watch it. When it passes the limit, somebody must act, and it should be agreed in advance who that is.\n\nThe line between the two isn't always sharp, and organisations label them differently. A helpful test: *does this figure tell me how we did, or what may be about to happen?*\n\n## Four things worth measuring\n\nNIST groups security measures into four kinds:\n\n- **Implementation:** have we done what we said we would do?\n- **Effectiveness:** does it work?\n- **Efficiency:** is it quick enough?\n- **Impact:** what difference does it make to the organisation, in money, service or trust?\n\nNew programmes usually start with the first, because it is easiest to count. Don't stop there. Every door can have a lock, and every lock can be left open.\n\n## Percentages and points\n\nIf a rate goes from 20% to 15%, it has fallen by **5 percentage points**: subtract one from the other. It has not fallen by 5 percent, which would be a much smaller change. Reports mix these up all the time, so say which one you mean.\n\n## Reporting to a manager\n\nKeep it short. For each figure give the number, its target or limit, the direction it is moving, and what you suggest. Three figures that lead to a decision beat thirty that fill a page. And report the bad ones. A figure that is only shown when it looks good isn't a measurement.\n\n## Worked example\n\nA hotel tracks how fast it removes the accounts of staff who leave. In May, 12 of 16 were removed within a day: 75%, against a target of 90%. In April it was 60%. So the target was **missed**, but the trend is **good**, up 15 percentage points. The manager asks what changed, learns that the staff office now sends a daily list, and keeps doing it. One number, one comparison, one decision.",
+      "items": [
+        {
+          "id": "isc2.cc.measuring-effectiveness::guess",
+          "bank": "guess",
+          "prompt": "Before reading: the firewall blocked 40,000 attacks last month. Does that show security is improving?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, 40,000 attacks were stopped"
+            },
+            {
+              "letter": "B",
+              "text": "No, the number says nothing on its own"
+            },
+            {
+              "letter": "C",
+              "text": "No, a good firewall would block fewer"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.measuring-effectiveness::gate",
+          "bank": "gate",
+          "prompt": "This is part of a company's monthly security report.\nA. Laptops patched within 14 days: 180 of 200. Target: at least 95%.\nB. Staff who clicked the link in the practice phishing email: 5%. Last month: 8%.\nC. Servers whose maker will stop supporting them in the next 90 days: 12. The company acts if this passes 10.\nD. Attacks blocked by the firewall: 52,000. Last month: 47,000.\nFill in the findings. Use numbers, yes / no, or a letter.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Share of laptops patched on time, in percent",
+            "Was the laptop target met? (yes / no)",
+            "Percentage points by which the click rate fell",
+            "Should the company act on line C? (yes / no)",
+            "Which line, A to D, is most clearly a key risk indicator?"
+          ]
+        },
+        {
+          "id": "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: a figure that shows how well you are doing against a goal is a key ______ indicator. A figure that warns you trouble may be coming is a key ______ indicator. The direction a figure moves in from month to month is its ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Sort each figure. Does it show how well a finished job was done (performance), or warn that trouble may be coming (risk)?",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Performance (KPI)",
+            "Risk (KRI)"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Average time taken to close the incidents of the last quarter"
+            },
+            {
+              "n": 2,
+              "text": "Number of important systems that only one person can repair, and that person is about to retire"
+            },
+            {
+              "n": 3,
+              "text": "Number of key suppliers expected to go out of business this year"
+            },
+            {
+              "n": 4,
+              "text": "Number of security certificates that will expire within 30 days"
+            },
+            {
+              "n": 5,
+              "text": "Share of last month's help requests that were answered within the promised hour"
+            },
+            {
+              "n": 6,
+              "text": "Share of last week's planned backups that ran"
+            },
+            {
+              "n": 7,
+              "text": "Share of server storage already used, with a limit set at 85%"
+            },
+            {
+              "n": 8,
+              "text": "Share of staff who completed this year's training by the deadline"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: a report says \"we blocked 40,000 attacks\". Explain to a manager why that number is not useful on its own, what you would need to compare it with, the difference between a KPI and a KRI, and what happens when a figure passes its limit.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.measuring-effectiveness::hint0",
+          "for": "gate",
+          "text": "Before you answer anything, write each line of the report as two numbers side by side: the figure, and whatever it should be compared with."
+        },
+        {
+          "id": "isc2.cc.measuring-effectiveness::hint1",
+          "for": "gate",
+          "text": "For the last question, do not look for the most alarming number. Ask what each line is for: does it report on how something went, or does it help the company get ready?"
+        }
+      ],
+      "explanation": [
+        "There is nothing to compare it with: no target, no earlier month and no sign of how many got through. A bigger number might only mean more attackers.",
+        "They were stopped, but you cannot tell whether that is better than before, or how many others were missed.",
+        "Fewer blocks could mean fewer attacks, or more of them getting past. The count alone cannot tell you."
+      ]
+    },
+    {
+      "module": "isc2.cc.identity-lifecycle",
+      "title": "Identity Lifecycle: Joiners, Movers & Leavers",
+      "reading": "## An account has a life\n\nEvery account starts, changes and ends. Managing it from first day to last is called the **identity lifecycle**. It has three moments, often known as joiner, mover and leaver.\n\nMost of the trouble comes from the second and third. A joiner who can't sign in will tell you within minutes. Nobody rings the help desk to say that they can still open something they shouldn't.\n\n## Joiners: provisioning\n\nCreating an account and giving it access is called **provisioning**. A sound process looks like this:\n\n1. **Someone with authority asks.** Usually the new person's manager, not the person.\n2. **The person is confirmed** to be who they say they are.\n3. **Access is matched to the job.** Give what the role needs, and nothing extra. Copying a colleague's account is a common shortcut, and it copies every old mistake with it.\n4. **It is recorded:** who asked, who approved and what was given.\n\nTemporary staff and contractors get an end date on the first day, so that the account switches itself off.\n\n## Movers: the forgotten step\n\nWhen someone changes jobs, access has to change in both directions: add what the new job needs, **and remove what it doesn't**. If only the first half happens, access piles up with every move. This is **privilege creep**, and people who have been around longest tend to have the most of it.\n\nThe way to get it right is to compare three lists: what the new job needs, what the person has today, and the difference between them. Notice that the *old job* isn't one of the lists. Someone may still be carrying access from two jobs ago, and only a look at what they really have will show it.\n\nIt covers more than files. Door cards, shared mailboxes, group memberships and shared passwords all belong on the list.\n\n## Leavers: disable now, delete later\n\nWhen someone leaves, their access should end at once, normally by the time they walk out. That includes remote access, phones and door cards. If they knew a shared password, change it.\n\nEnding access is usually done in two steps:\n\n- **Disable** the account straight away. Nobody can sign in, but everything in it is still there.\n- **Delete** it later, after a set period.\n\nWhy wait? Work files may need to be handed over, and records may be needed for an investigation or by law. Deleting at once can destroy them. Leaving the account active \"just in case\" is the opposite mistake. Attackers like forgotten accounts, because no one is there to notice something odd.\n\nRemoving access is called **deprovisioning**.\n\n## Reviews catch what was missed\n\nEven a good process misses things. In an **access review**, managers look through a list of who has what and confirm or remove each line. It works only if they really look. Approving the whole list with one click proves nothing.\n\nGood places to look first are accounts with no owner, accounts not used for a long time, and people who changed jobs since the last review.\n\nOne thing makes all of this easier: a reliable list of people. If the staff office tells IT the same day someone joins, moves or leaves, the accounts can follow. If IT finds out by accident, they can't.\n\n## Worked example\n\nA museum guard, Noor, becomes a tour guide. Guides need email, the tour diary and the shop's discount system. Noor has email, the camera system, the alarm codes and, from a summer job three years ago, the café till.\n\n- **Keep:** email.\n- **Add:** the tour diary and the discount system.\n- **Remove:** the camera system and the café till. The alarm codes are known by heart, so they are changed.\n\nHad the museum only looked at the guard's job, it would have missed the till.",
+      "items": [
+        {
+          "id": "isc2.cc.identity-lifecycle::guess",
+          "bank": "guess",
+          "prompt": "Before reading: someone moves from the finance team to the marketing team. On the first day they are given everything marketing needs. What has probably been forgotten?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Giving them a new user name"
+            },
+            {
+              "letter": "B",
+              "text": "Taking away the finance access"
+            },
+            {
+              "letter": "C",
+              "text": "Asking them to repeat their security training"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.identity-lifecycle::gate",
+          "bank": "gate",
+          "prompt": "Sam moves from payroll clerk to event planner today. Company rule: from the first day, a person has exactly what the new job needs.\n• An event planner needs: email, expense claims, the staff handbook site, the event ticket system (ordinary user) and the marketing folder.\n• Sam has today: email, expense claims, the staff handbook site, the payroll system, the warehouse stock system, and a door card that opens the finance office.\nSelect every change that must be made today.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Add administrator rights in the event ticket system"
+            },
+            {
+              "letter": "B",
+              "text": "Add the event ticket system as an ordinary user"
+            },
+            {
+              "letter": "C",
+              "text": "Add the finance folder"
+            },
+            {
+              "letter": "D",
+              "text": "Add the marketing folder"
+            },
+            {
+              "letter": "E",
+              "text": "Leave the payroll system in place for a month, in case the old team needs help"
+            },
+            {
+              "letter": "F",
+              "text": "Remove email, and set it up again"
+            },
+            {
+              "letter": "G",
+              "text": "Remove expense claims"
+            },
+            {
+              "letter": "H",
+              "text": "Remove the payroll system"
+            },
+            {
+              "letter": "I",
+              "text": "Remove the staff handbook site"
+            },
+            {
+              "letter": "J",
+              "text": "Remove the warehouse stock system"
+            },
+            {
+              "letter": "K",
+              "text": "Stop the door card opening the finance office"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.identity-lifecycle::isc2.cc.identity.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: creating an account and giving it access is called ______. Access piling up as someone changes jobs is called privilege ______. On a leaver's last day the account is normally ______ at once, and deleted later.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.identity-lifecycle::isc2.cc.identity.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Sort each task by the moment it belongs to.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Joiner",
+            "Leaver",
+            "Mover"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Collect a door card and laptop on the last day"
+            },
+            {
+              "n": 2,
+              "text": "Compare what a promoted employee has with what the new post needs"
+            },
+            {
+              "n": 3,
+              "text": "Confirm who a person is before their first account is created"
+            },
+            {
+              "n": 4,
+              "text": "Give someone starting on Monday the access their manager has asked for"
+            },
+            {
+              "n": 5,
+              "text": "Pass the work files from a disabled account to the manager"
+            },
+            {
+              "n": 6,
+              "text": "Set an end date on a contractor's account as it is created"
+            },
+            {
+              "n": 7,
+              "text": "Swap a transferred nurse's ward door access for that of the new ward"
+            },
+            {
+              "n": 8,
+              "text": "Switch off remote access at the end of someone's final shift"
+            },
+            {
+              "n": 9,
+              "text": "Take away the sales folder from someone who now works in design"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.identity-lifecycle::isc2.cc.identity.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what should happen to a person's access when they join, move and leave. Say why the move is the step that goes wrong, why a leaver's account is disabled at once but often deleted later, and what an access review is for.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.identity-lifecycle::hint0",
+          "for": "gate",
+          "text": "Set the job titles aside for a moment. Ask what the rule depends on, and what it does not depend on, before you look at any single change."
+        },
+        {
+          "id": "isc2.cc.identity-lifecycle::hint1",
+          "for": "gate",
+          "text": "Go through both columns line by line, and mark any line that has no partner on the other side. Your marks should tell you which way each change goes."
+        }
+      ],
+      "explanation": [
+        "New access gets noticed, because people ask for it. Old access is easily missed, because nobody complains about having too much.",
+        "The same person keeps the same identity. What changes is what that identity may reach.",
+        "Training may be useful, but it does not change what the account can open."
+      ]
+    },
+    {
+      "module": "isc2.cc.security-testing",
+      "title": "Security Testing: Scans, Code Checks & Break-in Tests",
+      "reading": "## Permission first\n\nTesting security means doing some of the things attackers do. Without permission that is a crime in many countries, whatever you meant by it. So before any test, get **written permission** from someone with the authority to give it. With it goes an agreement called the **rules of engagement**, which says what may be tested, when, by which methods, and whom to call if something breaks.\n\n## Four kinds of test\n\n**Vulnerability scan.** An automated tool checks many systems against a list of known weaknesses: missing patches, old versions, default passwords. It is quick and cheap, so run it often. It doesn't break in, and it can raise false alarms. It also rates each weakness by itself, and doesn't see how two small ones could be combined.\n\n**Static analysis** (also called SAST). A tool reads the **source code** without running it. It can be used while the program is still being written, which is the cheapest time to fix a fault. It can't see problems that only appear when the program is running, or in how it was set up.\n\n**Dynamic analysis** (also called DAST). A tool tests an application **while it runs**, from the outside, by sending input and watching the response. It doesn't need the code. It can only test the parts it manages to reach.\n\n**Penetration test.** Skilled **people** try to get in, as an attacker would, within the agreed rules. They combine weaknesses and show what could really be reached. It is slower and costs more, and it shows one team's results at one time.\n\nThe names overlap in everyday use. Some people call a dynamic tool a \"web scanner\", and testers use scanners in their work. To tell them apart, ask:\n\n1. Is it reading code? *Static.*\n2. Are people trying to break in, to see how far they get? *Penetration test.*\n3. Is a tool trying out how one running application behaves? *Dynamic.*\n4. Is a tool checking systems against a list of known weaknesses? *Vulnerability scan.*\n\n## Why one isn't enough\n\nA scan is wide and shallow: it covers every system you point it at, but only for known problems. A penetration test is narrow and deep. Scan regularly and fix what you find, so that the testers' expensive days aren't spent on missing patches.\n\nWhichever you use, finding is only half of it. Rank the results by risk, fix them, and **test again** to be sure the fix worked.\n\n## Before there is anything to test\n\n**Threat modelling** happens at the design stage, with a pen and a drawing. The team asks four questions: what are we building, what could go wrong, what will we do about it, and did we do it well enough? It finds mistakes before anyone has built them.\n\n## Teams and exercises\n\nLarger organisations also test their defenders.\n\n- The **red team** plays the attacker, often without most staff being told.\n- The **blue team** defends: it watches, detects and responds.\n- In a **purple team** exercise, the two work side by side. Red shows a method, blue checks whether it was noticed, and they improve the detection together. It is a way of working more than a separate team.\n\nA **physical test** checks doors, badges and people: can a stranger with a ladder and a confident smile walk in? It needs written permission too, and testers carry a letter to prove it.\n\n## Worked example\n\nA school builds its own website for exam results. At the design stage, the team asks what could go wrong and decides that results must stay hidden until the release day. While writing, a static tool warns that one line trusts whatever the user types. When a trial copy is running, a dynamic tool finds that an error page shows too much. The weekly scan spots an outdated server. Finally two testers, with a signed letter from the head, combine a weak password and a forgotten test page, and see the results a day early. Each method found something the others had missed.",
+      "items": [
+        {
+          "id": "isc2.cc.security-testing::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a vulnerability scanner checks a company's servers and reports no known weaknesses. Are the servers safe?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, that is what the scanner is for"
+            },
+            {
+              "letter": "B",
+              "text": "Not proven, because a scan only finds what it knows to look for"
+            },
+            {
+              "letter": "C",
+              "text": "No, scanners always miss something serious"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.security-testing::gate",
+          "bank": "gate",
+          "prompt": "Match each need to the test that fits it best.\n• Vulnerability scan: a tool checks many systems against a list of known weaknesses.\n• Static analysis: a tool reads source code without running it.\n• Dynamic analysis: a tool tries out one running application from the outside, without its code.\n• Penetration test: people try to break in, to show how far an attacker could get.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Dynamic analysis",
+            "Penetration test",
+            "Static analysis",
+            "Vulnerability scan"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Compare the software versions on all company laptops with a published list of known flaws"
+            },
+            {
+              "n": 2,
+              "text": "Every Monday, look over 400 working servers for missing patches"
+            },
+            {
+              "n": 3,
+              "text": "Find which office printers still have the password they were sold with"
+            },
+            {
+              "n": 4,
+              "text": "Have a tool click through one finished website and check how it handles signing in and out"
+            },
+            {
+              "n": 5,
+              "text": "Have specialists attack the shop's systems for a week, under agreed limits, and report what they reached"
+            },
+            {
+              "n": 6,
+              "text": "Learn whether a skilled visitor could get from the guest Wi-Fi to the payroll records"
+            },
+            {
+              "n": 7,
+              "text": "Search a new app's code for passwords that somebody typed into it"
+            },
+            {
+              "n": 8,
+              "text": "Show the directors what an intruder could reach by combining three small weaknesses"
+            },
+            {
+              "n": 9,
+              "text": "Warn developers about unsafe lines while the program is still unfinished and cannot run"
+            },
+            {
+              "n": 10,
+              "text": "With a supplier's written agreement, automatically send strange input to its live web form and record how it reacts"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.security-testing::isc2.cc.testing.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: analysis that reads the source code without running it is ______ analysis. Analysis that tests an application while it runs is ______ analysis. The written agreement on what testers may do is called the rules of ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.security-testing::isc2.cc.testing.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Sort each action by the team it shows.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Blue team",
+            "Purple team",
+            "Red team"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A tester shows each step as it happens, so that the monitoring staff can check whether they saw it"
+            },
+            {
+              "n": 2,
+              "text": "Attackers and defenders sit together, and repeat one attack until the alert works"
+            },
+            {
+              "n": 3,
+              "text": "Both sides compare notes after every attempt, and adjust the detection before the next one"
+            },
+            {
+              "n": 4,
+              "text": "Copy the methods of a real criminal group during an exercise"
+            },
+            {
+              "n": 5,
+              "text": "Search the logs for signs of an intruder"
+            },
+            {
+              "n": 6,
+              "text": "Send staff a convincing fake email, to see who lets the \"attacker\" in"
+            },
+            {
+              "n": 7,
+              "text": "Try to reach the finance server without being noticed"
+            },
+            {
+              "n": 8,
+              "text": "Watch the alerts and cut off a suspicious laptop"
+            },
+            {
+              "n": 9,
+              "text": "Write a new alert after noticing an unusual sign-in"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.security-testing::isc2.cc.testing.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain the difference between a vulnerability scan and a penetration test, and why an organisation needs both. Say what static and dynamic analysis each look at, and what you must have in writing before any test.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.security-testing::hint0",
+          "for": "gate",
+          "text": "For each need, write down three facts before you choose: what is being examined, whether it is running, and whether a tool or a person does the work."
+        },
+        {
+          "id": "isc2.cc.security-testing::hint1",
+          "for": "gate",
+          "text": "If two tests both seem possible, imagine that each has been done and its report is on your desk. Ask which report would answer the need, and which would leave you still wondering."
+        }
+      ],
+      "explanation": [
+        "A scanner compares what it sees with a list of known problems. A clean report means nothing on the list was found.",
+        "The scanner looks for known problems. A flaw in a program the company wrote itself would not be on its list.",
+        "It may have missed something, or there may be nothing to find. A clean scan does not prove it either way."
+      ]
+    },
+    {
+      "module": "isc2.cc.asset-lifecycle",
+      "title": "Asset Lifecycle: From Purchase to Disposal",
+      "reading": "## Everything you own has a life\n\nAn **asset** is anything the organisation relies on: laptops, servers, phones, software, cloud services and the data they hold. Each goes through the same stages: plan and buy, record, use and look after, then retire and dispose. Security has a job in every one.\n\n## Buying\n\nThe cheapest device can be the most expensive one. Before buying, ask:\n\n- **How long will the maker issue security updates?** That is the useful life, whatever the hardware can manage.\n- **Who will look after it?** If nobody will, don't buy it.\n- **Do we need it?** Everything you add is something else to protect.\n\n## Recording: the inventory\n\nYou can't protect what you don't know you have. If a serious flaw is announced this afternoon, the first question will be \"do we have any of those?\" The **inventory** answers it.\n\nFor each asset, record what it is, where it is, **who owns it**, what it is for and when its support ends. The owner is the person who answers for it, not necessarily the one who uses it. Software belongs in the inventory too.\n\nAn inventory that is updated once a year is wrong for most of the year. Good ones are fed automatically. Compare the list with what is really on the network, too. A device that is connected but not listed may be a forgotten one, or one that somebody brought in without asking.\n\n## Support ends\n\nMakers don't support products forever. After the **end of support** date there are no more security updates. (Some makers say *end of life*. Check what they mean by it, because it can also be the date they stop selling.) The device works exactly as it did the day before, which is why this is easy to ignore. But any weakness found from then on stays open.\n\nThese dates are usually published well ahead. Replacement can take months of budget and testing, so start before the date, not on it.\n\nSometimes a device can't be replaced in time, such as a machine tool that only works with an old computer. Then reduce the risk: cut it off from the network as far as possible, watch it closely, and set a date to look at it again. This buys time. It isn't a solution.\n\n## Changes along the way\n\nYou met change control in an earlier topic. Its link with the inventory is simple: when an asset is moved, upgraded or given to someone else, the record changes too. A change that isn't recorded makes the list a little less true.\n\n## Disposal\n\nAn old disk still holds its data. Deleting files, or a quick format, only removes the *list* of what is there, and the contents can often be brought back. **Sanitising** means making the data impractical to recover, however hard someone is likely to try. NIST describes three levels:\n\n- **Clear** — wipe it with ordinary commands, such as overwriting the whole disk. This stops simple recovery, and suits a device that will be used again inside the organisation.\n- **Purge** — a stronger method that defeats even a laboratory. The device may still be usable.\n- **Destroy** — the device can never hold data again, for example because it was shredded.\n\nThe right method depends on how sensitive the data is, where the device is going and **what kind of storage it uses**:\n\n- **Magnetic hard disks** can be overwritten, if they still work.\n- **Solid-state drives (SSDs)** keep hidden spare areas that overwriting can't reach. Use the drive's own secure-erase function, or destroy it. A strong magnet does nothing to an SSD, because it doesn't store data magnetically.\n- **Encrypted from the first day?** Destroying every copy of the key makes the data unreadable. This is **cryptographic erase**. It doesn't work if data was stored before encryption was turned on.\n\nAfterwards, **check** that it worked, **record** what was done, and update the inventory. Think of the devices people forget, such as printers, copiers and phones.\n\n## Worked example\n\nA travel agency closes a branch. The inventory lists eleven devices, but the staff find twelve: a copier was never recorded. It has a disk, with four years of scanned passports. The agency asks the leasing company for a secure erase and a certificate before it lets the copier go. Then it adds copiers to its buying checklist, so that the next one is recorded on the day it arrives.",
+      "items": [
+        {
+          "id": "isc2.cc.asset-lifecycle::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a company's firewall works perfectly, but its maker stopped issuing security updates last year. What should the company do?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Keep it, because it still works"
+            },
+            {
+              "letter": "B",
+              "text": "Keep it until it breaks, then buy a new one"
+            },
+            {
+              "letter": "C",
+              "text": "Start replacing it now"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.asset-lifecycle::gate",
+          "bank": "gate",
+          "prompt": "It is 1 March 2027. A company checks its equipment against three rules.\n• Retire: nobody needs what it does any more.\n• Replace: it is still needed, and support has ended or will end by 1 September 2027.\n• Keep: it is still needed, and support lasts beyond 1 September 2027.\nDecide what happens to each item.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Keep",
+            "Replace",
+            "Retire"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Design computer: needed weekly, support ends 30 November 2027"
+            },
+            {
+              "n": 2,
+              "text": "Door-lock controller: needed daily, never had a fault, support ended in 2025"
+            },
+            {
+              "n": 3,
+              "text": "Fax server: nobody has needed it since 2024, support ends 2030"
+            },
+            {
+              "n": 4,
+              "text": "Label printer: scratched, slow and needed daily, support ends May 2029"
+            },
+            {
+              "n": 5,
+              "text": "Loan laptop: needed about twice a year, support ends January 2028"
+            },
+            {
+              "n": 6,
+              "text": "Main firewall: needed all day, support ends December 2028"
+            },
+            {
+              "n": 7,
+              "text": "Meeting-room system: bought in 2024 and needed daily, support ends June 2027"
+            },
+            {
+              "n": 8,
+              "text": "Payroll server: fast, reliable and needed every month, support ended January 2027"
+            },
+            {
+              "n": 9,
+              "text": "Tablet: bought in January for an event that is now over, no further need, support ends 2031"
+            },
+            {
+              "n": 10,
+              "text": "Test server: its project is over and nobody needs it, support ended in 2026"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.asset-lifecycle::isc2.cc.asset.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: the list of everything an organisation has, with an owner for each item, is the ______. The date after which a maker issues no more security updates is the end of ______. Making the data on a device impractical to recover is called ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.asset-lifecycle::isc2.cc.asset.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "A company is reusing some storage devices and getting rid of others. All of them held customer data. Afterwards, it checks and records each result. Select every method that makes the data safe.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Broken magnetic disk: have it shredded"
+            },
+            {
+              "letter": "B",
+              "text": "Broken magnetic disk: put it in the recycling, since it no longer starts"
+            },
+            {
+              "letter": "C",
+              "text": "Drive that was encrypted before any data went on it: destroy every copy of the key"
+            },
+            {
+              "letter": "D",
+              "text": "Drive that was encrypted last week, after years of use: destroy the key and do nothing else"
+            },
+            {
+              "letter": "E",
+              "text": "Leased copier with a disk: send it back as it is, because the leasing company owns it"
+            },
+            {
+              "letter": "F",
+              "text": "Old phone: take out the SIM card and give the phone away"
+            },
+            {
+              "letter": "G",
+              "text": "Solid-state drive: copy ordinary files onto it until it is full"
+            },
+            {
+              "letter": "H",
+              "text": "Solid-state drive: pass a strong magnet over it"
+            },
+            {
+              "letter": "I",
+              "text": "Solid-state drive: run its built-in secure erase"
+            },
+            {
+              "letter": "J",
+              "text": "Working magnetic disk, staying in the company: overwrite all of it"
+            },
+            {
+              "letter": "K",
+              "text": "Working magnetic disk: delete the files and empty the recycle bin"
+            },
+            {
+              "letter": "L",
+              "text": "Working magnetic disk: do a quick format"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.asset-lifecycle::isc2.cc.asset.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why you cannot protect what is not in the inventory. Say what each entry should record, why a device that still works may need replacing, and how you would safely dispose of an old disk.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.asset-lifecycle::hint0",
+          "for": "gate",
+          "text": "Apply the rules in the order they are listed, and stop at the first one that fits. Settle one question completely before you look at the next."
+        },
+        {
+          "id": "isc2.cc.asset-lifecycle::hint1",
+          "for": "gate",
+          "text": "Cross out every detail that none of the three rules mentions. Decide from what is left."
+        }
+      ],
+      "explanation": [
+        "Weaknesses are still being discovered, and this device will never be fixed again. Its risk grows while it appears to work.",
+        "It passes traffic as before, but each newly found weakness in it will stay open for good.",
+        "By then an attacker may have used it for months. A device can be unsafe long before it breaks."
+      ]
+    }
+  ]
+}

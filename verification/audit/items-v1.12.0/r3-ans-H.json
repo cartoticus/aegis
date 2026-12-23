@@ -1,0 +1,350 @@
+{
+ "reviewer": "H",
+ "items": {
+  "isc2.cc.grc-planning::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "C is the only hedged option, so it stands out; harmless in an unscored guess. Explanation is true and gives away no gate statement."
+  },
+  "isc2.cc.grc-planning::gate": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Compliance",
+    "3": "Risk management",
+    "4": "Compliance",
+    "5": "Governance",
+    "6": "Risk management",
+    "7": "Governance",
+    "8": "Governance",
+    "9": "Risk management"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Tried to break 1, 2 and 9. Statement 2 could be read as finding legal risk, and 9 as leaders deciding (governance), but the prompt's definitions ('checks practice against a rule', 'chooses what to do about it') settle both. Statement 7 is close in form to the lesson's 'Leaders make one manager responsible for the sign-in policy', though not the same case. Lesson is accurate."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d1.cloze": {
+   "answer": [
+    "governance",
+    "appetite",
+    "compliance"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Blank 2: 'tolerance' is defensible, because the lesson says '(You will also hear risk tolerance.)' and gives no difference. No harm if the accept list already includes 'tolerance'; otherwise accept it or explain the difference."
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d7.classify": {
+   "answer": {
+    "1": "Compliance",
+    "2": "Risk management",
+    "3": "Risk management",
+    "4": "Governance",
+    "5": "Compliance",
+    "6": "Governance",
+    "7": "Risk management",
+    "8": "Compliance",
+    "9": "Governance"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.grc-planning::isc2.cc.grc.d30.freerecall": {
+   "answer": "Governance decides who has authority and where the organisation is heading, including how much risk leaders will accept. Risk management finds what could go wrong, judges how likely and harmful it is, and chooses a response. Compliance checks that laws, contracts and policies are being followed, and keeps proof. A company can pass an audit and still not be secure, because the auditor checks a fixed list of requirements at one point in time. A danger that is not on the list, or that appears afterwards, would be missed. When planning, you describe where you are today and where you want to be. The gap is the difference between them, and you close the biggest gaps first, judged by risk.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear. It teaches that line D of the gate is weak on its own, but no gate blank asks that directly."
+  },
+  "isc2.cc.measuring-effectiveness::gate": {
+   "answer": [
+    "90",
+    "no",
+    "3",
+    "yes",
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 5: phishing click rate (line B) is often labelled a KRI in industry, but 'most clearly' plus C's forward-looking wording and limit make C the only strong answer. The worked example rehearses blanks 1-3 (share, target missed, points) with different numbers, so it teaches the method without solving the case. Accept 90% and '3 points'. Lesson checked: the four NIST kinds and the points arithmetic are right."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d1.cloze": {
+   "answer": [
+    "performance",
+    "risk",
+    "trend"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d7.classify": {
+   "answer": {
+    "1": "Performance (KPI)",
+    "2": "Risk (KRI)",
+    "3": "Risk (KRI)",
+    "4": "Risk (KRI)",
+    "5": "Performance (KPI)",
+    "6": "Performance (KPI)",
+    "7": "Risk (KRI)",
+    "8": "Performance (KPI)"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 7: storage used is sometimes reported as a capacity KPI, but the limit and the prompt's wording point to KRI. Statement 2 nearly repeats the lesson's KRI example. Tense is a cue: 1, 5, 6 and 8 are finished periods, while 3 and 4 are about the future."
+  },
+  "isc2.cc.measuring-effectiveness::isc2.cc.metrics.d30.freerecall": {
+   "answer": "On its own, 40,000 blocked attacks tells us only that the firewall was busy. The number may be higher because more attackers tried, and it does not show how many got through. To make it useful we would need a target or earlier months for comparison, counted in the same way, and a decision that depends on it. A key performance indicator shows how well we did against a goal, such as the share of laptops patched on time. A key risk indicator warns that trouble may be coming, such as the number of systems about to lose support. When a risk figure passes its agreed limit, a person named in advance must act, not just keep watching.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.identity-lifecycle::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true. It teaches the principle that old access must go, and names no gate line."
+  },
+  "isc2.cc.identity-lifecycle::gate": {
+   "answer": [
+    "B",
+    "D",
+    "H",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Only one set is defensible. The prompt states the rule and supplies both lists, so B, D, H, J and K come from plain list comparison; J is a real trap only for learners who think 'old job'. The Noor example has the same structure (access left from an earlier job), but different facts. E contradicts the stated rule outright, so it is a weak distractor."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d1.cloze": {
+   "answer": [
+    "provisioning",
+    "creep",
+    "disabled"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3: 'deactivated' and 'suspended' mean the same thing and should be accepted."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d7.classify": {
+   "answer": {
+    "1": "Leaver",
+    "2": "Mover",
+    "3": "Joiner",
+    "4": "Joiner",
+    "5": "Leaver",
+    "6": "Joiner",
+    "7": "Mover",
+    "8": "Leaver",
+    "9": "Mover"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Time words sort most of it: 'last day' (1), 'first account' (3), 'starting on Monday' (4), 'final shift' (8), 'transferred' (7). Acceptable for a review drill; only 5 and 6 need the lesson."
+  },
+  "isc2.cc.identity-lifecycle::isc2.cc.identity.d30.freerecall": {
+   "answer": "When someone joins, an authorised person such as their manager asks for access, the person's identity is confirmed, and they get only what the job needs, with a record kept. When they move, new access is added and anything no longer needed is removed. This step goes wrong because nobody complains about having too much access, so it piles up as privilege creep. When they leave, the account is disabled at once so that nobody can sign in, but deleted later because files may need handing over or be needed for an investigation or by law. In an access review, managers check who has what and remove anything unneeded, catching what the process missed.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "B is much the most careful wording, a cue that is harmless in an unscored guess. Explanation is sound; it simplifies slightly, since some scanners do find generic flaws in home-made programs."
+  },
+  "isc2.cc.security-testing::gate": {
+   "answer": {
+    "1": "Vulnerability scan",
+    "2": "Vulnerability scan",
+    "3": "Vulnerability scan",
+    "4": "Dynamic analysis",
+    "5": "Penetration test",
+    "6": "Penetration test",
+    "7": "Static analysis",
+    "8": "Penetration test",
+    "9": "Static analysis",
+    "10": "Dynamic analysis"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "No second answer holds up: 4 and 10 say one application and a tool, and 1-3 are many systems against known problems. Some statements echo the lesson: 3 (its 'default passwords'), 8 ('combine weaknesses and show what could really be reached') and 9 ('while the program is still being written', plus the worked example's static tool). Statement 5 restates the penetration test definition. Rewording 8 and 9 would make the gate test more. Lesson is accurate; threat modelling can also be repeated after design."
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d1.cloze": {
+   "answer": [
+    "static",
+    "dynamic",
+    "engagement"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d7.classify": {
+   "answer": {
+    "1": "Purple team",
+    "2": "Purple team",
+    "3": "Purple team",
+    "4": "Red team",
+    "5": "Blue team",
+    "6": "Red team",
+    "7": "Red team",
+    "8": "Blue team",
+    "9": "Blue team"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 1 has a tester as its subject, so a hurried reader may choose Red, but the shared checking makes it Purple as the lesson describes. Statement 6 could also be a routine awareness exercise, but no other bucket fits it."
+  },
+  "isc2.cc.security-testing::isc2.cc.testing.d30.freerecall": {
+   "answer": "A vulnerability scan is an automated tool that checks many systems against a list of known weaknesses. It is quick and cheap, so it can run often, but it does not break in or see how weaknesses combine. In a penetration test, skilled people try to get in like an attacker and show how far they could reach. An organisation needs both, because the scan is wide but shallow and the test is deep but narrow and costly. Static analysis reads source code without running it. Dynamic analysis tests an application from outside while it runs. Before any test you need written permission from someone with authority, and rules of engagement saying what may be tested, when and how.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.asset-lifecycle::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear. It teaches that a working device can still need replacing, which the gate prompt's own rule states anyway."
+  },
+  "isc2.cc.asset-lifecycle::gate": {
+   "answer": {
+    "1": "Keep",
+    "2": "Replace",
+    "3": "Retire",
+    "4": "Keep",
+    "5": "Keep",
+    "6": "Keep",
+    "7": "Replace",
+    "8": "Replace",
+    "9": "Retire",
+    "10": "Retire"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Every answer is unambiguous, including the near-date case 1 and the unsupported but unneeded case 10. The weakness is that the prompt gives the complete decision rule, so all ten statements can be sorted by comparing dates, without reading the lesson or knowing why support matters. The distracting details in 2, 4, 8 and 9 test a misconception only if the learner ignores the rule. Not a blocker: it is correct and fair, but thin evidence of mastery. Lesson facts checked and sound."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d1.cloze": {
+   "answer": [
+    "inventory",
+    "support",
+    "sanitising"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Blank 2: 'end of life' is defensible, because it is widely used for exactly this date and the lesson says some makers use it. No harm if 'life' is on the accept list; otherwise accept it. Blank 3 should accept sanitizing, sanitisation and sanitization; blank 1 'asset inventory' and 'register'."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d7.constructset": {
+   "answer": [
+    "A",
+    "C",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Tried G and J. G is ordinary file copying, which misses the spare areas, so it is rightly unsafe. J is NIST Clear inside the company, which the lesson supports. Some wrong options carry telltale wording ('as it is' in E, 'and do nothing else' in D, 'since it no longer starts' in B)."
+  },
+  "isc2.cc.asset-lifecycle::isc2.cc.asset.d30.freerecall": {
+   "answer": "If a device is not in the inventory, nobody knows to update it, watch it or check it when a new flaw is announced. Each entry should say what the asset is, where it is, who owns it, what it is for and when support ends. A device that still works may need replacing because its maker no longer issues security updates, so any new weakness stays open. To dispose of an old disk, choose a method that suits the data and the storage type: overwrite a working magnetic disk, use secure erase on a solid-state drive, or shred it. Deleting files is not enough. Then check that it worked, record it and update the inventory.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.grc-planning::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Looking at the result of each task is a real method. It is less sharp for statements 1 and 2, where the result is 'we know something', which could also sound like risk."
+  },
+  "isc2.cc.grc-planning::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Removes the job-title and topic traps. The second sentence is abstract, and in statement 7 the person named is part of the content, not only who does the task."
+  },
+  "isc2.cc.measuring-effectiveness::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good method; gives no answer."
+  },
+  "isc2.cc.measuring-effectiveness::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Narrows blank 5: 'help the company get ready' points to line C, the only line about the future. It is still the defining distinction, not a shortcut."
+  },
+  "isc2.cc.identity-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Points to need, not to the old job. Rather abstract for a stuck learner."
+  },
+  "isc2.cc.identity-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Gives the full matching procedure, so a learner can solve the gate mechanically, though it is the lesson's own method. The prompt shows two bulleted lists, not columns; say 'both lists'."
+  },
+  "isc2.cc.security-testing::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful three-fact method; the learner must still work out each fact."
+  },
+  "isc2.cc.security-testing::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good tie-breaker that names no test."
+  },
+  "isc2.cc.asset-lifecycle::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Puts need before dates, which helps with 3, 9 and 10. The rules already exclude each other, so it adds only a little."
+  },
+  "isc2.cc.asset-lifecycle::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Tells the learner to ignore the distracting details in 2, 4, 5, 7, 8 and 9, which are most of the gate's traps, leaving need and a date."
+  }
+ }
+}

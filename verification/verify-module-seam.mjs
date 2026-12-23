@@ -129,13 +129,14 @@ await withPage(async (page, reqs, errors) => {
 
 /* ── 5. One leaf module 404 → degraded, the rest survive ─────────────────── */
 if (section(5)) {
-Object.assign(fault, reset, { module404: 'd1-05-governance.arc-module.json' });
+// a real leaf: governance stopped being one in v1.12.0, when GRC planning came to need it
+Object.assign(fault, reset, { module404: 'd1-03-code-of-ethics.arc-module.json' });
 await withPage(async (page) => {
   await page.goto(URL);
   const r = await loadCorpus(page);
   ok('leaf 404: degraded not dead', r.status === 'degraded', JSON.stringify(r));
   ok('leaf 404: all but one survive', r.n === NMOD - 1, String(r.n));
-  ok('leaf 404: the missing one is named', r.dropped.some(d => /governance/.test(d.id)), JSON.stringify(r.dropped));
+  ok('leaf 404: the missing one is named', r.dropped.some(d => /code-of-ethics/.test(d.id)), JSON.stringify(r.dropped));
   ok('leaf 404: reason states the count', new RegExp(`${NMOD - 1} of ${NMOD}`).test(r.reason || ''), r.reason);
 });
 

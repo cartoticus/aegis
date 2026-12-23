@@ -1,0 +1,67 @@
+PASS  grc-planning::guess                            A✓ B✓ C✓ H✓ sev=NONE
+PASS  grc-planning::gate                             A✓ B✓ C✓ H✓ sev=LOW
+PASS  grc-planning::isc2.cc.grc.d1.cloze             A✓ B✓(AMBIGUOUS) C✓ H✓ sev=NONE
+PASS  grc-planning::isc2.cc.grc.d7.classify          A✓ B✓ C✓ H✓ sev=LOW
+PASS  measuring-effectiveness::guess                 A✓ B✓ C✓ H✓ sev=NONE
+PASS  measuring-effectiveness::gate                  A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  measuring-effectiveness::isc2.cc.metrics.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  measuring-effectiveness::isc2.cc.metrics.d7.classify A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  identity-lifecycle::guess                      A✓ B✓ C✓ H✓ sev=NONE
+PASS  identity-lifecycle::gate                       A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  identity-lifecycle::isc2.cc.identity.d1.cloze  A✓ B✓ C✓ H✓ sev=NONE
+PASS  identity-lifecycle::isc2.cc.identity.d7.classify A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=MED
+PASS  cloud-models::guess                            A✓ B✓ C✓ H✓ sev=LOW
+PASS  cloud-models::gate                             A✓ B✓ C✓ H✓ sev=LOW
+PASS  cloud-models::isc2.cc.cloud.d1.cloze           A✓ B✓ C✓ H✓ sev=NONE
+PASS  cloud-models::isc2.cc.cloud.d7.classify        A✓ B✓ C✓ H✓ sev=NONE
+PASS  shared-responsibility::guess                   A✓ B✓ C✓ H✓ sev=NONE
+PASS  shared-responsibility::gate                    A✓ B✓ C✓ H✓ sev=LOW
+PASS  shared-responsibility::isc2.cc.shared.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  shared-responsibility::isc2.cc.shared.d7.constructset A✓ B✓ C✓ H✓ sev=NONE
+PASS  threat-actors-intelligence::guess              A✓ B✓ C✓ H✓ sev=NONE
+PASS  threat-actors-intelligence::gate               A✓ B✓ C✓ H✓ sev=LOW
+PASS  threat-actors-intelligence::isc2.cc.threat.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  threat-actors-intelligence::isc2.cc.threat.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  security-testing::guess                        A✓ B✓ C✓ H✓(UNCLEAR) sev=LOW
+PASS  security-testing::gate                         A✓ B✓(FACTUAL) C✓ H✓(FACTUAL) sev=MED
+PASS  security-testing::isc2.cc.testing.d1.cloze     A✓ B✓ C✓ H✓ sev=NONE
+PASS  security-testing::isc2.cc.testing.d7.classify  A✓ B✓ C✓ H✓ sev=LOW
+PASS  asset-lifecycle::guess                         A✓ B✓ C✓ H✓ sev=NONE
+PASS  asset-lifecycle::gate                          A✓(GIVEAWAY) B✓(GIVEAWAY) C✓ H✓(GIVEAWAY) sev=MED
+PASS  asset-lifecycle::isc2.cc.asset.d1.cloze        A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓ H✓(AMBIGUOUS) sev=MED
+PASS  asset-lifecycle::isc2.cc.asset.d7.constructset A✓ B✓(GIVEAWAY) C✓ H✓(GIVEAWAY) sev=MED
+PASS  quiz::cc_grc                                   A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_metrics                               A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_identity_lifecycle                    A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_cloud_models                          A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::cc_shared_responsibility                 A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_threat_intel                          A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_security_testing                      A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::cc_asset_lifecycle                       A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::d2_4                                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  grc-planning::isc2.cc.grc.d30.freerecall       A7/8 B7/8 C7/8 H6/8
+PASS  measuring-effectiveness::isc2.cc.metrics.d30.freerecall A6/8 B5/8 C5/8 H7/8
+PASS  identity-lifecycle::isc2.cc.identity.d30.freerecall A8/8 B6/8 C6/8 H7/8
+PASS  cloud-models::isc2.cc.cloud.d30.freerecall     A8/8 B8/8 C8/8 H8/8
+PASS  shared-responsibility::isc2.cc.shared.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  threat-actors-intelligence::isc2.cc.threat.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  security-testing::isc2.cc.testing.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  asset-lifecycle::isc2.cc.asset.d30.freerecall  A8/8 B6/8 C7/8 H7/8
+PASS  grc-planning::hint0                            CCC/LOW
+PASS  grc-planning::hint1                            CCC/LOW
+PASS  measuring-effectiveness::hint0                 CCC/LOW
+PASS  measuring-effectiveness::hint1                 CCC/MED
+PASS  identity-lifecycle::hint0                      CCC/LOW
+PASS  identity-lifecycle::hint1                      CCC/MED
+PASS  cloud-models::hint0                            CCC/LOW
+PASS  cloud-models::hint1                            CCC/LOW
+PASS  shared-responsibility::hint0                   CCC/LOW
+PASS  shared-responsibility::hint1                   CCC/LOW
+PASS  threat-actors-intelligence::hint0              CCC/LOW
+PASS  threat-actors-intelligence::hint1              CCC/LOW
+PASS  security-testing::hint0                        CCC/LOW
+PASS  security-testing::hint1                        CCC/LOW
+PASS  asset-lifecycle::hint0                         CCC/LOW
+PASS  asset-lifecycle::hint1                         CCC/LOW
+
+UNANIMOUS
