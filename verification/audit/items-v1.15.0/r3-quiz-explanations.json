@@ -1,0 +1,10 @@
+{
+ "quiz::1": "The order sat in something the assistant read for its work, and its user didn't write it. In <b>jailbreaking</b>, the user writes the words. In <b>poisoning</b>, the training data is changed.",
+ "quiz::2": "The model keeps what it has learned, even after the bad records are gone. No single line of code holds the false lesson, and a filter leaves it in place.",
+ "quiz::3": "No instruction or filter stops every injection. What the chatbot can't reach, it can't give away.",
+ "quiz::4": "A model can invent exact-looking details, and repeat them. Check against something <b>outside</b> the model.",
+ "quiz::5": "Its access and its account are right, and paying is part of its job. But paying a large sum is a <b>high-impact action</b>, so a person should approve it first.",
+ "quiz::6": "An agent can't be held responsible. The organization that puts it to work stays <b>accountable</b>, which is why each agent needs a named person.",
+ "quiz::7": "It touches one thing and undoes itself. Where a step is large or can't be undone, the tool should suggest and a person should decide.",
+ "quiz::8": "<b>Measure</b> finds out how large a risk is and how it changes. <b>Manage</b> is what you then do about it."
+}

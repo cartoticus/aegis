@@ -1,6 +1,6 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.5.0",
+  "registry_version": "1.6.0",
   "last_reviewed": "2026-12-24",
   "sources": [
     {
@@ -63,19 +63,19 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "aegis.d6.ai-security"
+        "aegis.ai-security"
       ],
-      "notes": "Core AI risk framework, published Jan 2023. Also tracked on the AEGIS roadmap for Domain 6 content."
+      "notes": "Core AI risk framework, published Jan 2023, in force. Draft 2.0 ('SI RMF') is open for comment until 8 Feb 2027: do not teach it until it is final."
     },
     {
       "id": "nist-ai-600-1",
       "title": "NIST AI 600-1 — Generative AI Profile",
       "publisher": "NIST",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "aegis.d6.ai-security"
+        "aegis.ai-security"
       ],
       "notes": "12-risk GenAI companion profile to the AI RMF, published Jul 2024."
     },
@@ -88,7 +88,8 @@
       "license": "Public domain (US Government work)",
       "domains": [
         "cc.d2.bcdr",
-        "cc.d5.security-ops"
+        "cc.d5.security-ops",
+        "aegis.ai-security"
       ],
       "notes": "Use for current threat advisories and operational guidance; content changes frequently, re-verify per module."
     },
@@ -107,15 +108,15 @@
     },
     {
       "id": "owasp-genai-llm-top10",
-      "title": "OWASP Top 10 for LLM & GenAI Applications",
+      "title": "OWASP Top 10 for LLM Applications 2026",
       "publisher": "OWASP Foundation",
-      "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+      "url": "https://genai.owasp.org/top-10-for-llm-applications-2026/",
       "tier": "B",
-      "license": "Creative Commons Attribution-ShareAlike",
+      "license": "CC BY-SA 4.0; paraphrase and credit, never copy its text or its list",
       "domains": [
-        "aegis.d6.ai-security"
+        "aegis.ai-security"
       ],
-      "notes": "Roadmap notes a 2026 edition superseding 2025 v2.0, published Aug 4, 2026 — confirm current edition at time of authoring, this project moves fast."
+      "notes": "Published 4 Aug 2026, replaces the 2025 edition. Teach the ideas, not the numbers: the order changes between editions."
     },
     {
       "id": "mitre-attack",
@@ -137,7 +138,7 @@
       "tier": "B",
       "license": "Free to use with attribution under MITRE's terms",
       "domains": [
-        "aegis.d6.ai-security"
+        "aegis.ai-security"
       ],
       "notes": "AI/ML-specific adversarial tactics matrix. Confirm matrix version at build per roadmap note."
     },
@@ -855,6 +856,42 @@
         "cc.d4.network-security"
       ],
       "notes": "Only for the names, order and units of the seven OSI layers. The OSI standard itself is an ISO document and is off limits."
+    },
+    {
+      "id": "nist-ai-100-2e2025",
+      "title": "NIST AI 100-2 E2025 — Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.ai-security"
+      ],
+      "notes": "Final, March 2025. Evasion, poisoning and the limits of defenses. SP 2400-102 is a 2026 draft: do not teach it until it is final."
+    },
+    {
+      "id": "cisa-agentic-ai-2026",
+      "title": "Careful Adoption of Agentic AI Services",
+      "publisher": "CISA and NSA with the agencies of Australia, Canada, New Zealand and the UK",
+      "url": "https://cyber.gc.ca/en/guidance/careful-adoption-agentic-ai",
+      "tier": "A",
+      "license": "Public guidance (joint government publication); paraphrase",
+      "domains": [
+        "aegis.ai-security"
+      ],
+      "notes": "May 2026. Least privilege, identity, approval of high-impact actions, logging and accountability for AI agents."
+    },
+    {
+      "id": "nsa-deepfake-threats",
+      "title": "Contextualizing Deepfake Threats to Organizations (NSA, FBI and CISA)",
+      "publisher": "NSA / FBI / CISA",
+      "url": "https://media.defense.gov/2023/Sep/12/2003298925/-1/-1/0/CSI-DEEPFAKE-THREATS.PDF",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.ai-security"
+      ],
+      "notes": "September 2023. CISA marks its own page as archived. It does not mention call-backs: that advice rests on cisa-guidance."
     }
   ],
   "restricted_do_not_source": [

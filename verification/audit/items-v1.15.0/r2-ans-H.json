@@ -1,0 +1,474 @@
+{
+ "reviewer": "H",
+ "items": {
+  "aegis.ai.attacks::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.attacks::gate": {
+   "answer": {
+    "1": "Evasion",
+    "3": "Evasion",
+    "2": "Poisoning",
+    "4": "Poisoning",
+    "9": "Poisoning",
+    "5": "Hidden orders",
+    "6": "Hidden orders",
+    "10": "Hidden orders",
+    "7": "Jailbreaking",
+    "8": "Jailbreaking"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Surface cues line up with buckets: 'assistant' appears only in the Hidden orders cases 5, 6, 10, 'chatbot' only in the Jailbreaking cases 7, 8, and 2 and 4 say 'learn(s)' outright. The bucket is called Hidden orders, but nothing in 5 or 10 says the order is hidden from view; the prompt's definition covers this. The lesson's glasses are a close relative of 3 but do not hand it over."
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d1.cloze": {
+   "answer": [
+    "injection",
+    "jailbreaking",
+    "poisoning"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "C",
+    "G"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "F, J, K and L are filler nobody would pick; only D, E, H and I need thought. H is properly excluded by the stem, since the filter has already been passed."
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d30.freerecall": {
+   "answer": "In prompt injection, a third person hides orders in something the AI reads. The user is innocent, and it happens while the AI is being used. In jailbreaking the user talks the AI out of its safety rules, for example with an invented story. Poisoning usually comes earlier: an attacker changes the examples the model learns from, so it learns something false. A filter cannot stop every injection, because the same order can be worded in endless ways, translated or put in a picture. So I would also limit the damage: give the AI little access, make a person confirm important actions, keep passwords out of its reach, and log what it does.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The invented court case and its explanation ('the whole case may be invented') are close to gate statement 1 (invented article with author and page numbers). Same pattern in a new setting, and statement 1 says 'Nobody ever wrote it' anyway."
+  },
+  "aegis.ai.data-and-output::gate": {
+   "answer": {
+    "1": "Invented answer",
+    "5": "Invented answer",
+    "7": "Invented answer",
+    "2": "Data exposed",
+    "4": "Data exposed",
+    "9": "Data exposed",
+    "3": "Unfair result",
+    "10": "Unfair result",
+    "6": "Used without a check",
+    "8": "Used without a check"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Statements 1, 5 and 7 each say outright that the thing does not exist, so they match the bucket text directly. Statement 9 is nearly the lesson's own sentence about typing into a public tool whose provider may store and read it. In 6 and 8 the AI's text was also wrong, but it is a setting, not a claim of fact, so the check bucket is still best. Lesson nit: 'If nobody can explain a refusal, nobody can correct it' is overstated, since a refusal can be overturned on review without an explanation."
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d1.cloze": {
+   "answer": [
+    "hallucination",
+    "bias",
+    "explainability"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Accept 'confabulation' for blank 1, since the lesson gives it as a synonym."
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d7.classify": {
+   "answer": {
+    "1": "Approved tool only",
+    "7": "Approved tool only",
+    "8": "Approved tool only",
+    "2": "Any AI tool",
+    "3": "Any AI tool",
+    "9": "Any AI tool",
+    "4": "No AI tool",
+    "5": "No AI tool",
+    "6": "No AI tool"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d30.freerecall": {
+   "answer": "A language model writes text that is likely, not text that has been checked. It can invent sources, names and dates as easily as anything else, so detail and a confident tone prove nothing. A confident, made-up answer is called a hallucination. Asking the AI whether it is sure does not help, because the reply comes from the same place. Check outside the model instead: open the original source, read the law or document itself, or ask a person who knows. Patient data should never go into a public AI tool. It leaves the organization, the provider may store it, read it or train on it, and you cannot call it back.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.agents::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.agents::gate": {
+   "answer": [
+    "A",
+    "B",
+    "D",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Four of the six wrong options (C, E, F, I) carry an excuse clause ('because customers often ask', 'so that...', 'to save storage space') and no right option does, so a test-wise learner can drop them unread; give some right options a reason or remove the excuses. C, D and E repeat plain least privilege, but approval, own identity, logging and accountability are new. A, H and J restate lesson sentences, which is acceptable."
+  },
+  "aegis.ai.agents::aegis.ai.agents.d1.cloze": {
+   "answer": [
+    "agent",
+    "person",
+    "own"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 2 also fits 'human', 'manager', 'somebody' or 'employee'; blank 3 also fits 'separate'. The checker should accept the obvious synonyms."
+  },
+  "aegis.ai.agents::aegis.ai.agents.d7.classify": {
+   "answer": {
+    "1": "Needs approval",
+    "4": "Needs approval",
+    "9": "Needs approval",
+    "2": "Never allowed",
+    "3": "Never allowed",
+    "7": "Never allowed",
+    "5": "May run alone",
+    "6": "May run alone",
+    "8": "May run alone"
+   },
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statement 5, 'Put three drafts into a new order', can be read as adding them to a new purchase order; 'Change the order of three drafts' would be clear."
+  },
+  "aegis.ai.agents::aegis.ai.agents.d30.freerecall": {
+   "answer": "A chatbot only answers, while an AI agent acts: it gets a goal, chooses the steps and uses tools such as mail or files. It needs three limits. It should have only the tools its job needs, only the access those tools need, and limited freedom, so that a person approves actions that cost money, reach outsiders or cannot be undone. If an agent sends a customer the wrong bill, the organization that uses it answers for that, not the agent or its maker. There should have been a named responsible person, approval before the bill went out, the agent's own account, and a log it cannot change, so the mistake could be traced.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.offense-and-defense::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Practically the same case as gate statement 6 (payment asked for with the right voice), but gate Rule 1 states that answer anyway."
+  },
+  "aegis.ai.offense-and-defense::gate": {
+   "answer": {
+    "1": "Check through another channel",
+    "4": "Check through another channel",
+    "6": "Check through another channel",
+    "2": "The tool may act alone",
+    "3": "The tool may act alone",
+    "8": "The tool may act alone",
+    "5": "An analyst decides",
+    "7": "An analyst decides",
+    "9": "An analyst decides"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "'The tool wants' against a person who 'asks' separates 'Check through another channel' from the other two buckets at a glance, so only 2, 3, 5, 7, 8, 9 need thought. The lesson nearly works 2 (releasing a message takes a click), 7 (erased data doesn't come back) and 8 (taking a computer off the network). Statements 1, 4 and 6 repeat the call-back habit from phishing and vishing; the tool cases are new. Lesson nit: 'A forger can't' wait five minutes is too absolute, since patient fraudsters exist."
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d1.cloze": {
+   "answer": [
+    "deepfake",
+    "positive",
+    "negative"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d7.constructset": {
+   "answer": [
+    "F",
+    "G",
+    "H",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "G and H are only right because of their added clauses ('a check outside the call', 'after a check of their own'); those clauses must stay."
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d30.freerecall": {
+   "answer": "Do not rely on spotting a deepfake, because the flaws vanish with each new version and real calls can look bad too. Follow a process instead: end the call, ring the person on a number you already have, and require a second person for big payments, with no exceptions for urgency or rank. That works even against a perfect fake. An AI security tool also makes mistakes, and a wrong block can cause an outage that you made yourself, which an attacker may even provoke. Two questions decide what it may do alone: how much does the action touch, and can it be undone quickly? Small, reversible steps may run alone. For the rest, a person decides.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.risk-management::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.risk-management::gate": {
+   "answer": {
+    "1": "Measure",
+    "2": "Measure",
+    "6": "Measure",
+    "3": "Govern",
+    "5": "Govern",
+    "10": "Govern",
+    "4": "Manage",
+    "9": "Manage",
+    "7": "Map",
+    "8": "Map"
+   },
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statement 9, 'the reminder feature', never says which system it belongs to; say 'the scheduling tool's reminder feature'. Statement 10 is close to the lesson's 'a city rule says that every AI system has an owner', and 1, 2 and 6 all contain 'count' or 'how often'. Lesson claim to verify: 'A newer version exists as a draft' of the AI RMF; I cannot confirm this from memory, and it will date quickly. Overlap with the risk lifecycle is small, because sorting by the four NIST functions is new."
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d1.cloze": {
+   "answer": [
+    "Govern",
+    "Map",
+    "Measure",
+    "Manage"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d7.classify": {
+   "answer": {
+    "1": "The organization",
+    "5": "The organization",
+    "9": "The organization",
+    "2": "People",
+    "4": "People",
+    "7": "People",
+    "3": "The wider world",
+    "6": "The wider world",
+    "8": "The wider world"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "'Harmed first' slightly undercuts 8 and 3: the banks or firms making the error are arguably hit before the market or region. 'Who is mainly harmed' would close this; the whole-market and whole-region wording still makes the intended answer clear."
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d30.freerecall": {
+   "answer": "The NIST AI Risk Management Framework has four functions. Govern sets rules and roles for all AI, for example that every system has an owner. Map describes one system, its purpose and whom it could harm, for example patients who might be overlooked. Measure finds out how big a risk is, for example by counting errors for different groups. Manage decides and acts, for example by fixing the tool or switching it off. The framework is voluntary, not a law. A system must be checked again after launch because the world, the data and its use change. This drift can make a model that was right at first go wrong, although nobody touched it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "A learner using the lesson's test 'who writes the words: the user, or somebody else' may see the ticket's author as the assistant's user and consider B; but no safety rule is talked away, so A stays clearly best. Explanation: 'The order was hidden' is loose, since the ticket shows it openly; 'sat in something the assistant read' is more exact."
+  },
+  "quiz::2": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "A is a real part of the repair but not enough alone, so C is best. Explanation is sound."
+  },
+  "quiz::3": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Very close to the lesson's line that an agent can have the right tools and 'still be free to pay a million without asking'."
+  },
+  "quiz::6": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::8": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.ai.attacks::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful first move, though 'ask what it was for' is vague for jailbreaking, where nothing was altered."
+  },
+  "aegis.ai.attacks::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "The first sentence points at statement 4, the only learning-in-use case. The rest is the defining distinction."
+  },
+  "aegis.ai.data-and-output::hint0": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "For 6 and 8 the natural 'one thing that would have to be different' is that the settings or hours were right, which points to Invented answer, not Used without a check. Asking what would have stopped the harm even if the AI was wrong would fix it."
+  },
+  "aegis.ai.data-and-output::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Works as a decision order and singles out Invented answer and Unfair result, but it gives no step for telling Data exposed from Used without a check."
+  },
+  "aegis.ai.agents::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "B may be put in the first round (what the agent can do); the job would not fail without the confirmation, so the test wrongly rejects it. Naming approvals in the second round would fix it."
+  },
+  "aegis.ai.agents::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Good threat-based test. 'Find out afterwards what happened and who has to deal with it' points to the log, account and responsibility options."
+  },
+  "aegis.ai.offense-and-defense::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "The person/tool split settles 1, 4 and 6 at once. 'Each rule is written for one kind of asker' is loose, because Rules 2 and 3 share the same asker."
+  },
+  "aegis.ai.offense-and-defense::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Names the exact distractors in 1, 6, 7 and 8, but the learner still has to apply the rules."
+  },
+  "aegis.ai.risk-management::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Isolates the Govern cases 3, 5 and 10, largely by whether the scheduling tool is named. Statement 9 does not name it, so a literal reader may wrongly put it with Govern."
+  },
+  "aegis.ai.risk-management::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good ordering test for the three M functions."
+  }
+ },
+ "glossary": {
+  "llm": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "promptinjection": {
+   "severity": "LOW",
+   "note": "The definition covers mainly the indirect form, and 'Many sources also count orders typed by the user, such as jailbreaking' rightly warns Security+ learners. The lesson's term 'indirect prompt injection' is missing here and could be an alias or a sentence."
+  },
+  "jailbreaking": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "datapoisoning": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "hallucination": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "bias": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "automationbias": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "explainability": {
+   "severity": "LOW",
+   "note": "'Nobody can challenge or correct it' is too absolute: a decision can be challenged or overturned without an explanation. 'It is hard to challenge or correct' is accurate."
+  },
+  "aiagent": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "deepfake": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "falsepositive": {
+   "severity": "LOW",
+   "note": "False negative is defined only inside this entry and has no alias, so a learner looking it up may not find it."
+  },
+  "airmf": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "quiz::1": "The orders were hidden in something the assistant read, and the manager didn't write them. In <b>jailbreaking</b>, the user writes the words. In <b>poisoning</b>, the training data is changed.",
+ "quiz::2": "The false lesson is spread through the whole model. A poisoned model often passes its tests, so the damage may be noticed late.",
+ "quiz::3": "No instruction or filter stops every injection. What the chatbot can't reach, it can't give away.",
+ "quiz::4": "A model can invent exact-looking details, and repeat them. Check against something <b>outside</b> the model.",
+ "quiz::5": "Its tools and account may be right, but it has too much freedom. Paying money is a high-impact action, so a person should approve it.",
+ "quiz::6": "An agent can't answer for anything. The organization that puts it to work stays <b>accountable</b>, which is why each agent needs a named person.",
+ "quiz::7": "It touches one thing and undoes itself. Where a step is large or can't be undone, the tool should suggest and a person should decide.",
+ "quiz::8": "<b>Measure</b> finds out how large a risk is and how it changes. <b>Manage</b> is what you then do about it."
+}

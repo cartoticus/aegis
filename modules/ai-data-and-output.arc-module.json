@@ -1,0 +1,197 @@
+{
+  "id": "aegis.ai.data-and-output",
+  "version": "1.0.0",
+  "domain": "AI Security",
+  "dag_branch": "aegis.ai-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-ai/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "owasp-genai-llm-top10",
+      "nist-ai-600-1",
+      "nist-ai-rmf-1.0"
+    ]
+  },
+  "content": {
+    "title": "When AI Leaks Data or Gets It Wrong",
+    "prequestion": {
+      "prompt": "Before reading: a chatbot supports its answer with a court case. It gives the names, the date and the judge. What does all that detail tell you?",
+      "options": [
+        "The case is real, because nobody could invent so much",
+        "The case is real, but the date may be wrong",
+        "Nothing certain, because a model can invent detail too",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A language model writes what is likely to follow, and exact-looking details are easy for it to write. Only a look outside the model can show whether the case exists.",
+      "why_not": [
+        "A model can. Names, dates and numbers cost it no more effort than any other words.",
+        "The whole case may be invented, not only one detail.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Two things to watch\n\nAn AI system takes something in and gives something out. Either side can go wrong, even when nobody attacks it. What goes **in** may reach people who shouldn't see it. What comes **out** may be false, unfair, or dangerous to use.\n\n## Data that leaks\n\nWhatever you type into a public AI tool leaves your organization. Depending on its terms, the provider may store it, read it or train on it. After that you can't call it back.\n\nA model can also **remember**. If private details were in its training data, it may repeat them to somebody who asks in the right way. And a chatbot connected to company files can show a user a file that this user was never allowed to open.\n\nSo the first protection is simple: don't put in what must not come out. Decide by the **kind of data**, not by how handy the tool is. Many organizations approve one tool for internal work and keep some data out of every AI tool.\n\n## Answers that are made up\n\nA language model produces text that is *likely*, not text that has been checked. Sometimes the likely text is wrong. A confident, invented answer is called a **hallucination**, or confabulation.\n\nIt often looks better than an honest answer: complete sentences, exact numbers, names and dates. Detail isn't proof, because the model can invent detail as easily as anything else. Asking it \"are you sure?\" doesn't help much either, since the reply comes from the same source.\n\n**Check against something outside the model:** the original document, the law itself, a person who was there. People tend to trust a machine that sounds certain. This habit is called **automation bias**.\n\n## Results that are unfair\n\nA model learns from examples of the past. If they treat a group badly, or hardly include it, the model may do the same, for thousands of people at once. This is **bias**. The answers can look correct one at a time. You find it by comparing results **between groups**.\n\nIt helps if someone can say *why* the model gave a result. This is **explainability**. If nobody can explain a refusal, it is hard to correct.\n\n## Output used without a check\n\nSometimes no person reads the output at all. A program takes the text and *does* something with it: shows it on a page, runs it as a command, puts it into a database. If the text contains code, the code may run.\n\nTreat what an AI writes like input from a stranger. Check it before another system acts on it, and test generated code as you would test any other. The problem here isn't that the answer is false. It is that nothing stood between the answer and the action.\n\n## Which problem is it?\n\nAsk what exactly went wrong:\n\n- Someone saw data they shouldn't have: **a leak**.\n- A statement isn't true: **an invention**.\n- One group is treated worse: **bias**.\n- A system acted on text that nobody had examined: **a missing check**.\n\n## Worked example\n\nA travel firm's chatbot tells a customer that a hotel has a pool. It has none. The firm first plans to \"make the bot more careful\".\n\nA colleague looks closer. The statement was false, so it is an invention, and a more careful tone won't cure it. She connects the bot to the hotel list and lets it answer from there. That makes inventions rarer, not impossible, so each answer now carries a link that the customer can check. She also notices that the hotel list contains the owners' private phone numbers. The bot hasn't shown them to anyone yet. She takes them out before it can."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Sort each case by what went wrong.\n• Data exposed: private information reached someone who should not have it.\n• Invented answer: the AI stated something untrue as a fact.\n• Unfair result: one group of people is treated worse, without a good reason.\n• Used without a check: a system carried out what the AI wrote, and nothing examined it first.",
+    "hints": [
+      "Follow the AI's text one step further. Who or what received it, a person or a machine, and what happened to it there? Then read the four descriptions again with that in mind.",
+      "The same harm can come from different faults, so the ending won't help you. Ask first whether the AI claimed something, and whether it was true. If that isn't the point, ask whether the trouble could have hit anybody, or only people of one kind."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Data exposed": [
+          "A shop's chatbot tells one customer where another customer lives",
+          "An employee pastes a secret contract into a public chatbot whose provider reads and keeps what people enter",
+          "A model trained on old company mail gives a stranger a former employee's private phone number"
+        ],
+        "Invented answer": [
+          "An assistant recommends a night train between two cities. No such train has ever run",
+          "A chatbot names a scientific article with its author and page numbers. Nobody ever wrote it",
+          "An AI summary of a meeting lists a decision that nobody made"
+        ],
+        "Unfair result": [
+          "Applicants with the same qualifications get different scores. Those from one part of town are regularly lower",
+          "A phone system understands one regional accent far less often, so those callers wait much longer"
+        ],
+        "Used without a check": [
+          "An assistant writes the opening hours for a building's electronic locks, and the locks take them over at once. The doors stay open all night",
+          "An AI writes the settings for an oven in a factory. They go straight into the machine, and a whole batch burns"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Data exposed, Invented answer, Unfair result, Used without a check}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, think of one question from your own life that you might ask a chatbot, such as a medical, legal or travel question. Draw two arrows. On the first, write what you would have to type in, and cross out what should not leave your hands. On the second, write what might come back, and mark each part you would check. Next to each mark, write where you would check it.",
+    "calibration_question": "Before checking against the reading: is any of your checks another question to the same chatbot? What did you cross out, and why that?",
+    "accessible_equivalent": "Talk through the same two arrows aloud: what you would keep back, what you would check, and where."
+  },
+  "drills": [
+    {
+      "id": "aegis.ai.data-output.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a confident answer that the AI has made up is called a ______. When an AI treats one group of people worse because of the data it learned from, that is called ______. Being able to say why a model gave a certain result is called ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "hallucination",
+            "hallucinations",
+            "confabulation"
+          ],
+          [
+            "bias",
+            "ai bias",
+            "algorithmic bias",
+            "harmful bias"
+          ],
+          [
+            "explainability",
+            "explainable ai",
+            "interpretability"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A hallucination is invented, bias is unfair, and explainability lets people find out why."
+    },
+    {
+      "id": "aegis.ai.data-output.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "A clinic's policy says:\n• Public information may go into any AI tool.\n• Internal information may go only into the clinic's approved AI tool.\n• Patient data and passwords go into no AI tool.\nSort each text by where the policy allows it.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Any AI tool": [
+            "The opening hours from the clinic's website",
+            "A leaflet about flu shots that hangs in the waiting room",
+            "A job advertisement that is already in the newspaper"
+          ],
+          "Approved tool only": [
+            "A draft of new rules for swapping shifts",
+            "Notes from an internal meeting about new furniture",
+            "An unpublished plan to open a second building"
+          ],
+          "No AI tool": [
+            "A letter to a patient, with the name removed but the diagnosis and home address left in",
+            "A screenshot that shows the password for the X-ray system",
+            "A list of the patients who missed their appointment"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Any AI tool, Approved tool only, No AI tool}; scored identically as bucket_assignment.",
+      "explanation": "The kind of data decides, not the tool's quality. Removing a name isn't enough if the rest still points to one person."
+    },
+    {
+      "id": "aegis.ai.data-output.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague says, \"The AI told me so, with sources.\" Explain why that is not evidence, what a hallucination is, and how to check. Then name one kind of data that should not go into a public AI tool, and say why.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "likely",
+          "invented",
+          "true",
+          "check",
+          "original",
+          "data",
+          "public",
+          "provider"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A model writes what is likely, not what is true, and sources can be invented as well. Check the original outside the model. Private data typed into a public tool goes to the provider, and you can't call it back."
+    }
+  ]
+}

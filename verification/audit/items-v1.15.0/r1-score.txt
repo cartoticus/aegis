@@ -1,0 +1,45 @@
+PASS  aegis.ai.attacks::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.ai.attacks::gate                         A✓ B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  aegis.ai.attacks::aegis.ai.attacks.d1.cloze    A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.ai.attacks::aegis.ai.attacks.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.data-and-output::guess                A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.ai.data-and-output::gate                 A✓ B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  aegis.ai.data-and-output::aegis.ai.data-output.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.data-and-output::aegis.ai.data-output.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.agents::guess                         A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.agents::gate                          A✓ B✓(GIVEAWAY) C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  aegis.ai.agents::aegis.ai.agents.d1.cloze      A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.agents::aegis.ai.agents.d7.classify   A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.offense-and-defense::guess            A✓(UNCLEAR) B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.offense-and-defense::gate             A✓ B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  aegis.ai.offense-and-defense::aegis.ai.offdef.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.ai.offense-and-defense::aegis.ai.offdef.d7.constructset A✓ B✓ C✓(AMBIGUOUS) H✓ sev=NONE
+PASS  aegis.ai.risk-management::guess                A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.ai.risk-management::gate                 A✓ B✓(GIVEAWAY) C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  aegis.ai.risk-management::aegis.ai.risk.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.ai.risk-management::aegis.ai.risk.d7.classify A✓ B✓ C✓(FACTUAL) H✓ sev=LOW
+PASS  quiz::1                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::2                                        A✓(GIVEAWAY) B✓(GIVEAWAY) C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  quiz::3                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::4                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::5                                        A✓ B✓(GIVEAWAY) C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  quiz::6                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::7                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::8                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.ai.attacks::aegis.ai.attacks.d30.freerecall A7/8 B6/8 C6/8 H5/8
+PASS  aegis.ai.data-and-output::aegis.ai.data-output.d30.freerecall A6/8 B6/8 C6/8 H6/8
+PASS  aegis.ai.agents::aegis.ai.agents.d30.freerecall A7/8 B6/8 C6/8 H6/8
+FAIL  aegis.ai.offense-and-defense::aegis.ai.offdef.d30.freerecall A5/8 B4/8 C5/8 H5/8
+PASS  aegis.ai.risk-management::aegis.ai.risk.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  aegis.ai.attacks::hint0                        CCC/LOW
+PASS  aegis.ai.attacks::hint1                        CCC/MED
+PASS  aegis.ai.data-and-output::hint0                CCC/LOW
+FAIL  aegis.ai.data-and-output::hint1                CCM/MED
+FAIL  aegis.ai.agents::hint0                         CMC/LOW
+PASS  aegis.ai.agents::hint1                         CCC/MED
+PASS  aegis.ai.offense-and-defense::hint0            CCC/MED
+PASS  aegis.ai.offense-and-defense::hint1            CCC/LOW
+FAIL  aegis.ai.risk-management::hint0                RRR/MED
+PASS  aegis.ai.risk-management::hint1                CCC/LOW
+
+NOT YET

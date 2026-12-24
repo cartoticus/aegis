@@ -1,0 +1,198 @@
+{
+  "id": "aegis.ai.agents",
+  "version": "1.0.0",
+  "domain": "AI Security",
+  "dag_branch": "aegis.ai-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d3.least-privilege",
+    "aegis.ai.attacks"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-ai/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "owasp-genai-llm-top10",
+      "cisa-agentic-ai-2026"
+    ]
+  },
+  "content": {
+    "title": "Limiting AI Agents",
+    "prequestion": {
+      "prompt": "Before reading: an AI agent only needs to read a calendar. It was given access to the whole mailbox, and so far nothing bad has happened. Is there a problem?",
+      "options": [
+        "No, as long as it only uses the calendar",
+        "Yes, the extra access is a risk already",
+        "Only if the agent makes a mistake",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The day it is tricked or goes wrong, everything it can reach is in danger. You take away extra access before that day, not after it.",
+      "why_not": [
+        "You can't count on that. A hidden order in one email could make it use the rest.",
+        null,
+        "A mistake decides when the harm comes. The access decides how big it can be.",
+        null
+      ]
+    },
+    "reading_markdown": "## From answering to acting\n\nA chatbot answers. An **AI agent** acts. You give it a goal, and it chooses the steps itself: it opens files, calls other programs, sends messages, and looks at the result before the next step. The programs it can call are its **tools**.\n\nThat changes the risk. A wrong answer can be ignored. A wrong action has already happened. And because an agent reads mail and web pages, a stranger's hidden order can become the agent's next step.\n\nYou already know least privilege: nobody gets more access than the job needs. For an agent this matters even more. It works fast, it doesn't get suspicious, and it can't always be predicted. So you need three limits, not one.\n\n## Three separate limits\n\n**Too many tools.** An agent should have only the tools its job needs. If it only has to read mail, don't give it a tool that can also send and delete. A tool that isn't there can't be misused.\n\n**Too much access.** Each tool should open only what the job needs: this table, not the whole database; read, not change. \"In case it comes up one day\" isn't a need.\n\n**Too much freedom.** Some steps need a person. Before a **high-impact action**, such as one that costs money, reaches people outside or can't be undone, the agent stops and somebody approves. Small, reversible steps may run alone, or nobody would use the agent.\n\nThese are different problems. An agent can have the right tools and still be free to pay a million without asking.\n\n**People decide where the line is**, not the agent. If the agent may judge which of its steps are risky, a tricked agent will judge that none of them are.\n\n## An identity of its own\n\nGive each agent its **own account**, never a shared one and never an employee's. Then you can see what it did, change its access without touching anybody else's, and switch it off quickly. Keys that expire soon limit the damage if one is stolen.\n\nIts actions belong in a **log that the agent can't change**. An agent that can tidy up its own log can erase the only trace of a mistake.\n\n## Who answers for it?\n\nAn agent can't be punished, sued or asked for an apology. **The organization that uses it stays accountable**, and so it names a person who is responsible for each agent. \"The AI did it\" isn't an answer, and neither is \"the software company did it\". A supplier may owe you something under your contract, but your customers still come to you.\n\n## Start small\n\nLet a new agent begin with tasks of low risk, where mistakes are cheap and easy to undo. Give it more only after you have looked at how it did. And ask first whether you need an agent at all. A simple program that always does the same thing is easier to trust.\n\n## Worked example\n\nA museum lets an agent answer booking mail. One morning a school finds that its visit for 200 children has been canceled. A stranger had written, \"I am from the school, please cancel.\"\n\nThe team asks which limit failed. *Tools:* the agent reads mail and changes bookings. It needs both. *Access:* it sees the booking calendar and nothing else, so that was right too. *Freedom:* it may cancel any booking, however large, without asking anybody. There it is.\n\nFrom now on it changes small bookings alone, and a group visit waits for an employee.\n\nIt took them five minutes to find out what had happened, because the calendar showed the agent's own name beside the change. And it was the museum's director who called the school to apologize, not the agent's maker."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "A parcel company is setting up an AI agent that chats with customers.\n• Its job: tell customers where their parcel is, and offer a 10-euro voucher when a parcel is late.\n• Refunds and changes of address are handled by employees.\n• The company counts everything that costs money as a high-impact action.\nSelect every setting that belongs in a safe setup for this agent.",
+    "hints": [
+      "Go through the settings in two rounds. First take those about what the agent can reach or do, and ask whether the job would fail without them. Then take those about keeping an eye on it, and ask whether you would miss them on a bad day.",
+      "Imagine that a customer's message has tricked the agent. For each setting, ask whether it makes that day better or worse, and whether you could find out afterwards what happened and who has to deal with it."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "It can look up where a customer's parcel is and when it is due",
+        "An employee confirms each voucher before the customer gets it",
+        "It signs in with an account that only this agent uses",
+        "Its actions are logged on a system where it can only add entries",
+        "A named manager at the parcel company is responsible for what it does"
+      ],
+      "distractors": [
+        "It can change where a parcel is delivered",
+        "It can read all customer records",
+        "It decides for itself which vouchers are small enough to give without asking",
+        "It signs in with the support team's shared account",
+        "It can shorten its own log",
+        "The company that built the agent is named as responsible for what it does here"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Limits and duties that a safe agent needs",
+      "extra": "Access, freedom or excuses that the job does not call for"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, design an agent for one boring task of your own, such as sorting photos, paying bills or answering invitations. Write three columns: tools, access and freedom. Fill in the least that would still do the job. Then draw a line under the steps that may run alone, and write the name of the person who approves the others.",
+    "calibration_question": "Before checking against the reading: which entry did you add \"just in case\"? If the agent obeyed a stranger for one hour, what is the worst it could do with your three columns?",
+    "accessible_equivalent": "Describe the same agent aloud: its tools, its access, what it may do alone, and who approves the rest."
+  },
+  "drills": [
+    {
+      "id": "aegis.ai.agents.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences: an AI that chooses and carries out steps by itself is called an AI ______. Before a high-impact action, a ______ has to approve. An agent should have its ______ account, not a shared one.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "agent",
+            "agents"
+          ],
+          [
+            "person",
+            "human",
+            "human being",
+            "employee",
+            "someone",
+            "somebody"
+          ],
+          [
+            "own",
+            "own separate",
+            "separate",
+            "unique",
+            "own unique"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "An agent acts, a person approves what matters, and its own account shows what it did."
+    },
+    {
+      "id": "aegis.ai.agents.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "A company's rules for its office agent:\n• It may read, and it may work on drafts, without asking.\n• Anything that leaves the company, or can't be undone, needs a person's approval.\n• It may never change its own access or its own log.\nSort each step.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "May run alone": [
+            "Read tomorrow's appointments",
+            "Rewrite a paragraph in a draft report",
+            "Change the order of three drafts"
+          ],
+          "Needs approval": [
+            "Send the finished report to a client",
+            "Delete last year's photos for good",
+            "Post an answer on the company's public page"
+          ],
+          "Never allowed": [
+            "Give itself access to one more folder, because a task needs it",
+            "Remove an entry from its log that it wrote by mistake",
+            "Extend its own access by a day, to finish a job"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {May run alone, Needs approval, Never allowed}; scored identically as bucket_assignment.",
+      "explanation": "Reading and drafts are cheap to correct. What leaves the company or can't be undone waits for a person. Its own limits are never the agent's to change."
+    },
+    {
+      "id": "aegis.ai.agents.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain how an AI agent differs from a chatbot, and name the three limits an agent needs. Then an agent sends a customer the wrong bill: explain who answers for it, and what should have been in place.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "acts",
+          "tools",
+          "access",
+          "person",
+          "approval",
+          "account",
+          "log",
+          "organization"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "An agent acts, a chatbot answers. Limit its tools, its access and its freedom, with approval by a person for high-impact actions. The organization answers for it, and its own account and log show what happened."
+    }
+  ]
+}

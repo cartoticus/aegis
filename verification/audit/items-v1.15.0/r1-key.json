@@ -1,0 +1,384 @@
+{
+ "items": {
+  "aegis.ai.attacks::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.ai.attacks::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Hidden orders",
+    "2": "Evasion",
+    "3": "Poisoning",
+    "4": "Evasion",
+    "5": "Hidden orders",
+    "6": "Poisoning",
+    "7": "Hidden orders",
+    "8": "Jailbreaking",
+    "9": "Jailbreaking",
+    "10": "Poisoning"
+   }
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "injection",
+     "injections"
+    ],
+    [
+     "jailbreaking",
+     "jail breaking",
+     "jail-breaking"
+    ],
+    [
+     "poisoning",
+     "data poisoning",
+     "training data poisoning"
+    ]
+   ]
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "A",
+    "B",
+    "C",
+    "G"
+   ]
+  },
+  "aegis.ai.data-and-output::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.ai.data-and-output::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Invented answer",
+    "2": "Used without a check",
+    "3": "Data exposed",
+    "4": "Unfair result",
+    "5": "Data exposed",
+    "6": "Used without a check",
+    "7": "Invented answer",
+    "8": "Invented answer",
+    "9": "Data exposed",
+    "10": "Unfair result"
+   }
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "hallucination",
+     "hallucinations",
+     "confabulation"
+    ],
+    [
+     "bias",
+     "ai bias",
+     "algorithmic bias",
+     "harmful bias"
+    ],
+    [
+     "explainability",
+     "explainable ai",
+     "interpretability"
+    ]
+   ]
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Any AI tool",
+    "2": "Any AI tool",
+    "3": "No AI tool",
+    "4": "No AI tool",
+    "5": "No AI tool",
+    "6": "Approved tool only",
+    "7": "Approved tool only",
+    "8": "Approved tool only",
+    "9": "Any AI tool"
+   }
+  },
+  "aegis.ai.agents::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.ai.agents::gate": {
+   "kind": "SELECT",
+   "answer": [
+    "A",
+    "B",
+    "E",
+    "H",
+    "J"
+   ]
+  },
+  "aegis.ai.agents::aegis.ai.agents.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "agent",
+     "agents"
+    ],
+    [
+     "person",
+     "human",
+     "human being",
+     "employee",
+     "someone",
+     "somebody"
+    ],
+    [
+     "own",
+     "own separate",
+     "separate",
+     "unique",
+     "own unique"
+    ]
+   ]
+  },
+  "aegis.ai.agents::aegis.ai.agents.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Needs approval",
+    "2": "Never allowed",
+    "3": "Never allowed",
+    "4": "Needs approval",
+    "5": "May run alone",
+    "6": "May run alone",
+    "7": "Never allowed",
+    "8": "May run alone",
+    "9": "Needs approval"
+   }
+  },
+  "aegis.ai.offense-and-defense::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.ai.offense-and-defense::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Check through another channel",
+    "2": "Check through another channel",
+    "3": "Check through another channel",
+    "4": "An analyst decides",
+    "5": "The tool may act alone",
+    "6": "An analyst decides",
+    "7": "The tool may act alone",
+    "8": "An analyst decides",
+    "9": "The tool may act alone"
+   }
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "deepfake",
+     "deep fake",
+     "deepfakes"
+    ],
+    [
+     "positive",
+     "positives"
+    ],
+    [
+     "negative",
+     "negatives"
+    ]
+   ]
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "F",
+    "G",
+    "H",
+    "K"
+   ]
+  },
+  "aegis.ai.risk-management::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.ai.risk-management::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Manage",
+    "2": "Measure",
+    "3": "Measure",
+    "4": "Govern",
+    "5": "Measure",
+    "6": "Map",
+    "7": "Govern",
+    "8": "Manage",
+    "9": "Map",
+    "10": "Govern"
+   }
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "govern",
+     "governing",
+     "governance"
+    ],
+    [
+     "map",
+     "mapping"
+    ],
+    [
+     "measure",
+     "measuring",
+     "measurement"
+    ],
+    [
+     "manage",
+     "managing",
+     "management"
+    ]
+   ]
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "The organization",
+    "2": "People",
+    "3": "People",
+    "4": "The organization",
+    "5": "The wider world",
+    "6": "People",
+    "7": "The wider world",
+    "8": "The organization",
+    "9": "The wider world"
+   }
+  },
+  "quiz::1": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::2": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::3": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::4": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  },
+  "quiz::5": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::6": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::7": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::8": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  }
+ },
+ "recall": {
+  "aegis.ai.attacks::aegis.ai.attacks.d30.freerecall": {
+   "required_keywords": [
+    "orders",
+    "reads",
+    "user",
+    "rules",
+    "training",
+    "data",
+    "filter",
+    "access"
+   ],
+   "min_correct": 5
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d30.freerecall": {
+   "required_keywords": [
+    "likely",
+    "invented",
+    "true",
+    "check",
+    "original",
+    "data",
+    "public",
+    "provider"
+   ],
+   "min_correct": 5
+  },
+  "aegis.ai.agents::aegis.ai.agents.d30.freerecall": {
+   "required_keywords": [
+    "acts",
+    "tools",
+    "access",
+    "person",
+    "approval",
+    "account",
+    "log",
+    "organization"
+   ],
+   "min_correct": 5
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d30.freerecall": {
+   "required_keywords": [
+    "voice",
+    "number",
+    "process",
+    "false",
+    "block",
+    "undone",
+    "person",
+    "one"
+   ],
+   "min_correct": 5
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d30.freerecall": {
+   "required_keywords": [
+    "govern",
+    "map",
+    "measure",
+    "manage",
+    "rules",
+    "voluntary",
+    "change",
+    "launch"
+   ],
+   "min_correct": 5
+  }
+ }
+}
