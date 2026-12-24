@@ -34,6 +34,9 @@ const sub = (old, neu) => s => {
   if (!s.includes(old)) throw new Error('pattern not found: ' + JSON.stringify(old.slice(0, 70)));
   return s.split(old).join(neu);
 };
+// move one answer to another group in a module's key
+const moveItem = (from, to, text) => s => { const m = JSON.parse(s), vp = m.gate.validation_payload, g = vp.buckets || vp, i = g[from].findIndex(x => x.includes(text));
+  if (i < 0) throw new Error('answer not found: ' + text); g[to].push(...g[from].splice(i, 1)); return JSON.stringify(m, null, 2) + '\n'; };
 const both = (...fs) => s => fs.reduce((acc, f) => f(acc), s);
 
 const ROOM = '.sub-tag,.streak-unit,.rank-chip .rk-name{display:none}';
@@ -207,7 +210,7 @@ const FAULTS = [
   // ── v1.12.0 · eight missing topics, and readings with ARC off ──
   ...[['grc-planning', 'd1.governance'], ['measuring-effectiveness', 'd1.risk-lifecycle'], ['identity-lifecycle', 'd3.least-privilege'], ['shared-responsibility', 'cloud-models'], ['asset-lifecycle', 'd5.system-hardening']]
     .map(([f, need], i) => ['Q1' + 'abcde'[i], `${f} no longer waits`, P2S, sub(`"isc2.cc.${need}"`, '"isc2.cc.d1.cia-triad"'), `modules/cc-${f}.arc-module.json`]),
-  ['Q2',  'a new topic is still listed as missing', OUT, sub("missing:['Wireless security',", "missing:['Shared responsibility in the cloud','Wireless security',")],
+  ['Q2',  'a new topic is still listed as missing', OUT, sub("'Defense in depth: layers that do not fail together','i']],", "'Defense in depth: layers that do not fail together','i']],missing:['Shared responsibility in the cloud','Wireless security'],")],
   ['Q3',  'a new topic has no domain',              OUT, sub("     ['cc_security_testing','Security testing: scans, code analysis and team exercises','i'],\n", '')],
   ['Q4',  'metrics yes/no finding named alone',     P2S, s => { const o = s.replace(/"Risk indicators and their limits"/, '"Whether to act on line C"'); if (o === s) throw new Error('pattern not found: revisit'); return o; }, 'modules/cc-measuring-effectiveness.arc-module.json'],
   ['Q4b', 'metrics key disagrees with the report',  P2S, sub('180 of 200', '170 of 200'), 'modules/cc-measuring-effectiveness.arc-module.json'],
@@ -251,6 +254,26 @@ const FAULTS = [
   ['M6',  'the OSCP scoring line is gone',          OUT, sub('Since 1 December 2026 the score is scaled from 100 to 500, and 400 passes.', '70 points out of 100 passes.')],
   ['M7',  'the update button sits off to the right', OUT, sub('<div>\n        <button class="btn sm" id="checkOutlinesBtn">', '<div style="text-align:right">\n        <button class="btn sm" id="checkOutlinesBtn">')],
   ['M8',  'an old requirement is back',             OUT, sub('5 yrs in infosec management, across ≥3 of the 4 domains', '5 yrs InfoSec, ≥3 yrs in security management')],
+  // ── v1.14.0 · the nine networking topics ──
+  ['AA1a', 'network hardware no longer waits for the OSI model', P2S, sub("\"isc2.cc.osi-model\"", "\"isc2.cc.d1.cia-triad\""), 'modules/cc-network-hardware.arc-module.json'],
+  ['AA1b', 'firewalls no longer waits for core protocols', P2S, sub("\"isc2.cc.core-protocols\"", "\"isc2.cc.d1.cia-triad\""), 'modules/cc-firewalls-segmentation.arc-module.json'],
+  ['AA1c', 'VPNs no longer waits for encryption', P2S, sub("\"isc2.cc.d5.encryption-fundamentals\"", "\"isc2.cc.d1.cia-triad\""), 'modules/cc-vpns.arc-module.json'],
+  ['AA1d', 'Zero Trust no longer waits for firewalls', P2S, sub("\"isc2.cc.firewalls-segmentation\"", "\"isc2.cc.d1.cia-triad\""), 'modules/cc-zero-trust.arc-module.json'],
+  ['AA1e', 'embedded systems no longer waits for firewalls', P2S, sub("\"isc2.cc.firewalls-segmentation\"", "\"isc2.cc.d1.cia-triad\""), 'modules/cc-embedded-systems.arc-module.json'],
+  ['AA1f', 'defense in depth no longer waits for control types', P2S, sub("\"isc2.cc.d1.control-types\"", "\"isc2.cc.d1.cia-triad\""), 'modules/cc-defense-in-depth.arc-module.json'],
+  ['AA2',  'a new topic sits in no domain',          OUT, sub("     ['cc_wireless','Wireless security: WPA3, guest networks and false access points','b'],\n", "")],
+  ['AA3',  'an empty "not in AEGIS yet" box is left', OUT, sub("'Defense in depth: layers that do not fail together','i']],", "'Defense in depth: layers that do not fail together','i']],missing:[],")],
+  ['AA4',  'the firewall key ignores the order of the rules', P2S, moveItem('Rule 2', 'Rule 3', 'Guest Wi-Fi to the web server, port 22'), 'modules/cc-firewalls-segmentation.arc-module.json'],
+  ['AA5',  'being in the building earns access',     P2S, moveItem('distractors', 'correct_set', 'skipped because he is inside the building'), 'modules/cc-zero-trust.arc-module.json'],
+  ['AA6',  'a new topic lands in Domain 5 as well',  OUT, sub("['d5_4','Encryption fundamentals (symmetric / asymmetric / hashing)','i']],", "['d5_4','Encryption fundamentals (symmetric / asymmetric / hashing)','i'],['cc_embedded_2','Embedded systems in operations','i']],")],
+  ['AA7a', 'TLS is back at layer 6 or 7',            OUT, sub("MAC spoofing is a Layer 2 attack. TLS encryption runs on top of TCP and doesn't fit neatly into one OSI layer, so books place it differently.", "TLS encryption sits up around Layer 6/7; MAC spoofing is a Layer 2 attack.")],
+  ['AA7b', 'a port is proof of the program again',   OUT, sub("knowing the defaults lets you spot the odd one out. But a port is a convention, not proof: any program can use any port, and harmful ones often pick a busy one such as 443. You should also", "knowing the defaults lets you spot the odd one out, and you should")],
+  ['AA7c', 'the firewall sees everything again',     OUT, sub("The switch/router boundary is where you segment and filter traffic between trust zones. A firewall judges only what passes through it: two computers on the same switch and the same subnet normally talk directly, and the firewall never sees that traffic.</p>", "The switch/router boundary is where you segment and filter traffic between trust zones.</p>")],
+  ['AA7d', 'ZTNA is another name for Zero Trust again', OUT, sub("t:'Zero Trust',aka:[],", "t:'Zero Trust',aka:['ZTNA'],")],
+  ['AA8',  'the plain OSI lesson no longer answers its guess', OUT, sub("Each router on the way takes off the frame and adds a new one for the next stretch, so your MAC address never leaves your own network. The server takes off the last headers to read the request.</div>", "The server reverses the process to read it.</div>")],
+  ['AA9',  'a networking module is missing from the map', OUT, sub("  cc_defense_in_depth:'isc2.cc.defense-in-depth',\n", "")],
+  ['AA10', 'the firewall rules run together in one paragraph', UI, sub("\\n• Rule", " • Rule"), 'modules/cc-firewalls-segmentation.arc-module.json'],
+  ['AA11', 'the switch text still counts 26 topics', OUT, sub("Every topic on the CC outline: all of Domain 1 and 35 more.", "All of Domain 1 and 26 more topics so far.")],
 ];
 
 const only = process.argv.slice(2);

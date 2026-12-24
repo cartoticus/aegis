@@ -1,0 +1,189 @@
+{
+  "id": "isc2.cc.core-protocols",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "iana-ports",
+      "ietf-rfc4251",
+      "cis-controls-v8",
+      "ietf-rfc1122"
+    ]
+  },
+  "content": {
+    "title": "Core Protocols and Ports",
+    "prequestion": {
+      "prompt": "Before reading: a log shows traffic to port 443, the port for secure web pages. Can you be sure that someone was visiting a website?",
+      "options": [
+        "Yes, a port belongs to one service",
+        "Yes, if the traffic is encrypted",
+        "No, other programs can use that port too",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A port number is a convention. Most programs follow it, but nothing forces them to. Harmful software often picks a busy port to blend in.",
+      "why_not": [
+        "Ports are registered so that programs can find each other. The list doesn't check who really uses them.",
+        "Encryption fits a secure web page, but other programs encrypt their traffic too.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Protocols and ports\n\nA **protocol** is an agreed way for programs to talk. A **port** is a number from 0 to 65535 that tells a computer which program should get the traffic. The address finds the building, and the port finds the room.\n\nCommon services have a usual port, so that others know where to knock. A public body called **IANA** keeps the official list.\n\n## What a port number does not prove\n\nThe list is a convention, not a lock. Anyone can run any program on any port. IANA itself warns that traffic on a listed port isn't necessarily that service, and isn't necessarily good. So a port is a strong hint. To be sure, look at the traffic itself or at the program that sends it.\n\n## The helpers\n\nFour protocols keep a network running. Most people never see them.\n\n- **DNS** (port 53) turns a name into an IP address. It can also say which server receives a company's email.\n- **DHCP** (ports 67 and 68) gives a device its IP address when it joins, and settings such as which router to use.\n- **ARP** finds the hardware address that belongs to an IP address on the local network. It has no port.\n- **ICMP** carries tests and error reports. *Ping* uses it. It has no port either.\n\n## The ones that carry your secrets\n\nThe early internet was a small community, and many of its protocols send everything as readable text. If a login travels that way, anyone on the path can copy it. Each has a safer replacement:\n\n| Job | Readable by anyone on the path | Encrypted |\n|---|---|---|\n| Control a distant computer | **Telnet**, 23 | **SSH**, 22 |\n| Move files | **FTP**, 21 | **SFTP**, which runs inside SSH, 22 |\n| Web pages | **HTTP**, 80 | **HTTPS**, 443 |\n| Fetch email | **POP3**, 110, and **IMAP**, 143 | The same two inside TLS, 995 and 993 |\n\nTwo names are easy to mix up. **SFTP** is not FTP with a lock on it. It is a different protocol that runs inside SSH.\n\nEncryption does more than hide the words. SSH and HTTPS also check **which server** you have reached, and notice if anything was changed on the way.\n\n## Reading a list of open ports\n\nWhen you look at a server, ask three questions about each open port:\n\n1. **Do we need this at all?** If not, turn it off. A service that isn't running can't be attacked.\n2. **Does anything secret cross it?** A readable protocol that carries a login is urgent. One that carries only public information matters less, though somebody on the path could still change what readers see.\n3. **Who should be able to reach it?** An administrator's port doesn't have to be open to the world.\n\n## Worked example\n\nA theatre checks the small computer that runs its stage lights. Three ports are open.\n\n- **23.** The lighting crew sign in this way from the control desk. Their password crosses the building's network in plain sight. The computer also supports SSH, so they switch to that and turn Telnet off.\n- **53.** The computer answers name lookups, and nobody knows why. An old test, it turns out. Off.\n- **443.** Everyone assumes it is a web page for settings. Someone looks at the program behind it and finds a remote-control tool that a former contractor left there. The number looked harmless, but the program was not."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "A small college lists the services that run on one of its servers. Each one runs in its usual form on its usual port, with nothing added. Select every service that sends somebody's login across the network in readable form.",
+    "hints": [
+      "Take two separate passes. In the first, mark every service where a person proves who they are. In the second, look only at those you marked.",
+      "Imagine that you are sitting on the path with a recorder. For each service, write down what you would have on tape."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "Telnet, port 23: the technician signs in to change settings",
+        "FTP, port 21: teachers sign in to upload exam papers",
+        "HTTP, port 80: students sign in to see their marks",
+        "POP3, port 110: office staff sign in to collect their email"
+      ],
+      "distractors": [
+        "HTTP, port 80: anyone can read the opening hours, and there is no sign-in",
+        "SSH, port 22: the technician signs in to restart programs",
+        "SFTP, port 22: a printing company signs in to fetch posters",
+        "HTTPS, port 443: parents sign in to pay fees",
+        "IMAP inside TLS, port 993: teachers sign in to read their email",
+        "DNS, port 53: any device can look up a name",
+        "DHCP, port 67: a device that joins is given an address"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Services that expose a login",
+      "extra": "Services that expose no login"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, list six things you did online in the past week, such as reading the news, sending an email or printing. For each, write which protocol you think carried it, and whether someone on the path could have read it. Mark the one that would worry you most.",
+    "calibration_question": "Before checking against the reading: did a name lookup come before any of them? Which of your answers rests only on a port number or a guess?",
+    "accessible_equivalent": "Talk through the same six activities aloud, naming the protocol and who could have read it."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.protocols.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Fill in the usual port numbers: SSH uses port ______. HTTPS uses port ______. DNS uses port ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "22"
+          ],
+          [
+            "443"
+          ],
+          [
+            "53"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "SSH is 22, HTTPS is 443 and DNS is 53. They are conventions, so check the program when it matters."
+    },
+    {
+      "id": "isc2.cc.protocols.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 7
+      },
+      "prompt": "Match each job to the protocol that does it.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "DNS": [
+            "Find the IP address of a shop from its web name",
+            "Tell a mail program which server receives mail for a company"
+          ],
+          "DHCP": [
+            "Lend a phone an IP address when it joins the network",
+            "Tell a new laptop which router to use"
+          ],
+          "ARP": [
+            "Find the hardware address of a neighbour whose IP address you know"
+          ],
+          "ICMP": [
+            "Report that a distant machine can't be reached",
+            "Carry the question and answer of a ping"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {DNS, DHCP, ARP, ICMP}; scored identically as bucket_assignment.",
+      "explanation": "DNS deals in names, DHCP hands out settings, ARP finds a neighbour's hardware address, and ICMP carries tests and error reports."
+    },
+    {
+      "id": "isc2.cc.protocols.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why SSH replaced Telnet, and what someone on the path can do with each. Then explain why a port number does not prove which program is being used.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "telnet",
+          "ssh",
+          "password",
+          "encrypted",
+          "port",
+          "read",
+          "program",
+          "server"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Telnet sends everything as readable text, so anyone on the path can read a password. SSH is encrypted and checks the server. A port is a convention, and any program can use any port."
+    }
+  ]
+}

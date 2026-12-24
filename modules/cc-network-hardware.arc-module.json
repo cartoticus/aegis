@@ -1,0 +1,190 @@
+{
+  "id": "isc2.cc.network-hardware",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.osi-model"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ietf-rfc1122",
+      "nsa-network-infrastructure",
+      "nist-sp800-41r1"
+    ]
+  },
+  "content": {
+    "title": "Network Hardware: Who Moves What",
+    "prequestion": {
+      "prompt": "Before reading: two laptops are plugged into the same switch and belong to the same small network. One attacks the other. Will the office firewall see it?",
+      "options": [
+        "Yes, a firewall sees all traffic in the building",
+        "No, the traffic probably never reaches it",
+        "Yes, if both laptops have internet access",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The switch passes frames straight from one socket to the other. A firewall can judge only the traffic that is sent through it.",
+      "why_not": [
+        "It sees what passes through it. Two neighbours on one switch don't need its help to talk.",
+        null,
+        "Having internet access changes nothing here. The attack goes from one socket to the other, not out to the internet.",
+        null
+      ]
+    },
+    "reading_markdown": "## Four devices, four jobs\n\n- A **switch** connects devices inside one local network. It learns which **MAC address** is behind each of its sockets, and passes each frame only where it needs to go. That is layer 2.\n- A **router** connects *different* networks. It reads the **IP address** and picks the next stop on the way. That is layer 3.\n- A **firewall** decides whether traffic is **allowed**, by comparing it with rules. Many can also look inside the traffic.\n- An **access point** lets wireless devices join a wired network. It turns radio into frames on a cable, and back.\n\nShort version: the switch delivers *inside*, the router delivers *between*, the firewall *judges*, and the access point *bridges* from the air.\n\n## One box, many hats\n\nThe small box from your internet provider is often all four at once. That is convenient, but it hides the idea. In an office they are usually separate, and the job is what counts, not the label on the case. When you meet an unknown box, ask what it does with traffic: pass it along, find a path, judge it, or bring it in from the air?\n\n## What a device can't see\n\nA device can act only on traffic that reaches it. This causes one of the most common surprises in network security.\n\nSuppose that forty computers share a switch and one network. The firewall sits at the edge, between them and the internet. When one of the forty attacks its neighbour, the frames go in at one socket and out at another. The firewall is never asked. It isn't broken. It just isn't on the path.\n\nTo let it judge that traffic, you have to **split the network**, so that going from one part to another means passing the firewall. A switch can help here. It can divide its sockets into separate groups, called **VLANs**. Devices in different VLANs can't reach each other directly, even though they share the same switch. Something at layer 3 has to carry the traffic across, and there you can put rules.\n\n## Layouts\n\nThe way devices are connected is called a **topology**:\n\n- **Star:** every device has its own cable to a central switch. This is the usual layout today. One broken cable affects one device. If the switch in the middle fails, everybody is cut off.\n- **Mesh:** devices or sites have several paths between them. It survives failures, and it costs more.\n- **Bus** and **ring:** older layouts, in which all devices share one cable or stand in a circle.\n\nA single part whose failure stops everything is a **single point of failure**. Important networks have a spare for it.\n\n## Look after the boxes themselves\n\nThese devices are computers with passwords and software. Attackers like them, because everything passes through and few people look at them. Change the default password, install updates, turn off what you don't use, and let only administrators reach the settings page.\n\n## Worked example\n\nA garden centre has one switch, and everything is plugged into it: tills, office computers, and the screen in the café. Somebody infects the café screen. From there the attacker tries every till, one after another. The firewall's log shows none of it, because the firewall guards only the line to the internet.\n\nThe owner doesn't need a bigger firewall. She asks for three VLANs: tills, office and café. Traffic from one to another now has to go through the firewall, and a rule there says that the café screen may reach the internet and nothing else. She used the same boxes and changed the path."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 170,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "An office uses four separate boxes: a switch, a router, a firewall and an access point. Each does only its own job. Sort each task to the box that does it.",
+    "hints": [
+      "Describe each task to yourself with one verb. Then see which box was built to do that and nothing else.",
+      "For each task, write down what a box has to know before it can do it. Then ask which box keeps that kind of knowledge."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Switch": [
+          "Carry a print job from one desk to a printer in the same local network",
+          "Send a frame to the one desk it is meant for, instead of to all forty",
+          "Keep the classroom sockets and the office sockets apart, although all of them are on this one box"
+        ],
+        "Router": [
+          "Choose between two lines that both lead to a branch in another city",
+          "Join the network on the first floor to the separate network on the second",
+          "Notice that a packet is meant for somewhere outside, and send it towards the internet provider"
+        ],
+        "Firewall": [
+          "Refuse connections from the internet to the payroll server, but let customers reach the web server",
+          "Stop the sales team from using a file-sharing service that the design team may use"
+        ],
+        "Access point": [
+          "Let a tablet with no network socket join the office network",
+          "Connect a meeting room where no cable can be laid"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Switch, Router, Firewall, Access point}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, sketch the network at home, at school or at work as far as you can. Mark which box passes traffic along, which finds the path, which judges, and which bridges from the air. Then draw a line in red between two devices whose traffic no box would judge.",
+    "calibration_question": "Before checking against the reading: did one box get several jobs? What is the smallest change that would make your red line pass through something with rules?",
+    "accessible_equivalent": "Describe the same network aloud, box by box, then name two devices whose traffic nothing judges."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.hardware.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the facts: inside one local network, a ______ passes frames by MAC address. Different networks are joined by a ______. Groups of sockets that are kept apart on one switch are called ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "switch"
+          ],
+          [
+            "router"
+          ],
+          [
+            "vlans",
+            "vlan",
+            "virtual lans",
+            "virtual lan"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A switch works inside a network, a router works between networks, and VLANs split one switch into separate groups."
+    },
+    {
+      "id": "isc2.cc.hardware.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Forty computers are each joined by their own cable to one central switch. Select every statement that is true of this layout.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "It is called a star",
+          "A broken cable cuts off one computer",
+          "If the switch fails, all forty are cut off",
+          "The switch is a single point of failure"
+        ],
+        "distractors": [
+          "It is called a ring",
+          "A broken cable cuts off everybody",
+          "Each computer has two paths to every other one",
+          "If one computer is turned off, the rest lose the network",
+          "All forty computers share one long cable",
+          "It has no single point of failure",
+          "Every message passes through all the computers in turn"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "This is a star. A cable fault affects one computer, but the switch in the middle is a single point of failure."
+    },
+    {
+      "id": "isc2.cc.hardware.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why an office firewall may miss an attack between two computers on the same switch. Then explain what you would change, and why that works.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "firewall",
+          "switch",
+          "traffic",
+          "network",
+          "vlan",
+          "through",
+          "rules",
+          "path"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The switch passes the traffic straight across, so it never goes through the firewall. Split the network, for example with a VLAN for each group. Then the path between groups goes through the firewall and its rules."
+    }
+  ]
+}

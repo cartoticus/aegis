@@ -1,0 +1,289 @@
+{
+ "reviewer": "H",
+ "items": {
+  "isc2.cc.network-hardware::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Only B is hedged ('probably'), a small test-taking cue. Explanations are true and give away no gate answer."
+  },
+  "isc2.cc.network-hardware::gate": {
+   "answer": {
+    "1": "Switch",
+    "2": "Router",
+    "3": "Access point",
+    "4": "Router",
+    "5": "Switch",
+    "6": "Access point",
+    "7": "Router",
+    "8": "Firewall",
+    "9": "Switch",
+    "10": "Firewall"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "No defensible second answer given 'each does only its own job'. Statement 9 is close to the lesson's 'passes each frame only where it needs to go', and 5 to 'divide its sockets into separate groups'; 3 and 6 (no cable / no socket) are near-automatic. In 5, 'keep apart' could tempt a learner to Firewall, but the lesson and 'on this one box' settle it. Lesson is accurate; not a repeat of earlier topics."
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d1.cloze": {
+   "answer": [
+    "switch",
+    "router",
+    "VLANs"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d7.constructset": {
+   "answer": [
+    "B",
+    "G",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "G, K and H are one fact three ways (K true makes H false), and C contradicts the prompt outright, so there are fewer real decisions than options."
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d30.freerecall": {
+   "answer": "A firewall can only judge traffic that passes through it. When two computers are on the same switch and in the same network, the switch sends the frames straight from one socket to the other, using the MAC address. The firewall sits at the edge, towards the internet, so it is never on the path and its log shows nothing. I would split the network, for example into VLANs, one for each group of devices. Devices in different VLANs cannot reach each other directly. Their traffic has to be carried across at layer 3, and I would send it through the firewall there. Its rules can then allow, block and record that traffic.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanations are true and clear and leak no gate answer."
+  },
+  "isc2.cc.zero-trust::gate": {
+   "answer": [
+    "B",
+    "F",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Key is unambiguous, but the prompt prints the full policy and says it has no other points, so careful rule-matching solves it without knowing what Zero Trust is; the concept only helps in resisting the lures in D, G and K. Weakly, the lesson's editor on a train (phone confirmation, known up-to-date laptop, work need) has the same structure as H. Lesson facts are sound, and it does not merely repeat least privilege."
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d1.cloze": {
+   "answer": [
+    "network",
+    "privilege",
+    "engine"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1: 'location' or 'place' also fits the sentence in general terms, although 'network' is the lesson's word."
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d7.classify": {
+   "answer": {
+    "1": "Checks each request",
+    "2": "Trusts the network",
+    "3": "Checks each request",
+    "4": "Trusts the network",
+    "5": "Trusts the network",
+    "6": "Checks each request"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The three trusting statements (2, 4, 5) all have the form 'connected here, so allowed', and 1, 3 and 6 speak of asking, test or question, so tone does much of the sorting."
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d30.freerecall": {
+   "answer": "Zero Trust means that being on a certain network earns no trust. Every request for a resource is judged on its own, as if an attacker might already be inside. The check looks at who is asking and how surely we know it, which device is used and whether it is up to date, whether the person needs this resource for their work, and whether the request is normal. A yes covers one resource for a limited time. Many VPNs check a person once at the door and then open the whole network. A thief who steals that session gets the same access. So a VPN can be part of the plan, but signing in to one does not judge each later request.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanations are true and leak no gate answer."
+  },
+  "isc2.cc.wireless-security::gate": {
+   "answer": {
+    "1": "Evil twin",
+    "2": "Rogue access point",
+    "3": "Rogue access point",
+    "4": "Evil twin",
+    "5": "Weak protection",
+    "6": "Weak protection",
+    "7": "Missing separation",
+    "8": "Missing separation",
+    "9": "Weak protection",
+    "10": "Missing separation"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The key is clear, but the prompt defines all four buckets and the statements echo the definitions: the name Clinic-Staff occurs only in 1 and 4 (evil twin), a different quoted network name only in 2 and 3 (rogue), and 'can open/reach' only in 7, 8 and 10 (missing separation). Only 9 needs real thought, and the lesson warns about short passwords only 'with WPA2', so it never says that WPA3 with a poor shared password is still weak. Lesson facts are otherwise sound."
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d1.cloze": {
+   "answer": [
+    "WPA3",
+    "enterprise",
+    "twin"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3 is filled by the fixed phrase 'evil twin' alone."
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "C",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "E is the plain opposite of A, F and I state their own fault (open / no password), and K is almost the lesson's sentence; only D, G and J are real lures."
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d30.freerecall": {
+   "answer": "A rogue access point is connected to your own network without permission. Often an employee brought it from home for better reception, but it opens an unguarded way in. An evil twin is not connected to your network. It copies the network's name and waits for people to join by mistake, so that its owner can watch their traffic or show a false sign-in page. Guests need only the internet, and nobody knows the state of their devices. Gadgets such as cameras are often poorly protected and rarely updated. If each group has its own network with rules in between, an infected phone or speaker cannot reach the work devices and the data on them.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanations are true and leak no gate answer."
+  },
+  "isc2.cc.defense-in-depth::gate": {
+   "answer": [
+    "C",
+    "E",
+    "F",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Holds up under attack: D fails because the password is correct, B leaves the sign-in page open, A only preserves data. Nits: for E the attacker still gets into Ben's account and files, so 'stop' depends on reading the goal as the database; for C, 'large' leaves open many small copies. E touches least privilege but the item is not a repeat. In the lesson, 'a trick that fools a person rarely fools a lock' is a loose generalisation."
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d1.cloze": {
+   "answer": [
+    "depth",
+    "same",
+    "time"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1 is the module's title."
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d7.classify": {
+   "answer": {
+    "1": "Independent",
+    "2": "Independent",
+    "3": "Fail together",
+    "4": "Fail together",
+    "5": "Independent",
+    "6": "Fail together"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "All three 'Fail together' pairs announce the shared part with the word 'one' (3 'one key', 4 'one disk', 6 'one shared list') and no independent pair does, so the word alone sorts the set. Also, 4 (files and their backup) is not really a pair of controls."
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d30.freerecall": {
+   "answer": "Defense in depth means arranging several different controls, because every control fails sometimes. When one fails, another still stands between the attacker and what matters. Layers also slow the attacker, make the attack visible and give people time to respond. Two identical controls share the same weaknesses, so whatever gets past the first gets past the second in the same way. Layers should differ in kind, place, maker or in who runs them. Training still matters because no tool catches everything. A fake message that slips through the filter reaches a person, and a trained person can notice it, refuse to act and report it. That is a separate layer, which fails for other reasons.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.network-hardware::hint0": {
+   "verdict": "RESTATES",
+   "leak": "LOW",
+   "note": "Close to the lesson's own advice to ask what the box does with traffic (pass along, find a path, judge, bring in). The verbs can also misdirect a little: 'join' appears in both 4 (router) and 6 (access point), and 'keep apart' in 5 sounds like a firewall."
+  },
+  "isc2.cc.network-hardware::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Moves the learner to MAC table / routes / rules, which separates the hard cases. Less help for the access point tasks."
+  },
+  "isc2.cc.zero-trust::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good filtering method, though the prompt already says that the policy has no other points."
+  },
+  "isc2.cc.zero-trust::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful procedure: one criterion at a time, looking for a failure. Names no option."
+  },
+  "isc2.cc.wireless-security::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Gives a sound decision order, but approval is the printed divider: it cuts the four buckets to two for every line, as most lines say outright whether the box is approved."
+  },
+  "isc2.cc.wireless-security::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A good counterfactual for weak protection against missing separation, including 9. It does not separate evil twin from rogue."
+  },
+  "isc2.cc.defense-in-depth::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Strong timeline method. It directly removes the email filter (I) and probably the password-length rule (G), but leaves the other lures."
+  },
+  "isc2.cc.defense-in-depth::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "The sentence can be finished for lures too: 'stopped when five wrong passwords are typed' (D), 'when they have no badge' (K), 'when they use another port' (B). It is not tied to what THIS attacker does, so a stuck learner may select them. Better: '…when this attacker does…'."
+  }
+ },
+ "lessons": {
+  "d4_0": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": "The OSI guess is not in this round's task file, so the match could not be verified. The lesson is accurate and covers per-hop frame replacement and MAC addresses staying local."
+  },
+  "d4_2": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": "The protocols guess is not in this round's task file, so the match could not be verified. Ports are correct, and the lesson says that a port is a convention, not proof."
+  },
+  "d4_3": {
+   "resolves_guess": true,
+   "severity": "LOW",
+   "note": "The firewall sentence answers the opening guess directly. Nit: the intro says that knowing each device's layer matters, but gives no layer for the firewall or access point."
+  },
+  "new_glossary_entries": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": "No errors found. resolves_guess does not apply here."
+  }
+ }
+}

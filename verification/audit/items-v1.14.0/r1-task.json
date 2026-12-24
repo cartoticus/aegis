@@ -1,0 +1,1649 @@
+{
+  "instructions": "see prompt",
+  "modules": [
+    {
+      "module": "isc2.cc.osi-model",
+      "title": "Network Layers: OSI and TCP/IP",
+      "reading": "## Why networks are built in layers\n\nSending a page across the world involves many jobs: turning bits into signals, finding a path, noticing what got lost, and showing the page. No single program does all of it. The work is split into **layers**. Each layer does one job, uses the layer below it, and doesn't care how that one works. So you can swap a cable for Wi-Fi, and the browser never notices.\n\n## The seven OSI layers\n\nThe **OSI model** is a map with seven layers. People count from the bottom:\n\n1. **Physical:** bits as electricity, light or radio.\n2. **Data link:** delivery between devices on the same local network, using **MAC addresses**. The unit is a **frame**.\n3. **Network:** delivery between networks, using **IP addresses**. The unit is a **packet**.\n4. **Transport:** delivery to the right program, using **port numbers**. **TCP** numbers its pieces and sends lost ones again. **UDP** just sends.\n5. **Session:** keeping a conversation open.\n6. **Presentation:** how data is represented.\n7. **Application:** what the programs say to each other, such as web pages, email and name lookups.\n\n## The TCP/IP model\n\nThe internet itself was built on a simpler map with four layers: **link**, **internet**, **transport** and **application**. The link layer covers the bottom of OSI, and the application layer covers the top three. In practice, people use the OSI *numbers* and the TCP/IP *protocols*.\n\nThe maps are not perfect. **TLS**, which encrypts web traffic, runs on top of TCP and below the web page. It has no single OSI layer of its own, so don't be surprised when two books place it differently.\n\n## Wrapping and unwrapping\n\nOn the way out, each layer adds its own label in front of what it was given. This is **encapsulation**. The page gets a TCP label with ports, then an IP label with addresses, then a frame with MAC addresses. The receiver takes the labels off in the opposite order. That is **decapsulation**.\n\nNow the important part. A **router** joins networks. It takes off the frame, reads the IP address, and wraps the packet in a **new frame** for the next stretch. So:\n\n- The **IP addresses** say where the packet started and where it must end. They normally stay the same from end to end. (Home and office routers often swap the inside address for a public one, which is called NAT.)\n- The **MAC addresses** say who hands it to whom *on this stretch*. They change at every router.\n\nThink of a letter. The address on the envelope stays the same, but each van carries it only as far as the next depot.\n\n## Why security people talk in layers\n\nNaming the layer tells you two things: what an attacker is abusing, and which device can see it.\n\n- Lying about a **hardware address** works only on the local network.\n- Lying about an **IP address** can be tried from far away.\n- Wearing out a machine's ability to hold **connections** is an attack on transport.\n- Tricking a **program** through what is typed into it happens at the top, and a device that reads only addresses and ports will let it through.\n\nIt helps when something is broken, too. Start at the bottom and work up: is there a signal, can the neighbours talk, is there a path, does the program answer?\n\n## Worked example\n\nA choir's website can't be reached from the rehearsal hall. The treasurer works upwards:\n\n- **Layer 1:** the light beside the cable socket is on.\n- **Layer 2:** the laptop can reach the printer on the same network.\n- **Layer 3:** a test message to an outside IP address comes back, so there is a path to the world.\n- **Layer 4:** a connection to the website's port opens.\n- **Layer 7:** the site answers with a notice that its yearly fee is unpaid.\n\nThe network was never at fault. Without the layers, someone might have spent the evening changing cables.",
+      "items": [
+        {
+          "id": "isc2.cc.osi-model::guess",
+          "bank": "guess",
+          "prompt": "Before reading: your laptop loads a page from a server in another country. Does your laptop's hardware (MAC) address travel all the way to that server?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, the server needs it to reply"
+            },
+            {
+              "letter": "B",
+              "text": "No, it is used only on the first stretch"
+            },
+            {
+              "letter": "C",
+              "text": "Only if the page is not encrypted"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.osi-model::gate",
+          "bank": "gate",
+          "prompt": "Each line describes a fault or an attack. Sort it by the OSI layer where the problem itself lies, not by who notices it.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Layer 2, data link",
+            "Layer 3, network",
+            "Layer 4, transport",
+            "Layer 7, application"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A command typed into a search box makes the shop's program reveal its customer list"
+            },
+            {
+              "n": 2,
+              "text": "A name server gives the wrong IP address when asked for the shop's name"
+            },
+            {
+              "n": 3,
+              "text": "A router has no path to the branch office's address range, and drops everything sent there"
+            },
+            {
+              "n": 4,
+              "text": "A stranger opens thousands of TCP connections and leaves each one half finished"
+            },
+            {
+              "n": 5,
+              "text": "A visitor's laptop claims to own the printer's hardware address, to receive its frames"
+            },
+            {
+              "n": 6,
+              "text": "A web server answers every visitor with \"page not found\""
+            },
+            {
+              "n": 7,
+              "text": "Packets arrive from the internet with a forged source address that belongs to the company"
+            },
+            {
+              "n": 8,
+              "text": "Someone gave a laptop an IP address from the range of a different building"
+            },
+            {
+              "n": 9,
+              "text": "The machine is reached, but nothing is listening on the port number that was asked for"
+            },
+            {
+              "n": 10,
+              "text": "Two network cards in one office were made with the same MAC address, so frames reach the wrong desk"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.osi-model::isc2.cc.osi.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the facts. Give a number for each: delivery between networks, using IP addresses, is OSI layer ______. Delivery on the local network, using MAC addresses, is layer ______. Port numbers belong to layer ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.osi-model::isc2.cc.osi.d7.order",
+          "bank": "APPLICATION",
+          "prompt": "Put the seven OSI layers in order, from the wire up to the program.",
+          "kind": "ORDER",
+          "steps": [
+            {
+              "letter": "A",
+              "text": "Application"
+            },
+            {
+              "letter": "B",
+              "text": "Data link"
+            },
+            {
+              "letter": "C",
+              "text": "Network"
+            },
+            {
+              "letter": "D",
+              "text": "Physical"
+            },
+            {
+              "letter": "E",
+              "text": "Presentation"
+            },
+            {
+              "letter": "F",
+              "text": "Session"
+            },
+            {
+              "letter": "G",
+              "text": "Transport"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.osi-model::isc2.cc.osi.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what happens to the MAC address and the IP address when a packet passes through a router, and why. Then say how knowing the layer helps when you look for a fault or an attack.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.osi-model::hint0",
+          "for": "gate",
+          "text": "For each line, ask what would have to be put right: a neighbour's address, a path between networks, a connection to a program, or the program itself."
+        },
+        {
+          "id": "isc2.cc.osi-model::hint1",
+          "for": "gate",
+          "text": "Watch out for lines that mention something from one layer but go wrong in another. Say what worked before you say what failed."
+        }
+      ],
+      "explanation": [
+        "A MAC address works only between devices on the same local network. The first router takes that wrapping off and puts on a new one for the next stretch.",
+        "The server replies to an IP address. It never needs to know the hardware address of a distant laptop.",
+        "Encryption hides the page, but it has no effect on which address is used on each stretch."
+      ]
+    },
+    {
+      "module": "isc2.cc.core-protocols",
+      "title": "Core Protocols and Ports",
+      "reading": "## Protocols and ports\n\nA **protocol** is an agreed way for programs to talk. A **port** is a number from 0 to 65535 that tells a computer which program should get the traffic. The address finds the building, and the port finds the room.\n\nCommon services have a usual port, so that others know where to knock. A public body called **IANA** keeps the official list.\n\n## What a port number does not prove\n\nThe list is a convention, not a lock. Anyone can run any program on any port. IANA itself warns that traffic on a listed port isn't necessarily that service, and isn't necessarily good. So a port is a strong hint. To be sure, look at the traffic itself or at the program that sends it.\n\n## The helpers\n\nFour protocols keep a network running. Most people never see them.\n\n- **DNS** (port 53) turns a name into an IP address.\n- **DHCP** (ports 67 and 68) gives a device its IP address and settings when it joins.\n- **ARP** finds the hardware address that belongs to an IP address on the local network. It has no port.\n- **ICMP** carries tests and error reports. *Ping* uses it. It has no port either.\n\n## The ones that carry your secrets\n\nThe early internet was a small community, and many of its protocols send everything as readable text. If a login travels that way, anyone on the path can copy it. Each has a safer replacement:\n\n| Job | Readable by anyone on the path | Encrypted |\n|---|---|---|\n| Control a distant computer | **Telnet**, 23 | **SSH**, 22 |\n| Move files | **FTP**, 21 | **SFTP**, which runs inside SSH, 22 |\n| Web pages | **HTTP**, 80 | **HTTPS**, 443 |\n| Fetch email | **POP3**, 110, and **IMAP**, 143 | The same two inside TLS, 995 and 993 |\n\nTwo names are easy to mix up. **SFTP** is not FTP with a lock on it. It is a different protocol that runs inside SSH.\n\nEncryption does more than hide the words. SSH and HTTPS also check **which server** you have reached, and notice if anything was changed on the way.\n\n## Reading a list of open ports\n\nWhen you look at a server, ask three questions about each open port:\n\n1. **Do we need this at all?** If not, turn it off. A service that isn't running can't be attacked.\n2. **Does anything secret cross it?** A readable protocol that carries a login is urgent. One that carries only public information matters less, though somebody on the path could still change what readers see.\n3. **Who should be able to reach it?** An administrator's port doesn't have to be open to the world.\n\n## Worked example\n\nA theatre checks the small computer that runs its stage lights. Three ports are open.\n\n- **23.** The lighting crew sign in this way from the control desk. Their password crosses the building's network in plain sight. The computer also supports SSH, so they switch to that and turn Telnet off.\n- **53.** The computer answers name lookups, and nobody knows why. An old test, it turns out. Off.\n- **443.** Everyone assumes it is a web page for settings. Someone looks at the program behind it and finds a remote-control tool that a former contractor left there. The number looked harmless, but the program was not.",
+      "items": [
+        {
+          "id": "isc2.cc.core-protocols::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a log shows traffic to port 443, the port for secure web pages. Can you be sure that someone was visiting a website?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, a port belongs to one service"
+            },
+            {
+              "letter": "B",
+              "text": "Yes, if the traffic is encrypted"
+            },
+            {
+              "letter": "C",
+              "text": "No, other programs can use that port too"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.core-protocols::gate",
+          "bank": "gate",
+          "prompt": "A small college lists the services that run on one of its servers. Each one runs in its usual form on its usual port, with nothing added. Select every service that sends somebody's login across the network in readable form.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "DHCP, port 67: a device that joins is given an address"
+            },
+            {
+              "letter": "B",
+              "text": "DNS, port 53: any device can look up a name"
+            },
+            {
+              "letter": "C",
+              "text": "FTP, port 21: teachers sign in to upload exam papers"
+            },
+            {
+              "letter": "D",
+              "text": "HTTP, port 80: anyone can read the opening hours, and there is no sign-in"
+            },
+            {
+              "letter": "E",
+              "text": "HTTP, port 80: students sign in to see their marks"
+            },
+            {
+              "letter": "F",
+              "text": "HTTPS, port 443: parents sign in to pay fees"
+            },
+            {
+              "letter": "G",
+              "text": "IMAP inside TLS, port 993: teachers sign in to read their email"
+            },
+            {
+              "letter": "H",
+              "text": "POP3, port 110: office staff sign in to collect their email"
+            },
+            {
+              "letter": "I",
+              "text": "SFTP, port 22: a printing company signs in to fetch posters"
+            },
+            {
+              "letter": "J",
+              "text": "SSH, port 22: the technician signs in to restart programs"
+            },
+            {
+              "letter": "K",
+              "text": "Telnet, port 23: the technician signs in to change settings"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.core-protocols::isc2.cc.protocols.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Fill in the usual port numbers: SSH uses port ______. HTTPS uses port ______. DNS uses port ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.core-protocols::isc2.cc.protocols.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each job to the protocol that does it.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "ARP",
+            "DHCP",
+            "DNS",
+            "ICMP"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Carry the question and answer of a ping"
+            },
+            {
+              "n": 2,
+              "text": "Find the hardware address of a neighbour whose IP address you know"
+            },
+            {
+              "n": 3,
+              "text": "Find the IP address of a shop from its web name"
+            },
+            {
+              "n": 4,
+              "text": "Lend a phone an IP address when it joins the network"
+            },
+            {
+              "n": 5,
+              "text": "Report that a distant machine can't be reached"
+            },
+            {
+              "n": 6,
+              "text": "Tell a mail program which server receives mail for a company"
+            },
+            {
+              "n": 7,
+              "text": "Tell a new laptop which router to use"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.core-protocols::isc2.cc.protocols.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why SSH replaced Telnet, and what someone on the path can do with each. Then explain why a port number does not prove which program is being used.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.core-protocols::hint0",
+          "for": "gate",
+          "text": "Take two separate passes. In the first, mark every service where a person proves who they are. In the second, look only at those you marked."
+        },
+        {
+          "id": "isc2.cc.core-protocols::hint1",
+          "for": "gate",
+          "text": "Imagine that you are sitting on the path with a recorder. For each service, write down what you would have on tape."
+        }
+      ],
+      "explanation": [
+        "A port number is a convention. Most programs follow it, but nothing forces them to. Harmful software often picks a busy port to blend in.",
+        "Ports are registered so that programs can find each other. The list doesn't check who really uses them.",
+        "Encryption hides what is inside. It is a reason to be less sure, not more."
+      ]
+    },
+    {
+      "module": "isc2.cc.network-hardware",
+      "title": "Network Hardware: Who Moves What",
+      "reading": "## Four devices, four jobs\n\n- A **switch** connects devices inside one local network. It learns which **MAC address** is behind each of its sockets, and passes each frame only where it needs to go. That is layer 2.\n- A **router** connects *different* networks. It reads the **IP address** and picks the next stop on the way. That is layer 3.\n- A **firewall** decides whether traffic is **allowed**, by comparing it with rules. Many can also look inside the traffic.\n- An **access point** lets wireless devices join a wired network. It turns radio into frames on a cable, and back.\n\nShort version: the switch delivers *inside*, the router delivers *between*, the firewall *judges*, and the access point *bridges* from the air.\n\n## One box, many hats\n\nThe small box from your internet provider is often all four at once. That is convenient, but it hides the idea. In an office they are usually separate, and the job is what counts, not the label on the case. When you meet an unknown box, ask what it does with traffic: pass it along, find a path, judge it, or bring it in from the air?\n\n## What a device can't see\n\nA device can act only on traffic that reaches it. This causes one of the most common surprises in network security.\n\nSuppose that forty computers share a switch and one network. The firewall sits at the edge, between them and the internet. When one of the forty attacks its neighbour, the frames go in at one socket and out at another. The firewall is never asked. It isn't broken. It just isn't on the path.\n\nTo let it judge that traffic, you have to **split the network**, so that going from one part to another means passing the firewall. A switch can help here. It can divide its sockets into separate groups, called **VLANs**. Devices in different VLANs can't reach each other directly, even though they share the same switch. Something at layer 3 has to carry the traffic across, and there you can put rules.\n\n## Layouts\n\nThe way devices are connected is called a **topology**:\n\n- **Star:** every device has its own cable to a central switch. This is the usual layout today. One broken cable affects one device. If the switch in the middle fails, everybody is cut off.\n- **Mesh:** devices or sites have several paths between them. It survives failures, and it costs more.\n- **Bus** and **ring:** older layouts, in which all devices share one cable or stand in a circle.\n\nA single part whose failure stops everything is a **single point of failure**. Important networks have a spare for it.\n\n## Look after the boxes themselves\n\nThese devices are computers with passwords and software. Attackers like them, because everything passes through and few people look at them. Change the default password, install updates, turn off what you don't use, and let only administrators reach the settings page.\n\n## Worked example\n\nA garden centre has one switch, and everything is plugged into it: tills, office computers, and the screen in the café. Somebody infects the café screen. From there the attacker tries every till, one after another. The firewall's log is empty, because it guards only the line to the internet.\n\nThe owner doesn't need a bigger firewall. She asks for three VLANs: tills, office and café. Traffic from one to another now has to go through the firewall, and a rule there says that the café screen may reach the internet and nothing else. She used the same boxes and changed the path.",
+      "items": [
+        {
+          "id": "isc2.cc.network-hardware::guess",
+          "bank": "guess",
+          "prompt": "Before reading: two laptops are plugged into the same switch and belong to the same small network. One attacks the other. Will the office firewall see it?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, a firewall sees all traffic in the building"
+            },
+            {
+              "letter": "B",
+              "text": "No, the traffic probably never reaches it"
+            },
+            {
+              "letter": "C",
+              "text": "Only if the attack uses the internet"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.network-hardware::gate",
+          "bank": "gate",
+          "prompt": "An office uses four separate boxes: a switch, a router, a firewall and an access point. Each does only its own job. Sort each task to the box that does it.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Access point",
+            "Firewall",
+            "Router",
+            "Switch"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Carry a print job from one desk to a printer in the same local network"
+            },
+            {
+              "n": 2,
+              "text": "Divide its sockets into two groups that can't reach each other directly"
+            },
+            {
+              "n": 3,
+              "text": "Drop a message that claims to answer a question nobody asked"
+            },
+            {
+              "n": 4,
+              "text": "Join the network on the first floor to the separate network on the second"
+            },
+            {
+              "n": 5,
+              "text": "Let a tablet with no network socket join the office network"
+            },
+            {
+              "n": 6,
+              "text": "Pass what arrives by radio on to a cable"
+            },
+            {
+              "n": 7,
+              "text": "Pick the next stop for a packet that is going to a branch in another city"
+            },
+            {
+              "n": 8,
+              "text": "Read the destination IP address and look up which way to send it on"
+            },
+            {
+              "n": 9,
+              "text": "Refuse connections from the internet to the payroll server, but let customers reach the web server"
+            },
+            {
+              "n": 10,
+              "text": "Remember which MAC address is behind each of its sockets"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.network-hardware::isc2.cc.hardware.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the facts: inside one local network, a ______ passes frames by MAC address. Different networks are joined by a ______. Groups of sockets that are kept apart on one switch are called ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.network-hardware::isc2.cc.hardware.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "Forty computers are each joined by their own cable to one central switch. Select every statement that is true of this layout.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A broken cable cuts off everybody"
+            },
+            {
+              "letter": "B",
+              "text": "A broken cable cuts off one computer"
+            },
+            {
+              "letter": "C",
+              "text": "All forty computers share one long cable"
+            },
+            {
+              "letter": "D",
+              "text": "Each computer has two paths to every other one"
+            },
+            {
+              "letter": "E",
+              "text": "Every message passes through all the computers in turn"
+            },
+            {
+              "letter": "F",
+              "text": "If one computer is turned off, the rest lose the network"
+            },
+            {
+              "letter": "G",
+              "text": "If the switch fails, all forty are cut off"
+            },
+            {
+              "letter": "H",
+              "text": "It has no single point of failure"
+            },
+            {
+              "letter": "I",
+              "text": "It is called a ring"
+            },
+            {
+              "letter": "J",
+              "text": "It is called a star"
+            },
+            {
+              "letter": "K",
+              "text": "The switch is a single point of failure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.network-hardware::isc2.cc.hardware.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why an office firewall may miss an attack between two computers on the same switch. Then explain what you would change, and why that works.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.network-hardware::hint0",
+          "for": "gate",
+          "text": "Describe each task to yourself with one verb. Then see which box was built to do that and nothing else."
+        },
+        {
+          "id": "isc2.cc.network-hardware::hint1",
+          "for": "gate",
+          "text": "Suppose that this box is removed tonight. Which task is left undone tomorrow, even if the other three boxes work perfectly?"
+        }
+      ],
+      "explanation": [
+        "The switch passes frames straight from one socket to the other. A firewall can judge only the traffic that is sent through it.",
+        "It sees what passes through it. Two neighbours on one switch don't need its help to talk.",
+        "The attack isn't using the internet, and that is exactly the problem. It stays where the firewall can't look."
+      ]
+    },
+    {
+      "module": "isc2.cc.firewalls-segmentation",
+      "title": "Firewalls & Segmentation: Rules on the Path",
+      "reading": "## What a firewall does\n\nA **firewall** stands on the path between networks and decides which traffic may pass. It compares each new connection with a list of **rules**. A rule usually names who is calling, who is being called, and which port.\n\nPeople often picture one firewall between \"us\" and \"the internet\". That is only the beginning. The same idea works *inside* a network, and that is where it limits the damage.\n\n## Reading a rule list\n\nMany firewalls read their rules **from the top down, and the first rule that matches decides**. Everything below it is ignored for that connection. So the order matters:\n\n- A narrow exception has to stand *above* the broad rule it is an exception to.\n- A broad rule near the top can make the rules below it useless.\n\nThe last line should say **deny everything else**. This is called *deny by default*. You list what is needed, and the rest is refused, including things nobody thought of. The opposite, allowing everything except a list of bad things, fails the first time something new comes along.\n\n## Two ways to look at traffic\n\n- A **stateless** filter judges every packet alone. It sees addresses and ports, and it has no memory.\n- A **stateful** firewall remembers the conversations that are open. When a reply comes in, it checks that somebody inside asked for it. A stranger's packet that only pretends to be a reply is dropped.\n\nNewer firewalls can also recognise the program that is talking. No firewall can read traffic that is encrypted, unless it is set up to decrypt it first.\n\n## Watchers: IDS and IPS\n\nA rule can allow web traffic without noticing that this particular visitor is attacking. That is the job of two relatives:\n\n- An **IDS**, an intrusion detection system, watches and **raises an alarm**.\n- An **IPS**, an intrusion prevention system, can also **step in and block**.\n\nBoth make mistakes. A false alarm from an IDS wastes time. A false alarm from an IPS can block a real customer. That is why a new IPS often starts by only reporting.\n\n## Splitting the network\n\nA **flat** network is one in which everything can reach everything. It is easy to build, and a break-in anywhere is a break-in everywhere. **Segmentation** means dividing it into zones, with rules in between. Then the intruder has to get past a new barrier for each step sideways.\n\nA **DMZ** is a zone for the machines that strangers must reach, such as a public web server. It sits between the internet and the inside. If one of them is taken over, the attacker is in the DMZ and not yet among your files.\n\nBut a zone is only as strong as its rules. If the web server has to ask a database for prices, a rule must allow that. An attacker who controls the web server can use the same opening. So make each opening as small as possible: *this* machine, to *that* machine, on *that* port.\n\n## Worked example\n\nA zoo has one flat network. The ticket website, the vets' records, the cameras and the café's music player all share it. A keeper draws up four zones and writes down what each needs from the others:\n\n- The website needs to ask the ticket system for free places. One rule, one port.\n- The cameras need to send pictures to one recorder. One rule.\n- The music player needs the internet and nothing at the zoo.\n- Nobody needs to start a connection to the vets' records except the vets.\n\nEverything else is refused. A month later, an attacker takes over the music player through an old fault. There is nothing to see from there. The refused attempts appear in the firewall's log, and that is how the zoo finds out.",
+      "items": [
+        {
+          "id": "isc2.cc.firewalls-segmentation::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a company's public web server stands in its own network zone, apart from the rest. Someone breaks into it. Can they now reach the customer database in another zone?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, once inside they can reach everything"
+            },
+            {
+              "letter": "B",
+              "text": "No, a separate zone stops them completely"
+            },
+            {
+              "letter": "C",
+              "text": "It depends on the rules between the two zones"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::gate",
+          "bank": "gate",
+          "prompt": "A firewall reads these rules from the top down. The first rule that matches decides, and the rest are ignored.\n• Rule 1: allow anyone to the web server, port 443\n• Rule 2: deny guest Wi-Fi to anywhere\n• Rule 3: allow the office and guest Wi-Fi to the web server, port 22\n• Rule 4: allow the web server to the database, port 5432\n• Rule 5: deny everything else\n\"Anyone\" includes the office, guest Wi-Fi and customers at home. Each line below starts a new connection. Sort it by the rule that decides it.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Rule 1",
+            "Rule 2",
+            "Rule 3",
+            "Rule 4",
+            "Rule 5"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A customer at home to the web server, port 22"
+            },
+            {
+              "n": 2,
+              "text": "A customer at home to the web server, port 443"
+            },
+            {
+              "n": 3,
+              "text": "Guest Wi-Fi to the database, port 5432"
+            },
+            {
+              "n": 4,
+              "text": "Guest Wi-Fi to the web server, port 22"
+            },
+            {
+              "n": 5,
+              "text": "Guest Wi-Fi to the web server, port 443"
+            },
+            {
+              "n": 6,
+              "text": "The office to the database, port 5432"
+            },
+            {
+              "n": 7,
+              "text": "The office to the web server, port 22"
+            },
+            {
+              "n": 8,
+              "text": "The office to the web server, port 443"
+            },
+            {
+              "n": 9,
+              "text": "The web server to the database, port 22"
+            },
+            {
+              "n": 10,
+              "text": "The web server to the database, port 5432"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: a zone for machines that the public must reach is a ______. A firewall that remembers open connections is ______. A rule list should end by ______ everything else.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each description to the tool.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "IDS",
+            "IPS",
+            "Stateful firewall",
+            "Stateless filter"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Can lock out a real customer when it makes a mistake"
+            },
+            {
+              "n": 2,
+              "text": "Drops a reply because no one inside had asked for anything"
+            },
+            {
+              "n": 3,
+              "text": "Is of little use if nobody reads its alarms, since it can only warn"
+            },
+            {
+              "n": 4,
+              "text": "Judges each packet alone, by its addresses and ports"
+            },
+            {
+              "n": 5,
+              "text": "Keeps a table of the connections that are open now"
+            },
+            {
+              "n": 6,
+              "text": "Lets in a packet that pretends to be a reply, because it can't check whether anyone asked"
+            },
+            {
+              "n": 7,
+              "text": "Recognises an attack inside allowed web traffic and cuts it off"
+            },
+            {
+              "n": 8,
+              "text": "Reports a suspicious visitor and lets the traffic continue"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why a break-in on a flat network is worse than one on a network divided into zones. Then explain what \"deny by default\" means and why it is safer than listing what is forbidden.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.firewalls-segmentation::hint0",
+          "for": "gate",
+          "text": "Put your finger on the first line of the list for every new connection, and don't start from the line you expect to need."
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::hint1",
+          "for": "gate",
+          "text": "For each rule, check three things separately: who is calling, who is being called, and the port. One mismatch is enough to move on."
+        }
+      ],
+      "explanation": [
+        "Traffic between zones has to pass a firewall. If a rule lets the web server talk to the database, the intruder can use that same opening, and no other.",
+        "That is true of a network without zones. Here, something on the path checks each new connection.",
+        "A zone is a boundary with doors in it. If the web server needs the database, one door is open."
+      ]
+    },
+    {
+      "module": "isc2.cc.vpns",
+      "title": "VPNs: Where the Tunnel Starts and Ends",
+      "reading": "## A private path through a public place\n\nA **VPN**, or virtual private network, builds an encrypted **tunnel** across a network you don't trust. Whatever goes in at one end comes out at the other. In between, people can see that a tunnel exists, but not what is inside it.\n\nEvery tunnel has two ends. That sounds too simple to mention, but almost every mistake about VPNs comes from forgetting it. Ask two questions: **where does it start, and where does it end?**\n\n## Two common shapes\n\n- **Remote access:** one person's device connects to a **VPN gateway** at the organisation. The tunnel runs from the laptop to the gateway.\n- **Site to site:** two gateways connect two offices. The people inside don't install anything and may not know that a tunnel exists. It runs from gateway to gateway.\n\n## What it protects\n\nInside the tunnel, a VPN gives you three things:\n\n- **Confidentiality:** people on the way can't read the contents.\n- **Integrity:** changes on the way are noticed.\n- **Authentication:** each end can check who the other is.\n\nSomeone watching the tunnel still sees a little: the two ends, the time, and roughly how much is sent.\n\n## What it does not protect\n\n- **The stretch after the end.** At the gateway, the traffic is unwrapped and travels on as it was made. If it was a plain HTTP page, then it is plain again, inside the office.\n- **The device itself.** Harmful software on the laptop sees everything before it goes into the tunnel. Worse, it can use the tunnel to reach the office.\n- **What you choose to do.** A fake shop is still a fake shop when you visit it through a VPN.\n\nA VPN doesn't make you anonymous either. The far end knows who you are, because you signed in.\n\nSo a VPN doesn't replace HTTPS. HTTPS protects a page all the way from the browser to the website. The VPN protects *everything*, but only between its ends. Used together, each covers what the other leaves open.\n\n## How tunnels are made\n\n- **IPsec** is a set of standards that works at the network layer. It is common between sites and also used for remote access. The two ends usually agree on keys with a protocol called **IKE**.\n- **TLS**, which protects web pages, can carry a VPN too. Older books call this an SSL VPN.\n- **WireGuard** and **OpenVPN** are well-known programs that build tunnels in their own ways.\n\nThe US agencies NSA and CISA advise choosing products that follow open standards, rather than a maker's secret method.\n\n## The gateway is a front door\n\nA VPN gateway has to be reachable from the internet, so attackers try it all day. Weak points in these products are often attacked soon after they become known. Three habits matter most:\n\n1. **Install updates at once.**\n2. **Ask for a second proof** besides the password (MFA). A stolen password alone must not open the office.\n3. **Limit what a connected person can reach.** Many VPNs let the user into the whole network, and an intruder gets the same welcome.\n\n## Worked example\n\nA small orchestra plays abroad. Its librarian works from a dressing room on the theatre's Wi-Fi.\n\nShe starts the VPN. The theatre's staff can now see only that her laptop is talking to the orchestra's gateway. She opens the sheet music archive. It uses HTTPS, so it stays encrypted after the gateway as well. Then she prints a list on the office printer. That job is protected as far as the gateway, and travels the last few metres unencrypted. Is this a problem? Someone would have to be inside the orchestra's own network to read it. The orchestra decides to accept that for programme notes, but not for contracts.",
+      "items": [
+        {
+          "id": "isc2.cc.vpns::guess",
+          "bank": "guess",
+          "prompt": "Before reading: in a hotel, you connect to your office's VPN. Then you open an old office page that has no encryption of its own. Is the page protected all the way to the server?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, the VPN covers the whole journey"
+            },
+            {
+              "letter": "B",
+              "text": "No, only as far as the VPN's entrance to the office"
+            },
+            {
+              "letter": "C",
+              "text": "No, a VPN doesn't protect web pages"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.vpns::gate",
+          "bank": "gate",
+          "prompt": "Maya sits in a hotel. Her laptop sends all its traffic through a VPN to her company's gateway. She opens a page on the company's wiki, which uses plain HTTP. The path is: laptop, hotel Wi-Fi, hotel router, internet provider, company gateway, company switch, wiki server.\nFor each watcher, decide what they can see of this visit.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Can read the page",
+            "Sees nothing of it",
+            "Sees only a tunnel"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A colleague at home, who has her own tunnel to the same gateway"
+            },
+            {
+              "n": 2,
+              "text": "A guest who records the hotel's Wi-Fi"
+            },
+            {
+              "n": 3,
+              "text": "A guest who records the Wi-Fi of a different hotel"
+            },
+            {
+              "n": 4,
+              "text": "A harmful program that records Maya's screen"
+            },
+            {
+              "n": 5,
+              "text": "An engineer at the internet provider that serves the hotel"
+            },
+            {
+              "n": 6,
+              "text": "An engineer at the mobile company of Maya's switched-off phone"
+            },
+            {
+              "n": 7,
+              "text": "Someone who controls the company's switch"
+            },
+            {
+              "n": 8,
+              "text": "The person who runs the company's gateway"
+            },
+            {
+              "n": 9,
+              "text": "The technician who looks after the hotel's router"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.vpns::isc2.cc.vpns.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: the encrypted path that a VPN builds is called a ______. At the organisation, it ends at the VPN ______. The set of standards that builds such paths at the network layer is ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.vpns::isc2.cc.vpns.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Decide which kind of VPN each case describes.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Remote access",
+            "Site to site"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A company joins the whole network of a new branch to its own"
+            },
+            {
+              "n": 2,
+              "text": "A nurse starts a program on her tablet before she opens the clinic's files from home"
+            },
+            {
+              "n": 3,
+              "text": "A salesman's phone connects to head office from an airport"
+            },
+            {
+              "n": 4,
+              "text": "Each of thirty people working from home has a tunnel of their own"
+            },
+            {
+              "n": 5,
+              "text": "The routers of a school and its sports hall keep a tunnel open day and night"
+            },
+            {
+              "n": 6,
+              "text": "Two warehouses share one stock system, and staff install nothing"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.vpns::isc2.cc.vpns.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what a VPN protects and where that protection stops. Then explain why a VPN gateway needs quick updates and a second proof at sign-in.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.vpns::hint0",
+          "for": "gate",
+          "text": "Draw the path on paper and colour the part that is inside the tunnel. Then place each watcher on your drawing before you decide."
+        },
+        {
+          "id": "isc2.cc.vpns::hint1",
+          "for": "gate",
+          "text": "Some watchers may not be standing where you first imagine. For each one, ask what actually passes them."
+        }
+      ],
+      "explanation": [
+        "The tunnel ends at the office's VPN gateway. From there to the server, the page travels as it was made, without encryption.",
+        "The VPN covers only the stretch between its two ends. What happens after that depends on the page itself.",
+        "Inside the tunnel, everything is protected, web pages included. The question is where the tunnel ends."
+      ]
+    },
+    {
+      "module": "isc2.cc.zero-trust",
+      "title": "Zero Trust: Being Inside Proves Nothing",
+      "reading": "## The castle problem\n\nFor a long time, networks were built like castles. There was a strong wall around the outside, and inside, people trusted each other. Being on the office network was treated almost like showing a pass.\n\nIt no longer fits. Staff work from home, programs run in the cloud, and one infected laptop carried through the door is inside the wall. An attacker who gets in once can wander from room to room, because nobody asks again.\n\n## The idea\n\n**Zero Trust** starts from the opposite end: **being on a certain network earns you nothing**. Each request for a resource is judged on its own, as if the network might already contain an attacker.\n\nIt doesn't mean that nobody is ever allowed in. It means that trust is not *assumed*. It has to be shown, for this request, now.\n\n## What is checked\n\nA decision can use many clues. The usual ones are:\n\n- **Who is asking,** and how surely we know it. Was there a second proof besides the password?\n- **Which device.** Is it known? Is it up to date? Has it reported anything strange?\n- **What they want.** Does this person need it for their work? This is least privilege, applied to each request.\n- **What is going on.** Is this normal for this person, at this hour, in this amount?\n\nThe answer holds for **one resource, for a limited time**. Being let into the calendar says nothing about the payroll. If the device falls behind on updates an hour later, the next request can be refused.\n\n## Who decides, and who carries it out\n\nNIST describes three parts:\n\n- The **policy engine** decides yes or no.\n- The **policy administrator** passes the decision on, and sets up or shuts down the connection.\n- The **policy enforcement point** stands in front of the resource and lets the traffic through, or doesn't.\n\nThe important point is that something stands in front of **each resource**, not only at the edge of the building.\n\n## It is not a product\n\nYou can't buy Zero Trust in a box. It is a way of planning, and most organisations move towards it step by step. Some products help. One kind is called **Zero Trust Network Access**, or **ZTNA**. It connects a person to **one application** after checking them, instead of letting them into the whole network.\n\nCompare this with a classic VPN. Many VPNs check you at the door and then give you the run of the house. If a thief steals that session, the thief gets the house as well. A VPN can be *part* of a Zero Trust plan, but logging in to one is not Zero Trust.\n\n## A word about SASE\n\nYou may also meet **SASE**, for Secure Access Service Edge. It means buying networking and security together, as one service from the cloud. The service often includes ZTNA, a web filter and a firewall. It suits organisations with many small offices and people on the road. Zero Trust is the idea, and SASE is one way to deliver parts of it.\n\n## Worked example\n\nA publisher keeps unpublished novels on a server. Under the old plan, anybody on the office network could open the folder. A trainee's infected laptop could too.\n\nUnder the new plan, each request to open a manuscript is checked. An editor opens hers from a train: she has confirmed the sign-in on her phone, the laptop is known and up to date, and the book is on her list. She gets in. The same editor then tries a book that belongs to another team. She is the same person, on the same laptop, a minute later. The answer is no, because she doesn't need it for her work.\n\nThat afternoon the infected laptop tries the server from a desk ten metres away from it. It is refused. The ten metres didn't count for anything.",
+      "items": [
+        {
+          "id": "isc2.cc.zero-trust::guess",
+          "bank": "guess",
+          "prompt": "Before reading: one laptop is plugged into a desk at head office. Another is on Wi-Fi in a café. Should the first be trusted more because of where it is?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, the building is protected"
+            },
+            {
+              "letter": "B",
+              "text": "Yes, but only during working hours"
+            },
+            {
+              "letter": "C",
+              "text": "No, its place proves nothing by itself"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.zero-trust::gate",
+          "bank": "gate",
+          "prompt": "A company has moved its invoice system to Zero Trust. The policy allows a request only if all three points are true at that moment:\n• the person works in accounts\n• they have signed in today with a password and a second proof\n• they are using a company laptop that has every update\nNothing else counts, for or against. Select every request that the policy allows.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A network engineer in the server room. Password and security key today. Company laptop, every update installed. Doesn't work in accounts"
+            },
+            {
+              "letter": "B",
+              "text": "A temporary accounts clerk on his first day, at a branch office. Password and security key today. Company laptop, every update installed"
+            },
+            {
+              "letter": "C",
+              "text": "An accounts clerk at head office. Password and phone code today. Her own laptop, every update installed"
+            },
+            {
+              "letter": "D",
+              "text": "An accounts clerk at head office. Password only, because he is inside the building. Company laptop, every update installed"
+            },
+            {
+              "letter": "E",
+              "text": "An accounts clerk at her desk at head office. Password and phone code this morning. Company laptop, last month's update missing"
+            },
+            {
+              "letter": "F",
+              "text": "An accounts clerk at home, connected to the company's VPN. Password only. Company laptop, every update installed"
+            },
+            {
+              "letter": "G",
+              "text": "An accounts clerk at home, late at night. Password and phone code this evening. Company laptop, every update installed"
+            },
+            {
+              "letter": "H",
+              "text": "An accounts clerk in a café. Password and phone code this morning. Company laptop, every update installed"
+            },
+            {
+              "letter": "I",
+              "text": "An accounts clerk who was allowed in an hour ago. Password and phone code today. Company laptop, which has just reported a missing update"
+            },
+            {
+              "letter": "J",
+              "text": "The head of accounts at head office. Password and phone code an hour ago. Company laptop, every update installed"
+            },
+            {
+              "letter": "K",
+              "text": "The managing director at head office. Password and phone code today. Company laptop, every update installed. Doesn't work in accounts"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.zero-trust::isc2.cc.zerotrust.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the sentences: Zero Trust gives no trust for being on a certain ______. It allows only what the person needs, which is called least ______. In NIST's model, the part that says yes or no is the policy ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.zero-trust::isc2.cc.zerotrust.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Decide what each statement relies on.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Checks each request",
+            "Trusts the network"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "\"He passed this morning, but his laptop has changed since, so we ask again\""
+            },
+            {
+              "n": 2,
+              "text": "\"She is on the VPN, so she may open any server\""
+            },
+            {
+              "n": 3,
+              "text": "\"The director's request goes through the same test as the trainee's\""
+            },
+            {
+              "n": 4,
+              "text": "\"The printer and the payroll share a cable, so they may talk freely\""
+            },
+            {
+              "n": 5,
+              "text": "\"The request comes from our own building, so it doesn't need a password\""
+            },
+            {
+              "n": 6,
+              "text": "\"You may open this file now. The next file is a new question\""
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.zero-trust::isc2.cc.zerotrust.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what Zero Trust means and what it checks. Then explain why signing in to a VPN is not Zero Trust by itself.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.zero-trust::hint0",
+          "for": "gate",
+          "text": "Cover the place and the job title, and see whether your answer changes. Then ask yourself whether it should have."
+        },
+        {
+          "id": "isc2.cc.zero-trust::hint1",
+          "for": "gate",
+          "text": "Check one point down the whole list before you start on the next, and try to find a reason to say no."
+        }
+      ],
+      "explanation": [
+        "Intruders and infected machines can be inside too. So every request should be judged on who asks, from which device, and for what, wherever it comes from.",
+        "The protection of the building fails the moment one infected laptop is carried in.",
+        "The clock is a useful clue, but it doesn't turn a desk into proof."
+      ]
+    },
+    {
+      "module": "isc2.cc.wireless-security",
+      "title": "Wireless Security: A Network Without Walls",
+      "reading": "## The wall is missing\n\nTo listen to a cable, you have to get to it. To listen to Wi-Fi, you only have to be near enough. Radio passes through walls, across the street and into the café next door. And listening leaves no trace. So wireless networks need two things more than wired ones: **encryption**, and a sure way to know **who and what is really there**.\n\n## Protecting what is sent\n\nWi-Fi has its own protection standards, with names that begin with **WPA**. **WPA3** is the current one. **WPA2** is still common and is acceptable when a device can't do better. Anything older should be replaced. An *open* network, one that asks for no password, often encrypts nothing at all.\n\nThere are two ways to let people in:\n\n- **Personal:** everybody uses the same password. This is simple, and it suits a home. But when somebody leaves, the password has to change for everyone. A short password can also be guessed on the attacker's own computer, so make it long. The US agency NSA suggests at least twenty characters for a home.\n- **Enterprise:** each person or device signs in with its own account or certificate. If someone leaves, you close one account.\n\nHiding the network's name is not protection. Neither is weakening the signal. It may reach fewer people by accident, but an attacker can bring a better aerial.\n\n## False friends\n\nTwo kinds of access point cause trouble, and they are easy to mix up:\n\n- A **rogue access point** is connected to **your network** without permission. Often no harm was meant. Somebody wanted better reception and brought a box from home. But it opens a door that nobody guards.\n- An **evil twin** **pretends to be your network**. It uses the same name and waits for devices to join by mistake. It doesn't need to touch your network at all. Its owner can watch what the victims send, or show them a false sign-in page.\n\nA rogue is a hole in *your* wall. An evil twin is a false door *beside* it. Finding them needs regular checks of what is on the air, and many organisations use sensors that look all the time.\n\nIn a public place, check the network's exact name with the staff. If you must do anything sensitive, use a VPN and sites with HTTPS, or your phone's own connection.\n\n## Keeping things apart\n\nNot everyone on your Wi-Fi should be able to reach everything:\n\n- **Guests** need the internet, and nothing of yours.\n- **Gadgets**, such as speakers and cameras, are often poorly protected and rarely updated.\n- **Work devices** hold what you care about.\n\nSo give each group its own network, with rules in between. If a guest's phone is infected, the infection has nowhere to go.\n\n## The box itself\n\nAn access point is a computer. Change its default password, install updates, and let only administrators reach its settings. Keep one written standard for all of them, so that the one in the attic isn't weaker than the others.\n\n## Worked example\n\nA hostel has one Wi-Fi network called *Hostel*, and its password is written on a board. The guests, the booking computer and the door locks all use it. One evening, a guest's laptop starts to try every device it can find, including the locks.\n\nThe owner makes three networks. Guests get their own, which leads only to the internet. The locks get another, and may talk to one server. The staff network uses WPA3, with a separate account for each worker. A month later, a cleaner leaves. The owner closes one account and doesn't have to change a single password for the others.",
+      "items": [
+        {
+          "id": "isc2.cc.wireless-security::guess",
+          "bank": "guess",
+          "prompt": "Before reading: you set your Wi-Fi to hide its name, so it doesn't appear in the list on people's phones. Does this keep attackers out?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, they can't join what they can't see"
+            },
+            {
+              "letter": "B",
+              "text": "No, it adds no real protection"
+            },
+            {
+              "letter": "C",
+              "text": "Only if the name is hard to guess"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.wireless-security::gate",
+          "bank": "gate",
+          "prompt": "A clinic's own network is called Clinic-Staff. The clinic keeps a list of its approved access points. A survey found the lines below. Sort each by its main problem.\n• Evil twin: it uses the clinic's network name, but isn't the clinic's.\n• Rogue access point: it is connected to the clinic's network, isn't approved, and has another name.\n• Weak protection: it is approved, but what is sent or the way in is poorly protected.\n• Missing separation: it is approved and well protected, but devices can reach something they shouldn't.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Evil twin",
+            "Missing separation",
+            "Rogue access point",
+            "Weak protection"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A box in a parked van offers a network called Clinic-Staff"
+            },
+            {
+              "n": 2,
+              "text": "A box left over from an old project still works on a cable in the attic. It offers \"Test-2\" and isn't on the list"
+            },
+            {
+              "n": 3,
+              "text": "A doctor plugged a box from home into the socket in her room. It offers \"DrK-Room\""
+            },
+            {
+              "n": 4,
+              "text": "Staff phones join \"Clinic-Staff\" in the café over the road, where the clinic has no equipment"
+            },
+            {
+              "n": 5,
+              "text": "The approved access point in reception sends everything unencrypted"
+            },
+            {
+              "n": 6,
+              "text": "The approved access point in the archive supports only a standard older than WPA2"
+            },
+            {
+              "n": 7,
+              "text": "The approved network for medical devices uses WPA3. A visitor's tablet on the visitors' network can open their settings pages"
+            },
+            {
+              "n": 8,
+              "text": "The approved staff network uses WPA2, and its password is \"clinic1\""
+            },
+            {
+              "n": 9,
+              "text": "The approved staff network uses WPA3 with separate accounts. The television in the waiting room is on it too, and can reach the doctors' laptops"
+            },
+            {
+              "n": 10,
+              "text": "The approved visitors' network uses WPA3. From it, a patient's phone can open the appointments server"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.wireless-security::isc2.cc.wireless.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: the current protection standard for Wi-Fi is ______. When everybody shares one password, that is called personal mode. When each person signs in with their own account, it is called ______ mode. A false access point that copies your network's name is an evil ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.wireless-security::isc2.cc.wireless.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "A small office sets up its Wi-Fi. Select every step that really makes it safer.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Change the default password on the access point's settings page"
+            },
+            {
+              "letter": "B",
+              "text": "Compare what is on the air with a list of approved access points"
+            },
+            {
+              "letter": "C",
+              "text": "Give visitors a network of their own that leads only to the internet"
+            },
+            {
+              "letter": "D",
+              "text": "Hide the network's name"
+            },
+            {
+              "letter": "E",
+              "text": "Keep the factory settings, because the maker tested them"
+            },
+            {
+              "letter": "F",
+              "text": "Leave the network open, so that nobody has to share a password"
+            },
+            {
+              "letter": "G",
+              "text": "Put the smart speaker on the same network as the accounts computer"
+            },
+            {
+              "letter": "H",
+              "text": "Rely on the building's locked front door"
+            },
+            {
+              "letter": "I",
+              "text": "Turn down the signal instead of using encryption"
+            },
+            {
+              "letter": "J",
+              "text": "Use the company's name as the password, so that nobody forgets it"
+            },
+            {
+              "letter": "K",
+              "text": "Use WPA3, or WPA2 for devices that can't do better"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.wireless-security::isc2.cc.wireless.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain the difference between a rogue access point and an evil twin. Then explain why guests and gadgets should have their own networks.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.wireless-security::hint0",
+          "for": "gate",
+          "text": "Settle whose box it is first. Only if it belongs to the clinic is it worth asking how it is set up."
+        },
+        {
+          "id": "isc2.cc.wireless-security::hint1",
+          "for": "gate",
+          "text": "For each line, decide what the clinic's technician would do on Monday: hunt for a stranger, pull out a plug, change a setting, or draw a boundary."
+        }
+      ],
+      "explanation": [
+        "Your own devices still send the name over the air when they connect, so simple tools can find it. Strong encryption and a strong password are what keep people out.",
+        "It is missing from the list, but it isn't missing from the air. Listening tools show it.",
+        "Nobody has to guess it. The name can be picked up while your devices connect."
+      ]
+    },
+    {
+      "module": "isc2.cc.embedded-systems",
+      "title": "Embedded Systems: Industrial Control and IoT",
+      "reading": "## Computers that don't look like computers\n\nAn **embedded system** is a computer built into something else: a lift, a pacemaker, a door lock, a crane. It usually does one job for many years, and nobody thinks of it as a computer at all.\n\nTwo groups matter most for security:\n\n- **IoT**, the internet of things, means everyday devices that connect to a network, such as cameras, thermostats and speakers.\n- **Industrial control systems**, or **ICS**, run physical processes in factories, power stations and waterworks. You will also meet the wider name **OT**, operational technology: any system that senses or changes the physical world.\n\n## Three words from the factory\n\n- A **PLC**, a programmable logic controller, is a small, tough computer that reads sensors and works valves and motors.\n- **SCADA** is a system that watches and controls equipment spread over a wide area, such as a pipeline, from one centre.\n- A **DCS**, a distributed control system, runs one large site, such as a refinery.\n\n## When a mistake can hurt someone\n\nIn an office, a failed computer costs time and money. In a plant, it can flood a street or injure someone. So the priorities change. **Human safety** comes first, and then keeping the process running. Secrecy still matters, but it seldom leads.\n\nThat turns some good office habits into bad plant habits:\n\n| | Office | Plant |\n|---|---|---|\n| Restart | Annoying | May need a stop planned weeks ahead |\n| Updates | Install quickly | Test first, then install at a planned stop |\n| Lifetime | A few years | Often 10 to 15 years or more |\n| Extra security software | Usually fine | May not fit, or may slow the controller |\n| Scanning the network | Routine | Can upset old controllers |\n\n## If you can't fix it, fence it\n\nWhat do you do about a known fault that can't be repaired today? You put other protection around it. These are called **compensating controls**. The strongest is **separation**:\n\n- Keep the control network apart from the office network, with a firewall and often a DMZ in between.\n- Never connect a controller straight to the internet.\n- If the maker must help from afar, let them in through one guarded entrance with a second proof, only while they are needed.\n- Watch the traffic. Machines do the same things every day, so anything new stands out. *Listening* to a copy of the traffic is safe, because it sends nothing to the machines.\n\n## Small devices at home and at work\n\nIoT devices have some of the same problems on a smaller scale. They are cheap, they have little memory, and their makers may stop sending updates while the device still works. Many arrive with a password that is printed in the manual.\n\nBefore you buy one, ask how long it will get updates. When it arrives, change the password, turn off what you don't need, and put it on a network of its own. When the updates end, plan to replace it.\n\n## Worked example\n\nA bakery's ovens are run by a controller that is eleven years old. The maker no longer sends updates, and a new controller costs as much as a van. The bakery can't fix the weakness, so it fences it in.\n\nThe ovens get their own network. Only one computer, in the baker's office, may talk to them, and it can't read email or browse the web. A listening device learns what normal looks like. One night it reports that a tablet from the shop has tried to reach the ovens. The rules had already refused it. The gas cut-off on each oven is mechanical and was never part of the network, so even a perfect attack could not have disabled it.",
+      "items": [
+        {
+          "id": "isc2.cc.embedded-systems::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a serious security fault is found in the controller that runs a town's water pumps. An update is available. Should it be installed tonight?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, updates should always go in at once"
+            },
+            {
+              "letter": "B",
+              "text": "Not before it is tested and a stop is planned"
+            },
+            {
+              "letter": "C",
+              "text": "No, such machines should never be updated"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.embedded-systems::gate",
+          "bank": "gate",
+          "prompt": "A waterworks has written these rules for its control network. If more than one rule fits, the strictest one counts, and the strictest is \"Don't do\".\n• Do now: it only looks, listens or copies, and sends nothing to the controllers.\n• Wait for the planned stop: it changes or interrupts something that the pumps or valves depend on.\n• Don't do: it links the controllers directly to the internet or the office network, or takes away a safety device.\nSort each proposal.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Do now",
+            "Don't do",
+            "Wait for the planned stop"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Compare last month's alarm log with the shift diary"
+            },
+            {
+              "n": 2,
+              "text": "Give the valve controller a new password, which makes it restart"
+            },
+            {
+              "n": 3,
+              "text": "Install the urgent security update that the maker of the pump controller released today"
+            },
+            {
+              "n": 4,
+              "text": "Join the control network to the office network, so that managers can watch the figures live"
+            },
+            {
+              "n": 5,
+              "text": "Let the maker's engineer reach the pump controller straight from the internet, to save a visit"
+            },
+            {
+              "n": 6,
+              "text": "Move the pump controllers behind a new firewall, which cuts their connection for an hour"
+            },
+            {
+              "n": 7,
+              "text": "Photograph the label on each controller, to list its model and age"
+            },
+            {
+              "n": 8,
+              "text": "Record a copy of the network traffic, to learn which devices talk to each other"
+            },
+            {
+              "n": 9,
+              "text": "Turn off the high-pressure cut-out, because it keeps stopping the pumps for no clear reason"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.embedded-systems::isc2.cc.embedded.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the abbreviations: a small, tough computer that works valves and motors is a ______. A system that watches and controls equipment over a wide area from one centre is ______. Everyday devices that connect to a network are called the ______.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.embedded-systems::isc2.cc.embedded.d7.constructset",
+          "bank": "APPLICATION",
+          "prompt": "Select every reason why an industrial controller is often harder to protect than an office laptop.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A failed update could stop a physical process"
+            },
+            {
+              "letter": "B",
+              "text": "A restart may have to be planned weeks ahead"
+            },
+            {
+              "letter": "C",
+              "text": "Attackers have no interest in it"
+            },
+            {
+              "letter": "D",
+              "text": "It can't be put behind a firewall"
+            },
+            {
+              "letter": "E",
+              "text": "It has no software that could have faults"
+            },
+            {
+              "letter": "F",
+              "text": "It is replaced every two or three years"
+            },
+            {
+              "letter": "G",
+              "text": "It may have no room for extra security software"
+            },
+            {
+              "letter": "H",
+              "text": "It may stay in use for fifteen years"
+            },
+            {
+              "letter": "I",
+              "text": "It never uses a network"
+            },
+            {
+              "letter": "J",
+              "text": "Its owner can restart it at any time"
+            },
+            {
+              "letter": "K",
+              "text": "Secrecy is always its first priority"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.embedded-systems::isc2.cc.embedded.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why a plant doesn't install a security update at once, as an office would. Then explain what it does to protect a controller that can't be updated yet.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.embedded-systems::hint0",
+          "for": "gate",
+          "text": "For each proposal, imagine that it goes wrong in the worst way while the town is asleep. Write down who would notice, and how."
+        },
+        {
+          "id": "isc2.cc.embedded-systems::hint1",
+          "for": "gate",
+          "text": "Read each proposal twice: once for what it does to the machines, and once for what it leaves behind when the work is finished."
+        }
+      ],
+      "explanation": [
+        "If the update goes wrong, the town may lose its water. So the update is tested first and installed at a planned time. Until then, other protection covers the gap.",
+        "That is a good habit for an office laptop, which can restart without harm. A pump that stops is a danger in itself.",
+        "The fault is real, and waiting for ever leaves it open. The update needs care, not refusal."
+      ]
+    },
+    {
+      "module": "isc2.cc.defense-in-depth",
+      "title": "Defense in Depth: Layers That Don't Fail Together",
+      "reading": "## Every control fails sometimes\n\nLocks get picked, people click, software has faults, and guards fall asleep. **Defense in depth** starts from this fact. Instead of looking for one perfect control, you arrange several, so that when one fails, another still stands between the attacker and what matters.\n\nThe word *when* is important. Plan for the failure of each control, not for the hope that it holds.\n\n## Layers must be different\n\nTwo layers help only if one thing can't defeat both. Ask of any pair: **what single event would remove both of them?**\n\n- Two firewalls of the same model, with the same rules, share every fault. One flaw opens both.\n- A password and a security question may both be learned from the same trick phone call.\n- An alarm and a camera that share one power cable go silent together.\n\nLayers are stronger when they differ in **kind**, in **place**, in **maker** or in **who runs them**. NSA, for example, advises using different makers when several firewalls stand in a row. Mixing technical, physical and administrative controls helps too, because a trick that fools a person rarely fools a lock.\n\nThere is a price. Each layer costs money and attention, and two different products mean two to learn. So put the most depth in front of what matters most.\n\n## Slow, notice, respond\n\nStopping the attacker isn't the only purpose. Good layers do three things:\n\n- They **slow** the attacker down.\n- They make the attacker **visible**, because every barrier they touch can raise an alarm.\n- They give you **time to respond** before the goal is reached.\n\nA wall that nobody watches only delays the end. An alarm that nobody answers only records it. You need both, and a person who acts.\n\n## Follow one attack\n\nThe best way to check your layers is to walk along an attack, step by step, and let each control fail in turn. At each step, ask two questions: *what is left?* and *who would notice?*\n\nYou will often find that several controls guard the same step. Three tools check incoming email, for example, but nothing stands behind them if a message gets through. Those three are a thick front door on a house with no inner rooms. Remember to look at what stands *after* the failure. A control that belongs to an earlier step can't help any more.\n\nLook out as well for controls that answer a different question. A backup is precious after a fire, but it doesn't stop anybody from copying your files.\n\n## It is not an excuse\n\nSome people hear \"layers\" and think that each one can be a little weak. It works the other way round. Each layer should be good by itself. The others are there for the day it fails anyway.\n\n## Worked example\n\nA small museum owns one valuable coin. It is in a glass case, in a room with a locked door, in a building with an alarm.\n\nThe director walks through a theft. The thief hides in a cupboard until closing time, so the front door and its alarm play no part. What is left? The lock on the room, which uses the same key as the cupboard. So one stolen key defeats both.\n\nShe changes three things. The room gets a different lock. A sensor under the coin calls the security company, and it runs on its own battery. And the guard now looks into the cupboards at closing time. A lock, a sensor and a person: no single trick removes all three.",
+      "items": [
+        {
+          "id": "isc2.cc.defense-in-depth::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a company puts two identical firewalls one behind the other, with the same rules. Is this a good example of defense in depth?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, two layers are always better than one"
+            },
+            {
+              "letter": "B",
+              "text": "Not really, one weakness can defeat both"
+            },
+            {
+              "letter": "C",
+              "text": "Yes, if both are kept switched on"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.defense-in-depth::gate",
+          "bank": "gate",
+          "prompt": "An attacker has learned Ben's correct password from a fake email. At night, from another country, the attacker signs in with it and wants to copy the customer database. Nobody else knows yet.\nEvery safeguard below works exactly as described. Select each one that would still stop this attacker, or alert someone, after the password has been lost.",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A copy of the database is stored offline every night"
+            },
+            {
+              "letter": "B",
+              "text": "A firewall blocks every port except the one for the sign-in page"
+            },
+            {
+              "letter": "C",
+              "text": "A large copy from the database waits until a second person agrees"
+            },
+            {
+              "letter": "D",
+              "text": "An account is locked after five wrong passwords"
+            },
+            {
+              "letter": "E",
+              "text": "Ben's account can open the files for his own job, and the customer database isn't among them"
+            },
+            {
+              "letter": "F",
+              "text": "Every sign-in also needs a code from the user's phone"
+            },
+            {
+              "letter": "G",
+              "text": "Passwords must have at least 14 characters"
+            },
+            {
+              "letter": "H",
+              "text": "The disk of Ben's laptop is encrypted"
+            },
+            {
+              "letter": "I",
+              "text": "The email filter removes messages from known fake senders"
+            },
+            {
+              "letter": "J",
+              "text": "The security team is called when an account signs in from a new country"
+            },
+            {
+              "letter": "K",
+              "text": "The server room opens only with a badge"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.defense-in-depth::isc2.cc.depth.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the sentences: using several different controls, so that the failure of one is not a disaster, is called defense in ______. Two layers help little if one ______ defeats both. Besides stopping an attacker, layers give you ______ to respond.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.defense-in-depth::isc2.cc.depth.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Decide whether the two controls in each pair would fall to the same single event.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Fail together",
+            "Independent"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A backup and the original on the same disk, when the disk breaks"
+            },
+            {
+              "n": 2,
+              "text": "A badge reader and a guard who knows the staff, when a badge is stolen"
+            },
+            {
+              "n": 3,
+              "text": "A door alarm and a camera on one power cable, when the cable is cut"
+            },
+            {
+              "n": 4,
+              "text": "A password and a code from the user's phone, when the password is guessed"
+            },
+            {
+              "n": 5,
+              "text": "An email filter and a trained employee, when the filter misses a message"
+            },
+            {
+              "n": 6,
+              "text": "Two firewalls of the same model, when a fault in that model becomes known"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.defense-in-depth::isc2.cc.depth.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain what defense in depth means and why two identical controls add little. Then explain why training people still matters when the technology is good.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.defense-in-depth::hint0",
+          "for": "gate",
+          "text": "Tell the story from the moment the attacker types the password. Cross out whatever already had its turn before that moment."
+        },
+        {
+          "id": "isc2.cc.defense-in-depth::hint1",
+          "for": "gate",
+          "text": "For each safeguard, finish the sentence \"The attacker notices it when…\". If you can't finish it, ask what the safeguard is really for."
+        }
+      ],
+      "explanation": [
+        "Whatever gets past the first one gets past the second in the same way. Depth comes from layers that fail for different reasons.",
+        "The number of layers matters less than how different they are. A copy adds little against the same trick.",
+        "Being switched on doesn't help if both have the same hole."
+      ]
+    },
+    {
+      "module": "quiz",
+      "title": "Exam-style quiz questions, answered without a lesson open",
+      "reading": "(No lesson. Answer from general knowledge at CC level.)",
+      "items": [
+        {
+          "id": "quiz::d4_0",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A packet passes through three routers on its way to a server. What normally changes at each router?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "The destination port"
+            },
+            {
+              "letter": "B",
+              "text": "The MAC addresses in the frame"
+            },
+            {
+              "letter": "C",
+              "text": "The destination IP address"
+            },
+            {
+              "letter": "D",
+              "text": "The contents of the web page"
+            }
+          ]
+        },
+        {
+          "id": "quiz::d4_2",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A firewall log shows steady outgoing traffic to port 443. What can you say for certain?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Someone is browsing the web"
+            },
+            {
+              "letter": "B",
+              "text": "The traffic is harmless"
+            },
+            {
+              "letter": "C",
+              "text": "The traffic is encrypted with TLS"
+            },
+            {
+              "letter": "D",
+              "text": "The traffic is going to port 443, and nothing more"
+            }
+          ]
+        },
+        {
+          "id": "quiz::d4_5",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A firewall reads its rules from the top down, and the first match decides. Rule 1 denies the café network to everywhere. Rule 2 allows everyone to the web server. What happens when a café laptop calls the web server?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "It is refused by rule 1"
+            },
+            {
+              "letter": "B",
+              "text": "It is allowed by rule 2"
+            },
+            {
+              "letter": "C",
+              "text": "It is allowed, because allow rules beat deny rules"
+            },
+            {
+              "letter": "D",
+              "text": "It is refused, because no rule matches"
+            }
+          ]
+        },
+        {
+          "id": "quiz::d4_6",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "An employee uses a remote access VPN and opens an internal page that uses plain HTTP. Where does the page travel without encryption?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Nowhere, because the VPN covers the whole path"
+            },
+            {
+              "letter": "B",
+              "text": "Between the laptop and the Wi-Fi"
+            },
+            {
+              "letter": "C",
+              "text": "Between the VPN gateway and the internal server"
+            },
+            {
+              "letter": "D",
+              "text": "Between the internet provider and the VPN gateway"
+            }
+          ]
+        },
+        {
+          "id": "quiz::d4_11",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "Which request best fits a Zero Trust approach?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Let every device in the head office reach the file server"
+            },
+            {
+              "letter": "B",
+              "text": "Check the user, the device and the need each time a resource is requested"
+            },
+            {
+              "letter": "C",
+              "text": "Check users once at the VPN, then open the whole network"
+            },
+            {
+              "letter": "D",
+              "text": "Trust the servers in the data centre because they are behind a firewall"
+            }
+          ]
+        },
+        {
+          "id": "quiz::cc_wireless",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "Laptops in a hotel lobby are joining an access point that uses the hotel's network name. The hotel does not own it, and it is not connected to the hotel's network. What is it?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A guest network"
+            },
+            {
+              "letter": "B",
+              "text": "A rogue access point on the hotel's network"
+            },
+            {
+              "letter": "C",
+              "text": "A mesh network"
+            },
+            {
+              "letter": "D",
+              "text": "An evil twin"
+            }
+          ]
+        },
+        {
+          "id": "quiz::cc_embedded",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A factory controller has a known fault, and it can't be updated for six months. What should be done first?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Put it on a separate network and allow only the connections it needs"
+            },
+            {
+              "letter": "B",
+              "text": "Install the update at once, during production"
+            },
+            {
+              "letter": "C",
+              "text": "Do nothing until the update is due"
+            },
+            {
+              "letter": "D",
+              "text": "Connect it to the internet so that its maker can watch it"
+            }
+          ]
+        },
+        {
+          "id": "quiz::cc_defense_in_depth",
+          "bank": "quiz",
+          "kind": "SELECT",
+          "prompt": "A company relies on one strong firewall. Which addition gives the most defense in depth against a stolen password?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A second firewall of the same model with the same rules"
+            },
+            {
+              "letter": "B",
+              "text": "A longer password rule"
+            },
+            {
+              "letter": "C",
+              "text": "A second proof at sign-in, and an alert for unusual sign-ins"
+            },
+            {
+              "letter": "D",
+              "text": "A faster internet connection"
+            }
+          ]
+        }
+      ],
+      "hints": []
+    }
+  ]
+}

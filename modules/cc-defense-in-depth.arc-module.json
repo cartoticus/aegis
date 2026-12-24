@@ -1,0 +1,184 @@
+{
+  "id": "isc2.cc.defense-in-depth",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.control-types"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "cisa-ics-defense-in-depth",
+      "nsa-network-infrastructure",
+      "nist-sp800-53r5"
+    ]
+  },
+  "content": {
+    "title": "Defense in Depth: Layers That Don't Fail Together",
+    "prequestion": {
+      "prompt": "Before reading: a company puts two identical firewalls one behind the other, with the same rules. Is this a good example of defense in depth?",
+      "options": [
+        "Yes, two layers are always better than one",
+        "Not really, one weakness can defeat both",
+        "Yes, if both are kept switched on",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Whatever gets past the first one gets past the second in the same way. Depth comes from layers that fail for different reasons.",
+      "why_not": [
+        "The number of layers matters less than how different they are. A copy adds little against the same trick.",
+        null,
+        "Being switched on doesn't help if both have the same hole.",
+        null
+      ]
+    },
+    "reading_markdown": "## Every control fails sometimes\n\nLocks get picked, people click, software has faults, and guards fall asleep. **Defense in depth** starts from this fact. Instead of looking for one perfect control, you arrange several, so that when one fails, another still stands between the attacker and what matters.\n\nThe word *when* is important. Plan for the failure of each control, not for the hope that it holds.\n\n## Layers must be different\n\nTwo layers help only if one thing can't defeat both. Ask of any pair: **what single event would remove both of them?**\n\n- Two firewalls of the same model, with the same rules, share every fault. One flaw opens both.\n- A password and a security question may both be learned from the same trick phone call.\n- An alarm and a camera that share one power cable go silent together.\n\nLayers are stronger when they differ in **kind**, in **place**, in **maker** or in **who runs them**. NSA, for example, advises using different makers when several firewalls stand in a row. Mixing technical, physical and administrative controls helps too, because a trick that fools a person rarely fools a lock. It works the other way round as well. No tool catches every fake message, so **trained people** are a layer of their own. They can notice and report what the technology missed.\n\nThere is a price. Each layer costs money and attention, and two different products mean two to learn. So put the most depth in front of what matters most.\n\n## Slow, notice, respond\n\nStopping the attacker isn't the only purpose. Good layers do three things:\n\n- They **slow** the attacker down.\n- They make the attacker **visible**, because every barrier they touch can raise an alarm.\n- They give you **time to respond** before the goal is reached.\n\nA wall that nobody watches only delays the end. An alarm that nobody answers only records it. You need both, and a person who acts.\n\n## Follow one attack\n\nThe best way to check your layers is to walk along an attack, step by step, and let each control fail in turn. At each step, ask two questions: *what is left?* and *who would notice?*\n\nYou will often find that several controls guard the same step. Three tools check incoming email, for example, but nothing stands behind them if a message gets through. Those three are a thick front door on a house with no inner rooms. Remember to look at what stands *after* the failure. A control that belongs to an earlier step can't help any more.\n\nLook out as well for controls that answer a different question. A smoke detector is precious in a fire, but a thief can walk straight past it.\n\n## It is not an excuse\n\nSome people hear \"layers\" and think that each one can be a little weak. It works the other way round. Each layer should be good by itself. The others are there for the day it fails anyway.\n\n## Worked example\n\nA small museum owns one valuable coin. It is in a glass case, in a room with a locked door, in a building with an alarm.\n\nThe director walks through a theft. The thief hides in a cupboard until closing time, so the front door and its alarm play no part. What is left? The lock on the room. But its spare key hangs in that same cupboard. So one hiding place defeats the front door and the room.\n\nShe changes three things. The spare key goes into a safe. A sensor under the coin calls the security company, and it runs on its own battery. And the caretaker now looks into the cupboards at closing time. A lock, a sensor and a person: no single trick removes all three."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "An attacker has learned Ben's correct password from a fake email. At night, from another country, the attacker tries to sign in with it, hoping to copy the customer database. Nobody else knows yet.\nEvery safeguard below works exactly as described. Select each one that would still stop this attacker, or alert someone, after the password has been lost.",
+    "hints": [
+      "Tell the story from the moment the attacker types the password. Cross out whatever already had its turn before that moment.",
+      "For each safeguard, finish the sentence \"The attacker is stopped, or somebody is told, when…\". If you can't finish it, ask what the safeguard is really for."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "Every sign-in also needs a code from the user's phone",
+        "Ben's account can open the files for his own job, and the customer database isn't among them",
+        "The security team is called when an account signs in from a new country",
+        "A large copy from the database waits until a second person agrees"
+      ],
+      "distractors": [
+        "Passwords must have at least 14 characters",
+        "The email filter removes messages from known fake senders",
+        "An account is locked after five wrong passwords",
+        "The server room opens only with a badge",
+        "A copy of the database is stored offline every night",
+        "The disk of Ben's laptop is encrypted",
+        "A firewall blocks every port except the one for the sign-in page"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Safeguards that still act after the password is lost",
+      "extra": "Safeguards that don't act on this attack any more"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, choose something valuable, such as a bicycle, a savings account or a family photo collection. Write the steps that a thief would take, in order. Next to each step, write what would stop or reveal them. Then cross out one protection at a time, and see whether anything is left.",
+    "calibration_question": "Before checking against the reading: which two of your protections would the same event remove? Is there a step where nobody would notice anything?",
+    "accessible_equivalent": "Tell the story of the theft aloud, step by step, naming what would stop or reveal it, then remove one protection at a time."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.depth.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences: using several different controls, so that the failure of one is not a disaster, is called defense in ______. Two copies of one control add little, because both have the ______ weaknesses. Besides stopping an attacker, layers give you ______ to respond.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "depth"
+          ],
+          [
+            "same",
+            "identical"
+          ],
+          [
+            "time"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Defense in depth uses layers that don't share a weakness. They slow the attacker down and give you time to respond."
+    },
+    {
+      "id": "isc2.cc.depth.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Decide whether the two controls in each pair would fall to the same single event.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Fail together": [
+            "Two mail filters that read one shared list of bad senders, when a sender is missing from the list",
+            "A room lock and a cabinet lock that open with one key, when the key is stolen",
+            "A set of files and its backup on one disk, when the disk breaks"
+          ],
+          "Independent": [
+            "A badge reader and, at the same door, a guard who knows the staff, when a badge is stolen",
+            "A password and a code from the user's phone, when the password is guessed",
+            "An email filter and a trained employee, when the filter misses a message"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Fail together, Independent}; scored identically as bucket_assignment.",
+      "explanation": "Ask what single event would remove both. If the answer is \"the one described\", the second control adds no depth."
+    },
+    {
+      "id": "isc2.cc.depth.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what defense in depth means and why two identical controls add little. Then explain why training people still matters when the technology is good.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "layers",
+          "fails",
+          "same",
+          "different",
+          "weakness",
+          "training",
+          "people",
+          "another"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Defense in depth uses several different layers, so that when one fails, another still stands. Identical controls share the same weakness. Technology misses some attacks, and training helps people to notice and report what got through."
+    }
+  ]
+}

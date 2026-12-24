@@ -1,0 +1,182 @@
+{
+  "id": "isc2.cc.osi-model",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ietf-rfc1122",
+      "nsa-network-infrastructure",
+      "aws-osi-layers"
+    ]
+  },
+  "content": {
+    "title": "Network Layers: OSI and TCP/IP",
+    "prequestion": {
+      "prompt": "Before reading: your laptop loads a page from a server in another country. Does your laptop's hardware (MAC) address travel all the way to that server?",
+      "options": [
+        "No, it is used only on the first stretch",
+        "Yes, the server needs it to reply",
+        "Only if the page is not encrypted",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "A MAC address works only between devices on the same local network. The first router takes that wrapping off and puts on a new one for the next stretch.",
+      "why_not": [
+        null,
+        "The server replies to an IP address. It never needs to know the hardware address of a distant laptop.",
+        "Encryption hides the page, but it has no effect on which address is used on each stretch.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why networks are built in layers\n\nSending a page across the world involves many jobs: turning bits into signals, finding a path, noticing what got lost, and showing the page. No single program does all of it. The work is split into **layers**. Each layer does one job, uses the layer below it, and doesn't care how that one works. So you can swap a cable for Wi-Fi, and the browser never notices.\n\n## The seven OSI layers\n\nThe **OSI model** is a map with seven layers. People count from the bottom:\n\n1. **Physical:** bits as electricity, light or radio.\n2. **Data link:** delivery between devices on the same local network, using **MAC addresses**. The unit is a **frame**.\n3. **Network:** delivery between networks, using **IP addresses**. The unit is a **packet**.\n4. **Transport:** delivery to the right program, using **port numbers**. **TCP** numbers its pieces and sends lost ones again. **UDP** just sends.\n5. **Session:** keeping a conversation open.\n6. **Presentation:** how data is represented.\n7. **Application:** what the programs say to each other, such as web pages, email and name lookups.\n\n## The TCP/IP model\n\nThe internet itself was built on a simpler map with four layers: **link**, **internet**, **transport** and **application**. The link layer covers the bottom of OSI, and the application layer covers the top three. In practice, people use the OSI *numbers* and the TCP/IP *protocols*.\n\nThe maps are not perfect. **TLS**, which encrypts web traffic, runs on top of TCP and below the web page. It has no single OSI layer of its own, so don't be surprised when two books place it differently.\n\n## Wrapping and unwrapping\n\nOn the way out, each layer adds its own label in front of what it was given. This is **encapsulation**. (A frame also gets a short check at its end.) The page gets a TCP label with ports, then an IP label with addresses, then a frame with MAC addresses. The receiver takes the labels off in the opposite order. That is **decapsulation**.\n\nNow the important part. A **router** joins networks. It takes off the frame, reads the IP address, and wraps the packet in a **new frame** for the next stretch. So:\n\n- The **IP addresses** say where the packet started and where it must end. They normally stay the same from end to end. (Home and office routers often swap the inside address for a public one, which is called NAT.)\n- The **MAC addresses** say who hands it to whom *on this stretch*. They change at every router.\n\nThink of a letter. The address on the envelope stays the same, but each van carries it only as far as the next depot.\n\n## Why security people talk in layers\n\nNaming the layer tells you two things: where the attacker has to be, and which device can notice.\n\n- An attack that depends on layer 2 needs somebody, or an infected machine, on your own local network.\n- An attack on layer 3 or above can come from the other side of the world.\n- A device that reads only addresses and ports knows nothing about layer 7. What a program is told passes straight through it.\n\nIt helps when something is broken, too. Start at the bottom and work up: is there a signal, can the neighbours talk, is there a path, does the program answer?\n\n## Worked example\n\nA choir's website can't be reached from the rehearsal hall. The treasurer works upwards:\n\n- **Layer 1:** the light beside the cable socket is on.\n- **Layer 2:** the laptop can reach the printer on the same network.\n- **Layer 3:** a test message to an outside IP address comes back, so there is a path to the world.\n- **Layer 4:** a connection to the website's port opens.\n- **Layer 7:** the site answers with a notice that its yearly fee is unpaid.\n\nThe network was never at fault. Without the layers, someone might have spent the evening changing cables."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Each line describes a fault or an attack. Sort it by the OSI layer where the problem itself lies, not by who notices it.",
+    "hints": [
+      "In each line, separate what went wrong first from what it caused later. Then ask whose job was done badly at that first moment.",
+      "Watch out for lines that mention something from one layer but go wrong in another. Say what worked before you say what failed."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Layer 2, data link": [
+          "Two network cards in one office were made with the same MAC address, so frames reach the wrong desk",
+          "A visitor's laptop claims to own the printer's hardware address, to receive its frames"
+        ],
+        "Layer 3, network": [
+          "A router has no path to the branch office's address range, and drops everything sent there",
+          "Packets arrive from the internet with a forged source address that belongs to the company",
+          "Someone gave a laptop an IP address from the range of a different building"
+        ],
+        "Layer 4, transport": [
+          "The pieces of a download arrive with wrong sequence numbers, so the receiver can't put them in order",
+          "A stranger opens thousands of TCP connections and leaves each one half finished"
+        ],
+        "Layer 7, application": [
+          "A name server gives the wrong IP address when asked for the shop's name",
+          "A web server answers every visitor with \"page not found\"",
+          "A command typed into a search box makes the shop's program reveal its customer list"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Layer 2, data link, Layer 3, network, Layer 4, transport, Layer 7, application}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw your own laptop, your router, one router at your internet provider, and a distant web server in a row. Between each pair, draw the wrapping that a request travels in. Write \"same\" or \"new\" next to the IP addresses and the MAC addresses on every stretch.",
+    "calibration_question": "Before checking against the reading: how many different pairs of MAC addresses did you need? Did you leave the destination IP address alone all the way?",
+    "accessible_equivalent": "Describe each stretch aloud from laptop to server, and say which addresses are new and which are the same."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.osi.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the facts. Give a number for each: delivery between networks, using IP addresses, is OSI layer ______. Delivery on the local network, using MAC addresses, is layer ______. Port numbers belong to layer ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3",
+            "three"
+          ],
+          [
+            "2",
+            "two"
+          ],
+          [
+            "4",
+            "four"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Layer 2 moves frames on the local network, layer 3 moves packets between networks, and layer 4 delivers to the right port."
+    },
+    {
+      "id": "isc2.cc.osi.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 21,
+        "item_count": 21
+      },
+      "prompt": "Put the seven OSI layers in order, from the wire up to the program.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Physical",
+          "Data link",
+          "Network",
+          "Transport",
+          "Session",
+          "Presentation",
+          "Application"
+        ]
+      },
+      "accessible_equivalent": "The seven layers as a keyboard-reorderable list with 'move up' / 'move down' controls and screen-reader-announced positions; scored identically as kendall_tau.",
+      "explanation": "From the bottom: physical, data link, network, transport, session, presentation, application."
+    },
+    {
+      "id": "isc2.cc.osi.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what happens to the MAC address and the IP address when a packet passes through a router, and why. Then say how knowing the layer helps when you look for a fault or an attack.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "router",
+          "frame",
+          "packet",
+          "ip",
+          "mac",
+          "network",
+          "layer",
+          "local"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A router takes off the frame and puts on a new one, so the MAC addresses change at each stretch. They work only on the local network. The IP addresses in the packet normally stay the same. Knowing the layer tells you where to look."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+PASS  osi-model::guess                               A✓ B✓ C✓ H✓ sev=NONE
+PASS  osi-model::gate                                A✓ B✓ C✓ H✓ sev=LOW
+PASS  osi-model::isc2.cc.osi.d1.cloze                A✓ B✓ C✓ H✓ sev=NONE
+PASS  osi-model::isc2.cc.osi.d7.order                A✓ B✓ C✓ H✓ sev=NONE
+PASS  core-protocols::guess                          A✓ B✓ C✓ H✓ sev=NONE
+PASS  core-protocols::gate                           A✓ B✓ C✓ H✓ sev=LOW
+PASS  core-protocols::isc2.cc.protocols.d1.cloze     A✓ B✓ C✓ H✓ sev=NONE
+PASS  core-protocols::isc2.cc.protocols.d7.classify  A✓ B✓ C✓ H✓ sev=LOW
+PASS  network-hardware::guess                        A✓ B✓(AMBIGUOUS) C✓ H✓ sev=NONE
+PASS  network-hardware::gate                         A✓ B✓ C✓ H✓ sev=LOW
+PASS  network-hardware::isc2.cc.hardware.d1.cloze    A✓ B✓ C✓ H✓ sev=NONE
+PASS  network-hardware::isc2.cc.hardware.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  firewalls-segmentation::guess                  A✓ B✓ C✓ H✓ sev=NONE
+PASS  firewalls-segmentation::gate                   A✓ B✓ C✓ H✓ sev=LOW
+PASS  firewalls-segmentation::isc2.cc.firewalls.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  firewalls-segmentation::isc2.cc.firewalls.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  vpns::guess                                    A✓ B✓ C✓ H✓ sev=LOW
+PASS  vpns::gate                                     A✓ B✓ C✓ H✓ sev=LOW
+PASS  vpns::isc2.cc.vpns.d1.cloze                    A✓ B✓ C✓ H✓ sev=NONE
+PASS  vpns::isc2.cc.vpns.d7.classify                 A✓ B✓ C✓ H✓ sev=LOW
+PASS  zero-trust::guess                              A✓ B✓ C✓ H✓ sev=NONE
+PASS  zero-trust::gate                               A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  zero-trust::isc2.cc.zerotrust.d1.cloze         A✓ B✓ C✓ H✓ sev=NONE
+PASS  zero-trust::isc2.cc.zerotrust.d7.classify      A✓ B✓ C✓ H✓ sev=LOW
+PASS  wireless-security::guess                       A✓ B✓ C✓ H✓ sev=NONE
+PASS  wireless-security::gate                        A✓ B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=LOW
+PASS  wireless-security::isc2.cc.wireless.d1.cloze   A✓ B✓ C✓ H✓ sev=NONE
+PASS  wireless-security::isc2.cc.wireless.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  embedded-systems::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  embedded-systems::gate                         A✓ B✓ C✓ H✓ sev=LOW
+PASS  embedded-systems::isc2.cc.embedded.d1.cloze    A✓ B✓ C✓ H✓ sev=NONE
+PASS  embedded-systems::isc2.cc.embedded.d7.constructset A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  defense-in-depth::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  defense-in-depth::gate                         A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  defense-in-depth::isc2.cc.depth.d1.cloze       A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  defense-in-depth::isc2.cc.depth.d7.classify    A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  quiz::d4_0                                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::d4_2                                     A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::d4_5                                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::d4_6                                     A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::d4_11                                    A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_wireless                              A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::cc_embedded                              A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::cc_defense_in_depth                      A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  osi-model::isc2.cc.osi.d30.freerecall          A8/8 B8/8 C8/8 H8/8
+PASS  core-protocols::isc2.cc.protocols.d30.freerecall A7/8 B7/8 C6/8 H7/8
+PASS  network-hardware::isc2.cc.hardware.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  firewalls-segmentation::isc2.cc.firewalls.d30.freerecall A8/8 B6/8 C7/8 H5/8
+PASS  vpns::isc2.cc.vpns.d30.freerecall              A7/8 B7/8 C8/8 H7/8
+PASS  zero-trust::isc2.cc.zerotrust.d30.freerecall   A6/8 B7/8 C6/8 H6/8
+PASS  wireless-security::isc2.cc.wireless.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  embedded-systems::isc2.cc.embedded.d30.freerecall A7/8 B6/8 C6/8 H7/8
+PASS  defense-in-depth::isc2.cc.depth.d30.freerecall A7/8 B7/8 C7/8 H7/8
+FAIL  osi-model::hint0                               MMC/LOW
+PASS  osi-model::hint1                               CCC/LOW
+PASS  core-protocols::hint0                          CCC/LOW
+PASS  core-protocols::hint1                          CCC/LOW
+PASS  network-hardware::hint0                        CCC/LOW
+PASS  network-hardware::hint1                        CCC/LOW
+PASS  firewalls-segmentation::hint0                  CCC/LOW
+PASS  firewalls-segmentation::hint1                  CCC/LOW
+PASS  vpns::hint0                                    CCC/LOW
+PASS  vpns::hint1                                    CCC/LOW
+PASS  zero-trust::hint0                              CCC/LOW
+PASS  zero-trust::hint1                              CCC/LOW
+PASS  wireless-security::hint0                       CCC/LOW
+PASS  wireless-security::hint1                       CCC/LOW
+PASS  embedded-systems::hint0                        CCC/LOW
+PASS  embedded-systems::hint1                        CCC/LOW
+PASS  defense-in-depth::hint0                        CCC/LOW
+PASS  defense-in-depth::hint1                        CCC/LOW
+
+NOT YET

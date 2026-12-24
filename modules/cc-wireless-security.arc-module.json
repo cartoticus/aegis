@@ -1,0 +1,190 @@
+{
+  "id": "isc2.cc.wireless-security",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.cia-triad"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-153",
+      "cisa-enterprise-wifi",
+      "nsa-home-network",
+      "nsa-public-wireless"
+    ]
+  },
+  "content": {
+    "title": "Wireless Security: A Network Without Walls",
+    "prequestion": {
+      "prompt": "Before reading: you set your Wi-Fi to hide its name, so it doesn't appear in the list on people's phones. Does this keep attackers out?",
+      "options": [
+        "Yes, they can't join what they can't see",
+        "No, it adds no real protection",
+        "Only if the name is hard to guess",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Your own devices still send the name over the air when they connect, so simple tools can find it. Strong encryption and a strong password are what keep people out.",
+      "why_not": [
+        "It is missing from the list, but it isn't missing from the air. Listening tools show it.",
+        null,
+        "Nobody has to guess it. The name can be picked up while your devices connect.",
+        null
+      ]
+    },
+    "reading_markdown": "## The wall is missing\n\nTo listen to a cable, you have to get to it. To listen to Wi-Fi, you only have to be near enough. Radio passes through walls, across the street and into the café next door. And listening leaves no trace. So wireless networks need two things more than wired ones: **encryption**, and a sure way to know **who and what is really there**.\n\n## Protecting what is sent\n\nWi-Fi has its own protection standards, with names that begin with **WPA**. **WPA3** is the current one. **WPA2** is still common and is acceptable when a device can't do better. Anything older should be replaced. An *open* network, one that asks for no password, often encrypts nothing at all.\n\nThere are two ways to let people in:\n\n- **Personal:** everybody uses the same password. This is simple, and it suits a home. But when somebody leaves, the password has to change for everyone. With WPA2, a short password can also be guessed on the attacker's own computer, so make it long and hard to guess. The US agency NSA suggests at least twenty characters for a home.\n- **Enterprise:** each person or device signs in with its own account or certificate. If someone leaves, you close one account.\n\nHiding the network's name is not protection. Neither is weakening the signal. It may reach fewer people by accident, but an attacker can bring a better aerial.\n\n## False friends\n\nTwo kinds of access point cause trouble, and they are easy to mix up:\n\n- A **rogue access point** is connected to **your network** without permission. Often no harm was meant. Somebody wanted better reception and brought a box from home. But it opens a door that nobody guards.\n- An **evil twin** **pretends to be your network**. It uses the same name and waits for devices to join by mistake. It doesn't need to touch your network at all. Its owner can watch what the victims send, or show them a false sign-in page.\n\nA rogue is a hole in *your* wall. An evil twin is a false door *beside* it. Finding them needs regular checks of what is on the air, and many organisations use sensors that look all the time.\n\nIn a public place, check the network's exact name with the staff. If you must do anything sensitive, use a VPN and sites with HTTPS, or your phone's own connection.\n\n## Keeping things apart\n\nNot everyone on your Wi-Fi should be able to reach everything:\n\n- **Guests** need the internet, and nothing of yours.\n- **Gadgets**, such as speakers and cameras, are often poorly protected and rarely updated.\n- **Work devices** hold what you care about.\n\nSo give each group its own network, with rules in between. If a guest's phone is infected, it can't reach your work devices from there.\n\n## The box itself\n\nAn access point is a computer. Change its default password, install updates, and let only administrators reach its settings. Keep one written standard for all of them, so that the one in the attic isn't weaker than the others.\n\n## Worked example\n\nA hostel has one Wi-Fi network called *Hostel*, and its password is written on a board. The guests, the booking computer and the door locks all use it. One evening, a guest's laptop starts to try every device it can find, including the locks.\n\nThe owner makes three networks. Guests get their own, which leads only to the internet. The locks get another, and may talk to one server. The staff network uses WPA3, with a separate account for each worker. A month later, a cleaner leaves. The owner closes one account and doesn't have to change a single password for the others."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 210,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "A clinic's own network is called Clinic-Staff. The clinic keeps a list of its approved access points. A survey found the lines below. Sort each by its main problem.\n• Evil twin: it uses the clinic's network name, but isn't the clinic's.\n• Rogue access point: it is connected to the clinic's network, isn't approved, and has another name.\n• Weak protection: it is approved, but what is sent or the way in is poorly protected.\n• Missing separation: it is approved and well protected, but devices can reach something they shouldn't.",
+    "hints": [
+      "Settle first whether the clinic approved the box. Only if it did is it worth asking how it is set up.",
+      "Imagine that the encryption and the password in each line were perfect. Would there still be a problem?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Evil twin": [
+          "A box in a parked van offers a network called Clinic-Staff",
+          "Behind the counter of the café over the road stands a box that offers \"Clinic-Staff\". The clinic didn't put it there"
+        ],
+        "Rogue access point": [
+          "A doctor plugged a box from home into the socket in her room. It offers \"DrK-Room\"",
+          "A box left over from an old project still works on a cable in the attic. It offers \"Test-2\" and isn't on the list"
+        ],
+        "Weak protection": [
+          "The approved access point in reception sends everything unencrypted",
+          "The approved access point in the archive supports only a standard older than WPA2",
+          "The approved staff network uses WPA3, and everybody shares the password \"clinic1\""
+        ],
+        "Missing separation": [
+          "The approved visitors' network uses WPA3. From it, a patient's phone can open the appointments server",
+          "The approved staff network uses WPA3 with separate accounts. The television in the waiting room is on it too, and can reach the doctors' laptops",
+          "The approved network for medical devices uses WPA3. A visitor's tablet on the visitors' network can open their settings pages"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Evil twin, Rogue access point, Weak protection, Missing separation}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw the plan of a home, a café or an office with Wi-Fi. Shade how far you think the signal reaches, including outside. List every kind of device that uses it. Then divide the list into groups that should not be able to reach each other, and write what each group really needs.",
+    "calibration_question": "Before checking against the reading: did your shading stop at the walls? Which group did you nearly forget, and what could it reach today?",
+    "accessible_equivalent": "Describe the place aloud, say how far the signal reaches, and sort the devices into groups with what each one needs."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.wireless.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the current protection standard for Wi-Fi is ______. When everybody shares one password, that is called personal mode. When each person signs in with their own account, it is called ______ mode. A false access point that copies your network's name is an evil ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "wpa3",
+            "wpa 3",
+            "wpa-3"
+          ],
+          [
+            "enterprise"
+          ],
+          [
+            "twin"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "WPA3 is the current standard, enterprise mode gives each person an account, and an evil twin copies your network's name."
+    },
+    {
+      "id": "isc2.cc.wireless.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A small office sets up its Wi-Fi. Select every step that really makes it safer.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Use WPA3, or WPA2 for devices that can't do better",
+          "Give visitors a network of their own that leads only to the internet",
+          "Change the default password on the access point's settings page",
+          "Compare what is on the air with a list of approved access points"
+        ],
+        "distractors": [
+          "Hide the network's name",
+          "Use the company's name and founding year as the password",
+          "Leave the network open, and lock the front door at night",
+          "Put the smart speaker on the same network as the accounts computer",
+          "Keep the maker's settings on the access point",
+          "Turn down the signal, and leave the network without a password",
+          "Let staff bring their own access points for rooms with poor reception"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Good encryption, separation, a changed default password and regular checks help. Hidden names, weaker signals and locked doors don't stop someone who listens from outside."
+    },
+    {
+      "id": "isc2.cc.wireless.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain the difference between a rogue access point and an evil twin. Then explain why guests and gadgets should have their own networks.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "rogue",
+          "evil",
+          "twin",
+          "network",
+          "name",
+          "guests",
+          "devices",
+          "permission"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A rogue access point is connected to your network without permission. An evil twin copies its name and waits for devices to join. Guests and gadgets may be infected or poorly protected, so a network of their own keeps them away from what matters."
+    }
+  ]
+}

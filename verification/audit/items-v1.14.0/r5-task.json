@@ -1,0 +1,171 @@
+{
+  "instructions": "see prompt",
+  "modules": [
+    {
+      "module": "isc2.cc.firewalls-segmentation",
+      "title": "Firewalls & Segmentation: Rules on the Path",
+      "reading": "## What a firewall does\n\nA **firewall** stands on the path between networks and decides which traffic may pass. It compares each new connection with a list of **rules**. A rule usually names who is calling, who is being called, and which port.\n\nPeople often picture one firewall between \"us\" and \"the internet\". That is only the beginning. The same idea works *inside* a network, and that is where it limits the damage.\n\n## Reading a rule list\n\nMany firewalls read their rules **from the top down, and the first rule that matches decides**. Everything below it is ignored for that connection. So the order matters:\n\n- A narrow exception has to stand *above* the broad rule it is an exception to.\n- A broad rule near the top can make the rules below it useless.\n\nThe last line should say **deny everything else**. This is called *deny by default*. You list what is needed, and the rest is refused, including things nobody thought of. The opposite, allowing everything except a list of bad things, fails the first time something new comes along.\n\n## Two ways to look at traffic\n\n- A **stateless** filter judges every packet alone. It sees addresses and ports, and it has no memory.\n- A **stateful** firewall remembers the conversations that are open. When a reply comes in, it checks that somebody inside asked for it. A stranger's packet that only pretends to be a reply is dropped.\n\nNewer firewalls can also recognise the program that is talking. No firewall can read traffic that is encrypted, unless it is set up to decrypt it first.\n\n## Watchers: IDS and IPS\n\nA rule can allow web traffic without noticing that this particular visitor is attacking. That is the job of two relatives:\n\n- An **IDS**, an intrusion detection system, watches and **raises an alarm**.\n- An **IPS**, an intrusion prevention system, can also **step in and block**.\n\nBoth make mistakes. A false alarm from an IDS wastes time. A false alarm from an IPS can block a real customer. That is why a new IPS often starts by only reporting.\n\n## Splitting the network\n\nA **flat** network is one in which everything can reach everything. It is easy to build, and a break-in anywhere is a break-in everywhere. **Segmentation** means dividing it into zones, with rules in between. Then the intruder has to get past a new barrier for each step sideways.\n\nA **DMZ** is a zone for the machines that strangers must reach, such as a public web server. It sits between the internet and the inside. If one of them is taken over, the attacker is in the DMZ and not yet among your files.\n\nBut a zone is only as strong as its rules. If the web server has to ask a database for prices, a rule must allow that. An attacker who controls the web server can use the same opening. So make each opening as small as possible: *this* machine, to *that* machine, on *that* port.\n\n## Worked example\n\nA zoo has one flat network. The website, the ticket system, the vets' records, the cameras and the café's music player all share it. A keeper draws up five zones and writes down what each needs from the others:\n\n- The website needs to ask the ticket system for free places. One rule, one port.\n- The cameras need to send pictures to one recorder. One rule.\n- The music player needs the internet and nothing at the zoo.\n- Nobody needs to start a connection to the vets' records except the vets.\n\nEverything else is refused. A month later, an attacker takes over the music player through an old fault. There is nothing to see from there. The refused attempts appear in the firewall's log, and that is how the zoo finds out.",
+      "items": [
+        {
+          "id": "isc2.cc.firewalls-segmentation::guess",
+          "bank": "guess",
+          "prompt": "Before reading: a company's public web server stands in its own network zone, apart from the rest. Someone breaks into it. Can they now reach the customer database in another zone?",
+          "kind": "SELECT",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Yes, once inside they can reach everything"
+            },
+            {
+              "letter": "B",
+              "text": "No, a separate zone stops them completely"
+            },
+            {
+              "letter": "C",
+              "text": "It depends on the rules between the two zones"
+            },
+            {
+              "letter": "D",
+              "text": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::gate",
+          "bank": "gate",
+          "prompt": "A firewall reads these rules from the top down. The first rule that matches decides, and the rest are ignored.\n• Rule 1: allow anyone to the web server, port 443\n• Rule 2: deny guest Wi-Fi to anywhere\n• Rule 3: allow the office and guest Wi-Fi to the web server, port 22\n• Rule 4: allow the web server to the database, port 5432\n• Rule 5: deny everything else\n\"Anyone\" includes the office, guest Wi-Fi and customers at home. Each line below starts a new connection. Sort it by the rule that decides it.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "Rule 1",
+            "Rule 2",
+            "Rule 3",
+            "Rule 4",
+            "Rule 5"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "A customer at home to the web server, port 22"
+            },
+            {
+              "n": 2,
+              "text": "A customer at home to the web server, port 443"
+            },
+            {
+              "n": 3,
+              "text": "Guest Wi-Fi to the database, port 5432"
+            },
+            {
+              "n": 4,
+              "text": "Guest Wi-Fi to the web server, port 22"
+            },
+            {
+              "n": 5,
+              "text": "Guest Wi-Fi to the web server, port 443"
+            },
+            {
+              "n": 6,
+              "text": "The office to the database, port 5432"
+            },
+            {
+              "n": 7,
+              "text": "The office to the web server, port 22"
+            },
+            {
+              "n": 8,
+              "text": "The office to the web server, port 443"
+            },
+            {
+              "n": 9,
+              "text": "The web server to the database, port 22"
+            },
+            {
+              "n": 10,
+              "text": "The web server to the database, port 5432"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d1.cloze",
+          "bank": "RECOGNITION",
+          "prompt": "Complete the terms: a zone for machines that the public must reach is a ______. A firewall that remembers open connections is ______. A rule list should end by ______ everything else.",
+          "kind": "CLOZE",
+          "blanks": [
+            "Blank 1",
+            "Blank 2",
+            "Blank 3"
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d7.classify",
+          "bank": "APPLICATION",
+          "prompt": "Match each description to the tool.",
+          "kind": "CLASSIFY",
+          "buckets": [
+            "IDS",
+            "IPS",
+            "Stateful firewall",
+            "Stateless filter"
+          ],
+          "statements": [
+            {
+              "n": 1,
+              "text": "Drops a reply because no one inside had asked for anything"
+            },
+            {
+              "n": 2,
+              "text": "Is of little use if nobody reads its alarms, since it can only warn"
+            },
+            {
+              "n": 3,
+              "text": "Judges each packet alone, by its addresses and ports"
+            },
+            {
+              "n": 4,
+              "text": "Keeps a table of the connections that are open now"
+            },
+            {
+              "n": 5,
+              "text": "Lets in a packet that pretends to be a reply, because it can't check whether anyone asked"
+            },
+            {
+              "n": 6,
+              "text": "Raises a false alarm about a real customer, and cuts that customer off"
+            },
+            {
+              "n": 7,
+              "text": "Recognises an attack inside allowed web traffic and cuts it off"
+            },
+            {
+              "n": 8,
+              "text": "Reports a suspicious visitor and lets the traffic continue"
+            }
+          ]
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d30.freerecall",
+          "bank": "GENERATIVE",
+          "prompt": "Without notes: explain why a break-in on a flat network is worse than one on a network divided into zones. Then explain what \"deny by default\" means and why it is safer than listing what is forbidden.",
+          "kind": "RECALL"
+        }
+      ],
+      "hints": [
+        {
+          "id": "isc2.cc.firewalls-segmentation::hint0",
+          "for": "gate",
+          "text": "Put your finger on the first line of the list for every new connection, and don't start from the line you expect to need."
+        },
+        {
+          "id": "isc2.cc.firewalls-segmentation::hint1",
+          "for": "gate",
+          "text": "For each rule, check three things separately: who is calling, who is being called, and the port. One mismatch is enough to move on."
+        }
+      ],
+      "explanation": [
+        "Traffic between zones has to pass a firewall. If a rule lets the web server talk to the database, the intruder can try that same opening.",
+        "That is true of a network without zones. Here, something on the path checks each new connection.",
+        "A zone is a boundary with doors in it. If the web server needs the database, one door is open."
+      ]
+    }
+  ]
+}

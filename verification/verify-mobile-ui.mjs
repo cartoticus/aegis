@@ -294,7 +294,9 @@ for (const width of [300, 320, 360, 390, 1280]) {
     'isc2.cc.grc-planning', 'isc2.cc.measuring-effectiveness', 'isc2.cc.identity-lifecycle', 'isc2.cc.cloud-models',
     'isc2.cc.shared-responsibility', 'isc2.cc.threat-actors-intelligence', 'isc2.cc.security-testing', 'isc2.cc.asset-lifecycle',
     // v1.13.0
-    'isc2.cc.business-continuity', 'isc2.cc.disaster-recovery', 'isc2.cc.backups', 'isc2.cc.subjects-objects', 'isc2.cc.physical-logical-access', 'isc2.cc.data-handling'];
+    'isc2.cc.business-continuity', 'isc2.cc.disaster-recovery', 'isc2.cc.backups', 'isc2.cc.subjects-objects', 'isc2.cc.physical-logical-access', 'isc2.cc.data-handling',
+    // v1.14.0
+    'isc2.cc.osi-model', 'isc2.cc.core-protocols', 'isc2.cc.network-hardware', 'isc2.cc.firewalls-segmentation', 'isc2.cc.vpns', 'isc2.cc.zero-trust', 'isc2.cc.wireless-security', 'isc2.cc.embedded-systems', 'isc2.cc.defense-in-depth'];
   for (const width of [300, 320, 360, 390, 1280]) {
     const { ctx, page } = await open({ width });
     await page.evaluate(async () => { arcCfg().enabled = true; save(); await loadArcCorpus(); });
@@ -324,6 +326,13 @@ for (const width of [300, 320, 360, 390, 1280]) {
       ok(`p2 ${short} @${width}: item text never overlaps its control`, g.rows.every(([a, b]) => !rectsOverlap(a, b)), JSON.stringify(g.rows.slice(0, 2)));
       ok(`p2 ${short} @${width}: ordering text never overlaps its move buttons`, g.order.every(([a, b]) => !rectsOverlap(a, b)), JSON.stringify(g.order.slice(0, 2)));
       ok(`p2 ${short} @${width}: Submit inside the modal`, g.submit && g.submit.right <= g.modal.right + 0.5 && g.submit.left >= g.modal.left - 0.5, JSON.stringify(g.submit));
+      if (id.endsWith('firewalls-segmentation')) {
+        // the order of the rules is the question, so each has to start on its own line, in order, on any screen
+        const rules = await page.evaluate(() => { const q = document.querySelector('#arcContent .q-text'), w = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), out = [], m = document.querySelector('#arcOverlay .lesson-modal').getBoundingClientRect();
+          while (w.nextNode()) { const t = w.currentNode, re = /• Rule \d/g; let x; while ((x = re.exec(t.data))) { const d = document.createRange(); d.setStart(t, x.index); d.setEnd(t, x.index + 8); const b = d.getBoundingClientRect(); out.push({ n: +x[0].slice(-1), left: Math.round(b.left), top: b.top, h: b.height, in: b.left >= m.left && b.right <= m.right }); } }
+          return out; });
+        ok(`p2 firewall @${width}: the five rules stand under each other, in order`, rules.length === 5 && rules.every((x, i) => x.n === i + 1 && x.in && x.left === rules[0].left && (!i || x.top >= rules[i - 1].top + x.h)), JSON.stringify(rules));
+      }
       if (id.endsWith('logging-monitoring')) {
         ok(`p2 soc @${width}: terminal inside the modal`, g.term && g.term.left >= g.modal.left - 0.5 && g.term.right <= g.modal.right + 0.5, JSON.stringify([g.term, g.modal]));
         ok(`p2 soc @${width}: terminal body does not scroll sideways`, g.termScrollW <= g.termW + 1, `${g.termScrollW} > ${g.termW}`);

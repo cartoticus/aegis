@@ -67,7 +67,7 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
   const { ctx, page } = await open();
   const topics = await page.evaluate(() => Object.entries(ARC_OBJECTIVE_MAP).filter(([k]) => LESSONS[k])
     .map(([k, id]) => ({ k, id, n: arcModule(id).content.prequestion.options.length, answer: arcModule(id).content.prequestion.answer })));
-  ok('G: 15 ARC topics have a classic lesson (precondition)', topics.length === 15, topics.length);
+  ok('G: 18 ARC topics have a classic lesson (precondition)', topics.length === 18, topics.length);
   // What the reader would recognise as the lesson: its own first paragraph.
   const lead = k => page.evaluate(k => { const d = document.createElement('div'); d.innerHTML = LESSONS[k].html; return d.querySelector('p').textContent.trim().slice(0, 60); }, k);
   for (const t of topics) {
@@ -350,7 +350,23 @@ const click = async (page, sel, name) => { try { await page.click(sel); return t
   ];
   ok('O: v1.8.3 holds each passage v1.13.0 changed (precondition)', EDITS_1130.every(([k, o]) => then[k]?.includes(o)), EDITS_1130.filter(([k, o]) => !then[k]?.includes(o)).map(e => e[0]).join());
   for (const [k, o, c] of EDITS_1130) then[k] = then[k].split(o).join(c);
-  ok('O: ARC off, every lesson reads exactly as v1.8.3, bar the corrections of v1.9.1 and v1.13.0', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
+  // v1.14.0 corrected three networking lessons.
+  const EDITS_1140 = [
+    ["d4_2", "is a red flag: it's plaintext, so", "is a red flag: it's probably Telnet, which is plaintext, so"],
+    ["d4_0", "<b>every control and every attack lives at a layer.</b>", "<b>most network attacks and network controls work at a particular layer.</b>"],
+    ["d4_2", "(443 is encrypted)", "(HTTPS is encrypted)"],
+    ["d4_2", "file transfer (unencrypted)</li>", "file transfer (unencrypted). <b>SFTP</b> does the same job inside SSH, on 22</li>\n   <li><b>POP3 · 110 / IMAP · 143</b> — fetching email (unencrypted). Inside TLS, they use 995 and 993</li>\n   <li><b>Telnet · 23</b> — remote administration without encryption. Use SSH instead</li>"],
+    ["d4_3", "allows or blocks traffic by ruleset; the policy enforcement point.", "allows or blocks traffic by ruleset."],
+    ["d4_3", "Guest Wi-Fi rides its own VLAN and is", "Guest Wi-Fi has its own <b>VLAN</b> (a separate group on the same switch, which can't reach the other groups directly) and is"],
+    ["d4_0", "TLS encryption sits up around Layer 6/7; MAC spoofing is a Layer 2 attack.", "MAC spoofing is a Layer 2 attack. TLS encryption runs on top of TCP and doesn't fit neatly into one OSI layer, so books place it differently."],
+    ["d4_0", "The server reverses the process to read it.</div>", "Each router on the way takes off the frame and adds a new one for the next stretch, so your MAC address never leaves your own network. The server takes off the last headers to read the request.</div>"],
+    ["d4_2", "are the numbered doors where each service listens. Memorize these — they show up constantly in scans, logs, and the exam:</p>", "are the numbered doors where each service usually listens. Learn these, because they show up constantly in scans and logs:</p>"],
+    ["d4_2", "knowing the defaults lets you spot the odd one out, and you should", "knowing the defaults lets you spot the odd one out. But a port is a convention, not proof: any program can use any port, and harmful ones often pick a busy one such as 443. You should also"],
+    ["d4_3", "The switch/router boundary is where you segment and filter traffic between trust zones.</p>", "The switch/router boundary is where you segment and filter traffic between trust zones. A firewall judges only what passes through it: two computers on the same switch and the same subnet normally talk directly, and the firewall never sees that traffic.</p>"],
+  ];
+  ok('O: v1.8.3 holds each passage v1.14.0 changed (precondition)', EDITS_1140.every(([k, o]) => then[k]?.includes(o)), EDITS_1140.filter(([k, o]) => !then[k]?.includes(o)).map(e => e[0]).join());
+  for (const [k, o, c] of EDITS_1140) then[k] = then[k].split(o).join(c);
+  ok('O: ARC off, every lesson reads exactly as v1.8.3, bar the corrections of v1.9.1, v1.13.0 and v1.14.0', Object.keys(now).every(k => now[k] === then[k]), Object.keys(now).filter(k => now[k] !== then[k]).join());
 }
 
 /* == E. Code of ethics corrections (v1.9.1) ==

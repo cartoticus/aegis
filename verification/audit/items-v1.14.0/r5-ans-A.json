@@ -1,0 +1,78 @@
+{
+ "reviewer": "A",
+ "items": {
+  "isc2.cc.firewalls-segmentation::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanations are true and clear, and match the options in the order C, A, B. They give away no gate answer."
+  },
+  "isc2.cc.firewalls-segmentation::gate": {
+   "answer": {
+    "1": "Rule 5",
+    "2": "Rule 1",
+    "3": "Rule 2",
+    "4": "Rule 2",
+    "5": "Rule 1",
+    "6": "Rule 5",
+    "7": "Rule 3",
+    "8": "Rule 1",
+    "9": "Rule 5",
+    "10": "Rule 4"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Every line has one deciding rule. The lesson prepares for this (first match, broad rule on top, default deny) without using the same case; the topic does not repeat earlier material. Nothing false found in the reading. Nit: the gate tests only rule reading, not stateful/IDS/IPS/DMZ, which are left to the drills."
+  },
+  "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d1.cloze": {
+   "answer": [
+    "DMZ",
+    "stateful",
+    "denying"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 3: the grammar needs 'denying', but the lesson only says 'deny everything else'. 'refusing', 'blocking', 'dropping' and 'deny' are natural answers and should be accepted."
+  },
+  "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d7.classify": {
+   "answer": {
+    "1": "Stateful firewall",
+    "2": "IDS",
+    "3": "Stateless filter",
+    "4": "Stateful firewall",
+    "5": "Stateless filter",
+    "6": "IPS",
+    "7": "IPS",
+    "8": "IDS"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Statement 3 is nearly the lesson's own sentence, so it tests recall only; the other statements need understanding."
+  },
+  "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d30.freerecall": {
+   "answer": "On a flat network everything can reach everything, so an attacker who takes over one weak machine can try all the others directly, including the most valuable ones. When the network is divided into zones, traffic between them has to pass a firewall, so each step sideways meets a new barrier and the damage stays smaller, as long as the openings are narrow. Deny by default means that you list the traffic that is needed and refuse all the rest. This is safer than a list of forbidden things, because such a list only covers what somebody thought of. Something new or forgotten would get through, while deny by default refuses it automatically.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.firewalls-segmentation::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Corrects the likely mistake of jumping to the most specific-looking rule; names no line or rule."
+  },
+  "isc2.cc.firewalls-segmentation::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a checking method that catches mismatched ports and callers; the learner still has to apply it to each line."
+  }
+ }
+}

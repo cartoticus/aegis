@@ -1,0 +1,10 @@
+{
+  "quiz::d4_0": "Each router builds a new frame for the next stretch, with new MAC addresses. The destination IP address says where the packet must end up, so it normally stays the same.",
+  "quiz::d4_2": "A port number is a convention. HTTPS usually uses 443, but any program can. To know more, look at the traffic or at the program that sends it.",
+  "quiz::d4_5": "Rule 1 matches first, so the firewall never reaches rule 2. To let the café in, the exception must stand above rule 1.",
+  "quiz::d4_6": "The tunnel runs from the laptop to the VPN gateway. After that, the page is only as protected as it was made, and plain HTTP is readable.",
+  "quiz::d4_11": "Zero Trust gives nothing for being on a certain network. Each request is judged on who asks, from which device, and whether they need it.",
+  "quiz::cc_wireless": "An evil twin copies a network's name so that devices join it by mistake. A rogue access point is connected to the organization's own network without permission.",
+  "quiz::cc_embedded": "When a system can't be fixed yet, compensating controls such as separation reduce the risk. An unplanned update could stop the process or endanger people.",
+  "quiz::cc_defense_in_depth": "Depth comes from different layers that still work after one has failed. A second firewall lets the same sign-in through. A longer password, or a new one every month, can be stolen too."
+}

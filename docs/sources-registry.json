@@ -1,7 +1,7 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.4.0",
-  "last_reviewed": "2026-12-23",
+  "registry_version": "1.5.0",
+  "last_reviewed": "2026-12-24",
   "sources": [
     {
       "id": "nist-sp800-30r1",
@@ -627,6 +627,234 @@
         "cc.d2.governance"
       ],
       "notes": "Only for what each backup type copies and needs for a restore."
+    },
+    {
+      "id": "ietf-rfc1122",
+      "title": "RFC 1122 — Requirements for Internet Hosts: Communication Layers",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc1122",
+      "tier": "B",
+      "license": "IETF Trust — freely available; paraphrase",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "The four TCP/IP layers, and ARP and ICMP. It describes layering in its own terms, not the full OSI model."
+    },
+    {
+      "id": "iana-ports",
+      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+      "publisher": "IANA",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers",
+      "tier": "B",
+      "license": "Public registry — cite with attribution",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "Usual port numbers, and the warning that traffic on a registered port need not be that service. Accepted as Tier B by Wayne, 24 Dec 2026."
+    },
+    {
+      "id": "ietf-rfc4251",
+      "title": "RFC 4251 — The Secure Shell (SSH) Protocol Architecture",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc4251",
+      "tier": "B",
+      "license": "IETF Trust — freely available; paraphrase",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "What SSH protects: server authentication, confidentiality and integrity."
+    },
+    {
+      "id": "nsa-network-infrastructure",
+      "title": "NSA — Network Infrastructure Security Guide",
+      "publisher": "National Security Agency",
+      "url": "https://media.defense.gov/2022/Jun/15/2003018261/-1/-1/0/CTR_NSA_NETWORK_INFRASTRUCTURE_SECURITY_GUIDE_20220615.PDF",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "Layered perimeter, DMZ, grouping similar systems, deny by default, firewalls from different makers. Read as the March 2022 edition."
+    },
+    {
+      "id": "nist-sp800-41r1",
+      "title": "NIST SP 800-41 Rev. 1 — Guidelines on Firewalls and Firewall Policy",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "September 2009, still final. Use for ideas (state, deny by default, DMZ), not for products."
+    },
+    {
+      "id": "nist-sp800-94",
+      "title": "NIST SP 800-94 — Guide to Intrusion Detection and Prevention Systems (IDPS)",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/94/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "February 2007, still final; the Rev. 1 draft was retired. Use for the IDS and IPS difference and false alarms."
+    },
+    {
+      "id": "cisa-segmentation",
+      "title": "CISA — Layering Network Security Through Segmentation",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/resources-tools/resources/layering-network-security-through-segmentation-infographic",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "January 2022. Segmentation, DMZ, and keeping OT apart from IT."
+    },
+    {
+      "id": "nist-sp800-77r1",
+      "title": "NIST SP 800-77 Rev. 1 — Guide to IPsec VPNs",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "June 2020. VPN shapes, and which stretch of the path each protects."
+    },
+    {
+      "id": "nsa-cisa-vpn-hardening",
+      "title": "NSA and CISA — Selecting and Hardening Remote Access VPN Solutions",
+      "publisher": "National Security Agency; CISA",
+      "url": "https://media.defense.gov/2021/Sep/28/2002863184/-1/-1/0/csi_selecting-hardening-remote-access-vpns-20210928.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "September 2021. Standards-based products, MFA, quick patching."
+    },
+    {
+      "id": "nist-sp800-207",
+      "title": "NIST SP 800-207 — Zero Trust Architecture",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "August 2020. Tenets, policy engine, administrator and enforcement point."
+    },
+    {
+      "id": "cisa-network-access",
+      "title": "CISA and partners — Modern Approaches to Network Access Security",
+      "publisher": "CISA, FBI, and agencies of New Zealand and Canada",
+      "url": "https://www.cisa.gov/resources-tools/resources/modern-approaches-network-access-security",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "June 2024. VPN limits, ZTNA and SASE."
+    },
+    {
+      "id": "nist-sp800-153",
+      "title": "NIST SP 800-153 — Guidelines for Securing Wireless Local Area Networks (WLANs)",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/153/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "February 2012. Older than WPA3. SP 800-97 was withdrawn on 31 Dec 2025: do not cite it."
+    },
+    {
+      "id": "cisa-enterprise-wifi",
+      "title": "CISA — Securing Enterprise Wireless Networks",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/news-events/news/securing-enterprise-wireless-networks",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "WPA3, per-user sign-in, separate guest networks, rogue detection."
+    },
+    {
+      "id": "nsa-home-network",
+      "title": "NSA — Best Practices for Securing Your Home Network",
+      "publisher": "National Security Agency",
+      "url": "https://media.defense.gov/2023/Feb/22/2003165170/-1/-1/0/CSI_BEST_PRACTICES_FOR_SECURING_YOUR_HOME_NETWORK.PDF",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "February 2023. WPA3 and WPA2, passphrase length, hidden names, separate guest and IoT networks."
+    },
+    {
+      "id": "nsa-public-wireless",
+      "title": "NSA — Securing Wireless Devices in Public Settings",
+      "publisher": "National Security Agency",
+      "url": "https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2711968/nsa-issues-guidance-on-securing-wireless-devices-in-public-settings",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "July 2021. Evil twins and public Wi-Fi."
+    },
+    {
+      "id": "nist-sp800-82r3",
+      "title": "NIST SP 800-82 Rev. 3 — Guide to Operational Technology (OT) Security",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "September 2023. Rev. 4 was a draft on 24 Dec 2026: do not cite it before it is final."
+    },
+    {
+      "id": "nist-ir8259r1",
+      "title": "NIST IR 8259 Rev. 1 — Foundational Cybersecurity Activities for IoT Product Manufacturers",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/ir/8259/r1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "April 2026. Limits of IoT products, updates and end of support."
+    },
+    {
+      "id": "cisa-ics-defense-in-depth",
+      "title": "DHS ICS-CERT — Improving Industrial Control System Cybersecurity with Defense-in-Depth Strategies",
+      "publisher": "CISA (formerly ICS-CERT)",
+      "url": "https://www.cisa.gov/sites/default/files/2023-01/NCCIC_ICS-CERT_Defense_in_Depth_2016_S508C.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "September 2016. What defense in depth is for, and how control systems differ from IT."
+    },
+    {
+      "id": "aws-osi-layers",
+      "title": "AWS — Best Practices for DDoS Resiliency: the OSI layer table",
+      "publisher": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/introduction-denial-of-service-attacks.html",
+      "tier": "C",
+      "license": "Copyrighted vendor documentation — cite as source, never reproduce",
+      "domains": [
+        "cc.d4.network-security"
+      ],
+      "notes": "Only for the names, order and units of the seven OSI layers. The OSI standard itself is an ISO document and is off limits."
     }
   ],
   "restricted_do_not_source": [

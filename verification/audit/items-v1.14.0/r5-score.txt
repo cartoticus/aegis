@@ -1,0 +1,9 @@
+PASS  firewalls-segmentation::guess                  A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  firewalls-segmentation::gate                   A✓ B✓ C✓ H✓ sev=NONE
+PASS  firewalls-segmentation::isc2.cc.firewalls.d1.cloze A✓(AMBIGUOUS) B✓ C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=LOW
+PASS  firewalls-segmentation::isc2.cc.firewalls.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  firewalls-segmentation::isc2.cc.firewalls.d30.freerecall A6/8 B6/8 C6/8 H6/8
+PASS  firewalls-segmentation::hint0                  CCC/LOW
+PASS  firewalls-segmentation::hint1                  CCC/LOW
+
+UNANIMOUS

@@ -1,0 +1,30 @@
+PASS  network-hardware::guess                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  network-hardware::gate                         A✓ B✓ C✓ H✓ sev=LOW
+PASS  network-hardware::isc2.cc.hardware.d1.cloze    A✓ B✓ C✓ H✓ sev=NONE
+PASS  network-hardware::isc2.cc.hardware.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  zero-trust::guess                              A✓ B✓ C✓ H✓ sev=NONE
+PASS  zero-trust::gate                               A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  zero-trust::isc2.cc.zerotrust.d1.cloze         A✓ B✓ C✓ H✓ sev=LOW
+PASS  zero-trust::isc2.cc.zerotrust.d7.classify      A✓ B✓ C✓ H✓ sev=LOW
+PASS  wireless-security::guess                       A✓ B✓ C✓ H✓ sev=NONE
+PASS  wireless-security::gate                        A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  wireless-security::isc2.cc.wireless.d1.cloze   A✓ B✓ C✓ H✓ sev=LOW
+PASS  wireless-security::isc2.cc.wireless.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  defense-in-depth::guess                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  defense-in-depth::gate                         A✓ B✓ C✓ H✓ sev=LOW
+PASS  defense-in-depth::isc2.cc.depth.d1.cloze       A✓ B✓ C✓ H✓ sev=LOW
+PASS  defense-in-depth::isc2.cc.depth.d7.classify    A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  network-hardware::isc2.cc.hardware.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  zero-trust::isc2.cc.zerotrust.d30.freerecall   A6/8 B7/8 C5/8 H7/8
+PASS  wireless-security::isc2.cc.wireless.d30.freerecall A8/8 B8/8 C8/8 H8/8
+PASS  defense-in-depth::isc2.cc.depth.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  network-hardware::hint0                        CCC/LOW
+PASS  network-hardware::hint1                        CCC/LOW
+PASS  zero-trust::hint0                              CCC/LOW
+PASS  zero-trust::hint1                              CCC/LOW
+PASS  wireless-security::hint0                       CCC/MED
+PASS  wireless-security::hint1                       CCC/LOW
+PASS  defense-in-depth::hint0                        CCC/MED
+PASS  defense-in-depth::hint1                        CCC/LOW
+
+UNANIMOUS

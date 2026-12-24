@@ -1,0 +1,76 @@
+{
+  "items": {
+    "isc2.cc.firewalls-segmentation::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.firewalls-segmentation::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Rule 5",
+        "2": "Rule 1",
+        "3": "Rule 2",
+        "4": "Rule 2",
+        "5": "Rule 1",
+        "6": "Rule 5",
+        "7": "Rule 3",
+        "8": "Rule 1",
+        "9": "Rule 5",
+        "10": "Rule 4"
+      }
+    },
+    "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "dmz",
+          "demilitarized zone",
+          "demilitarised zone"
+        ],
+        [
+          "stateful"
+        ],
+        [
+          "denying",
+          "deny",
+          "blocking",
+          "refusing",
+          "block",
+          "refuse",
+          "rejecting",
+          "dropping"
+        ]
+      ]
+    },
+    "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Stateful firewall",
+        "2": "IDS",
+        "3": "Stateless filter",
+        "4": "Stateful firewall",
+        "5": "Stateless filter",
+        "6": "IPS",
+        "7": "IPS",
+        "8": "IDS"
+      }
+    }
+  },
+  "recall": {
+    "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d30.freerecall": {
+      "required_keywords": [
+        "flat",
+        "zones",
+        "rules",
+        "attacker",
+        "everything",
+        "deny",
+        "allow",
+        "new"
+      ],
+      "min_correct": 5
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "isc2.cc.vpns",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.encryption-fundamentals"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-77r1",
+      "nsa-cisa-vpn-hardening",
+      "cisa-network-access"
+    ]
+  },
+  "content": {
+    "title": "VPNs: Where the Tunnel Starts and Ends",
+    "prequestion": {
+      "prompt": "Before reading: your laptop at home has caught harmful software. You connect to your office's VPN. Can the harmful software now reach the office?",
+      "options": [
+        "Yes, through the VPN itself",
+        "No, the VPN is encrypted",
+        "No, the VPN removes harmful software",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "A VPN gives your laptop a private path into the office. Whatever runs on the laptop can use that path too.",
+      "why_not": [
+        null,
+        "Encryption stops people on the way from reading the traffic. It doesn't stop anything on the laptop from sending it.",
+        "A VPN carries traffic and hides it from outsiders. It doesn't judge whether the traffic is harmful.",
+        null
+      ]
+    },
+    "reading_markdown": "## A private path through a public place\n\nA **VPN**, or virtual private network, builds an encrypted **tunnel** across a network you don't trust. Whatever goes in at one end comes out at the other. In between, people can see that a tunnel exists, but not what is inside it.\n\nEvery tunnel has two ends. That sounds too simple to mention, but almost every mistake about VPNs comes from forgetting it. Ask two questions: **where does it start, and where does it end?**\n\n## Two common shapes\n\n- **Remote access:** one person's device connects to a **VPN gateway** at the organisation. The tunnel runs from the laptop to the gateway.\n- **Site to site:** two gateways connect two offices. The people inside don't install anything and may not know that a tunnel exists. It runs from gateway to gateway.\n\n## What it protects\n\nInside the tunnel, a VPN gives you three things:\n\n- **Confidentiality:** people on the way can't read the contents.\n- **Integrity:** changes on the way are noticed.\n- **Authentication:** each end can check who the other is.\n\nSomeone watching the tunnel still sees a little: the two ends, the time, and roughly how much is sent.\n\n## What it does not protect\n\n- **The stretch after the end.** At the gateway, the traffic is unwrapped and travels on as it was made. From there on, only its own encryption protects it, if it has any.\n- **The device itself.** Harmful software on the laptop sees everything before it goes into the tunnel. Worse, it can use the tunnel to reach the office.\n- **What you choose to do.** A fake shop is still a fake shop when you visit it through a VPN.\n\nA VPN doesn't make you anonymous either. The far end knows who you are, because you signed in.\n\nSo a VPN doesn't replace HTTPS. HTTPS protects a page all the way from the browser to the website. The VPN protects *everything that is sent through it*, but only between its ends. (Some VPNs carry only the traffic for the office, and let the rest go straight to the internet. This is called split tunnelling.) Used together, each covers what the other leaves open.\n\n## How tunnels are made\n\n- **IPsec** is a set of standards that works at the network layer. It is common between sites and also used for remote access. The two ends usually agree on keys with a protocol called **IKE**.\n- **TLS**, which protects web pages, can carry a VPN too. Older books call this an SSL VPN.\n- **WireGuard** and **OpenVPN** are well-known VPN programs. WireGuard has a design of its own, and OpenVPN builds on TLS.\n\nThe US agencies NSA and CISA advise choosing products that follow open standards, rather than a maker's secret method.\n\n## The gateway is a front door\n\nA VPN gateway has to be reachable from the internet, so attackers try it all day. Weak points in these products are often attacked soon after they become known. Three habits matter most:\n\n1. **Install updates at once.**\n2. **Ask for a second proof** besides the password (MFA). A stolen password alone must not open the office.\n3. **Limit what a connected person can reach.** Many VPNs let the user into the whole network, and an intruder gets the same welcome.\n\n## Worked example\n\nA small orchestra plays abroad. Its librarian works from a dressing room on the theatre's Wi-Fi.\n\nShe starts the VPN, because the theatre's network is the stretch she trusts least. She opens the sheet music archive. It uses HTTPS, so it stays encrypted after the gateway as well. Then she prints a list on the office printer. That job is protected as far as the gateway, and travels the last few metres unencrypted. Is this a problem? Someone would have to be inside the orchestra's own network to read it. The orchestra decides to accept that for programme notes, but not for contracts."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 190,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Maya sits in a hotel. Her laptop sends all its traffic through a VPN to her company's gateway. She opens a page on the company's wiki, which uses plain HTTP. The path is: laptop, hotel Wi-Fi, hotel router, internet provider, company gateway, company switch, wiki server.\nFor each watcher, decide what they can see of this visit.",
+    "hints": [
+      "Draw the path on paper and colour the part that is inside the tunnel. Then place each watcher on your drawing before you decide.",
+      "Some watchers may not be standing where you first imagine. For each one, ask what actually passes them."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Can read the page": [
+          "Someone who controls the company's switch",
+          "The person who runs the company's gateway",
+          "A harmful program that records Maya's screen"
+        ],
+        "Sees only a tunnel": [
+          "A guest who records the hotel's Wi-Fi",
+          "The technician who looks after the hotel's router",
+          "An engineer at the internet provider that serves the hotel"
+        ],
+        "Sees nothing of it": [
+          "A guest who records the Wi-Fi of a different hotel",
+          "An engineer at the mobile company of Maya's switched-off phone",
+          "A colleague at home, who has her own tunnel to the same gateway"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Can read the page, Sees only a tunnel, Sees nothing of it}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw the journey of one message from you to a friend at work, with every place it passes. Use one colour for a VPN to your friend's company, and another for a message app that encrypts from phone to phone. Mark each spot where only one colour is present, and each where there is none.",
+    "calibration_question": "Before checking against the reading: did both of your colours stop at the same place? Who could read the message if you removed the second colour?",
+    "accessible_equivalent": "Describe the journey aloud, place by place, and say which of the two protections covers each one."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.vpns.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the encrypted path that a VPN builds is called a ______. At the organisation, it ends at the VPN ______. The set of standards that builds such paths at the network layer is ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "tunnel"
+          ],
+          [
+            "gateway",
+            "concentrator",
+            "server"
+          ],
+          [
+            "ipsec"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A VPN builds a tunnel that ends at the gateway. IPsec is the set of standards that works at the network layer."
+    },
+    {
+      "id": "isc2.cc.vpns.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Decide which kind of VPN each case describes.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Remote access": [
+            "A nurse starts a program on her tablet before she opens the clinic's files from home",
+            "A salesman's phone connects to head office from an airport",
+            "Each of thirty people working from home has a tunnel of their own"
+          ],
+          "Site to site": [
+            "Two warehouses share one stock system, and staff install nothing",
+            "The routers of a school and its sports hall keep a tunnel open day and night",
+            "A company joins the whole network of a new branch to its own"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Remote access, Site to site}; scored identically as bucket_assignment.",
+      "explanation": "Remote access joins one device to a network. Site to site joins two networks, and the people inside need not do anything."
+    },
+    {
+      "id": "isc2.cc.vpns.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what a VPN protects and where that protection stops. Then explain why a VPN gateway needs quick updates and a second proof at sign-in.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "tunnel",
+          "encrypted",
+          "gateway",
+          "ends",
+          "internet",
+          "password",
+          "updates",
+          "network"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Traffic is encrypted in the tunnel, and the protection ends at the gateway. The gateway faces the internet, so attackers try it constantly. Quick updates close known weak points, and a second proof means that a stolen password does not open the network."
+    }
+  ]
+}

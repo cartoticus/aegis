@@ -2,6 +2,7 @@
  * Phases 2 and 3 — the ARC modules in Domains 2-5. v1.8.0: five pilots, each
  * gated by a Range trainer. v1.10.0: seven topics that had no lesson (§P1, §P10).
  * v1.12.0: eight exam topics that were missing (§P1, §P10).
+ * v1.14.0: the nine networking topics (§P1, §P10).
  * Functional suite; the width sweep for the same gates lives in
  * verify-mobile-ui.mjs §6.
  *
@@ -62,9 +63,13 @@ const KEYS4 = { cc_grc: 'isc2.cc.grc-planning', cc_metrics: 'isc2.cc.measuring-e
 // v1.13.0: topics that had only a plain lesson.
 const KEYS5 = { d2_0: 'isc2.cc.business-continuity', d2_1: 'isc2.cc.disaster-recovery', d2_2: 'isc2.cc.backups',
   d3_0: 'isc2.cc.subjects-objects', d3_2: 'isc2.cc.physical-logical-access', d5_0: 'isc2.cc.data-handling' };
-const LATER = { ...KEYS3, ...KEYS4, ...KEYS5 };
+// v1.14.0: the networking topics.
+const KEYS6 = { d4_0: 'isc2.cc.osi-model', d4_2: 'isc2.cc.core-protocols', d4_3: 'isc2.cc.network-hardware', d4_5: 'isc2.cc.firewalls-segmentation', d4_6: 'isc2.cc.vpns',
+  d4_11: 'isc2.cc.zero-trust', cc_wireless: 'isc2.cc.wireless-security', cc_embedded: 'isc2.cc.embedded-systems', cc_defense_in_depth: 'isc2.cc.defense-in-depth' };
+const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
-  cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types' };
+  cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types',
+  d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types' };
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
 const KEYS = { d2_3: P2.ir, d3_1: P2.lp, d4_1: P2.sub, d5_1: P2.sa, d5_2: P2.log };
@@ -179,7 +184,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 32', c.all.length === 32 && c.ids.length === 32, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 41', c.all.length === 41 && c.ids.length === 41, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
   for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
@@ -517,7 +522,8 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok(`P10 ${s}: open once the 24-hour wait is over`, await page.evaluate(id => arcPrereqsMet(id), id));
   }
   // sorting gates: exactly one miss is allowed, two are not
-  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0]) {
+  for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0,
+    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
     ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
     const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
@@ -528,7 +534,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok(`P10 ${s}: one miss passes`, await st(page, id) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(id)));
   }
   // set gates: exactly the right set. One wrong extra, one missing, or everything ticked all fail
-  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle, K.d2_2]) {
+  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle, K.d2_2, K.d4_2, K.d4_11, K.cc_defense_in_depth]) {
     const s = id.split('.').pop(), g = await at(id), vp = g.validation_payload;
     for (const [name, pick] of [['one wrong extra', [...vp.correct_set, vp.distractors[0]]], ['one missing', vp.correct_set.slice(1)], ['everything ticked', [...vp.correct_set, ...vp.distractors]]]) {
       await at(id);
@@ -561,6 +567,27 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     const early = t => /Made on (Friday|Saturday|Sunday)|Made on Monday at 06:00/.test(t), tested = t => /test restore worked/.test(t), reach = t => /has been connected|shared folder on the shop|connected server/.test(t);
     const all = [...vp.correct_set, ...vp.distractors], can = all.filter(t => early(t) && tested(t) && !reach(t));
     ok('P10 backups: the key follows from the three points', all.length === 11 && can.slice().sort().join() === vp.correct_set.slice().sort().join(), can.join(' | '));
+  }
+  // firewall: every answer worked out from the rule list in the prompt, first match wins
+  {
+    const g = await at(K.d4_5), WHO = ['the office', 'guest Wi-Fi', 'a customer at home', 'the web server'], low = s => s.toLowerCase();
+    const rules = [...g.prompt.matchAll(/• Rule (\d): (allow|deny) (.+)/g)].map(([, n, , t]) => { const [from, to = ''] = t.split(' to '), port = (t.match(/port (\d+)/) || [])[1];
+      return { n, who: /everything else/.test(t) ? WHO : from === 'anyone' ? WHO : WHO.filter(w => low(from).includes(low(w))), to: /web server/.test(to) ? 'web server' : /database/.test(to) ? 'database' : null, port }; });
+    const hits = t => { const [, who, to, port] = t.match(/^(.+) to the (web server|database), port (\d+)$/); return rules.filter(r => r.who.some(w => low(w) === low(who)) && (!r.to || r.to === to) && (!r.port || r.port === port)).map(r => 'Rule ' + r.n); };
+    const key = Object.entries(g.validation_payload.buckets).flatMap(([b, xs]) => xs.map(x => [x, b]));
+    ok('P10 firewall: five rules read from the prompt, each with a caller', rules.length === 5 && rules.every(r => r.who.length), JSON.stringify(rules));
+    ok('P10 firewall: the key is the first rule that matches', key.length === 10 && key.every(([x, b]) => hits(x)[0] === b), JSON.stringify(key.filter(([x, b]) => hits(x)[0] !== b)));
+    ok('P10 firewall: order matters, because at least two lines match a later rule too, besides the last one', key.filter(([x]) => hits(x).length > 2).length >= 2);
+  }
+  // zero trust: the key follows from the three points, and the place never helps
+  {
+    const g = await at(K.d4_11), vp = g.validation_payload, all = [...vp.correct_set, ...vp.distractors];
+    const accounts = t => /accounts clerk|head of accounts/i.test(t.split('.')[0]), proof = t => /Password and (phone code|security key)/.test(t), device = t => /Company laptop, every update installed/.test(t);
+    ok('P10 zero trust: the prompt states three points and says there are no others', (g.prompt.match(/\n•/g) || []).length === 3 && /no other points/.test(g.prompt));
+    const can = all.filter(t => accounts(t) && proof(t) && device(t));
+    ok('P10 zero trust: the key follows from the three points', all.length === 11 && can.slice().sort().join() === vp.correct_set.slice().sort().join(), can.join(' | '));
+    ok('P10 zero trust: each point alone keeps somebody out', [accounts, proof, device].every(f => all.some(t => !f(t) && [accounts, proof, device].filter(h => h !== f).every(h => h(t)))));
+    ok('P10 zero trust: people inside the building are refused, and people outside are let in', vp.distractors.filter(t => /head office|server room|building/.test(t)).length >= 3 && vp.correct_set.some(t => /at home/.test(t)) && vp.correct_set.some(t => /café/.test(t)));
   }
   // the hardening baseline is a list the learner has to read line by line
   await at(K.d5_3);

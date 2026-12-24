@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.13.0",
+  "generated_for": "AEGIS 1.14.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -183,9 +183,72 @@
       ]
     },
     {
+      "file": "cc-osi-model.arc-module.json",
+      "id": "isc2.cc.osi-model",
+      "title": "Network Layers: OSI and TCP/IP",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
       "file": "d4-01-subnetting.arc-module.json",
       "id": "isc2.cc.d4.subnetting",
       "title": "IP Addressing & Subnetting",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-core-protocols.arc-module.json",
+      "id": "isc2.cc.core-protocols",
+      "title": "Core Protocols and Ports",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "cc-network-hardware.arc-module.json",
+      "id": "isc2.cc.network-hardware",
+      "title": "Network Hardware: Who Moves What",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.osi-model"
+      ]
+    },
+    {
+      "file": "cc-firewalls-segmentation.arc-module.json",
+      "id": "isc2.cc.firewalls-segmentation",
+      "title": "Firewalls & Segmentation: Rules on the Path",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.core-protocols"
+      ]
+    },
+    {
+      "file": "cc-vpns.arc-module.json",
+      "id": "isc2.cc.vpns",
+      "title": "VPNs: Where the Tunnel Starts and Ends",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.d5.encryption-fundamentals"
+      ]
+    },
+    {
+      "file": "cc-zero-trust.arc-module.json",
+      "id": "isc2.cc.zero-trust",
+      "title": "Zero Trust: Being Inside Proves Nothing",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.firewalls-segmentation"
+      ]
+    },
+    {
+      "file": "cc-wireless-security.arc-module.json",
+      "id": "isc2.cc.wireless-security",
+      "title": "Wireless Security: A Network Without Walls",
       "dag_branch": "cc.d4.network-security",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
@@ -207,6 +270,24 @@
       "dag_branch": "cc.d4.network-security",
       "prerequisites": [
         "isc2.cc.cloud-models"
+      ]
+    },
+    {
+      "file": "cc-embedded-systems.arc-module.json",
+      "id": "isc2.cc.embedded-systems",
+      "title": "Embedded Systems: Industrial Control and IoT",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.firewalls-segmentation"
+      ]
+    },
+    {
+      "file": "cc-defense-in-depth.arc-module.json",
+      "id": "isc2.cc.defense-in-depth",
+      "title": "Defense in Depth: Layers That Don't Fail Together",
+      "dag_branch": "cc.d4.network-security",
+      "prerequisites": [
+        "isc2.cc.d1.control-types"
       ]
     },
     {

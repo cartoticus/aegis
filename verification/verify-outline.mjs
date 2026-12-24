@@ -13,6 +13,9 @@
  *
  * v1.13.1 — section M: every Cert Map edition, and the Check for updates button.
  *
+ * v1.14.0 — the last nine topics, three of them new. Section Y checks that only
+ * Domain 4 moves, by exactly its share, and that nothing is listed as missing.
+ *
  *   node verification/verify-outline.mjs                   # test
  *   node verification/verify-outline.mjs --write-baseline  # re-pin the Domains page,
  *                                                          # only when it changes on purpose
@@ -72,7 +75,7 @@ const LAYOUT = {
   d1: ['Domain 1 · Security Principles', 'd1_0 d1_1 d1_2 d1_3 d1_4 d1_5', 0],
   d2: ['Domain 2 · Security Governance', 'cc_grc cc_metrics d2_0 d2_1 d2_2 d2_5 d5_1', 0],
   d3: ['Domain 3 · Identity & Access Management', 'd3_0 d3_1 cc_identity_lifecycle d3_2 d3_3 d3_4 d3_5', 0],
-  d4: ['Domain 4 · Networking & Cloud Security', 'd4_0 d4_1 d4_2 d4_3 d4_5 d4_6 d4_11 cc_cloud_models cc_shared_responsibility', 3],
+  d4: ['Domain 4 · Networking & Cloud Security', 'd4_0 d4_1 d4_2 d4_3 d4_5 d4_6 d4_11 cc_wireless cc_cloud_models cc_shared_responsibility cc_embedded cc_defense_in_depth', 0],
   d5: ['Domain 5 · Security Operations & Incident Response', 'cc_threat_intel d5_0 d5_2 d2_3 d2_4 cc_security_testing d5_3 cc_asset_lifecycle d5_4', 0],
   beyond: ['Beyond the CC', 'd4_4 d4_7 d4_8 d4_9 d4_10 d4_12 d4_13 d4_14 d5_5', 0],
 };
@@ -92,7 +95,7 @@ for (const [from, file] of [['v1.10.0', 'v110.html'], ['v1.11.0', 'v111.html']])
   ok(`K ${name}: ${from} shows 39 topics, ${list.length} ticked (precondition)`, old.length === 39 && old.filter(r => r.on).length === list.length, [old.length, old.filter(r => r.on).length]);
   const on = r => r.filter(x => x.on).map(x => x.text).sort();
   ok(`K ${from}, ${name}: the same topics are ticked, by name`, same(on(old), on(now)), on(now).filter(t => !on(old).includes(t)));
-  ok(`K ${from}, ${name}: each key still means the same topic, beside eight new ones`, now.length === 47 && old.every(o => now.find(n => n.key === o.key)?.text === o.text));
+  ok(`K ${from}, ${name}: each key still means the same topic, beside eleven new ones`, now.length === 50 && old.every(o => now.find(n => n.key === o.key)?.text === o.text));
 });
 
 /* ══ S. The rest of a v1.10.0 save is not touched ═══════════════════════════ */
@@ -114,7 +117,7 @@ await part(async () => {
   const mods = await page.evaluate(() => Object.entries(ARC_OBJECTIVE_MAP).map(([k, id]) => { const b = document.querySelector(`#domPanels [data-arc="${id}"]`);
     openArcStatus(id); const s = document.querySelector('#arcContent .l-eyebrow').textContent; openArcModule(id); const m = document.querySelector('#arcContent .l-eyebrow').textContent; closeArc();
     return { k, id, panel: +(b?.closest('.dom-panel').dataset.idx ?? 0), row: b?.closest('.obj').dataset.obj, s, m, stored: arcModule(id).domain }; }));
-  ok('S: 32 modules checked (precondition)', mods.length === 32, mods.length);
+  ok('S: 41 modules checked (precondition)', mods.length === 41, mods.length);
   for (const x of mods) {
     ok(`T ${x.k}: ARC button sits on its own topic, in the right domain`, x.row === x.k && Object.values(LAYOUT)[x.panel][1].split(' ').includes(x.k), x);
     ok(`T ${x.k}: status page and module carry the new domain label`, x.s === labelOf(x.k) && x.m === labelOf(x.k), [x.s, x.m]);
@@ -129,13 +132,14 @@ await part(async () => {
 await part(async () => {
   const { ctx, page } = await open();
   const r = await rows(page);
-  ok('L: 47 topics, each exactly once', r.length === 47 && new Set(r.map(x => x.key)).size === 47 && new Set(r.map(x => x.text)).size === 47, r.length);
+  ok('L: 50 topics, each exactly once', r.length === 50 && new Set(r.map(x => x.key)).size === 50 && new Set(r.map(x => x.text)).size === 50, r.length);
   for (const [i, [id, [label, keys]]] of Object.entries(LAYOUT).entries())
     ok(`L ${id}: holds its topics in order`, same(r.filter(x => x.panel === i).map(x => x.key), keys.split(' ')), r.filter(x => x.panel === i).map(x => x.key).join(' '));
   const soon = await page.evaluate(() => AREAS.map((a, i) => { const p = document.querySelectorAll('.dom-panel')[i], s = p.querySelector('.soon');
     return { id: a.id, label: areaLabel(a), n: s ? s.querySelectorAll('li').length : 0, controls: s ? s.querySelectorAll('input,button,a,.obj').length : 0, says: !!s && /not in AEGIS yet/.test(s.textContent) }; }));
   for (const s of soon) ok(`L ${s.id}: ${LAYOUT[s.id][2]} missing topics listed, with nothing to tick or press`, s.n === LAYOUT[s.id][2] && s.controls === 0 && (s.n === 0 || s.says) && s.label === LAYOUT[s.id][0], s);
-  ok('L: 3 missing topics in all', soon.reduce((t, s) => t + s.n, 0) === 3);
+  ok('L: nothing is listed as missing, and no empty box is left behind', soon.reduce((t, s) => t + s.n, 0) === 0 && await page.evaluate(() => !document.querySelector('.soon') && !/not in AEGIS yet/.test(document.getElementById('view-domains').textContent)));
+  ok('L: every topic on the CC outline has ARC', await page.evaluate(() => DOMAINS.flatMap(d => d.learn).every(t => ARC_OBJECTIVE_MAP[t[0]])));
   const dup = await page.evaluate(() => { const words = t => t.toLowerCase().split(/\W+/).filter(w => w.length > 4), have = AREAS.flatMap(a => a.learn.map(l => l[1])); return DOMAINS.flatMap(d => d.missing || []).filter(m => have.some(h => { const a = words(m), b = words(h); return a.filter(w => b.includes(w)).length === a.length; })); });
   ok('L: nothing AEGIS teaches is still listed as missing', dup.length === 0, dup);
   // the difficulty filter still works on moved topics
@@ -151,7 +155,15 @@ await part(async () => {
   ok('P: nothing ticked reads 0% (precondition)', zero.all === 0 && zero.ring === '0%', zero);
   ok('P: all nine Beyond the CC topics and their quiz add nothing', same([beyond.all, beyond.d], [0, [0, 0, 0, 0, 0]]), beyond);
   ok('P: … nor do they count as a passed quiz', /0\/5/.test(beyond.quizCard), beyond.quizCard);
-  ok('P: all 38 CC topics fill the topic share, so missing topics count in nothing', same(topics.d, [70, 70, 70, 70, 70]), topics.d);
+  ok('P: all 41 CC topics fill the topic share, so missing topics count in nothing', same(topics.d, [70, 70, 70, 70, 70]), topics.d);
+  // since v1.14.0 no topic is missing, so the rule needs an example of its own
+  const { ctx: c2, page: p2 } = await open({ seed: { objectives: ticks(CC) } });
+  const ex = await p2.evaluate(() => { const before = DOMAINS.map(domainPct); DOMAINS[3].missing = ['An example', 'Another example'];
+    document.getElementById('domSelect').innerHTML = document.getElementById('domPanels').innerHTML = ''; buildDomains(); const b = document.querySelector('.soon');
+    const r = { before, after: DOMAINS.map(domainPct), n: b ? b.querySelectorAll('li').length : 0, says: !!b && /not in AEGIS yet/.test(b.textContent), controls: b ? b.querySelectorAll('input,button,a,.obj').length : -1 }; delete DOMAINS[3].missing; return r; });
+  await c2.close();
+  ok('P: a topic that is only listed as missing never lowers a percentage', ex.n === 2 && ex.before[3] === 70 && same(ex.before, ex.after), ex);
+  ok('P: … and it is shown with nothing to tick or press', ex.n === 2 && ex.says && ex.controls === 0, ex);
   ok('P: the Command screen lists five domains', zero.rows === 5, zero.rows);
   const full = await pct({ objectives: ticks(CC), drills: { ethicsjudge: true, phish: true, acl: true, subnet: true, ir: true }, domQuiz: { d1: 80, governance: 80, iam: 80, netcloud: 80, secops: 80 } });
   ok('P: topics, drills and quizzes together reach 100% in each domain', same(full.d, [100, 100, 100, 100, 100]), full.d);
@@ -163,7 +175,7 @@ await part(async () => {
 await part(async () => {
   const { ctx, page } = await open({ seed: { domQuiz: { d2: 100 } } });
   const n = await page.evaluate(() => { const c = {}; QUIZ.forEach(q => (c[q.d] = (c[q.d] || 0) + 1)); return c; });
-  ok('Q: all 50 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 50, n);
+  ok('Q: all 58 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 58, n);
   const taken = await page.evaluate(() => { const out = {}; for (const a of AREAS) { document.querySelector(`[data-drill="quiz"][data-dom="${a.id}"]`).click();
     const seen = [], labels = new Set(); while (quiz.i < quiz.order.length) { const q = QUIZ[quiz.order[quiz.i]]; seen.push(q.d); labels.add(document.querySelector('#quizWrap .q-domain').textContent); quiz.score++; quiz.i++; renderQ(); }
     out[a.id] = { seen: [...new Set(seen)], n: seen.length, labels: [...labels], end: document.getElementById('quizWrap').textContent }; } return { out, saved: state.domQuiz }; });
@@ -294,7 +306,7 @@ await part(async () => {
   if (process.argv.includes('--write-baseline')) { writeFileSync(BASELINE, html); console.log('baseline written'); }
   const want = readFileSync(BASELINE, 'utf8');
   let i = 0; while (i < want.length && want[i] === html[i]) i++;
-  ok('B: ARC off, the Domains page is exactly the pinned v1.12.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
+  ok('B: ARC off, the Domains page is exactly the pinned v1.14.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
 });
 
 /* ══ V. A v1.11.0 save: only the sums change, and only as promised ══════════ */
@@ -304,7 +316,7 @@ await part(async () => {
   const read = async file => { const { ctx, page } = await open({ file, seed }); const r = await page.evaluate(() => ({ d: DOMAINS.map(domainPct), done: DOMAINS.map(d => d.learn.filter(t => state.objectives[t[0]]).length), all: DOMAINS.map(d => d.learn.length), saved: state })); await ctx.close(); return r; };
   const a = await read('v111.html'), b = await read('index.html');
   ok('V: v1.11.0 reads 100% everywhere (precondition)', same(a.d, [100, 100, 100, 100, 100]), a.d);
-  ok('V: the topic counts are 6, 7, 7, 9 and 9', same(b.all, [6, 7, 7, 9, 9]), b.all);
+  ok('V: the topic counts are 6, 7, 7, 12 and 9', same(b.all, [6, 7, 7, 12, 9]), b.all);
   ok('V: each percentage falls by exactly its share of new topics', b.d.every((p, i) => Math.abs(p - (30 + 70 * a.all[i] / b.all[i])) <= 0.5), b.d);
   ok('V: Domain 1 does not move', b.d[0] === 100, b.d);
   ok('V: the quiz passes and drills still count', same([b.saved.domQuiz, b.saved.drills], [seed.domQuiz, seed.drills]) && b.d[1] > 70);
@@ -312,7 +324,8 @@ await part(async () => {
 
 /* ══ R. ARC off: a topic without a lesson opens its reading ═════════════════ */
 const ONLY_READING = { d5_2: 'd5-02-logging-monitoring', d2_3: 'd2-03-incident-response', d2_4: 'd2-04-triage-escalation', d2_5: 'd2-05-rto-rpo', d3_3: 'd3-03-separation-of-duties', d3_4: 'd3-04-privileged-accounts', d3_5: 'd3-05-access-models', d5_3: 'd5-03-system-hardening', d5_4: 'd5-04-encryption-fundamentals',
-  cc_grc: 'cc-grc-planning', cc_metrics: 'cc-measuring-effectiveness', cc_identity_lifecycle: 'cc-identity-lifecycle', cc_cloud_models: 'cc-cloud-models', cc_shared_responsibility: 'cc-shared-responsibility', cc_threat_intel: 'cc-threat-actors-intelligence', cc_security_testing: 'cc-security-testing', cc_asset_lifecycle: 'cc-asset-lifecycle' };
+  cc_grc: 'cc-grc-planning', cc_metrics: 'cc-measuring-effectiveness', cc_identity_lifecycle: 'cc-identity-lifecycle', cc_cloud_models: 'cc-cloud-models', cc_shared_responsibility: 'cc-shared-responsibility', cc_threat_intel: 'cc-threat-actors-intelligence', cc_security_testing: 'cc-security-testing', cc_asset_lifecycle: 'cc-asset-lifecycle',
+  d4_5: 'cc-firewalls-segmentation', d4_6: 'cc-vpns', d4_11: 'cc-zero-trust', cc_wireless: 'cc-wireless-security', cc_embedded: 'cc-embedded-systems', cc_defense_in_depth: 'cc-defense-in-depth' };
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('aegis.state.v1')));
 const goTo = (page, k) => page.evaluate(k => { window.scrollTo = () => {}; /* no smooth scroll to wait out */ selectDomain(AREAS.indexOf(areaOfTopic(k))); }, k);
 const learn = k => `#domPanels .learn-btn[data-lesson="${k}"]`;
@@ -321,7 +334,7 @@ await part(async () => {
   const { ctx, page } = await open();
   const asked = []; page.on('request', r => { if (/\/(modules|arc)\//.test(r.url())) asked.push(r.url().split('/').pop()); });
   const b = await page.evaluate(() => [...document.querySelectorAll('#domPanels .learn-btn')].map(x => [x.dataset.lesson, x.classList.contains('reading')]));
-  ok('R: 19 lessons and 17 readings have a Learn button', b.length === 36 && same(b.filter(x => x[1]).map(x => x[0]).sort(), Object.keys(ONLY_READING).sort()), b.length);
+  ok('R: 19 lessons and 23 readings have a Learn button', b.length === 42 && same(b.filter(x => x[1]).map(x => x[0]).sort(), Object.keys(ONLY_READING).sort()), b.length);
   for (const [k, file] of Object.entries(ONLY_READING)) {
     const m = JSON.parse(readFileSync(ROOT + 'modules/' + file + '.arc-module.json', 'utf8'));
     await goTo(page, k); await page.evaluate(() => save());
@@ -381,17 +394,17 @@ await part(async () => { // ARC on: one way in, through the guess. ARC on but no
   const vis = () => page.evaluate(() => [...document.querySelectorAll('#domPanels .learn-btn')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.dataset.lesson));
   await goTo(page, 'cc_cloud_models');
   const on = await vis();
-  ok('R ARC on: the 17 use their ARC button only, and lessons keep Learn', on.length === 19 && !on.some(k => ONLY_READING[k]), on);
+  ok('R ARC on: the 23 use their ARC button only, and lessons keep Learn', on.length === 19 && !on.some(k => ONLY_READING[k]), on);
   await page.evaluate(() => openLesson('cc_cloud_models'));
   ok('R ARC on: … and no other route skips the guess', await page.evaluate(() => document.getElementById('arcOverlay').classList.contains('show') && !document.getElementById('lessonOverlay').classList.contains('show')));
   await page.evaluate(() => { closeArc(); switchView('progress'); }); await page.click('#arcToggle'); await goTo(page, 'cc_cloud_models');
-  ok('R: switching ARC off brings the 17 Learn buttons back', (await vis()).length === 36);
+  ok('R: switching ARC off brings the 23 Learn buttons back', (await vis()).length === 42);
   await ctx.close();
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   await c2.addInitScript(() => localStorage.setItem('aegis.state.v1', JSON.stringify({ lastSeenVersion: '__x', arc: { enabled: true, fsm: {}, cards: {}, log: [] } })));
   await c2.route('**/modules/index.json', r => r.abort());
   const p2 = await c2.newPage(); await p2.goto(BASE + 'index.html'); await p2.waitForFunction(() => ARC.status === 'unavailable');
-  ok('R ARC cannot start: the 17 Learn buttons stay', await p2.evaluate(() => { selectDomain(1); return [...document.querySelectorAll('.learn-btn.reading')].filter(b => getComputedStyle(b).display !== 'none').length; }) === 17);
+  ok('R ARC cannot start: the 23 Learn buttons stay', await p2.evaluate(() => { selectDomain(1); return [...document.querySelectorAll('.learn-btn.reading')].filter(b => getComputedStyle(b).display !== 'none').length; }) === 23);
   await c2.close();
 });
 await part(async () => { // offline, through the real service worker
@@ -438,7 +451,8 @@ await part(async () => {
   for (const [name, list] of [['all six ticked', Object.keys(SIX)], ['two ticked', ['d2_1', 'd5_0', 'd1_0']], ['everything ticked', KEYS]]) {
     const read = async file => { const { ctx, page } = await open({ file, seed: { objectives: ticks(list), domQuiz: quizzes, drills } }); const r = await page.evaluate(() => ({ all: overallPct(), d: DOMAINS.map(domainPct), n: DOMAINS.map(d => d.learn.length), ring: document.getElementById('ringPct').textContent, on: Object.keys(state.objectives) })); await ctx.close(); return r; };
     const a = await read('v112.html'), b = await read('index.html');
-    ok(`X ${name}: readiness is what v1.12.0 showed`, a.all > 0 && same(a, b), [a, b]);
+    const rest = x => [x.d, x.n].map(l => l.filter((_, i) => i !== 3));   // Domain 4 grew in v1.14.0, see section Y
+    ok(`X ${name}: readiness outside Domain 4 is what v1.12.0 showed`, a.all > 0 && same(rest(a), rest(b)) && same(a.on, b.on), [a, b]);
   }
 });
 await part(async () => {
@@ -482,6 +496,68 @@ await part(async () => {
   ok('X physical access: cameras record, and stop nobody', /Cameras record who came in, but on their own they don't stop anyone/.test(t.l.d3_2) && !/guards, cameras/.test(t.l.d3_2));
   ok('X data handling: a legal hold pauses destruction', /legal hold/.test(t.l.d5_0));
   ok('X data handling: the way to wipe depends on the disk', /suits that type of disk/.test(t.l.d5_0) && !/crypto-erase, wiping, shredding/.test(t.l.d5_0));
+  await ctx.close();
+});
+
+/* ══ Y. The nine networking topics (v1.14.0) ════════════════════════════════ */
+const THREE = {
+  d4_0: ['osi-model', /your MAC address never leaves your own network/, /MAC addresses\*\* say who hands it to whom \*on this stretch\*/],
+  d4_2: ['core-protocols', /a port is a convention, not proof/, /The list is a convention, not a lock/],
+  d4_3: ['network-hardware', /two computers on the same switch and the same subnet normally talk directly, and the firewall never sees/, /The firewall is never asked/],
+};
+await part(async () => {
+  const D4 = ['d4_0', 'd4_1', 'd4_2', 'd4_3', 'd4_5', 'd4_6', 'd4_11', 'cc_cloud_models', 'cc_shared_responsibility'], OLD = KEYS.filter(k => !['cc_wireless', 'cc_embedded', 'cc_defense_in_depth'].includes(k));
+  const fsm = { 'isc2.cc.d4.subnetting': { state: 'PHASE_4_SPACED_QUEUE', gate_attempts: 1, cumulative_attempts: 1, consecutive_failures: 0, pacing_flag: false, repetitions: 2, lapses: 0, has_lapsed: false, previously_mastered: false, consolidation_until: null, interval_days: 6 } };
+  const cards = { 'isc2.cc.d4.subnetting': { due: new Date(Date.now() + 6 * 864e5).toISOString(), last_review: new Date().toISOString(), stability: 6, difficulty: 5, reps: 3, lapses: 0, state: 'review' } };
+  for (const [name, list] of [['nothing ticked', []], ['four of Domain 4 ticked', ['d4_0', 'd4_1', 'd4_5', 'cc_cloud_models', 'd1_0']], ['all of Domain 4 ticked', D4], ['everything ticked', OLD]]) {
+    const seed = { objectives: ticks(list), domQuiz: { d1: 100, netcloud: 90, secops: 50 }, drills: { subnet: true }, arc: { enabled: false, fsm, cards, log: [] } };
+    const read = async file => { const { ctx, page } = await open({ file, seed }); const x = await page.evaluate(() => { save(); return { all: overallPct(), d: DOMAINS.map(domainPct), n: DOMAINS.map(d => d.learn.length), done: DOMAINS.map(d => d.learn.filter(t => state.objectives[t[0]]).length), s: JSON.parse(localStorage.getItem('aegis.state.v1')) }; }); await ctx.close(); return x; };
+    const a = await read('v113.html'), b = await read('index.html'), not4 = l => l.filter((_, i) => i !== 3);
+    ok(`Y ${name}: v1.13.0 has 9 topics in Domain 4, this version 12, and nothing else grew`, a.n[3] === 9 && b.n[3] === 12 && same(not4(a.n), not4(b.n)), [a.n, b.n]);
+    ok(`Y ${name}: every tick is still there`, same(a.done, b.done) && same(a.s.objectives, b.s.objectives), [a.done, b.done]);
+    ok(`Y ${name}: no domain but 4 moves`, same(not4(a.d), not4(b.d)), [a.d, b.d]);
+    const fall = 70 * a.done[3] / 9 - 70 * a.done[3] / 12;
+    ok(`Y ${name}: Domain 4 falls by exactly the share of the new topics`, Math.abs((a.d[3] - b.d[3]) - fall) <= 1 && (list.length === 0 || b.d[3] < a.d[3]), [a.d[3], b.d[3], fall]);
+    ok(`Y ${name}: overall readiness falls by 4 points at most`, a.all - b.all >= 0 && a.all - b.all <= 4, [a.all, b.all]);
+    ok(`Y ${name}: ARC states, review dates, quiz scores and drills are the same`, same([a.s.arc.fsm, a.s.arc.cards, a.s.domQuiz, a.s.drills], [b.s.arc.fsm, b.s.arc.cards, b.s.domQuiz, b.s.drills]) && same(b.s.arc.cards, cards));
+  }
+});
+await part(async () => { // ARC off: the three with a plain lesson still open that
+  const { ctx, page } = await open();
+  const asked = []; page.on('request', r => { if (/\/(modules|arc)\//.test(r.url())) asked.push(r.url()); });
+  for (const [k, [, plain]] of Object.entries(THREE)) {
+    await goTo(page, k); await page.click(learn(k)); const s = await shown(page);
+    ok(`Y ${k}, ARC off: the plain lesson opens at once, and answers its guess`, s.open && !s.body && plain.test(s.text), s.text.slice(0, 300));
+    await page.click('#lessonClose');
+  }
+  ok('Y ARC off: no module was fetched for them', asked.length === 0, asked);
+  await ctx.close();
+});
+await part(async () => { // ARC on: the guess, then the plain lesson
+  const { ctx, page } = await open({ seed: { arc: { enabled: true, fsm: {}, cards: {}, log: [] } } });
+  await page.waitForFunction(() => ARC.status === 'ready');
+  for (const [k, [m, plain, reading]] of Object.entries(THREE)) {
+    ok(`Y ${k}: the ARC reading answers the guess too`, reading.test(await page.evaluate(id => arcModule(id)?.content.reading_markdown || '', 'isc2.cc.' + m)));
+    await goTo(page, k); await page.click(learn(k));
+    ok(`Y ${k}, ARC on: Learn opens the guess first`, await page.locator('#lessonContent .choice').count() === 4);
+    await page.locator('#lessonContent .choice').first().click();
+    await page.locator('#lessonContent button', { hasText: 'Now read the lesson' }).click();
+    ok(`Y ${k}, ARC on: … and then the plain lesson`, plain.test((await shown(page)).text));
+    await page.click('#lessonClose');
+  }
+  await ctx.close();
+});
+await part(async () => { // the four corrections, and no screen that still calls a topic missing
+  const { ctx, page } = await open();
+  const t = await page.evaluate(() => { const l = k => { const d = document.createElement('div'); d.innerHTML = LESSONS[k].html; return d.textContent; };
+    return { osi: l('d4_0'), ports: l('d4_2'), hw: l('d4_3'), zt: GLOSSARY.zerotrust.aka, ztna: GLOSSARY.ztna, all: Object.fromEntries(Object.entries(GLOSSARY).map(([k, g]) => [k, [g.t, ...g.aka].map(x => x.toLowerCase())])), page: document.body.textContent }; });
+  ok('Y OSI: TLS runs on top of TCP and has no layer of its own', /TLS encryption runs on top of TCP and doesn't fit neatly into one OSI layer/.test(t.osi) && !/Layer 6\/7/.test(t.osi));
+  ok('Y ports: a port is no proof, and no claim is made about the exam', /any program can use any port/.test(t.ports) && !/and the exam/.test(t.ports));
+  ok('Y hardware: the firewall is not on the path between two neighbours', /A firewall judges only what passes through it/.test(t.hw));
+  ok('Y glossary: ZTNA has an entry of its own and is no longer another name for Zero Trust', !t.zt.includes('ZTNA') && /Zero Trust Network Access/.test(t.ztna?.def || ''));
+  ok('Y glossary: an older or narrower thing is not given as another name', !t.all.wpa3?.includes('wpa2') && !t.all.ot?.includes('ics') && !!t.all.wpa3 && !!t.all.ot);
+  const names = Object.values(t.all).flat(); ok('Y glossary: no name leads to two entries', names.length === new Set(names).size, names.filter((x, i) => names.indexOf(x) !== i));
+  ok('Y: no screen says that ARC covers only part of the outline', !/26 (more topics|objectives)/.test(t.page) && /Every topic on the CC outline/.test(t.page));
   await ctx.close();
 });
 

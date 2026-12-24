@@ -1,0 +1,289 @@
+{
+ "reviewer": "A",
+ "items": {
+  "isc2.cc.network-hardware::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear, and gives away no gate answer."
+  },
+  "isc2.cc.network-hardware::gate": {
+   "answer": {
+    "1": "Switch",
+    "2": "Router",
+    "3": "Access point",
+    "4": "Router",
+    "5": "Switch",
+    "6": "Access point",
+    "7": "Router",
+    "8": "Firewall",
+    "9": "Switch",
+    "10": "Firewall"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Lesson prepares all ten statements. The intro sentence that each box does only its own job settles possible overlaps."
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d1.cloze": {
+   "answer": [
+    "switch",
+    "router",
+    "VLANs"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d7.constructset": {
+   "answer": [
+    "B",
+    "G",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d30.freerecall": {
+   "answer": "A firewall can only judge traffic that passes through it. When two computers are on the same switch and the same network, the switch sends the frames straight from one socket to the other, so the firewall at the edge never sees the attack. It is not broken; it is just not on the path. I would split the network into VLANs, for example one for tills and one for offices. Devices in different VLANs cannot reach each other directly, so their traffic must be carried across by a router or firewall. If I send it through the firewall, rules there can allow what is needed and block the rest.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear, and gives away no gate answer."
+  },
+  "isc2.cc.zero-trust::gate": {
+   "answer": [
+    "B",
+    "F",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Each refused request fails exactly one stated point, and the allowed ones are clear. Uses least privilege only as one input, so it does not merely repeat that topic."
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d1.cloze": {
+   "answer": [
+    "network",
+    "privilege",
+    "engine"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d7.classify": {
+   "answer": {
+    "1": "Checks each request",
+    "2": "Trusts the network",
+    "3": "Checks each request",
+    "4": "Trusts the network",
+    "5": "Trusts the network",
+    "6": "Checks each request"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d30.freerecall": {
+   "answer": "Zero Trust means that being on a certain network earns no trust. Every request for a resource is judged on its own, as if an attacker might already be inside. The check looks at who is asking and how surely we know it, which device is used and whether it is up to date, whether the person needs this resource for their work, and whether the behaviour is normal. The answer counts for one resource and a limited time. A classic VPN checks you once at the door and then often lets you reach the whole network, so a stolen session opens everything. It can be part of a Zero Trust plan, but it does not check each request.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear, and gives away no gate answer."
+  },
+  "isc2.cc.wireless-security::gate": {
+   "answer": {
+    "1": "Evil twin",
+    "2": "Rogue access point",
+    "3": "Rogue access point",
+    "4": "Evil twin",
+    "5": "Weak protection",
+    "6": "Weak protection",
+    "7": "Missing separation",
+    "8": "Missing separation",
+    "9": "Weak protection",
+    "10": "Missing separation"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "The bucket definitions in the prompt make the categories exclusive; statement 9 is decided by the weak shared password despite WPA3."
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d1.cloze": {
+   "answer": [
+    "WPA3",
+    "enterprise",
+    "twin"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "C",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d30.freerecall": {
+   "answer": "A rogue access point is connected to your own network without permission. Often an employee brought it from home for better reception, but it opens a door that nobody guards. An evil twin only pretends to be your network. It uses the same name so that devices join it by mistake, and its owner can watch their traffic or show a false sign-in page. It need not touch your network at all. Guests need only the internet, and gadgets such as cameras are often poorly protected and rarely updated. If each group has its own network with rules in between, an infected phone or speaker cannot reach the work devices that hold important data.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear, and gives away no gate answer."
+  },
+  "isc2.cc.defense-in-depth::gate": {
+   "answer": [
+    "C",
+    "E",
+    "F",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "The phrase \"works exactly as described\" and the walk-along-an-attack section of the lesson settle the choices. Not a mere repeat of control types."
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d1.cloze": {
+   "answer": [
+    "depth",
+    "same",
+    "time"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d7.classify": {
+   "answer": {
+    "1": "Independent",
+    "2": "Independent",
+    "3": "Fail together",
+    "4": "Fail together",
+    "5": "Independent",
+    "6": "Fail together"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d30.freerecall": {
+   "answer": "Defense in depth means using several different controls, because every control fails sometimes. When one fails, another still stands between the attacker and what matters. The layers also slow the attacker, make the attack visible and give time to respond. Two identical controls add little because they have the same weaknesses: whatever gets past the first gets past the second in the same way. Layers should differ in kind, place, maker or who runs them. Training still matters because no tool catches everything. When a fake email slips through the filter, a trained person can notice it and report it. People fail for different reasons than technology does, so they are a separate layer.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.network-hardware::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Turns a mixed list into a job-by-job comparison; names no box."
+  },
+  "isc2.cc.network-hardware::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Asks about addresses, rules or radio knowledge without saying which box has it."
+  },
+  "isc2.cc.zero-trust::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Directs attention to policy facts over distractors such as place and hour; names no option."
+  },
+  "isc2.cc.zero-trust::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A useful systematic check, one condition at a time; names no option."
+  },
+  "isc2.cc.wireless-security::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives an order for the decision; approval alone does not finish any item."
+  },
+  "isc2.cc.wireless-security::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A good test for separating weak protection from missing separation; the learner must still judge each line."
+  },
+  "isc2.cc.defense-in-depth::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Puts the safeguards on a timeline; the learner must work out which ones are already past."
+  },
+  "isc2.cc.defense-in-depth::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner name the effect of each safeguard; names none."
+  }
+ },
+ "lessons": {
+  "d4_0": {
+   "resolves_guess": null,
+   "severity": "NONE",
+   "note": "The OSI opening guess is not in this round's task file, so whether it is resolved could not be checked. No errors found in the lesson."
+  },
+  "d4_2": {
+   "resolves_guess": null,
+   "severity": "NONE",
+   "note": "The protocols opening guess is not in this round's task file, so whether it is resolved could not be checked. No errors found in the lesson."
+  },
+  "d4_3": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": "The last sentence before the worked example answers the guess directly. No errors found."
+  },
+  "new_glossary_entries": {
+   "resolves_guess": null,
+   "severity": "NONE",
+   "note": "Not tied to a guess. No errors found in ZTNA, WPA3, Evil Twin, OT or PLC."
+  }
+ }
+}

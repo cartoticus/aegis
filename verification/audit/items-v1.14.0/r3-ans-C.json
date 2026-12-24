@@ -1,0 +1,432 @@
+{
+ "reviewer": "C",
+ "items": {
+  "isc2.cc.osi-model::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.osi-model::gate": {
+   "answer": {
+    "1": "Layer 7, application",
+    "2": "Layer 7, application",
+    "3": "Layer 3, network",
+    "4": "Layer 4, transport",
+    "5": "Layer 2, data link",
+    "6": "Layer 7, application",
+    "7": "Layer 3, network",
+    "8": "Layer 3, network",
+    "9": "Layer 4, transport",
+    "10": "Layer 2, data link"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit: several lines name the layer's own vocabulary ('frames' and 'MAC address' in 5 and 10, 'TCP connections' in 4, 'address range' in 3), so mainly 2 and 5-vs-3 style reasoning tests understanding. Statement 2 is the likely learner error (Layer 3 because it says IP address), but the lesson lists name lookups under layer 7, so it is fair."
+  },
+  "isc2.cc.osi-model::isc2.cc.osi.d1.cloze": {
+   "answer": [
+    "3",
+    "2",
+    "4"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.osi-model::isc2.cc.osi.d7.order": {
+   "answer": [
+    "D",
+    "B",
+    "C",
+    "G",
+    "F",
+    "E",
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.osi-model::isc2.cc.osi.d30.freerecall": {
+   "answer": "A router takes off the frame, reads the destination IP address, chooses the next stop and wraps the packet in a new frame. So the MAC addresses change at every router, because they only say who hands the packet to whom on that stretch of local network. The IP addresses normally stay the same, because they name the start and the final destination, unless NAT swaps one. Knowing the layer tells you where to look: you can test a fault from the cable upwards. It also tells you where an attacker must be, since a layer 2 attack needs somebody on the local network, and which device could notice it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.core-protocols::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.core-protocols::gate": {
+   "answer": [
+    "C",
+    "E",
+    "H",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit: C, H and K can be read straight from the lesson's 'readable' table, so only D versus E really tests judgement. K also closely resembles the worked example (crew sign in by Telnet)."
+  },
+  "isc2.cc.core-protocols::isc2.cc.protocols.d1.cloze": {
+   "answer": [
+    "22",
+    "443",
+    "53"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.core-protocols::isc2.cc.protocols.d7.classify": {
+   "answer": {
+    "1": "ICMP",
+    "2": "ARP",
+    "3": "DNS",
+    "4": "DHCP",
+    "5": "ICMP",
+    "6": "DNS",
+    "7": "DHCP"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.core-protocols::isc2.cc.protocols.d30.freerecall": {
+   "answer": "Telnet sends everything as readable text, including the user name and password. Someone on the path can copy the login and use it later, or change what is sent. SSH does the same job but encrypts the session, checks which server you have reached and notices changes on the way. Someone on the path can still see that two machines are talking, but cannot read the password or commands. A port number is only a convention. Programs normally use their registered port, but anyone can run any program on any port, so harmful software may use 443. To be sure, inspect the traffic or the program behind it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::gate": {
+   "answer": {
+    "1": "Switch",
+    "2": "Router",
+    "3": "Access point",
+    "4": "Router",
+    "5": "Switch",
+    "6": "Access point",
+    "7": "Router",
+    "8": "Firewall",
+    "9": "Switch",
+    "10": "Firewall"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit on 3: 'Connect a meeting room where no cable can be laid' could make a careful learner object that an access point itself needs a cable; 'let people in a meeting room without sockets connect' would be cleaner. The answer is still access point."
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d1.cloze": {
+   "answer": [
+    "switch",
+    "router",
+    "VLANs"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d7.constructset": {
+   "answer": [
+    "B",
+    "G",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.network-hardware::isc2.cc.hardware.d30.freerecall": {
+   "answer": "A firewall can judge only traffic that passes through it. When two computers share a switch and the same network, the switch sends the frames straight from one socket to the other, while the firewall sits at the edge towards the internet. It isn't broken; it just isn't on the path. I would split the network into VLANs, for example tills, office and guests. Devices in different VLANs can't reach each other directly, so the traffic has to be carried across at layer 3. If I send it through the firewall there, rules can allow what is needed, block the rest and record attempts.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::gate": {
+   "answer": [
+    "B",
+    "F",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The prompt supplies the complete rule ('The policy has no other points'), so a careful reader can tick three boxes per line and score full marks without knowing what Zero Trust is or reading the lesson. The place, rank and VPN distractors (A, D, G, K) only catch careless readers. The answer set itself is unambiguous. The topic also overlaps with least privilege, though per-request checking is new."
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d1.cloze": {
+   "answer": [
+    "network",
+    "privilege",
+    "engine"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1: 'being on a certain ___' reads best with 'network'; consider accepting 'location' or 'place' too."
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d7.classify": {
+   "answer": {
+    "1": "Checks each request",
+    "2": "Trusts the network",
+    "3": "Checks each request",
+    "4": "Trusts the network",
+    "5": "Trusts the network",
+    "6": "Checks each request"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.zero-trust::isc2.cc.zerotrust.d30.freerecall": {
+   "answer": "Zero Trust means that being on a certain network earns no trust. Every request for a resource is judged on its own, as if an attacker might already be inside. The check looks at who is asking and how surely we know it, which device they use and whether it is healthy, whether they need this resource for their work, and whether the request is normal. The answer covers one resource for a limited time. A VPN sign-in is not enough, because many VPNs check you once and then open the whole network. A thief who steals that session gets everything. A VPN can still be one part of the plan.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::gate": {
+   "answer": {
+    "1": "Evil twin",
+    "2": "Rogue access point",
+    "3": "Rogue access point",
+    "4": "Evil twin",
+    "5": "Weak protection",
+    "6": "Weak protection",
+    "7": "Missing separation",
+    "8": "Missing separation",
+    "9": "Weak protection",
+    "10": "Missing separation"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Definitions are given in the prompt and wording helps: every weak/separation line begins 'The approved', and every separation line says a device 'can open' or 'can reach' something, leaving 9 as the main real trap. Nit on 2: 'on a cable in the attic' does not actually say the cable is the clinic's network; say 'still plugged into the clinic's network'."
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d1.cloze": {
+   "answer": [
+    "WPA3",
+    "enterprise",
+    "twin"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "C",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.wireless-security::isc2.cc.wireless.d30.freerecall": {
+   "answer": "A rogue access point is connected to your own network without permission, often by a colleague who only wanted better reception. It opens an unguarded way in. An evil twin isn't connected to your network at all. It copies your network's name and waits for people to join by mistake, so its owner can watch their traffic or show a false sign-in page. Guests bring devices you don't control, and gadgets such as cameras are often poorly protected and rarely updated. If they have their own networks with rules in between, one infected phone or speaker can't reach the work devices that hold important data.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::gate": {
+   "answer": [
+    "C",
+    "E",
+    "F",
+    "J"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "E: a learner may hesitate because the attacker still signs in and nobody is told; it counts only if 'stop' means stopping the copying of the database. Wording such as 'stop this attacker from getting the database' would settle it."
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d1.cloze": {
+   "answer": [
+    "depth",
+    "same",
+    "time"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d7.classify": {
+   "answer": {
+    "1": "Fail together",
+    "2": "Independent",
+    "3": "Independent",
+    "4": "Fail together",
+    "5": "Independent",
+    "6": "Fail together"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit on 1: it names only one control (the backup) and the original data, not 'two controls in a pair' as the prompt promises."
+  },
+  "isc2.cc.defense-in-depth::isc2.cc.depth.d30.freerecall": {
+   "answer": "Defense in depth means arranging several different controls, so that when one fails another still stands between the attacker and what matters. It assumes that every control will fail some day. Two identical controls add little because they share the same weaknesses: whatever defeats the first defeats the second in the same way. Layers should differ in kind, place, maker or who runs them. Good layers also slow the attacker, make them visible and give time to respond. Training matters because no tool catches every fake message. A trained person can notice and report what the filter missed, and fails for different reasons than the technology does.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::d4_2": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit: D is the longest and most hedged option, which test-wise learners will spot; it also nearly repeats the opening guess of the protocols topic. No other option is defensible: C is a good trap, since the port does not prove TLS."
+  }
+ },
+ "hints": {
+  "isc2.cc.osi-model::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches cause before consequence, which is what line 2 needs."
+  },
+  "isc2.cc.osi-model::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Warns about surface words without naming a line; 'say what worked' fits faults better than attacks."
+  },
+  "isc2.cc.core-protocols::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good two-pass method; the learner must still know which protocols are readable."
+  },
+  "isc2.cc.core-protocols::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner picture the captured traffic, and separates D from E."
+  },
+  "isc2.cc.network-hardware::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Close to the lesson's 'short version', but gives a usable method."
+  },
+  "isc2.cc.network-hardware::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "'This box' has no referent, since the learner is sorting tasks, not boxes. The test also breaks down for the switch: remove it and the desks lose the router, the printer and the internet, so many tasks look like the switch's."
+  },
+  "isc2.cc.zero-trust::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Tells the learner that place and rank are the distractors, which narrows A, D, H and K, but it still asks them to reason why."
+  },
+  "isc2.cc.zero-trust::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Sound checking method, though it turns the gate even more into box-ticking."
+  },
+  "isc2.cc.wireless-security::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Right first question; splits the four buckets into two pairs without giving the final choice."
+  },
+  "isc2.cc.wireless-security::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Clean test for weak protection against missing separation."
+  },
+  "isc2.cc.defense-in-depth::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches the timeline; the learner must still see which controls are spent."
+  },
+  "isc2.cc.defense-in-depth::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner tie each control to this attack."
+  }
+ },
+ "lessons": {
+  "d4_0": {
+   "resolves_guess": true,
+   "severity": "LOW",
+   "note": "'your MAC address never leaves your own network' resolves the guess. But 'MAC spoofing is a Layer 2 attack' is nearly gate statement 5, so readers of this lesson get that line for free. No factual error."
+  },
+  "d4_2": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": "Resolves it directly ('any program can use any port ... such as 443'). Nit: traceroute does not always send ICMP probes, though it relies on ICMP replies."
+  },
+  "d4_3": {
+   "resolves_guess": true,
+   "severity": "LOW",
+   "note": "Resolves it in the topology paragraph. 'The switch/router boundary is where you segment and filter' is hard for a beginner and blurs VLANs on the switch with filtering at the router or firewall. The intro promises a layer for each device, but the firewall and access point get none."
+  },
+  "new_glossary_entries": {
+   "resolves_guess": true,
+   "severity": "NONE",
+   "note": "No errors found; resolves_guess does not apply here."
+  }
+ }
+}

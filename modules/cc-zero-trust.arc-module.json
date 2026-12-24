@@ -1,0 +1,186 @@
+{
+  "id": "isc2.cc.zero-trust",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.firewalls-segmentation"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-207",
+      "cisa-network-access"
+    ]
+  },
+  "content": {
+    "title": "Zero Trust: Being Inside Proves Nothing",
+    "prequestion": {
+      "prompt": "Before reading: one laptop is plugged into a desk at head office. Another is on Wi-Fi in a café. Should the first be trusted more because of where it is?",
+      "options": [
+        "Yes, the building is protected",
+        "Yes, but only during working hours",
+        "No, its place proves nothing by itself",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Intruders and infected machines can be inside too. So every request should be judged on who asks, from which device, and for what, wherever it comes from.",
+      "why_not": [
+        "The protection of the building fails the moment one infected laptop is carried in.",
+        "The clock is a useful clue, but it doesn't turn a desk into proof.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## The castle problem\n\nFor a long time, networks were built like castles. There was a strong wall around the outside, and inside, people trusted each other. Being on the office network was treated almost like showing a pass.\n\nIt no longer fits. Staff work from home, programs run in the cloud, and one infected laptop carried through the door is inside the wall. An attacker who gets in once can wander from room to room, because nobody asks again.\n\n## The idea\n\n**Zero Trust** starts from the opposite end: **being on a certain network earns you nothing**. Each request for a resource is judged on its own, as if the network might already contain an attacker.\n\nIt doesn't mean that nobody is ever allowed in. It means that trust is not *assumed*. It has to be shown, for this request, now.\n\n## What is checked\n\nA decision can use many clues. The usual ones are:\n\n- **Who is asking,** and how surely we know it. Was there a second proof besides the password?\n- **Which device.** Is it known? Is it up to date? Has it reported anything strange?\n- **What they want.** Does this person need it for their work? This is least privilege, applied to each request.\n- **What is going on.** Is this normal for this person, at this hour, in this amount?\n\nThe answer holds for **one resource, for a limited time**. Being let into the calendar says nothing about the payroll. If the device falls behind on updates an hour later, the next request can be refused.\n\n## Who decides, and who carries it out\n\nNIST describes three parts:\n\n- The **policy engine** decides yes or no.\n- The **policy administrator** passes the decision on, and sets up or shuts down the connection.\n- The **policy enforcement point** stands in front of the resource and lets the traffic through, or doesn't.\n\nThe important point is that something stands in front of **each resource**, not only at the edge of the building.\n\n## It is not a product\n\nYou can't buy Zero Trust in a box. It is a way of planning, and most organisations move towards it step by step. Some products help. One kind is called **Zero Trust Network Access**, or **ZTNA**. It connects a person to **one application** after checking them, instead of letting them into the whole network.\n\nCompare this with a classic VPN. Many VPNs check you at the door and then give you the run of the house. If a thief steals that session, the thief gets the house as well. A VPN can be *part* of a Zero Trust plan, but logging in to one is not Zero Trust.\n\n## A word about SASE\n\nYou may also meet **SASE**, for Secure Access Service Edge. It means buying networking and security together, as one service from the cloud. The service often includes ZTNA, a web filter and a firewall. It suits organisations with many small offices and people on the road. Zero Trust is the idea, and SASE is one way to deliver parts of it.\n\n## Worked example\n\nA publisher keeps unpublished novels on a server. Under the old plan, anybody on the office network could open the folder. A trainee's infected laptop could too.\n\nUnder the new plan, each request to open a manuscript is checked. An editor opens hers from a train: she has confirmed the sign-in on her phone, the laptop is known and up to date, and the book is on her list. She gets in. The same editor then tries a book that belongs to another team. She is the same person, on the same laptop, a minute later. The answer is no, because she doesn't need it for her work.\n\nThat afternoon the infected laptop tries the server from a desk ten metres away from it. It is refused. The ten metres didn't count for anything."
+  },
+  "gate": {
+    "type": "CONSTRUCT_SET",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "ratio": 1
+    },
+    "prompt": "A company has moved its invoice system to Zero Trust. The policy allows a request only if all three points are true at that moment:\n• the person works in accounts\n• they have signed in today with a password and a second proof\n• they are using a company laptop that has every update\nThe policy has no other points. Select every request that the policy allows.",
+    "hints": [
+      "For each request, mark the facts that the policy asks about, and cross out the facts that it never mentions. Decide only from what you marked.",
+      "Check one point down the whole list before you start on the next, and try to find a reason to say no."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "set_f1",
+      "correct_set": [
+        "An accounts clerk in a café. Password and phone code this morning. Company laptop, every update installed",
+        "The head of accounts at head office. Password and phone code an hour ago. Company laptop, every update installed",
+        "A temporary accounts clerk on his first day, at a branch office. Password and security key today. Company laptop, every update installed",
+        "An accounts clerk at home at ten in the evening. Password and phone code two hours earlier. Company laptop, every update installed"
+      ],
+      "distractors": [
+        "An accounts clerk at her desk at head office. Password and phone code this morning. Company laptop, last month's update missing",
+        "An accounts clerk at head office. Password this morning, and the phone code was skipped because he is inside the building. Company laptop, every update installed",
+        "An accounts clerk at home. Password this morning, then connected through the company's VPN, which asked for nothing more. Company laptop, every update installed",
+        "The sales director at head office, who approves large invoices. Password and phone code today. Company laptop, every update installed",
+        "An accounts clerk at head office. Password and phone code today. Her own laptop, every update installed",
+        "An accounts clerk who was allowed in an hour ago. Password and phone code today. Company laptop, which has just reported a missing update",
+        "A network engineer from the IT department, sent to repair the invoice server. Password and security key today. Company laptop, every update installed"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+    "revisit": {
+      "missing": "Requests that meet all three points",
+      "extra": "Requests that fail at least one point"
+    }
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, think of a place where being inside is treated as proof, such as an office kitchen, a hospital corridor or a family computer. Write three things that a stranger who got in could reach without being asked anything. For the most valuable one, write the three questions you would ask at each request.",
+    "calibration_question": "Before checking against the reading: does one of your questions rest on where the person is standing? How long should a \"yes\" last?",
+    "accessible_equivalent": "Describe the place aloud, name the three things, and say which questions you would ask before each request."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.zerotrust.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences: Zero Trust gives no trust for being on a certain ______. It allows only what the person needs, which is called least ______. In NIST's model, the part that says yes or no is the policy ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "network",
+            "lan",
+            "place",
+            "site",
+            "location"
+          ],
+          [
+            "privilege"
+          ],
+          [
+            "engine"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The network proves nothing, access follows least privilege, and the policy engine makes the decision."
+    },
+    {
+      "id": "isc2.cc.zerotrust.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Decide what each statement relies on.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Trusts the network": [
+            "\"The request comes from our own building, so it doesn't need a password\"",
+            "\"She is on the VPN, so she may open any server\"",
+            "\"The printer and the payroll share a cable, so they may talk freely\""
+          ],
+          "Checks each request": [
+            "\"You may open this file now. The next file is a new question\"",
+            "\"He passed this morning, but his laptop has changed since, so we ask again\"",
+            "\"The director's request goes through the same test as the trainee's\""
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Trusts the network, Checks each request}; scored identically as bucket_assignment.",
+      "explanation": "Zero Trust judges each request by person, device and need. A place on the network, or an earlier yes, is not enough."
+    },
+    {
+      "id": "isc2.cc.zerotrust.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what Zero Trust means and what it checks. Then explain why signing in to a VPN is not Zero Trust by itself.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "trust",
+          "network",
+          "request",
+          "device",
+          "person",
+          "vpn",
+          "access",
+          "location"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Zero Trust gives no trust for a location or network. Each request is checked: the person, the device, and whether they need the access. A VPN often checks once, and then opens the whole network."
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+{
+  "items": {
+    "isc2.cc.osi-model::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "isc2.cc.osi-model::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Layer 7, application",
+        "2": "Layer 7, application",
+        "3": "Layer 3, network",
+        "4": "Layer 4, transport",
+        "5": "Layer 2, data link",
+        "6": "Layer 7, application",
+        "7": "Layer 3, network",
+        "8": "Layer 3, network",
+        "9": "Layer 4, transport",
+        "10": "Layer 2, data link"
+      }
+    },
+    "isc2.cc.osi-model::isc2.cc.osi.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "3",
+          "three"
+        ],
+        [
+          "2",
+          "two"
+        ],
+        [
+          "4",
+          "four"
+        ]
+      ]
+    },
+    "isc2.cc.osi-model::isc2.cc.osi.d7.order": {
+      "kind": "ORDER",
+      "answer": [
+        "D",
+        "B",
+        "C",
+        "G",
+        "F",
+        "E",
+        "A"
+      ]
+    },
+    "isc2.cc.core-protocols::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.core-protocols::gate": {
+      "kind": "SELECT",
+      "answer": [
+        "C",
+        "E",
+        "H",
+        "K"
+      ]
+    },
+    "isc2.cc.core-protocols::isc2.cc.protocols.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "22"
+        ],
+        [
+          "443"
+        ],
+        [
+          "53"
+        ]
+      ]
+    },
+    "isc2.cc.core-protocols::isc2.cc.protocols.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "ICMP",
+        "2": "ARP",
+        "3": "DNS",
+        "4": "DHCP",
+        "5": "ICMP",
+        "6": "DNS",
+        "7": "DHCP"
+      }
+    },
+    "isc2.cc.network-hardware::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.network-hardware::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Switch",
+        "2": "Router",
+        "3": "Access point",
+        "4": "Router",
+        "5": "Switch",
+        "6": "Access point",
+        "7": "Router",
+        "8": "Firewall",
+        "9": "Switch",
+        "10": "Firewall"
+      }
+    },
+    "isc2.cc.network-hardware::isc2.cc.hardware.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "switch"
+        ],
+        [
+          "router"
+        ],
+        [
+          "vlans",
+          "vlan",
+          "virtual lans",
+          "virtual lan"
+        ]
+      ]
+    },
+    "isc2.cc.network-hardware::isc2.cc.hardware.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "B",
+        "G",
+        "J",
+        "K"
+      ]
+    },
+    "isc2.cc.firewalls-segmentation::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.firewalls-segmentation::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Rule 5",
+        "2": "Rule 1",
+        "3": "Rule 2",
+        "4": "Rule 2",
+        "5": "Rule 1",
+        "6": "Rule 5",
+        "7": "Rule 3",
+        "8": "Rule 1",
+        "9": "Rule 5",
+        "10": "Rule 4"
+      }
+    },
+    "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "dmz",
+          "demilitarized zone",
+          "demilitarised zone"
+        ],
+        [
+          "stateful"
+        ],
+        [
+          "denying",
+          "deny",
+          "blocking",
+          "refusing",
+          "block",
+          "refuse",
+          "rejecting",
+          "dropping"
+        ]
+      ]
+    },
+    "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Stateful firewall",
+        "2": "IDS",
+        "3": "Stateless filter",
+        "4": "Stateful firewall",
+        "5": "Stateless filter",
+        "6": "IPS",
+        "7": "IPS",
+        "8": "IDS"
+      }
+    },
+    "isc2.cc.vpns::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "isc2.cc.vpns::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Sees nothing of it",
+        "2": "Sees only a tunnel",
+        "3": "Sees nothing of it",
+        "4": "Can read the page",
+        "5": "Sees only a tunnel",
+        "6": "Sees nothing of it",
+        "7": "Can read the page",
+        "8": "Can read the page",
+        "9": "Sees only a tunnel"
+      }
+    },
+    "isc2.cc.vpns::isc2.cc.vpns.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "tunnel"
+        ],
+        [
+          "gateway",
+          "concentrator",
+          "server"
+        ],
+        [
+          "ipsec"
+        ]
+      ]
+    },
+    "isc2.cc.vpns::isc2.cc.vpns.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Site to site",
+        "2": "Remote access",
+        "3": "Remote access",
+        "4": "Remote access",
+        "5": "Site to site",
+        "6": "Site to site"
+      }
+    },
+    "isc2.cc.zero-trust::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.zero-trust::gate": {
+      "kind": "SELECT",
+      "answer": [
+        "B",
+        "F",
+        "H",
+        "J"
+      ]
+    },
+    "isc2.cc.zero-trust::isc2.cc.zerotrust.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "network",
+          "lan",
+          "place",
+          "site",
+          "location"
+        ],
+        [
+          "privilege"
+        ],
+        [
+          "engine"
+        ]
+      ]
+    },
+    "isc2.cc.zero-trust::isc2.cc.zerotrust.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Checks each request",
+        "2": "Trusts the network",
+        "3": "Checks each request",
+        "4": "Trusts the network",
+        "5": "Trusts the network",
+        "6": "Checks each request"
+      }
+    },
+    "isc2.cc.wireless-security::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.wireless-security::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Evil twin",
+        "2": "Rogue access point",
+        "3": "Rogue access point",
+        "4": "Evil twin",
+        "5": "Weak protection",
+        "6": "Weak protection",
+        "7": "Missing separation",
+        "8": "Weak protection",
+        "9": "Missing separation",
+        "10": "Missing separation"
+      }
+    },
+    "isc2.cc.wireless-security::isc2.cc.wireless.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "wpa3",
+          "wpa 3",
+          "wpa-3"
+        ],
+        [
+          "enterprise"
+        ],
+        [
+          "twin"
+        ]
+      ]
+    },
+    "isc2.cc.wireless-security::isc2.cc.wireless.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "K"
+      ]
+    },
+    "isc2.cc.embedded-systems::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "isc2.cc.embedded-systems::gate": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Do now",
+        "2": "Wait for the planned stop",
+        "3": "Wait for the planned stop",
+        "4": "Wait for the planned stop",
+        "5": "Don't do",
+        "6": "Do now",
+        "7": "Do now",
+        "8": "Don't do",
+        "9": "Don't do"
+      }
+    },
+    "isc2.cc.embedded-systems::isc2.cc.embedded.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "plc",
+          "programmable logic controller"
+        ],
+        [
+          "scada"
+        ],
+        [
+          "iot",
+          "internet of things"
+        ]
+      ]
+    },
+    "isc2.cc.embedded-systems::isc2.cc.embedded.d7.constructset": {
+      "kind": "SELECT",
+      "answer": [
+        "A",
+        "C",
+        "E",
+        "F"
+      ]
+    },
+    "isc2.cc.defense-in-depth::guess": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "isc2.cc.defense-in-depth::gate": {
+      "kind": "SELECT",
+      "answer": [
+        "C",
+        "E",
+        "F",
+        "J"
+      ]
+    },
+    "isc2.cc.defense-in-depth::isc2.cc.depth.d1.cloze": {
+      "kind": "CLOZE",
+      "accept": [
+        [
+          "depth"
+        ],
+        [
+          "same",
+          "identical"
+        ],
+        [
+          "time"
+        ]
+      ]
+    },
+    "isc2.cc.defense-in-depth::isc2.cc.depth.d7.classify": {
+      "kind": "CLASSIFY",
+      "answer": {
+        "1": "Fail together",
+        "2": "Independent",
+        "3": "Fail together",
+        "4": "Independent",
+        "5": "Independent",
+        "6": "Fail together"
+      }
+    },
+    "quiz::d4_0": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "quiz::d4_2": {
+      "kind": "SELECT",
+      "answer": [
+        "D"
+      ]
+    },
+    "quiz::d4_5": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "quiz::d4_6": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    },
+    "quiz::d4_11": {
+      "kind": "SELECT",
+      "answer": [
+        "B"
+      ]
+    },
+    "quiz::cc_wireless": {
+      "kind": "SELECT",
+      "answer": [
+        "D"
+      ]
+    },
+    "quiz::cc_embedded": {
+      "kind": "SELECT",
+      "answer": [
+        "A"
+      ]
+    },
+    "quiz::cc_defense_in_depth": {
+      "kind": "SELECT",
+      "answer": [
+        "C"
+      ]
+    }
+  },
+  "recall": {
+    "isc2.cc.osi-model::isc2.cc.osi.d30.freerecall": {
+      "required_keywords": [
+        "router",
+        "frame",
+        "packet",
+        "ip",
+        "mac",
+        "network",
+        "layer",
+        "local"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.core-protocols::isc2.cc.protocols.d30.freerecall": {
+      "required_keywords": [
+        "telnet",
+        "ssh",
+        "password",
+        "encrypted",
+        "port",
+        "read",
+        "program",
+        "server"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.network-hardware::isc2.cc.hardware.d30.freerecall": {
+      "required_keywords": [
+        "firewall",
+        "switch",
+        "traffic",
+        "network",
+        "vlan",
+        "through",
+        "rules",
+        "path"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d30.freerecall": {
+      "required_keywords": [
+        "flat",
+        "zones",
+        "rules",
+        "attacker",
+        "everything",
+        "deny",
+        "allow",
+        "new"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.vpns::isc2.cc.vpns.d30.freerecall": {
+      "required_keywords": [
+        "tunnel",
+        "encrypted",
+        "gateway",
+        "ends",
+        "internet",
+        "password",
+        "updates",
+        "network"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.zero-trust::isc2.cc.zerotrust.d30.freerecall": {
+      "required_keywords": [
+        "trust",
+        "network",
+        "request",
+        "device",
+        "person",
+        "vpn",
+        "access",
+        "location"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.wireless-security::isc2.cc.wireless.d30.freerecall": {
+      "required_keywords": [
+        "rogue",
+        "evil",
+        "twin",
+        "network",
+        "name",
+        "guests",
+        "devices",
+        "permission"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.embedded-systems::isc2.cc.embedded.d30.freerecall": {
+      "required_keywords": [
+        "safety",
+        "test",
+        "stop",
+        "update",
+        "network",
+        "separate",
+        "firewall",
+        "process"
+      ],
+      "min_correct": 5
+    },
+    "isc2.cc.defense-in-depth::isc2.cc.depth.d30.freerecall": {
+      "required_keywords": [
+        "layers",
+        "fails",
+        "same",
+        "different",
+        "weakness",
+        "training",
+        "people",
+        "another"
+      ],
+      "min_correct": 5
+    }
+  }
+}

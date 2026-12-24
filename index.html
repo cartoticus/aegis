@@ -666,7 +666,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.13.1</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.14.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -977,7 +977,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">All of Domain 1 and 26 more topics so far. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1068,8 +1068,16 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.13.1';
+const APP_VERSION='1.14.0';
 const CHANGELOG=[
+ {v:'1.14.0',date:'Dec 2026',items:[
+   '<b>Every topic on the CC outline can now be proven with ARC.</b> The last nine are all about networking: network layers, protocols and ports, network hardware, firewalls, VPNs, Zero Trust, wireless security, embedded systems, and defense in depth. ARC covers 41 topics.',
+   '<b>Your readiness may go down a little.</b> Wireless security, embedded systems and defense in depth are new to AEGIS, so Domain 4 now has 12 topics instead of 9. You have not lost anything: your ticks, ARC progress, review schedule and quiz scores are the same.',
+   'Firewalls, VPNs and Zero Trust had a tick box but no lesson. Now they have one, with ARC on or off.',
+   'Six of the nine open in ARC after an earlier topic. The VPN topic waits for encryption fundamentals in Domain 5. The status page names the topic you need.',
+   '<b>Three short lessons are corrected.</b> A port number is a convention, not proof of the program behind it. TLS does not fit one OSI layer. A firewall does not see traffic between two computers on the same switch and subnet.',
+   'The Domain 4 quiz has eight new questions. The glossary has five new terms, and it no longer calls ZTNA another name for Zero Trust.',
+ ]},
  {v:'1.13.1',date:'Dec 2026',items:[
    '<b>Three Cert Map cards were showing old exams.</b> CySA+ is now CS0-004. CCSP shows the outline of 1 August 2026, and CISM the one of 3 November 2026.',
    'CISSP is marked <b>Upcoming</b>: a new outline applies from 15 April 2027. Until then, the April 2024 outline is still the exam.',
@@ -1896,11 +1904,11 @@ const DOMAINS=[
      ['d4_5','Firewalls & segmentation: VLANs, ACLs, DMZs, stateful vs stateless (+ IDS/IPS)','i'],
      ['d4_6','VPNs & secure tunneling: IPsec, OpenVPN, WireGuard, SSL/TLS','i'],
      ['d4_11','Zero Trust (ZTNA) & SASE: identity-centric, continuously-verified access','a'],
+     ['cc_wireless','Wireless security: WPA3, guest networks and false access points','b'],
      ['cc_cloud_models','Cloud basics: characteristics, service and deployment models','b'],
-     ['cc_shared_responsibility','Shared responsibility in the cloud','i']],
-   missing:['Wireless security',
-     'Embedded systems: industrial control systems and IoT',
-     'Defense in depth'],
+     ['cc_shared_responsibility','Shared responsibility in the cloud','i'],
+     ['cc_embedded','Embedded systems: industrial control systems (ICS) and IoT','i'],
+     ['cc_defense_in_depth','Defense in depth: layers that do not fail together','i']],
    res:[['ISC2','Official CC self-paced course'],['PRACTICE','Subnet & CIDR trainer in The Range'],['CONCEPT','Defense in depth & Zero Trust']],
    ai:'Segmentation isolates AI development environments from production data, and Zero Trust protects the pathways high-value training data travels.',
    drill:'subnet',drillLabel:'Subnet & CIDR trainer'},
@@ -1944,7 +1952,8 @@ const LVL_NAME={b:'Beg',i:'Int',a:'Adv'};
 /* Objective key -> ARC module id. Domain 1 since Phase 1; v1.8.0 (Phase 2) adds
    five pilot objectives across Domains 2-5, each gated by a Range trainer.
    v1.10.0 adds seven that had no lesson. Key order is the Today card's order, so
-   it follows DOMAINS (v1.11.0). v1.13.0 adds the last six topics outside networking. v1.12.0 adds eight exam topics; their keys carry
+   it follows DOMAINS (v1.11.0). v1.13.0 adds the last six topics outside networking.
+   v1.14.0 adds the last nine, so every topic on the CC outline is here. v1.12.0 adds eight exam topics; their keys carry
    no domain number, so a later outline change cannot make them wrong. Keys and module ids hold progress: never rename.
    The Domain 1 meters read ONLY the d1_* keys (arcDomain1ModuleIds); everything
    that should see every module uses arcAllModuleIds(). */
@@ -1969,9 +1978,18 @@ const ARC_OBJECTIVE_MAP={
   d3_3:'isc2.cc.d3.separation-of-duties',
   d3_4:'isc2.cc.d3.privileged-accounts',
   d3_5:'isc2.cc.d3.access-models',
+  d4_0:'isc2.cc.osi-model',
   d4_1:'isc2.cc.d4.subnetting',
+  d4_2:'isc2.cc.core-protocols',
+  d4_3:'isc2.cc.network-hardware',
+  d4_5:'isc2.cc.firewalls-segmentation',
+  d4_6:'isc2.cc.vpns',
+  d4_11:'isc2.cc.zero-trust',
+  cc_wireless:'isc2.cc.wireless-security',
   cc_cloud_models:'isc2.cc.cloud-models',
   cc_shared_responsibility:'isc2.cc.shared-responsibility',
+  cc_embedded:'isc2.cc.embedded-systems',
+  cc_defense_in_depth:'isc2.cc.defense-in-depth',
   cc_threat_intel:'isc2.cc.threat-actors-intelligence',
   d5_0:'isc2.cc.data-handling',
   d5_2:'isc2.cc.d5.logging-monitoring',
@@ -2144,8 +2162,8 @@ const LESSONS={
 3 Network      ----> Internet    (IP addresses)
 2 Data Link    |---> Link        (MAC, frames)
 1 Physical     |                 (the wire)</div>
-  <p>Why a security pro cares: <b>every control and every attack lives at a layer.</b> A firewall filtering IPs works at Layer 3; TLS encryption sits up around Layer 6/7; MAC spoofing is a Layer 2 attack. Naming the layer tells you where to defend.</p>
-  <div class="l-eg"><b>Worked example</b>Your web request gets a TCP header with a port (L4), then an IP header with addresses (L3), then a frame with MAC addresses (L2), then becomes bits on the wire (L1). The server reverses the process to read it.</div>`},
+  <p>Why a security pro cares: <b>most network attacks and network controls work at a particular layer.</b> A firewall filtering IPs works at Layer 3; MAC spoofing is a Layer 2 attack. TLS encryption runs on top of TCP and doesn't fit neatly into one OSI layer, so books place it differently. Naming the layer tells you where to defend.</p>
+  <div class="l-eg"><b>Worked example</b>Your web request gets a TCP header with a port (L4), then an IP header with addresses (L3), then a frame with MAC addresses (L2), then becomes bits on the wire (L1). Each router on the way takes off the frame and adds a new one for the next stretch, so your MAC address never leaves your own network. The server takes off the last headers to read the request.</div>`},
 
  d4_1:{title:'IP Addressing & Subnetting',lvl:'b',html:`
   <p>An IPv4 address is <b>32 bits</b>, written as four octets like <b>192.168.1.10</b>. A <b>subnet mask</b> / CIDR prefix splits every address into a <i>network</i> part and a <i>host</i> part.</p>
@@ -2160,29 +2178,31 @@ const LESSONS={
   <div class="l-eg"><b>Practice it</b>The <b>Subnet & CIDR Trainer</b> generates fresh problems with real bit-math and shows the working each time. That's where this concept actually sticks.</div>`},
 
  d4_2:{title:'Core Protocols & Ports',lvl:'b',html:`
-  <p>Protocols are the agreed languages devices speak; <b>ports</b> (0-65535) are the numbered doors where each service listens. Memorize these — they show up constantly in scans, logs, and the exam:</p>
+  <p>Protocols are the agreed languages devices speak; <b>ports</b> (0-65535) are the numbered doors where each service usually listens. Learn these, because they show up constantly in scans and logs:</p>
   <ul>
    <li><b>DNS · 53</b> — resolves names to IP addresses</li>
    <li><b>DHCP · 67/68</b> — hands out IP configuration automatically</li>
-   <li><b>HTTP · 80 / HTTPS · 443</b> — web traffic (443 is encrypted)</li>
+   <li><b>HTTP · 80 / HTTPS · 443</b> — web traffic (HTTPS is encrypted)</li>
    <li><b>SSH · 22</b> — encrypted remote administration</li>
-   <li><b>FTP · 21</b> — file transfer (unencrypted)</li>
+   <li><b>FTP · 21</b> — file transfer (unencrypted). <b>SFTP</b> does the same job inside SSH, on 22</li>
+   <li><b>POP3 · 110 / IMAP · 143</b> — fetching email (unencrypted). Inside TLS, they use 995 and 993</li>
+   <li><b>Telnet · 23</b> — remote administration without encryption. Use SSH instead</li>
    <li><b>ARP</b> — maps an IP to a MAC address on the local network</li>
    <li><b>ICMP</b> — diagnostics like ping and traceroute</li>
   </ul>
-  <p>Security angle: knowing the defaults lets you spot the odd one out, and you should always prefer the encrypted variant — HTTPS over HTTP, SSH over Telnet.</p>
-  <div class="l-eg"><b>Worked example</b>Traffic to port <b>23</b> (Telnet) in your logs is a red flag: it's plaintext, so credentials cross the wire in the clear. SSH on port 22 does the same job encrypted.</div>`},
+  <p>Security angle: knowing the defaults lets you spot the odd one out. But a port is a convention, not proof: any program can use any port, and harmful ones often pick a busy one such as 443. You should also always prefer the encrypted variant — HTTPS over HTTP, SSH over Telnet.</p>
+  <div class="l-eg"><b>Worked example</b>Traffic to port <b>23</b> (Telnet) in your logs is a red flag: it's probably Telnet, which is plaintext, so credentials cross the wire in the clear. SSH on port 22 does the same job encrypted.</div>`},
 
  d4_3:{title:'Network Hardware & Topologies',lvl:'b',html:`
   <p>Four devices move and guard traffic. Knowing which layer each works at tells you what it can filter:</p>
   <ul>
    <li><b>Switch</b> — connects devices within a LAN; forwards by <b>MAC</b> address (Layer 2).</li>
    <li><b>Router</b> — connects <i>different</i> networks; forwards by <b>IP</b> (Layer 3). A common place for rules.</li>
-   <li><b>Firewall</b> — allows or blocks traffic by ruleset; the policy enforcement point.</li>
+   <li><b>Firewall</b> — allows or blocks traffic by ruleset.</li>
    <li><b>Access point (AP)</b> — bridges wireless clients onto the wired network.</li>
   </ul>
-  <p><b>Topology</b> is how they're arranged; the <b>star</b> (everything to a central switch) dominates today. The switch/router boundary is where you segment and filter traffic between trust zones.</p>
-  <div class="l-eg"><b>Worked example</b>Guest Wi-Fi rides its own VLAN and is routed through a firewall that blocks it from the internal network — so a compromised guest laptop can reach the internet but not your file server.</div>`},
+  <p><b>Topology</b> is how they're arranged; the <b>star</b> (everything to a central switch) dominates today. The switch/router boundary is where you segment and filter traffic between trust zones. A firewall judges only what passes through it: two computers on the same switch and the same subnet normally talk directly, and the firewall never sees that traffic.</p>
+  <div class="l-eg"><b>Worked example</b>Guest Wi-Fi has its own <b>VLAN</b> (a separate group on the same switch, which can't reach the other groups directly) and is routed through a firewall that blocks it from the internal network — so a compromised guest laptop can reach the internet but not your file server.</div>`},
 
  d4_4:{title:'NAT & Port Forwarding',lvl:'b',html:`
   <p><b>NAT</b> (Network Address Translation) rewrites IP addresses as traffic crosses a boundary — most often letting many private hosts share one public IP.</p>
@@ -2445,7 +2465,31 @@ const QUIZ=[
    e:'Disabling the account ends <b>logical</b> access. The badge gives <b>physical</b> access, which has to be ended separately.'},
   {d:'d5',q:'A report is mostly public information, but one page lists patients\' diagnoses. How should the whole report be classified?',
    o:['By its most sensitive page','By what most of its pages contain','By the average of all its pages','By the job title of its author'],a:0,
-   e:'Anyone who gets the report gets every page. The <b>most sensitive part</b> sets the level, unless that part is removed first.'}
+   e:'Anyone who gets the report gets every page. The <b>most sensitive part</b> sets the level, unless that part is removed first.'},
+  {d:'d4',q:'A packet passes through three routers on its way to a server. What normally changes at each router?',
+   o:['The destination port','The MAC addresses in the frame','The destination IP address','The contents of the web page'],a:1,
+   e:'Each router builds a new frame for the next stretch, with new <b>MAC addresses</b>. The destination IP address says where the packet must end up, so it normally stays the same.'},
+  {d:'d4',q:'A firewall log shows steady outgoing traffic to port 443. What can you say for certain?',
+   o:['Someone is browsing the web','The traffic is harmless','The traffic is encrypted with TLS','Which port the traffic uses, but not which program sends it'],a:3,
+   e:'A port number is a <b>convention</b>. HTTPS usually uses 443, but any program can. To know more, look at the traffic or at the program that sends it.'},
+  {d:'d4',q:'A firewall reads its rules from the top down, and the first match decides. Rule 1 denies the café network to everywhere. Rule 2 allows everyone to the web server. What happens when a café laptop calls the web server?',
+   o:['It is refused by rule 1','It is allowed by rule 2','It is allowed, because allow rules beat deny rules','It is refused, because no rule matches'],a:0,
+   e:'Rule 1 matches first, so the firewall never reaches rule 2. To let the café in, the exception must stand <b>above</b> rule 1.'},
+  {d:'d4',q:'An employee uses a remote access VPN and opens an internal page that uses plain HTTP. Where does the page travel without encryption?',
+   o:['Nowhere, because the VPN covers the whole path','Between the laptop and the Wi-Fi','Between the VPN gateway and the internal server','Between the internet provider and the VPN gateway'],a:2,
+   e:'The tunnel runs from the laptop to the <b>VPN gateway</b>. After that, the page is only as protected as it was made, and plain HTTP is readable.'},
+  {d:'d4',q:'Which practice best fits a Zero Trust approach?',
+   o:['Let every device in the head office reach the file server','Check the user, the device and the need each time a resource is requested','Check the password and a phone code at the VPN, then open the whole network','Trust the servers in the data centre because they are behind a firewall'],a:1,
+   e:'Zero Trust gives nothing for being on a certain network. Each request is judged on <b>who</b> asks, from <b>which device</b>, and whether they <b>need</b> it.'},
+  {d:'d4',q:'Laptops in a hotel lobby are joining an access point that uses the hotel\'s network name. The hotel does not own it, and it is not connected to the hotel\'s network. What is it?',
+   o:['A guest network','A rogue access point on the hotel\'s network','A mesh network','An evil twin'],a:3,
+   e:'An <b>evil twin</b> copies a network\'s name so that devices join it by mistake. A rogue access point is connected to the organization\'s own network without permission.'},
+  {d:'d4',q:'A factory controller has a known fault, and it can\'t be updated for six months. What should be done first?',
+   o:['Put it on a separate network and allow only the connections it needs','Install the update at once, during production','Do nothing until the update is due','Connect it to the internet so that its maker can watch it'],a:0,
+   e:'When a system can\'t be fixed yet, <b>compensating controls</b> such as separation reduce the risk. An unplanned update could stop the process or endanger people.'},
+  {d:'d4',q:'A company relies on one strong firewall. Which addition gives the most defense in depth against a stolen password?',
+   o:['A second firewall of the same model with the same rules','A longer password rule','A second proof at sign-in, and an alert for unusual sign-ins','A rule that passwords are changed every month'],a:2,
+   e:'Depth comes from <b>different</b> layers that still work after one has failed. A second firewall lets the same sign-in through. A longer password, or a new one every month, can be stolen too.'}
 ];
 
 const IR_TREE={
@@ -3302,7 +3346,9 @@ const GLOSSARY={
  ssh:{t:'SSH',aka:[],d:'d4',def:`Secure Shell — encrypted remote administration on port 22.`,why:`It replaced plaintext tools like Telnet; credentials never cross the wire in the clear.`,ex:`Logging into a Linux server securely from your laptop.`},
  https:{t:'HTTPS',aka:[],d:'d4',def:`Encrypted web traffic (HTTP over TLS) on port 443.`,why:`It protects data in transit; plain HTTP exposes everything to eavesdroppers.`,ex:`The padlock in your browser when banking online.`},
  vpn:{t:'VPN',aka:['virtual private network'],d:'d4',def:`An encrypted tunnel that carries traffic securely across an untrusted network.`,why:`It extends a private network safely over the public internet.`,ex:`A remote worker reaching the office network from a coffee shop.`},
- zerotrust:{t:'Zero Trust',aka:['ZTNA'],d:'d4',def:`"Never trust, always verify" — no implicit trust based on network location.`,why:`It counters the flat-network problem where one breach means total access.`,ex:`Re-authenticating and authorizing every request, even from inside the LAN.`},
+ wpa3:{t:'WPA3',aka:[],d:'d4',def:`The current standard that protects Wi-Fi traffic. WPA2 is the one before it.`,why:`Radio passes through walls, so wireless traffic needs its own encryption.`,ex:`An access point set to WPA3, with WPA2 allowed for older devices.`},
+ zerotrust:{t:'Zero Trust',aka:[],d:'d4',def:`"Never trust, always verify" — no implicit trust based on network location.`,why:`It counters the flat-network problem where one breach means total access.`,ex:`Re-authenticating and authorizing every request, even from inside the LAN.`},
+ ztna:{t:'ZTNA',aka:['zero trust network access'],d:'d4',def:`Zero Trust Network Access — a service that connects a checked person and device to one application, not to the whole network.`,why:`It is one way to apply Zero Trust, and it limits what a stolen session can reach.`,ex:`A contractor who can open the ticket system and see nothing else.`},
  dmz:{t:'DMZ',aka:['demilitarized zone'],d:'d4',def:`A buffer network zone that exposes public-facing services while shielding the internal network.`,why:`It contains a compromised public server from reaching internal systems.`,ex:`A web server sitting in the DMZ, separated from the internal database.`},
  defenseindepth:{t:'Defense in Depth',aka:[],d:'d4',def:`Layering multiple, overlapping controls so no single failure is catastrophic.`,why:`Any one control can fail; layers ensure an attacker must beat several.`,ex:`A firewall, plus IDS, plus segmentation, plus endpoint protection.`},
  siem:{t:'SIEM',aka:[],d:'d5',def:`Security Information and Event Management — centralizes and correlates logs to surface incidents.`,why:`It turns a flood of raw logs into actionable alerts for analysts.`,ex:`Correlating failed logins across servers to spot a brute-force attack.`},
@@ -3331,6 +3377,7 @@ const GLOSSARY={
  iam:{t:'IAM',aka:['identity and access management'],d:'d3',def:`Identity and Access Management — managing digital identities and what they can reach.`,why:`It's the backbone of enforcing least privilege at scale.`,ex:`Central control of joiner/mover/leaver accounts across every app.`},
  soc:{t:'SOC',aka:['security operations center'],d:'d5',def:`Security Operations Center — the team and facility that monitors and responds to threats.`,why:`It's the front line of detection and incident response.`,ex:`Analysts watching SIEM alerts around the clock.`},
  mitm:{t:'MITM',aka:['man-in-the-middle','man in the middle'],d:'d4',def:`A Man-in-the-Middle attack secretly intercepts communication between two parties.`,why:`It breaks confidentiality and integrity by sitting invisibly between victims.`,ex:`An attacker on public Wi-Fi relaying and reading your traffic.`},
+ eviltwin:{t:'Evil Twin',aka:[],d:'d4',def:`A false access point that copies the name of a real network, so that devices join it by mistake.`,why:`Its owner can watch the victims' traffic or show them a fake sign-in page.`,ex:`A second "Airport-WiFi" run from a backpack.`},
  sqli:{t:'SQL Injection',aka:['SQLi'],d:null,def:`Injecting malicious SQL into an app's input to manipulate its database.`,why:`A classic, high-impact web flaw that can dump or destroy whole databases.`,ex:`Typing a crafted value into a login box to bypass the check.`},
  xss:{t:'XSS',aka:['cross-site scripting'],d:null,def:`Cross-Site Scripting — injecting scripts that run in other users' browsers on a trusted site.`,why:`It can steal sessions and credentials from users of a legitimate site.`,ex:`A comment field that runs attacker JavaScript when others view it.`},
  c2:{t:'C2',aka:['command and control','command-and-control'],d:'d5',def:`Command and Control — the channel malware uses to receive orders from an attacker.`,why:`Spotting C2 traffic is key to catching an active intrusion.`,ex:`Malware "beaconing" out to an attacker's server every minute.`},
@@ -3345,7 +3392,9 @@ const GLOSSARY={
  bia:{t:'BIA',aka:['business impact analysis'],d:'d2',def:`Business Impact Analysis — identifies critical functions and how long they can be down.`,why:`It's the foundation that sets recovery priorities, RTOs, and RPOs.`,ex:`Finding that order processing can't be down more than two hours.`},
  tcpip:{t:'TCP/IP',aka:['TCP/IP model'],d:'d4',def:`The 4-layer model (Link, Internet, Transport, Application) that runs the internet.`,why:`It's the practical stack every packet travels — the OSI model's real-world cousin.`,ex:`A request wrapped in TCP, then IP, then a link-layer frame.`},
  port:{t:'Port',aka:[],d:'d4',def:`A numbered endpoint (0–65535) where a service listens for traffic.`,why:`Knowing default ports lets you spot the odd service out in a scan or log.`,ex:`HTTPS on 443, SSH on 22, DNS on 53.`},
- iot:{t:'IoT',aka:['internet of things'],d:null,def:`Internet of Things — everyday devices (cameras, sensors, appliances) connected to networks.`,why:`They're often poorly secured, making them easy footholds and botnet recruits.`,ex:`A cheap smart camera conscripted into a DDoS botnet.`},
+ iot:{t:'IoT',aka:['internet of things'],d:'d4',def:`Internet of Things — everyday devices (cameras, sensors, appliances) connected to networks.`,why:`They're often poorly secured, making them easy footholds and botnet recruits.`,ex:`A cheap smart camera conscripted into a DDoS botnet.`},
+ ot:{t:'OT',aka:['operational technology'],d:'d4',def:`Operational technology — systems that sense or control the physical world. Industrial control systems (ICS) are the main kind.`,why:`A failure can injure people, so safety and steady running come first.`,ex:`The controllers that run a town's water pumps.`},
+ plc:{t:'PLC',aka:['programmable logic controller'],d:'d4',def:`Programmable logic controller — a small, tough computer that reads sensors and works valves and motors.`,why:`It often stays in use for many years and is hard to update, so it needs protection around it.`,ex:`The controller that opens and closes a valve in a factory.`},
  apt:{t:'APT',aka:['advanced persistent threat'],d:null,def:`Advanced Persistent Threat — a skilled, well-resourced attacker who stays hidden long-term.`,why:`APTs pursue espionage or sabotage while evading normal defenses.`,ex:`A nation-state group quietly inside a network for months.`},
  bruteforce:{t:'Brute Force',aka:['brute-force'],d:'d5',def:`Trying many passwords or keys until one works.`,why:`It's why length and lockouts matter — they make brute force impractical.`,ex:`Automated tools guessing thousands of passwords per second.`},
  sso:{t:'SSO',aka:['single sign-on'],d:'d3',def:`Single Sign-On — one login grants access to many connected systems.`,why:`Great for usability, but a compromised SSO account is high-impact.`,ex:`Signing in once to reach email, chat, and files.`},
@@ -4434,7 +4483,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all of Domain 1 plus 26 objectives in Domains 2–5 so far), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

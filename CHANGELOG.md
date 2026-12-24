@@ -2,6 +2,15 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.14.0 — Dec 2026
+
+- **Every topic on the CC outline can now be proven with ARC.** The last nine are all about networking: network layers, protocols and ports, network hardware, firewalls, VPNs, Zero Trust, wireless security, embedded systems, and defense in depth. ARC covers 41 topics.
+- **Your readiness may go down a little.** Wireless security, embedded systems and defense in depth are new to AEGIS, so Domain 4 now has 12 topics instead of 9. You have not lost anything: your ticks, ARC progress, review schedule and quiz scores are the same.
+- Firewalls, VPNs and Zero Trust had a tick box but no lesson. Now they have one, with ARC on or off.
+- Six of the nine open in ARC after an earlier topic. The VPN topic waits for encryption fundamentals in Domain 5. The status page names the topic you need.
+- **Three short lessons are corrected.** A port number is a convention, not proof of the program behind it. TLS does not fit one OSI layer. A firewall does not see traffic between two computers on the same switch and subnet.
+- The Domain 4 quiz has eight new questions. The glossary has five new terms, and it no longer calls ZTNA another name for Zero Trust.
+
 ## v1.13.1 — Dec 2026
 
 - **Three Cert Map cards were showing old exams.** CySA+ is now CS0-004. CCSP shows the outline of 1 August 2026, and CISM the one of 3 November 2026.

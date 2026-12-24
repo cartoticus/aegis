@@ -1,0 +1,78 @@
+{
+ "reviewer": "C",
+ "items": {
+  "isc2.cc.firewalls-segmentation::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanations are true and clear, and give away no gate answer. They mention the web server/database pair also used in gate rule 4, but not the first-match logic or a port."
+  },
+  "isc2.cc.firewalls-segmentation::gate": {
+   "answer": {
+    "1": "Rule 5",
+    "2": "Rule 1",
+    "3": "Rule 2",
+    "4": "Rule 2",
+    "5": "Rule 1",
+    "6": "Rule 5",
+    "7": "Rule 3",
+    "8": "Rule 1",
+    "9": "Rule 5",
+    "10": "Rule 4"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "One defensible bucket per statement. Likely learner slips are 4 (rule 3 names guest Wi-Fi but rule 2 matches first) and 5 (rule 1 beats the guest deny); both are fair and taught by the lesson. Lesson nits: 'a break-in anywhere is a break-in everywhere' is overstated (flat means reachable, not automatically compromised), and the zoo example never lists the rule letting the public reach the website. Lesson does not reuse the gate case. Not mainly a repeat of earlier topics; deny by default only lightly touches hardening and least privilege."
+  },
+  "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d1.cloze": {
+   "answer": [
+    "DMZ",
+    "stateful",
+    "denying"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 3: the grammar wants 'denying' while the lesson says 'deny everything else'; learners may type deny, refusing, blocking or dropping, so accept these. Blank 1 should also accept 'demilitarized zone' and 'screened subnet'."
+  },
+  "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d7.classify": {
+   "answer": {
+    "1": "Stateful firewall",
+    "2": "IDS",
+    "3": "Stateless filter",
+    "4": "Stateful firewall",
+    "5": "Stateless filter",
+    "6": "IPS",
+    "7": "IPS",
+    "8": "IDS"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 3 is nearly the lesson's own wording; acceptable in a drill. All eight have one best answer."
+  },
+  "isc2.cc.firewalls-segmentation::isc2.cc.firewalls.d30.freerecall": {
+   "answer": "On a flat network every machine can reach every other one, so an attacker who takes over one weak device can go straight on to try the servers and files. When the network is divided into zones, traffic between them must pass a firewall, so the attacker is held in one zone unless a rule gives them a way through, and refused attempts show up in the log. Deny by default means you list only the connections that are needed and refuse everything else. That is safer than a list of forbidden things, because such a list misses whatever nobody thought of, while deny by default blocks new or unknown traffic automatically.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "isc2.cc.firewalls-segmentation::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Overlaps the prompt's 'from the top down', but targets the real mistake of jumping to the rule that names the caller (statements 4 and 5)."
+  },
+  "isc2.cc.firewalls-segmentation::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a checking method that helps with near misses such as statements 1, 6 and 9, without naming them."
+  }
+ }
+}

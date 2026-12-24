@@ -1,0 +1,187 @@
+{
+  "id": "isc2.cc.embedded-systems",
+  "version": "1.0.0",
+  "domain": "Networking & Cloud Security",
+  "dag_branch": "cc.d4.network-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.firewalls-segmentation"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-phase3/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-82r3",
+      "nist-ir8259r1",
+      "cisa-ics-defense-in-depth",
+      "cisa-segmentation"
+    ]
+  },
+  "content": {
+    "title": "Embedded Systems: Industrial Control and IoT",
+    "prequestion": {
+      "prompt": "Before reading: an office scans its own network every night to find weak points. Is it safe to run the same scan on a factory's machines?",
+      "options": [
+        "Yes, a scan only looks",
+        "Yes, if it runs at night",
+        "No, old controllers can be upset by it",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A scan sends messages to every device. Some old controllers stop or misbehave when they get messages they don't expect, and then a real machine stops.",
+      "why_not": [
+        "It does more than look. It knocks on every device and waits for an answer, and not every controller can cope with that.",
+        "Many factories run all night. Even when they don't, a controller that has stopped is a problem in the morning.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Computers that don't look like computers\n\nAn **embedded system** is a computer built into something else: a lift, a pacemaker, a door lock, a crane. It usually does one job for many years, and nobody thinks of it as a computer at all.\n\nTwo groups matter most for security:\n\n- **IoT**, the internet of things, means everyday devices that connect to a network, such as cameras, thermostats and speakers.\n- **Industrial control systems**, or **ICS**, run physical processes in factories, power stations and waterworks. You will also meet the wider name **OT**, operational technology: any system that senses or changes the physical world.\n\n## Three words from the factory\n\n- A **PLC**, a programmable logic controller, is a small, tough computer that reads sensors and works valves and motors.\n- **SCADA** is a system that watches and controls equipment spread over a wide area, such as a pipeline, from one centre.\n- A **DCS**, a distributed control system, runs one large site, such as a refinery.\n\n## When a mistake can hurt someone\n\nIn an office, a failed computer costs time and money. In a plant, it can flood a street or injure someone. So the priorities change. **Human safety** comes first, and then keeping the process running. Secrecy still matters, but it seldom leads.\n\nThat turns some good office habits into bad plant habits:\n\n| | Office | Plant |\n|---|---|---|\n| Restart | Annoying | May need a stop planned weeks ahead |\n| Updates | Install quickly | Test first, then install at a planned stop |\n| Lifetime | A few years | Often 10 to 15 years or more |\n| Extra security software | Usually fine | May not fit, or may slow the controller |\n| Scanning the network | Routine | Sends messages that can upset old controllers |\n\n## If you can't fix it, fence it\n\nWhat do you do about a known fault that can't be repaired today? You put other protection around it. These are called **compensating controls**. The strongest is **separation**:\n\n- Keep the control network apart from the office network, with a firewall and often a DMZ in between.\n- Never connect a controller straight to the internet.\n- If the maker must help from afar, let them in through one guarded entrance with a second proof, only while they are needed.\n- Watch the traffic. Machines do the same things every day, so anything new stands out. *Listening* to a copy of the traffic is safe, because it sends nothing to the machines.\n\n## Small devices at home and at work\n\nIoT devices have some of the same problems on a smaller scale. They are cheap, they have little memory, and their makers may stop sending updates while the device still works. Many arrive with a password that is printed in the manual.\n\nBefore you buy one, ask how long it will get updates. When it arrives, change the password, turn off what you don't need, and put it on a network of its own. When the updates end, plan to replace it.\n\n## Worked example\n\nA bakery's ovens are run by a controller that is eleven years old. The maker no longer sends updates, and a new controller costs as much as a van. The bakery can't fix the weakness, so it fences it in.\n\nThe ovens get their own network. Only one computer, in the baker's office, may talk to them, and it can't read email or browse the web. A listening device learns what normal looks like. One night it reports that a tablet from the shop has tried to reach the ovens. The rules had already refused it. The gas cut-off on each oven is mechanical and was never part of the network, so even a perfect attack could not have disabled it."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 200,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "A waterworks has written these rules for its control network. If more than one rule fits, the strictest one counts, and the strictest is \"Don't do\".\n• Do now: it sends nothing to the controllers and changes nothing.\n• Wait for the planned stop: it changes or interrupts something that the pumps or valves depend on.\n• Don't do: it links the controllers directly to the internet or the office network, or takes away a safety device.\nSort each proposal.",
+    "hints": [
+      "Imagine that you are standing beside the pumps while the work is done. For each proposal, say what you would see or hear change.",
+      "Read each proposal twice: once for what it does to the machines, and once for what it leaves behind when the work is finished."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Do now": [
+          "Record a copy of the network traffic, to learn which devices talk to each other",
+          "Photograph the label on each controller, to list its model and age",
+          "Compare last month's alarm log with the shift diary"
+        ],
+        "Wait for the planned stop": [
+          "Install the urgent security update that the maker of the pump controller released today",
+          "Give the valve controller a new password, which makes it restart",
+          "Move the pump controllers behind a new firewall, which cuts their connection for an hour"
+        ],
+        "Don't do": [
+          "Open a port on the internet line, so that the maker's engineer can reach the pump controller from home",
+          "Run a cable from the pump controllers to the office switch, so that managers can watch the figures live",
+          "Turn off the high-pressure cut-out, because it keeps stopping the pumps for no clear reason"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Do now, Wait for the planned stop, Don't do}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, walk through your home, school or workplace and list ten things with a computer inside that nobody calls a computer. For each, write what would happen if it stopped, and what would happen if a stranger controlled it. Choose the most worrying one, and write how you would fence it in without changing the device itself.",
+    "calibration_question": "Before checking against the reading: did you put safety ahead of secrecy where it mattered? Who sends updates for the device you chose, and until when?",
+    "accessible_equivalent": "List the ten things aloud, say what a stop or a stranger would mean for each, and describe the fence for one of them."
+  },
+  "drills": [
+    {
+      "id": "isc2.cc.embedded.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the abbreviations: a small, tough computer that works valves and motors is a ______. A system that watches and controls equipment over a wide area from one centre is ______. Everyday devices that connect to a network are called the ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "plc",
+            "programmable logic controller"
+          ],
+          [
+            "scada"
+          ],
+          [
+            "iot",
+            "internet of things"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A PLC works the machinery, SCADA watches a wide area from one centre, and IoT means everyday connected devices."
+    },
+    {
+      "id": "isc2.cc.embedded.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select every reason why an industrial controller is often harder to protect than an office laptop.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "It is expected to work for fifteen years",
+          "A restart has to be planned weeks ahead",
+          "It has little room for extra security software",
+          "A failed update can stop a physical process"
+        ],
+        "distractors": [
+          "It is replaced every two or three years",
+          "Its software is made to order, so it has no faults",
+          "A firewall in front of it would stop it from working",
+          "Its network traffic is different every day",
+          "Its owner restarts it several times a day",
+          "It gets updates more often than a laptop",
+          "Keeping its data secret matters more than safety"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Long life, rare restarts, little spare memory and physical consequences all make it harder. A firewall can still stand in front of it."
+    },
+    {
+      "id": "isc2.cc.embedded.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why a plant doesn't install a security update at once, as an office would. Then explain what it does to protect a controller that can't be updated yet.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "safety",
+          "test",
+          "stop",
+          "update",
+          "network",
+          "separate",
+          "firewall",
+          "process"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A bad update could stop a physical process and put safety at risk, so the plant will test it and wait for a planned stop. Until then, it keeps the controller on a separate network behind a firewall, and watches the traffic."
+    }
+  ]
+}
