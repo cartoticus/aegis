@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.14.0",
+  "generated_for": "AEGIS 1.15.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -369,6 +369,52 @@
       "dag_branch": "cc.d5.security-ops",
       "prerequisites": [
         "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "ai-attacks.arc-module.json",
+      "id": "aegis.ai.attacks",
+      "title": "Attacks on AI Systems",
+      "dag_branch": "aegis.ai-security",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "ai-data-and-output.arc-module.json",
+      "id": "aegis.ai.data-and-output",
+      "title": "When AI Leaks Data or Gets It Wrong",
+      "dag_branch": "aegis.ai-security",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "ai-agents.arc-module.json",
+      "id": "aegis.ai.agents",
+      "title": "Limiting AI Agents",
+      "dag_branch": "aegis.ai-security",
+      "prerequisites": [
+        "isc2.cc.d3.least-privilege",
+        "aegis.ai.attacks"
+      ]
+    },
+    {
+      "file": "ai-offense-defense.arc-module.json",
+      "id": "aegis.ai.offense-and-defense",
+      "title": "AI in Attack and Defense",
+      "dag_branch": "aegis.ai-security",
+      "prerequisites": [
+        "isc2.cc.d5.security-awareness"
+      ]
+    },
+    {
+      "file": "ai-risk-management.arc-module.json",
+      "id": "aegis.ai.risk-management",
+      "title": "Managing AI Risk",
+      "dag_branch": "aegis.ai-security",
+      "prerequisites": [
+        "isc2.cc.d1.risk-lifecycle"
       ]
     }
   ]

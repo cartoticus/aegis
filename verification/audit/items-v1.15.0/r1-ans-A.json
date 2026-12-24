@@ -1,0 +1,474 @@
+{
+ "reviewer": "A",
+ "items": {
+  "aegis.ai.attacks::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.agents::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.offense-and-defense::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Explanation line 3: 'An answer can be found out' is hard to parse for an entry-level reader; 'A forger can find out the answer beforehand' is clearer. Content is right."
+  },
+  "aegis.ai.risk-management::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.attacks::gate": {
+   "answer": {
+    "1": "Hidden orders",
+    "2": "Evasion",
+    "3": "Poisoning",
+    "4": "Evasion",
+    "5": "Hidden orders",
+    "6": "Poisoning",
+    "7": "Hidden orders",
+    "8": "Jailbreaking",
+    "9": "Jailbreaking",
+    "10": "Poisoning"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 5 (white-on-white line in a job application) is close to the lesson's worked example (tiny print in a letter, addressed to the AI). No other bucket is defensible. Topic is new, not a repeat of earlier security topics."
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d1.cloze": {
+   "answer": [
+    "injection",
+    "jailbreaking",
+    "poisoning"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d7.constructset": {
+   "answer": [
+    "A",
+    "B",
+    "C",
+    "G"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The four answers are the lesson's bullet list almost one for one. G limits harm only through detection and response, but the lesson supports it."
+  },
+  "aegis.ai.attacks::aegis.ai.attacks.d30.freerecall": {
+   "answer": "In prompt injection, an outsider hides orders in something the AI reads, such as a web page, while the model is in normal use; the user is innocent. In jailbreaking, the user writes the words and talks the model out of its safety rules, for example with an invented story. In poisoning, an attacker changes the examples the model learns from, usually before launch, so it learns something false. A filter alone fails because the same order can be worded endlessly, translated or hidden in a picture, and the model cannot reliably tell data from orders. So I would also limit the damage: little access, a person confirming important actions, no reachable passwords, and logs that someone checks.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::gate": {
+   "answer": {
+    "1": "Invented answer",
+    "2": "Used without a check",
+    "3": "Data exposed",
+    "4": "Unfair result",
+    "5": "Data exposed",
+    "6": "Used without a check",
+    "7": "Invented answer",
+    "8": "Invented answer",
+    "9": "Data exposed",
+    "10": "Unfair result"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d1.cloze": {
+   "answer": [
+    "hallucination",
+    "bias",
+    "explainability"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d7.classify": {
+   "answer": {
+    "1": "Any AI tool",
+    "2": "Any AI tool",
+    "3": "No AI tool",
+    "4": "No AI tool",
+    "5": "No AI tool",
+    "6": "Approved tool only",
+    "7": "Approved tool only",
+    "8": "Approved tool only",
+    "9": "Any AI tool"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.data-and-output::aegis.ai.data-output.d30.freerecall": {
+   "answer": "A language model writes text that is likely, not text that has been checked. It can invent a source, with names, dates and page numbers, as easily as any other words, so detail is not evidence. A confident but invented answer is called a hallucination. Asking the AI whether it is sure doesn't help, because the reply comes from the same model. Instead, check outside it: open the cited document, read the law itself, or ask someone who was there. Patient data should not go into a public AI tool. The provider may store it, read it or train on it, it could later reach strangers, and you can't call it back.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.agents::gate": {
+   "answer": [
+    "A",
+    "B",
+    "E",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "D and C overlap with least privilege, but approval, own identity, protected log and accountability go beyond it, so the gate is not a mere repeat."
+  },
+  "aegis.ai.agents::aegis.ai.agents.d1.cloze": {
+   "answer": [
+    "agent",
+    "person",
+    "own"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 2: 'human', 'employee' and 'somebody' style answers should also be accepted."
+  },
+  "aegis.ai.agents::aegis.ai.agents.d7.classify": {
+   "answer": {
+    "1": "Needs approval",
+    "2": "Never allowed",
+    "3": "Never allowed",
+    "4": "Needs approval",
+    "5": "May run alone",
+    "6": "May run alone",
+    "7": "Never allowed",
+    "8": "May run alone",
+    "9": "Needs approval"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.agents::aegis.ai.agents.d30.freerecall": {
+   "answer": "A chatbot only answers; an AI agent is given a goal, chooses its own steps and acts through tools, such as opening files or sending messages. It needs three limits: only the tools its job requires, only the access each tool needs, and limited freedom, so a person approves high-impact actions. If an agent sends a customer the wrong bill, the organization using it is accountable, not the agent or the software company, and a named person should be responsible for it. A bill leaves the company and concerns money, so an employee should have approved it first. The agent should also have had its own account and a log it can't change, so the mistake could be traced.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.offense-and-defense::gate": {
+   "answer": {
+    "1": "Check through another channel",
+    "2": "Check through another channel",
+    "3": "Check through another channel",
+    "4": "An analyst decides",
+    "5": "The tool may act alone",
+    "6": "An analyst decides",
+    "7": "The tool may act alone",
+    "8": "An analyst decides",
+    "9": "The tool may act alone"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 3 asks for a one-time code, while Rule 1 names only money, a password or access; still clearly the same bucket. Statements 1-3 overlap with earlier vishing/phishing content, but 4-9 are new."
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d1.cloze": {
+   "answer": [
+    "deepfake",
+    "positive",
+    "negative"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d7.constructset": {
+   "answer": [
+    "F",
+    "G",
+    "H",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.offense-and-defense::aegis.ai.offdef.d30.freerecall": {
+   "answer": "The flaws in deepfakes disappear with each new version, and real calls can look bad too, so spotting them is unreliable. Instead, I ask whether the request follows our process. I end the call and ring the person on a number I already have, a second person approves big payments, and urgency or rank never earns an exception. An AI security tool also makes mistakes, and a wrong automatic block is an outage we caused ourselves; an attacker might even provoke it. Two questions decide what it may do alone: how much does it touch, and can it be undone quickly? Small, reversible steps may run at once. Large or permanent ones need a person, however sure the tool is.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.risk-management::gate": {
+   "answer": {
+    "1": "Manage",
+    "2": "Measure",
+    "3": "Measure",
+    "4": "Govern",
+    "5": "Measure",
+    "6": "Map",
+    "7": "Govern",
+    "8": "Manage",
+    "9": "Map",
+    "10": "Govern"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Lesson: 'A newer version exists as a draft' is time-sensitive and I could not verify it offline; confirm it or drop it. The gate is about the NIST functions, so it does more than repeat the risk lifecycle, though Map/Measure/Manage run close to identify/assess/treat."
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d1.cloze": {
+   "answer": [
+    "Govern",
+    "Map",
+    "Measure",
+    "Manage"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d7.classify": {
+   "answer": {
+    "1": "The organization",
+    "2": "People",
+    "3": "People",
+    "4": "The organization",
+    "5": "The wider world",
+    "6": "People",
+    "7": "The wider world",
+    "8": "The organization",
+    "9": "The wider world"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.ai.risk-management::aegis.ai.risk.d30.freerecall": {
+   "answer": "The framework has four functions. Govern sets rules and roles for all our AI, for example who may approve a new system, and it runs through the other three. Map describes one system, its purpose and whom it could harm, such as applicants who might be wrongly rejected. Measure finds out how big a risk is, for example by comparing error rates between groups. Manage decides and acts, for example by fixing the worst risk first or switching the system off. The framework is voluntary guidance, not a law. A system must be checked again after launch because the world, the data and the way people use it change, so its results can drift away from what we tested.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::2": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "C is much the longest option and A, B and D are implausible, so test-wise learners can pick it without knowing the topic. A more plausible distractor would help."
+  },
+  "quiz::3": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation: 'An agent can't answer for anything' can be misread as 'can't reply'; 'can't be held responsible' is clearer."
+  },
+  "quiz::7": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::8": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.ai.attacks::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Moves attention from the outcome to what was touched."
+  },
+  "aegis.ai.attacks::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good method. Statement 6 (a filter that learns while in use) sits on both marks, so a stuck learner could put it on the 'in use' side."
+  },
+  "aegis.ai.data-and-output::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful counterfactual test, if a little abstract."
+  },
+  "aegis.ai.data-and-output::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "The four verbs map one to one onto the four buckets. 'Told something' may also pull statement 5 ('tells one customer where another lives') toward Invented answer, and 'shown' may pull statement 2 toward Data exposed."
+  },
+  "aegis.ai.agents::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Ties each setting to the stated job."
+  },
+  "aegis.ai.agents::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Brings in misuse, traceability and responsibility without naming an option."
+  },
+  "aegis.ai.offense-and-defense::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Separates statements 1-3 from 4-9 at once, though the second split still needs the rules."
+  },
+  "aegis.ai.offense-and-defense::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Certainty, realism and familiarity point at the distractors in statements 1, 2, 4 and 5, but the learner must still apply the rules."
+  },
+  "aegis.ai.risk-management::hint0": {
+   "verdict": "RESTATES",
+   "leak": "LOW",
+   "note": "Largely the lesson's own 'what does somebody hold in their hands at the end' test in other words; still a sound method."
+  },
+  "aegis.ai.risk-management::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The needs-or-produces-a-test-result question separates Measure from Manage well."
+  }
+ },
+ "glossary": {
+  "llm": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "promptinjection": {
+   "severity": "MED",
+   "note": "The example (white text on a page) is close to statement 5 of the attacks gate. The definition covers only the indirect form; Security+ learners will also meet direct prompt injection, typed by the user, which the lesson mentions."
+  },
+  "jailbreaking": {
+   "severity": "MED",
+   "note": "The example (made-up story, instructions it had refused) nearly combines statements 8 and 9 of the attacks gate."
+  },
+  "datapoisoning": {
+   "severity": "MED",
+   "note": "The example (wrongly labeled pictures in a public collection) is nearly identical to statement 10 of the attacks gate. Also, 'model poisoning' as an alias is loose: it often means tampering with the model itself, not its data."
+  },
+  "hallucination": {
+   "severity": "LOW",
+   "note": "The example repeats the data-and-output guess case and resembles gate statement 1 (invented article)."
+  },
+  "bias": {
+   "severity": "MED",
+   "note": "The example (hiring tool scoring people from one part of town lower) is nearly identical to statement 10 of the data-and-output gate. Use another case."
+  },
+  "automationbias": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "explainability": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "aiagent": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "deepfake": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "falsepositive": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "airmf": {
+   "severity": "LOW",
+   "note": "The example (measuring the error rate each month) is close to quiz 8 and to risk gate statement 3, and names the function."
+  }
+ }
+}

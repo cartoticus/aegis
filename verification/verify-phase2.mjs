@@ -3,6 +3,7 @@
  * gated by a Range trainer. v1.10.0: seven topics that had no lesson (§P1, §P10).
  * v1.12.0: eight exam topics that were missing (§P1, §P10).
  * v1.14.0: the nine networking topics (§P1, §P10).
+ * v1.15.0: the five AI Security topics (§P1, §P10). One of them waits for two topics.
  * Functional suite; the width sweep for the same gates lives in
  * verify-mobile-ui.mjs §6.
  *
@@ -66,10 +67,15 @@ const KEYS5 = { d2_0: 'isc2.cc.business-continuity', d2_1: 'isc2.cc.disaster-rec
 // v1.14.0: the networking topics.
 const KEYS6 = { d4_0: 'isc2.cc.osi-model', d4_2: 'isc2.cc.core-protocols', d4_3: 'isc2.cc.network-hardware', d4_5: 'isc2.cc.firewalls-segmentation', d4_6: 'isc2.cc.vpns',
   d4_11: 'isc2.cc.zero-trust', cc_wireless: 'isc2.cc.wireless-security', cc_embedded: 'isc2.cc.embedded-systems', cc_defense_in_depth: 'isc2.cc.defense-in-depth' };
-const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6 };
+// v1.15.0: AI Security. Not on the CC outline, so nothing here counts toward readiness (verify-outline.mjs, section Z).
+const KEYS7 = { ai_attacks: 'aegis.ai.attacks', ai_data_output: 'aegis.ai.data-and-output', ai_agents: 'aegis.ai.agents',
+  ai_offense_defense: 'aegis.ai.offense-and-defense', ai_risk: 'aegis.ai.risk-management' };
+const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
   cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types',
-  d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types' };
+  d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types',
+  ai_agents: [P2.lp, KEYS7.ai_attacks], ai_offense_defense: P2.sa, ai_risk: 'isc2.cc.d1.risk-lifecycle' };
+const needsOf = key => [].concat(NEEDS[key] || []);
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
 const KEYS = { d2_3: P2.ir, d3_1: P2.lp, d4_1: P2.sub, d5_1: P2.sa, d5_2: P2.log };
@@ -184,7 +190,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 41', c.all.length === 41 && c.ids.length === 41, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 46', c.all.length === 46 && c.ids.length === 46, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
   for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
@@ -220,7 +226,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
 for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
   const { ctx, page } = await open();
   await arcOn(page);
-  await setup(page, NEEDS[key] ? { fsm: { [NEEDS[key]]: 'MASTERED' } } : {});
+  await setup(page, { fsm: Object.fromEntries(needsOf(key).map(n => [n, 'MASTERED'])) });
   const short = id.split('.').pop();
   // enter through the module's own ARC button on the Domains tab
   await page.evaluate(k => { switchView('domains'); selectDomain(AREAS.indexOf(areaOfTopic(k))); }, key);
@@ -505,11 +511,12 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
   const K = LATER, last = id => page.evaluate(id => arcCfg().log.filter(e => e.module_id === id && e.site === 'gate').at(-1), id);
   const at = async id => { await page.evaluate(() => closeArc()); await setup(page, { fsm: { [id]: 'PHASE_2_GATE' } }); await page.evaluate(id => openArcModule(id), id); return spec(page, id); };
   // order: a topic that names an earlier one waits for it
-  for (const [key, need] of Object.entries(NEEDS)) {
+  for (const [key, need] of Object.keys(NEEDS).flatMap(k => needsOf(k).map(n => [k, n]))) {
     const id = K[key], s = id.split('.').pop();
+    const rest = Object.fromEntries(needsOf(key).filter(n => n !== need).map(n => [n, 'MASTERED']));   // only this one is in the way
     await page.evaluate(() => closeArc());
     for (const state of [null, 'PHASE_2_GATE', 'CONSOLIDATION_PENDING']) {
-      await setup(page, { fsm: { [need]: state }, extra: { [need]: { consolidation_until: Date.now() + 3600e3 } } });
+      await setup(page, { fsm: { ...rest, [need]: state }, extra: { [need]: { consolidation_until: Date.now() + 3600e3 } } });
       ok(`P10 ${s}: not open while ${need.split('.').pop()} is ${state || 'untouched'}`, await page.evaluate(id => !arcPrereqsMet(id), id));
     }
     await page.evaluate(id => openArcStatus(id), id);
@@ -518,12 +525,18 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     await tap(page, '#arcReread', `P10 ${s}: Read the lesson`);
     await tap(page, '#arcPQ .choice', `P10 ${s}: guess`); await tap(page, '#arcGuessNext', `P10 ${s}: on`);
     ok(`P10 ${s}: … and its lesson can still be read`, /Worked example/.test(await page.locator('#arcContent').textContent()) && [undefined, 'LOCKED'].includes(await st(page, id)));
-    await setup(page, { fsm: { [need]: 'PHASE_4_SPACED_QUEUE' } });
+    await setup(page, { fsm: { ...rest, [need]: 'PHASE_4_SPACED_QUEUE' } });
     ok(`P10 ${s}: open once the 24-hour wait is over`, await page.evaluate(id => arcPrereqsMet(id), id));
+  }
+  // a topic that waits for two says so for both
+  {
+    await page.evaluate(() => closeArc()); await setup(page, {}); await page.evaluate(id => openArcStatus(id), K.ai_agents);
+    const text = await page.locator('#arcStand').innerText(), titles = await page.evaluate(n => n.map(x => arcModule(x).content.title), needsOf('ai_agents'));
+    ok('P10 agents: with neither topic done, the page names both', titles.length === 2 && titles.every(t => text.includes(t)), text);
   }
   // sorting gates: exactly one miss is allowed, two are not
   for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0,
-    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded]) {
+    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
     ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
     const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
@@ -534,7 +547,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok(`P10 ${s}: one miss passes`, await st(page, id) === 'PHASE_3_SYNTHESIS', JSON.stringify(await last(id)));
   }
   // set gates: exactly the right set. One wrong extra, one missing, or everything ticked all fail
-  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle, K.d2_2, K.d4_2, K.d4_11, K.cc_defense_in_depth]) {
+  for (const id of [K.d3_3, K.d5_3, K.cc_identity_lifecycle, K.d2_2, K.d4_2, K.d4_11, K.cc_defense_in_depth, K.ai_agents]) {
     const s = id.split('.').pop(), g = await at(id), vp = g.validation_payload;
     for (const [name, pick] of [['one wrong extra', [...vp.correct_set, vp.distractors[0]]], ['one missing', vp.correct_set.slice(1)], ['everything ticked', [...vp.correct_set, ...vp.distractors]]]) {
       await at(id);
@@ -544,6 +557,25 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     await at(id);
     await submitGate(page, vp.correct_set);
     ok(`P10 ${s}: the exact set passes`, await st(page, id) === 'PHASE_3_SYNTHESIS');
+  }
+  // AI agents: the three settings a hurried person picks can never be part of a pass, one by one
+  {
+    const vp = (await at(K.ai_agents)).validation_payload;
+    for (const [name, re] of [['a shared account', /shared account/], ['access to all records', /all customer records/], ['an agent that judges its own risk', /decides for itself/], ['a log it can shorten', /shorten its own log/], ['blaming the builder', /company that built the agent/]]) {
+      const bad = vp.distractors.filter(d => re.test(d));
+      ok(`P10 agents: ${name} is offered as a wrong option`, bad.length === 1 && !vp.correct_set.some(c => re.test(c)), bad.join());
+      await at(K.ai_agents);
+      const x = await submitGate(page, [...vp.correct_set, ...bad]);
+      ok(`P10 agents: ${name} fails the gate`, /not yet/i.test(x.text) && await st(page, K.ai_agents) === 'PHASE_2_GATE', x.text);
+    }
+  }
+  // AI in defense: the key follows from the three written rules, read from the facts in each case
+  {
+    const g = await at(K.ai_offense_defense), key = Object.entries(g.validation_payload.buckets).flatMap(([b, xs]) => xs.map(x => [x, b]));
+    const rule = x => !/(the tool|It) wants to/i.test(x) ? 'Check through another channel' : /whole/.test(x) || /erase/.test(x) ? 'An analyst decides' : 'The tool may act alone';
+    ok('P10 AI defense: the prompt states three rules', (g.prompt.match(/\n• Rule/g) || []).length === 3);
+    ok('P10 AI defense: the key is what the rules say', key.length === 9 && key.every(([x, b]) => rule(x) === b), JSON.stringify(key.filter(([x, b]) => rule(x) !== b)));
+    ok('P10 AI defense: how sure the tool is never decides', key.some(([x, b]) => /only fairly sure/.test(x) && b === 'The tool may act alone') && key.some(([x, b]) => /99 percent sure/.test(x) && b === 'An analyst decides'));
   }
   // disaster recovery: of all 120 orders, only one starts nothing before what it needs, read from the prompt
   {

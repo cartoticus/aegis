@@ -1,0 +1,199 @@
+{
+  "id": "aegis.ai.risk-management",
+  "version": "1.0.0",
+  "domain": "AI Security",
+  "dag_branch": "aegis.ai-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d1.risk-lifecycle"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-ai/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-ai-rmf-1.0",
+      "nist-ai-600-1"
+    ]
+  },
+  "content": {
+    "title": "Managing AI Risk",
+    "prequestion": {
+      "prompt": "Before reading: a team tested its new AI tool for months and then launched it. It worked well. Is the risk now taken care of?",
+      "options": [
+        "Yes, if the tests were thorough",
+        "Yes, until somebody complains",
+        "No, because things change after launch",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Tests show how the tool behaved then, with that data. Afterwards the world, the users and the way they use it go on changing.",
+      "why_not": [
+        "Thorough tests are needed, but they can only show the past.",
+        "People who are treated unfairly often never find out, so nobody complains.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Why AI needs its own look\n\nAn organization already manages risk: it finds what could go wrong, judges it and does something about it. AI fits into that, with a few twists. A model can be right today and wrong next year, although nobody touched it. It may fail for one group of people and work for all the others. And those who are harmed are often not the ones who bought it.\n\nThe US standards body NIST wrote a guide for this, the **AI Risk Management Framework** (AI RMF 1.0, from 2023). It is **voluntary**. It isn't a law and nobody can fail it. Companies use it because it gives everyone the same four words. A newer version exists as a draft, so this lesson uses 1.0.\n\n## Four functions\n\n**Govern.** Set the rules and the responsibilities for *all* the organization's AI: what is allowed, who decides, who answers for it. Govern isn't the first step of four. It runs through the other three, all the time.\n\n**Map.** Understand *one system* in its surroundings. What is it for, and what is it not for? Who uses it? Who is affected without ever using it? What could go wrong for them? You can't judge a risk that nobody has written down.\n\n**Measure.** Find out *how big* the mapped risks are, with tests, numbers and observation. How often is it wrong? Is it wrong more often for some people? How has that changed since last month?\n\n**Manage.** *Do something* about it. Put the risks in order, then reduce them, accept them, or switch the system off. Have a plan for the day it fails.\n\nTo tell them apart, ask what somebody holds in their hands at the end:\n\n- a rule or a role for every system: **govern**\n- a description of one system and its possible harms: **map**\n- a result of a test or a count: **measure**\n- a decision or an action about a risk: **manage**\n\n## Harm to whom?\n\nA company thinks first of harm to itself: a fine, a lost customer, a stolen model. The framework asks for a wider view:\n\n- **People:** someone loses a job, money, health or privacy.\n- **The organization:** its business, its money, its good name.\n- **The wider world:** markets, supply chains, nature.\n\nOne failure can hurt all three. But if you list only the second kind, you will miss the risks that matter most to everyone else.\n\n## It isn't over at launch\n\nA test before launch shows how the system behaved *that day*, with *that data*. Then the world moves on. Prices, words, customers and habits change, and the model still judges by the old ones. This is called **drift**. People also begin to use the tool for things it was never meant for.\n\nSo you keep measuring after launch, and you go back to the map when the use changes. The four functions are a circle, not a list to tick off.\n\n## Other names you may hear\n\nISO/IEC 42001 is an international standard for managing AI, and an organization can be certified against it. The AI RMF has no certificate.\n\n## Worked example\n\nA city wants an AI that decides which streets get cleaned first.\n\n- **Govern:** a city rule says that every AI system has an owner. For this one it is the head of street services.\n- **Map:** the team writes down who is affected. Somebody notices that the system learns from complaints, and that some districts rarely complain.\n- **Measure:** they compare. Districts with few complaints wait twice as long, though they are just as dirty.\n- **Manage:** they decide to add a fixed weekly round for every district, and to look at the numbers again in three months.\n\nAfter three months the waiting times are equal. Then a new app makes complaining easy, and the pattern shifts again. Because they were still measuring, they see it."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "A hospital group uses several AI systems. One of them, a scheduling tool, suggests which patients get an early appointment. Sort each task by the function it serves most directly.\n• Govern: set rules and roles for all of the group's AI.\n• Map: describe one system, its purpose and whom it could harm.\n• Measure: find out how large a risk is.\n• Manage: decide or do something about a known risk.",
+    "hints": [
+      "Imagine that the group replaces the scheduling tool with another one tomorrow. Which tasks would stay exactly as they are? Sort those first. Then use the definitions on what is left.",
+      "If two functions seem to fit, put the tasks in the order in which they could happen. Could this one be done before anybody knew of a risk? Does it need a test result first, or does it produce one?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Govern": [
+          "Lay down that no hospital may start using an AI system before the ethics board agrees",
+          "Write the rule that every AI system must be on a central list",
+          "Give every hospital an AI officer with the same duties"
+        ],
+        "Map": [
+          "Note that the scheduling tool was built for routine visits, and that emergencies are outside its purpose",
+          "List the groups of patients who might get worse appointments because of the scheduling tool"
+        ],
+        "Measure": [
+          "Check 1,000 past suggestions of the scheduling tool, for patients under and over 65 separately, and count the errors",
+          "Count each week how often employees have to correct the scheduling tool",
+          "Let outside experts try to get patient data out of the scheduling tool, and record how often they succeed"
+        ],
+        "Manage": [
+          "Switch off the reminder feature, because it makes more errors than allowed",
+          "Give the scheduling tool's biggest risk two engineers and a deadline, and accept the smallest one"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Govern, Map, Measure, Manage}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, choose an AI that decides something about you, such as which videos, jobs or prices you see. Draw a circle with four stations: govern, map, measure and manage. At each station, write one question you would ask the company that runs it. Then mark the station where you think the company knows least.",
+    "calibration_question": "Before checking against the reading: did your map name anyone who is affected but never uses the system? Which of your questions would you have to ask again a year later?",
+    "accessible_equivalent": "Go around the same circle aloud, with one question for each of the four stations."
+  },
+  "drills": [
+    {
+      "id": "aegis.ai.risk.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 4
+      },
+      "prompt": "Name the function of the NIST AI framework. Setting rules and roles for all AI systems: ______. Describing one system and whom it could harm: ______. Finding out with tests how large a risk is: ______. Deciding what to do about a risk: ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "govern",
+            "governing",
+            "governance"
+          ],
+          [
+            "map",
+            "mapping"
+          ],
+          [
+            "measure",
+            "measuring",
+            "measurement"
+          ],
+          [
+            "manage",
+            "managing",
+            "management"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Govern sets the rules, map describes, measure tests, and manage acts. Govern runs through the other three."
+    },
+    {
+      "id": "aegis.ai.risk.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 9
+      },
+      "prompt": "Sort each finding by who is harmed first.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "People": [
+            "A tenant is refused an apartment because of a wrong score",
+            "A patient waits months too long, because the tool ranked the case too low",
+            "Employees working at home are filmed all day by a monitoring tool"
+          ],
+          "The organization": [
+            "The company has to pay a fine for missing paperwork",
+            "A competitor copies the model that the company spent years building",
+            "An online shop loses two days of sales, because its own AI service is down"
+          ],
+          "The wider world": [
+            "A shared planning model fails, and goods stop moving through a whole region's supply chain",
+            "Most banks use the same model, and one error in it shakes the whole market",
+            "Cooling the computers that train a model lowers a region's lake"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {People, The organization, The wider world}; scored identically as bucket_assignment.",
+      "explanation": "The same failure can spread from one to the next. Asking who is hit first keeps you from listing only the company's own losses."
+    },
+    {
+      "id": "aegis.ai.risk.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain the four functions of the NIST AI Risk Management Framework to a manager, with one example each. Say whether the framework is a law, and why an AI system has to be checked again after launch.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "govern",
+          "map",
+          "measure",
+          "manage",
+          "rules",
+          "voluntary",
+          "change",
+          "launch"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Govern sets rules and roles, map describes the system and possible harm, measure tests how large the risk is, and manage acts on it. The framework is voluntary. After launch, data and use change, so keep measuring."
+    }
+  ]
+}

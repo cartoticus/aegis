@@ -2,6 +2,15 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.15.0 — Dec 2026
+
+- **New section: AI Security.** Five topics, in Domains, after Beyond the CC: attacks on AI systems, when AI leaks data or gets it wrong, limiting AI agents, AI in attack and defense, and managing AI risk.
+- **Your CC readiness does not change.** The CC exam outline does not list these topics, so nothing in the section counts toward it. Security+ SY0-801 does test AI security.
+- All five open with ARC on or off. With ARC on, each waits for an earlier topic, and the status page names the one you need. AI agents wait for two: least privilege, and attacks on AI systems.
+- The section has its own quiz with eight questions. None of them appears in the mixed CC exam.
+- The glossary has twelve new AI terms. They are left out of the vocabulary part of your readiness.
+- The short AI notes in Domains 1 to 5 now link to the new section.
+
 ## v1.14.0 — Dec 2026
 
 - **Every topic on the CC outline can now be proven with ARC.** The last nine are all about networking: network layers, protocols and ports, network hardware, firewalls, VPNs, Zero Trust, wireless security, embedded systems, and defense in depth. ARC covers 41 topics.

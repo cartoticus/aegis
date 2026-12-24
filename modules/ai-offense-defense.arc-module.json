@@ -1,0 +1,190 @@
+{
+  "id": "aegis.ai.offense-and-defense",
+  "version": "1.0.0",
+  "domain": "AI Security",
+  "dag_branch": "aegis.ai-security",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.security-awareness"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-ai/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nsa-deepfake-threats",
+      "cisa-agentic-ai-2026",
+      "nist-ai-600-1",
+      "cisa-guidance"
+    ]
+  },
+  "content": {
+    "title": "AI in Attack and Defense",
+    "prequestion": {
+      "prompt": "Before reading: your manager calls and asks for an urgent payment. The voice is right. What is the best way to be sure?",
+      "options": [
+        "Hang up and call the manager on a number you already have",
+        "Listen for pauses or a strange tone",
+        "Ask the caller something only the manager would know",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "A copied voice can be perfect. A number you already had does not depend on what the caller says or sounds like.",
+      "why_not": [
+        null,
+        "Good copies have no strange tone, and a real call can have bad sound.",
+        "A forger may have found out the answer beforehand. Calling back doesn't depend on that.",
+        null
+      ]
+    },
+    "reading_markdown": "## The same tools on both sides\n\nAI helps attackers and defenders with the same things: speed, volume and convincing text. It hasn't changed what attackers want. They still want money, passwords and access, and they still often get them by persuading people.\n\n## What attackers gain\n\n- **Better messages.** Spelling mistakes used to give many fake emails away. Now anyone can write a perfect one, in any language, with details about the victim.\n- **Deepfakes.** A **deepfake** is a realistic fake picture, voice or video of a real person. A short recording can be enough to copy a voice. Criminals have used fake executives in calls to ask for payments, and fake applicants in job interviews.\n- **More tries.** What took an evening of work per victim can now be done for thousands.\n\n## Don't be the detector\n\nYou may read that fakes show odd blinking, strange hands or a flat voice. Don't build your defense on that. The flaws disappear with every new version, and real calls have bad pictures too. Tools that claim to detect fakes help sometimes, but their makers and the forgers are in a race.\n\nAsk a better question. Not \"does it look real?\" but **\"does this request follow our process?\"**\n\n- **Verify through another channel.** End the call and ring the person on a number you already have. A number that the caller gives you proves nothing.\n- **Two people for big steps.** If a payment always needs a second person, fooling one of them isn't enough.\n- **No exceptions for urgency or rank.** A real director can wait five minutes. A forger can't.\n\nThese checks work even against a perfect fake, because they don't depend on noticing it.\n\n## What defenders gain\n\nA security team may get more alerts in a day than people could read in a week. AI can sort them, connect events that belong together, and learn what is normal, so that the unusual stands out. It can also **act**: hold back a message, or take a computer off the network within seconds, at three in the morning.\n\nBut it makes mistakes in both directions:\n\n- A **false positive** is an alarm about something harmless.\n- A **false negative** is an attack that raised no alarm.\n\nIf a tool judges a million events a day and is right 99.9 percent of the time, it is still wrong a thousand times.\n\n## How far may it go alone?\n\nAn automatic block that hits the wrong target is an outage that you caused yourself. An attacker may even provoke it on purpose. So limit automatic action by two questions:\n\n1. **How much does it touch?** One device, or the whole company?\n2. **Can it be undone quickly?** Releasing a message takes a click. Erased data doesn't come back.\n\nSmall and reversible: let the tool act at once, and look at it later. Large or permanent: the tool suggests, a person decides. How *sure* the tool says it is doesn't replace these questions, because it can be sure and wrong.\n\nWrite the limits down before the incident. Nobody draws a good line at three in the morning.\n\n## Worked example\n\nA theater's box office gets a call. The voice is the manager's. She has lost her phone, she says, and needs the password for the ticket system now, before the doors open.\n\nSam at the box office can't hear anything odd, and doesn't try to. The rule is that nobody gives a password by phone. Sam says so, hangs up and calls the manager's office on the number on the wall. She is at her desk and hasn't called anyone.\n\nLater the theater buys a tool that watches the ticket system. It may pause one suspicious sale by itself. Closing the whole system on a sold-out evening is left to a person."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "A company has written down what to do.\n• Rule 1: If someone asks for money, a password or access, check with that person through a number from the staff or supplier list, whatever the request looks like.\n• Rule 2: The AI security tool may act alone if the step touches only one device, account or message and can be undone within minutes.\n• Rule 3: Every other step that the tool wants to take goes to an analyst first.\nSort each case.",
+    "hints": [
+      "Don't try the rules one after another on each case. Find out first who wants something, because each rule is written for one kind of asker. Then look only for the facts that this rule names.",
+      "Some details are there to impress you, such as how certain somebody is, how real it looks or how well you know the sender. Cross out whatever the rules don't mention, and decide with what is left."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Check through another channel": [
+          "The finance director asks for a transfer in a live video call. Face and voice are right",
+          "A long-standing supplier writes that its bank account has changed, and asks for the next payment there",
+          "In the chat window of the company's security tool, the IT manager asks you for access to a colleague's files"
+        ],
+        "The tool may act alone": [
+          "A suspicious email sits in one inbox. The tool wants to move it out, and one click brings it back",
+          "The tool is only fairly sure that a laptop is infected. It wants to cut that laptop off the network, which can be reversed in a minute",
+          "An employee seems to sign in from two countries at once. The tool wants to lock that one account, and unlocking it takes a minute"
+        ],
+        "An analyst decides": [
+          "The tool is 99 percent sure that a laptop is infected. It wants to erase it",
+          "Strange sign-ins hit the whole sales team. The tool wants to lock all their accounts, and unlocking them takes two minutes",
+          "Three attacks came from one country, so the tool wants to block that whole country at the firewall"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Check through another channel, The tool may act alone, An analyst decides}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Away from the screen, write a one-page rule for your family or your team: what happens if a familiar voice asks for money or a password? Name the channel you would use to check, who else has to agree, and what you say to end the call politely. Then imagine that the fake is perfect, and go through your rule again.",
+    "calibration_question": "Before checking against the reading: does any line of your rule depend on somebody noticing that the voice is false? What could you put in its place?",
+    "accessible_equivalent": "Say the same rule aloud, as you would explain it to a relative, and then test it against a perfect fake."
+  },
+  "drills": [
+    {
+      "id": "aegis.ai.offdef.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a realistic fake voice or video of a real person is called a ______. An alarm about something harmless is a false ______. An attack that raises no alarm is a false ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "deepfake",
+            "deep fake",
+            "deepfakes"
+          ],
+          [
+            "positive",
+            "positives"
+          ],
+          [
+            "negative",
+            "negatives"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A deepfake copies a person. A false positive is an alarm without an attack, and a false negative is an attack without an alarm."
+    },
+    {
+      "id": "aegis.ai.offdef.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Suppose that a fake video call is perfect: no eye or ear can tell. The caller asks for a payment. Select every check that still works.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "End the call and ring the person on the number in the staff list",
+          "Let a second employee approve the payment, after a check of their own",
+          "Follow the usual payment process, which has a check outside the call, even though the caller says there is no time",
+          "Walk over to the person's office and ask"
+        ],
+        "distractors": [
+          "Watch whether the caller blinks normally",
+          "Compare the voice with an earlier recording",
+          "Ask the caller to turn the head to the side",
+          "Call back on the number that the caller gives you",
+          "Look at the name shown on the screen",
+          "Reply in the chat window of the same call and ask whether it is real",
+          "Ask the caller to repeat the request slowly",
+          "Check that the caller knows the name of the project"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Whatever stays inside the call is in the forger's hands. Another channel, a second person and the usual process don't depend on noticing the fake."
+    },
+    {
+      "id": "aegis.ai.offdef.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why you should not rely on spotting a deepfake, and what you do instead. Then explain why an AI security tool should not be allowed to block everything by itself, and which two questions decide what it may do alone.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "number",
+          "process",
+          "second",
+          "person",
+          "mistakes",
+          "wrong",
+          "touch",
+          "undone"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Fakes get better, so check through a number you already have, follow the process and let a second person approve. A tool makes mistakes, and a wrong block is an outage. It may act alone if the step doesn't touch much and can be undone. Otherwise a person decides."
+    }
+  ]
+}

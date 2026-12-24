@@ -2,7 +2,7 @@
 
 ![AEGIS](docs/screenshot.png)
 
-![Version](https://img.shields.io/badge/version-1.14.0-E8B04B)
+![Version](https://img.shields.io/badge/version-1.15.0-E8B04B)
 ![PWA](https://img.shields.io/badge/PWA-installable-E8B04B)
 ![Works offline](https://img.shields.io/badge/works-offline-4FD7C9)
 ![No build](https://img.shields.io/badge/build-none-5BD6A0)
@@ -28,18 +28,20 @@ Security+ objectives (SY0-801), so don't rely on it alone for that exam.
 ## Features
 
 - **In-app lessons** — plain-language explanations with diagrams and worked examples.
-- **ARC learning mode (beta, 41 of 50 topics: every topic on the CC outline)** — switch it on under **Progress**. Each objective runs
+- **ARC learning mode (beta, 46 of 55 topics: every topic on the CC outline, and AI security)** — switch it on under **Progress**. Each objective runs
   a five-phase loop: a question before you read, the reading, a **gate you have to pass**, a
   paper exercise away from the screen, then spaced retrieval scheduled by **FSRS-6**. You record
   your confidence *before* seeing the answer, and there's a 24-hour wait before the first review.
   Content lives in `modules/*.json`; the engine is `arc/engine/arc-core.mjs`.
 - **FSRS-6 review queue** — Again / Hard / Good / Easy grading; a miss genuinely brings a card
   back sooner. Mastering a glossary term files a card automatically.
+- **AI Security section** — five topics on attacks against AI, unreliable output, AI agents, deepfakes and AI
+  risk. The CC outline does not list them, so they never count toward CC readiness.
 - **7 hands-on trainers** — SOC terminal, subnet/CIDR, incident-response simulator,
   least-privilege workshop, phishing triage, ethics tribunal, and a mixed exam bank.
 - **Per-domain quizzes** with a real **80% pass gate**.
 - **Code of Ethics gate** — offensive trainers unlock only after you accept the four canons.
-- **Glossary** — ~95 terms and acronyms, auto-highlighted in lessons (hover on desktop, tap on touch).
+- **Glossary** — ~110 terms and acronyms, auto-highlighted in lessons (hover on desktop, tap on touch).
 - **Certification map + outline currency check** — flags when a newer exam outline is listed.
 - **Phone-first** — tested from 300px to 1280px, touch and mouse.
 

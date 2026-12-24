@@ -1,0 +1,118 @@
+{
+ "llm": {
+  "t": "LLM",
+  "aka": [
+   "large language model"
+  ],
+  "d": "ai",
+  "def": "Large language model — an AI trained on a huge amount of text that answers by continuing text. Chatbots are built on it.",
+  "why": "It writes what is likely, not what has been checked, and it can't reliably tell your text from orders hidden in it.",
+  "ex": "The model behind a chatbot that drafts emails."
+ },
+ "promptinjection": {
+  "t": "Prompt Injection",
+  "aka": [],
+  "d": "ai",
+  "def": "Orders written into something an AI reads, so that it follows them instead of its real task.",
+  "why": "The user may do nothing wrong and see nothing. No filter stops every version, so limit what the AI can do.",
+  "ex": "White text on a web page that tells an assistant to forward your mail."
+ },
+ "jailbreaking": {
+  "t": "Jailbreaking",
+  "aka": [
+   "jailbreak"
+  ],
+  "d": "ai",
+  "def": "Getting an AI to ignore its safety rules by the way you talk to it.",
+  "why": "It shows that rules inside a model are not a hard barrier. Here the user is the one who writes the words.",
+  "ex": "A made-up story that gets a chatbot to give instructions it had refused."
+ },
+ "datapoisoning": {
+  "t": "Data Poisoning",
+  "aka": [
+   "model poisoning",
+   "training data poisoning"
+  ],
+  "d": "ai",
+  "def": "Changing the data an AI learns from, so that it learns something false.",
+  "why": "The finished model can pass its tests and still be wrong. Repairing it may take clean data and new training.",
+  "ex": "Wrongly labeled pictures slipped into a public training collection."
+ },
+ "hallucination": {
+  "t": "Hallucination",
+  "aka": [
+   "confabulation"
+  ],
+  "d": "ai",
+  "def": "A confident AI answer that is made up.",
+  "why": "It often comes with exact names, dates and numbers, so detail is no proof.",
+  "ex": "A chatbot citing a court case that never happened."
+ },
+ "bias": {
+  "t": "Bias",
+  "aka": [
+   "AI bias",
+   "algorithmic bias"
+  ],
+  "d": "ai",
+  "def": "When an AI treats one group of people worse than another, often because the data it learned from did.",
+  "why": "Each answer can look correct by itself. You find bias by comparing results between groups.",
+  "ex": "A hiring tool that keeps scoring people from one part of town lower."
+ },
+ "automationbias": {
+  "t": "Automation Bias",
+  "aka": [],
+  "d": "ai",
+  "def": "The habit of trusting a machine's answer more than you should.",
+  "why": "It makes people skip the check that would have caught the mistake.",
+  "ex": "Approving an AI's summary without opening the document."
+ },
+ "explainability": {
+  "t": "Explainability",
+  "aka": [
+   "explainable AI"
+  ],
+  "d": "ai",
+  "def": "Being able to say why an AI gave a certain result.",
+  "why": "If nobody can explain a decision, nobody can challenge or correct it.",
+  "ex": "A bank telling an applicant which facts led to the refusal."
+ },
+ "aiagent": {
+  "t": "AI Agent",
+  "aka": [
+   "agentic AI"
+  ],
+  "d": "ai",
+  "def": "An AI that chooses and carries out steps by itself, using tools such as mail or files.",
+  "why": "A wrong answer can be ignored, but a wrong action has already happened. Limit its tools, its access and its freedom.",
+  "ex": "An assistant that reads your invitations and books the meetings."
+ },
+ "deepfake": {
+  "t": "Deepfake",
+  "aka": [],
+  "d": "ai",
+  "def": "A realistic fake picture, voice or video of a real person, made with AI.",
+  "why": "It can be too good to notice, so check the request through another channel instead of judging the look.",
+  "ex": "A call in the director's voice asking for an urgent transfer."
+ },
+ "falsepositive": {
+  "t": "False Positive",
+  "aka": [
+   "false alarm"
+  ],
+  "d": "ai",
+  "def": "An alarm about something harmless. The opposite, a false negative, is an attack that raises no alarm.",
+  "why": "Too many tire people out, and a tool that blocks by itself can stop honest work.",
+  "ex": "A normal backup reported as data theft."
+ },
+ "airmf": {
+  "t": "AI RMF",
+  "aka": [
+   "AI risk management framework"
+  ],
+  "d": "ai",
+  "def": "NIST's voluntary framework for managing the risks of AI, with four functions: govern, map, measure and manage.",
+  "why": "It gives teams the same words for AI risk. It is not a law, and there is no certificate for it.",
+  "ex": "Measuring a tool's error rate each month, and deciding what to do about it."
+ }
+}
