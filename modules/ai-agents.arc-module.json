@@ -62,11 +62,11 @@
         "A named manager at the parcel company is responsible for what it does"
       ],
       "distractors": [
-        "It can change a delivery address, because customers often ask for that",
-        "It can read all customer records, so that its answers sound more personal",
+        "It can change where a parcel is delivered",
+        "It can read all customer records",
         "It decides for itself which vouchers are small enough to give without asking",
-        "It uses the support team's shared account, so that its work appears with theirs",
-        "It can shorten its own log, to save storage space",
+        "It signs in with the support team's shared account",
+        "It can shorten its own log",
         "The company that built the agent is named as responsible for what it does here"
       ],
       "normalisation": {
@@ -144,7 +144,7 @@
           "May run alone": [
             "Read tomorrow's appointments",
             "Rewrite a paragraph in a draft report",
-            "Put three drafts into a new order"
+            "Change the order of three drafts"
           ],
           "Needs approval": [
             "Send the finished report to a client",

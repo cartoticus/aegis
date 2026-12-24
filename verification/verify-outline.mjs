@@ -31,7 +31,7 @@ import { join } from 'node:path';
 
 const ROOT = process.env.APP_ROOT || import.meta.dirname + '/../';
 const REPO = join(import.meta.dirname, '..');
-const PORT = Number(process.env.PORT_BASE || 8871);
+const PORT = Number(process.env.PORT_BASE || 8893);
 const BASELINE = join(import.meta.dirname, 'baseline', 'domains-arc-off.html');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
 const V110_COMMIT = '77c6384';   // v1.10.0, the last release on the Oct 2025 outline

@@ -70,7 +70,7 @@
           "Let outside experts try to get patient data out of the scheduling tool, and record how often they succeed"
         ],
         "Manage": [
-          "Switch off the reminder feature, because it makes more errors than allowed",
+          "Switch off the scheduling tool's reminder feature, because it makes more errors than allowed",
           "Give the scheduling tool's biggest risk two engineers and a deadline, and accept the smallest one"
         ]
       },
@@ -138,7 +138,7 @@
         "min_correct": 8,
         "item_count": 9
       },
-      "prompt": "Sort each finding by who is harmed first.",
+      "prompt": "Sort each finding by who is mainly harmed.",
       "validation_payload": {
         "accuracy_metric": "bucket_assignment",
         "buckets": {
@@ -163,7 +163,7 @@
         }
       },
       "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {People, The organization, The wider world}; scored identically as bucket_assignment.",
-      "explanation": "The same failure can spread from one to the next. Asking who is hit first keeps you from listing only the company's own losses."
+      "explanation": "The same failure can spread from one to the next. Asking who is mainly hit keeps you from listing only the company's own losses."
     },
     {
       "id": "aegis.ai.risk.d30.freerecall",

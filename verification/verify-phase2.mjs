@@ -74,6 +74,7 @@ const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
   cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types',
   d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types',
+  ai_attacks: 'isc2.cc.d1.cia-triad', ai_data_output: 'isc2.cc.d1.cia-triad',
   ai_agents: [P2.lp, KEYS7.ai_attacks], ai_offense_defense: P2.sa, ai_risk: 'isc2.cc.d1.risk-lifecycle' };
 const needsOf = key => [].concat(NEEDS[key] || []);
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
