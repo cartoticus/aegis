@@ -2,15 +2,15 @@
 
 ![AEGIS](docs/screenshot.png)
 
-![Version](https://img.shields.io/badge/version-1.15.0-E8B04B)
+![Version](https://img.shields.io/badge/version-1.16.0-E8B04B)
 ![PWA](https://img.shields.io/badge/PWA-installable-E8B04B)
 ![Works offline](https://img.shields.io/badge/works-offline-4FD7C9)
 ![No build](https://img.shields.io/badge/build-none-5BD6A0)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-5BD6A0)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-A free, self-contained cybersecurity range for **ISC2 Certified in Cybersecurity (CC)** and
-**CompTIA Security+** prep. AEGIS turns the five CC domains into a guided
+A free, self-contained cybersecurity range for **ISC2 Certified in Cybersecurity (CC)** prep, and a
+partial start on **CompTIA Security+**. AEGIS turns the five CC domains into a guided
 **learn → drill → prove** loop, and — in its ARC learning mode — replaces "mark complete"
 with mastery you actually have to demonstrate.
 
@@ -18,8 +18,9 @@ It's an installable **Progressive Web App**: add it to your phone's home screen 
 full-screen and **offline**. No build step, no runtime dependencies, no accounts. Progress
 saves on the device.
 
-AEGIS teaches to the ISC2 CC outline. Its topics have not yet been checked against the full
-Security+ objectives (SY0-801), so don't rely on it alone for that exam.
+AEGIS teaches to the ISC2 CC outline. Of the 27 Security+ objectives (SY0-801), it covers 3 mostly,
+12 partly and 12 only a little, so don't rely on it alone for that exam. The Security+ card on the
+Cert Map shows what is covered and what is missing.
 
 **Live:** <https://cartoticus.github.io/aegis/>
 

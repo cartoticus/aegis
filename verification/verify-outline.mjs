@@ -19,6 +19,9 @@
  * v1.15.0 — a second section that does not count: AI Security. Section Z checks that
  * no readiness number moves, whatever is done there.
  *
+ * v1.16.0 — the Security+ SY0-801 map. Section V checks it against its own typed-out
+ * copy of the reviewed levels, and that it moves no number and saves nothing.
+ *
  *   node verification/verify-outline.mjs                   # test
  *   node verification/verify-outline.mjs --write-baseline  # re-pin the Domains page,
  *                                                          # only when it changes on purpose
@@ -49,9 +52,12 @@ const V113 = execFileSync('git', ['-C', REPO, 'show', `${V113_COMMIT}:index.html
 const V114_COMMIT = '2939975';   // v1.14.0: the last release before the AI Security section
 const V114 = execFileSync('git', ['-C', REPO, 'show', `${V114_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
+const V115_COMMIT = '7c33113';   // v1.15.0: the last release before the Security+ map
+const V115 = execFileSync('git', ['-C', REPO, 'show', `${V115_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
+
 const server = createServer((req, res) => {
   const n = req.url.split('?')[0].replace(/^\//, '') || 'index.html';
-  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : n === 'v113.html' ? V113 : n === 'v114.html' ? V114 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
+  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : n === 'v113.html' ? V113 : n === 'v114.html' ? V114 : n === 'v115.html' ? V115 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'Content-Type': TYPES[n.slice(n.lastIndexOf('.'))] || 'application/octet-stream' });
   res.end(b);
 }).listen(PORT);
@@ -241,7 +247,7 @@ await part(async () => {
   const now = await card(page);
   ok('S: online, SY0-801 is the edition and reads as current', now.edition === 'SY0-801 (V8)' && /^Current ✓ · as of 2026-11-17/.test(now.badge) && !now.note, now);
   ok('S: the card names the attacks domain, not mitigations', /Vulnerabilities & Attacks/.test(now.text) && !/Mitigations/.test(now.text));
-  ok('S: the card gives the SY0-701 end date and does not claim full coverage', /11 June 2027/.test(now.text) && /has not been checked against all the SY0-801 objectives/.test(now.text) && !/AEGIS aligned to/.test(now.text), now.text);
+  ok('S: the card gives the SY0-701 end date and does not claim full coverage', /11 June 2027/.test(now.text) && /Of the 27 SY0-801 objectives, it covers 3 mostly, 12 partly and 12 only a little\./.test(now.text) && !/AEGIS aligned to/.test(now.text), now.text);
   ok('S: the link goes to the V8 page', /\/security\/v8\/$/.test(now.link), now.link);
   const both = await page.evaluate(() => CERTS.flatMap(t => t.items).map(c => [c.key, c.outline, c.asOf, (outlineRemote.certs[c.key] || {}).outline, (outlineRemote.certs[c.key] || {}).asOf]));
   // CISSP is ahead on purpose since v1.13.1: the list holds the outline of 15 April 2027 (section M)
@@ -644,6 +650,99 @@ await part(async () => { // no reading calls a draft final, and every source is 
   ok('Z sources: no reading names a draft document', !/2\.0|SI RMF|2400-102/.test(text), text.match(/.{20}(2\.0|SI RMF|2400-102).{20}/)?.[0]);
   ok('Z sources: NIST\'s framework is called voluntary, never a law', /\*\*voluntary\*\*/.test(risk) && /isn't a law/.test(risk));
   ok('Z sources: nobody is taught to spot a fake by its flaws', /Don't build your defense on that/.test(mods[3].content.reading_markdown));
+});
+
+/* ══ V. The Security+ SY0-801 map (v1.16.0) ═════════════════════════════════ */
+/* Reviewed levels, typed out here so the test does not take them from the app. */
+const M801 = { Mostly: '1.1 2.6 4.2', Partly: '1.3 2.1 2.2 2.4 3.1 3.2 3.4 4.3 4.5 4.7 5.1 5.2', Little: '1.2 2.3 2.5 3.3 4.1 4.4 4.6 4.8 5.3 5.4 5.5 5.6' };
+const COUNT801 = { 1: 3, 2: 6, 3: 4, 4: 8, 5: 6 };
+const openMap = async page => { await page.evaluate(() => switchView('certs')); await page.locator('.secmap-open').click(); };
+await part(async () => { // the content
+  const { ctx, page } = await open();
+  ok('V: only the Security+ card has the button', await page.evaluate(() => [...document.querySelectorAll('.secmap-open')].map(b => b.closest('.cert').querySelector('h4').textContent).join()) === 'CompTIA Security+');
+  ok('V: the map starts closed (precondition)', !await page.locator('#secmapOverlay').isVisible());
+  await openMap(page);
+  ok('V: the button opens the map, and focus moves into it', await page.evaluate(() => document.getElementById('secmapOverlay').classList.contains('show') && document.activeElement.id === 'secmapClose'));
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.sm-row')].map(r => ({ id: r.dataset.obj801, shown: r.querySelector('.sm-id').textContent, dom: r.closest('.sm-dom').querySelector('h4').textContent[0], name: r.querySelector('.sm-head b').textContent, level: r.querySelector('.sm-lvl').textContent, miss: r.querySelector('.sm-miss').innerText, topics: [...r.querySelectorAll('[data-topic]')].map(b => [b.dataset.topic, b.textContent]) })));
+  const want = Object.entries(COUNT801).flatMap(([d, n]) => Array.from({ length: n }, (_, i) => `${d}.${i + 1}`));
+  ok('V: all 27 objectives, once each and in order', same(rows.map(r => r.shown), want), rows.map(r => r.shown));
+  ok('V: each stands under its own exam domain', rows.length === 27 && rows.every(r => r.dom === r.id[0]));
+  for (const [level, ids] of Object.entries(M801)) ok(`V: rated ${level} exactly as reviewed`, same(rows.filter(r => r.level === level).map(r => r.id), ids.split(' ')), rows.filter(r => r.level === level).map(r => r.id));
+  ok('V: every objective has a name, a topic and a visible missing line', rows.length === 27 && rows.every(r => r.name.length > 5 && r.topics.length && /^Missing: \S.{8,}\.$/.test(r.miss)), rows.filter(r => !/^Missing: \S.{8,}\.$/.test(r.miss)));
+  const bad = await page.evaluate(() => SECPLUS_MAP.flatMap(o => o.topics.filter((k, i) => !areaOfTopic(k) || !(LESSONS[k] || ARC_OBJECTIVE_MAP[k]) || o.topics.indexOf(k) !== i).map(k => o.id + ' ' + k)));
+  ok('V: every topic exists, is listed once, and has a lesson or a reading', bad.length === 0, bad);
+  ok('V: topic names are short and never a key', rows.every(r => r.topics.every(([k, t]) => t.length > 4 && t.length < 60 && !t.includes(k))), rows.flatMap(r => r.topics.map(t => t[1])).filter(t => t.length >= 60 || t.length <= 4));
+  const text = await page.locator('#secmapContent').innerText();
+  ok('V: it says that AEGIS is not enough, what was checked and when', /It is not enough for that exam by itself/.test(text) && /version 2\.0 of the objectives, 24 December 2026/.test(text));
+  const sums = await page.evaluate(() => [...document.querySelectorAll('.sm-sum')].map(x => x.textContent));
+  ok('V: each domain gives its weight and its counts', same(sums, ['16% of the exam · 1 mostly · 1 partly · 1 little', '24% of the exam · 1 mostly · 3 partly · 2 little', '19% of the exam · 3 partly · 1 little', '27% of the exam · 1 mostly · 3 partly · 4 little', '14% of the exam · 2 partly · 4 little']), sums);
+  ok('V: no total and no percentage of coverage', (text.match(/\d+%/g) || []).length === 5 && !/readiness/i.test(text));
+  ok('V: the link goes to CompTIA\'s V8 page', /\/security\/v8\/$/.test(await page.locator('#secmapContent a').getAttribute('href')));
+  // closing
+  await page.keyboard.press('Escape');
+  ok('V: Escape closes it, and focus goes back to the button', await page.evaluate(() => !document.getElementById('secmapOverlay').classList.contains('show') && document.activeElement.classList.contains('secmap-open') && document.body.style.overflow === ''));
+  for (const id of ['secmapClose', 'secmapDone']) { await openMap(page); await page.locator('#' + id).click(); ok(`V: ${id} closes it`, !await page.locator('#secmapOverlay').isVisible()); }
+  // links, by keyboard once, then each one
+  await page.evaluate(() => switchView('certs')); await page.locator('.secmap-open').focus(); await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+  ok('V: the keyboard alone reaches the first topic', await page.evaluate(() => document.getElementById('view-domains').classList.contains('active') && document.activeElement.closest('.obj')?.dataset.obj === SECPLUS_MAP[0].topics[0]));
+  const keys = [...new Set(rows.flatMap(r => r.topics.map(t => t[0])))], wrong = [];
+  for (const k of keys) {
+    const at = await page.evaluate(k => { switchView('certs'); document.querySelector('.secmap-open').click(); document.querySelector(`#secmapContent [data-topic="${k}"]`).click();
+      const li = document.querySelector('#domPanels li.found'), r = li?.getBoundingClientRect();
+      return !document.getElementById('secmapOverlay').classList.contains('show') && document.querySelectorAll('li.found').length === 1 && li.querySelector('.obj').dataset.obj === k && !!li.closest('.dom-panel.active') && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight && document.body.style.overflow === ''; }, k);
+    if (!at) wrong.push(k);
+  }
+  ok('V: every topic link opens that topic, in view', keys.length > 30 && wrong.length === 0, wrong);
+  await page.evaluate(() => { selectDomain(0); document.querySelector('.lvl-chip[data-lvl="a"]').click(); });
+  ok('V: a level filter hides the topic (precondition)', await page.evaluate(() => document.querySelector('.obj[data-obj="d1_0"]').closest('li').classList.contains('hidden')));
+  await openMap(page); await page.locator('#secmapContent [data-topic="d1_0"]').first().click();
+  ok('V: a link still reaches a topic that the level filter had hidden', await page.locator('.obj[data-obj="d1_0"]').isVisible());
+  ok('V: with ARC off no topic shows an ARC state', await page.evaluate(() => { openSecmap(); return document.querySelectorAll('.sm-topics small').length; }) === 0);
+  await ctx.close();
+});
+await part(async () => { // ARC on: states show, and nothing is written
+  const { ctx, page } = await open({ seed: { arc: { enabled: true, fsm: {}, cards: {}, log: [] } } });
+  await page.waitForFunction(() => !!arcLive());
+  const st = await page.evaluate(() => { const f = arcCfg().fsm, put = (k, s) => { const id = ARC_OBJECTIVE_MAP[k]; f[id] = { ...(f[id] || {}), state: s }; };
+    put('d5_4', 'MASTERED'); put('d5_0', 'PHASE_4_REVIEW'); put('d5_3', 'PHASE_1_READING'); openSecmap();
+    const t = k => document.querySelector(`#secmapContent [data-topic="${k}"]`).textContent; return [t('d5_4'), t('d5_0'), t('d5_3'), t('d2_0')]; });
+  ok('V: with ARC on, a topic shows where it stands', /✓ Mastered$/.test(st[0]) && /In review$/.test(st[1]) && /Started$/.test(st[2]) && !/Mastered|review|Started/.test(st[3]), st);
+  await page.evaluate(() => closeSecmap());
+  await ctx.setOffline(true);   // the map needs no connection
+  await openMap(page); await page.locator('#secmapContent [data-topic="ai_risk"]').click();
+  ok('V: with ARC on and no connection, a link opens the right topic', await page.evaluate(() => document.querySelector('li.found .obj').dataset.obj === 'ai_risk' && document.querySelector('.dom-panel.active h3').textContent === 'AI Security'));
+  await ctx.close();
+});
+await part(async () => { // no number moves, and the save is untouched
+  const nums = page => page.evaluate(() => ({ all: overallPct(), voc: vocabPct(), doms: AREAS.map(a => domainPct(a)), d1: arcDomain1ModuleIds() }));
+  const full = { objectives: Object.fromEntries(Object.values(LAYOUT).flat().map(k => [k, true])), termsMastered: { cia: true, llm: true, vpn: true }, lastSeenVersion: '1.15.0' };
+  for (const [name, seed] of [['empty', {}], ['full', full]]) {
+    const a = await open({ file: 'v115.html', seed }), b = await open({ seed });
+    const [x, y] = [await nums(a.page), await nums(b.page)];
+    ok(`V ${name} save: every readiness number is as in v1.15.0`, same(x, y), [x, y]);
+    const before = await b.page.evaluate(() => localStorage.getItem('aegis.state.v1'));
+    await openMap(b.page); await b.page.locator('#secmapContent [data-topic="d5_4"]').first().click();
+    ok(`V ${name} save: using the map writes nothing`, await b.page.evaluate(() => localStorage.getItem('aegis.state.v1')) === before && same(await nums(b.page), y));
+    await a.ctx.close(); await b.ctx.close();
+  }
+  const readme = readFileSync(ROOT + 'README.md', 'utf8');
+  ok('V: the README gives the same result, and the old "not checked" line is gone', /it covers 3 mostly,\s+12 partly and 12 only a little/.test(readme) && !/not yet been checked/.test(readme));
+});
+for (const width of [300, 320, 360, 390, 1280]) await part(async () => {
+  const { ctx, page } = await open({ width });
+  await page.evaluate(() => switchView('certs'));
+  const b = await page.evaluate(() => { const b = document.querySelector('.secmap-open').getBoundingClientRect(), c = document.querySelector('.secmap-open').closest('.cert').getBoundingClientRect(); return b.height > 20 && b.left >= c.left && b.right <= c.right; });
+  ok(`V @${width}: the button fits its card`, b);
+  await openMap(page);
+  const m = await page.evaluate(() => { const o = document.querySelector('#secmapOverlay'), c = document.getElementById('secmapContent').getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    const hit = (a, b) => a.right > b.left + .5 && a.left < b.right - .5 && a.bottom > b.top + .5 && a.top < b.bottom - .5, x = document.getElementById('secmapClose').getBoundingClientRect();
+    const all = [...document.querySelectorAll('#secmapContent *')];
+    return { scroll: o.scrollWidth <= o.clientWidth, out: all.filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > Math.min(vw, c.right) + .5 || r.left < c.left - .5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline'); }).map(e => e.className || e.tagName).slice(0, 5),
+      close: hit(document.getElementById('secmapTitle').getBoundingClientRect(), { left: x.left, right: x.right, top: x.top, bottom: x.bottom }) && document.getElementById('secmapTitle').scrollWidth > x.left, tap: Math.min(...[...document.querySelectorAll('.sm-topics button')].map(e => e.getBoundingClientRect().height)),
+      name: Math.min(...[...document.querySelectorAll('.sm-head b')].map(e => e.getBoundingClientRect().width)) }; });
+  ok(`V @${width}: the map stays on the screen and is readable`, m.scroll && m.out.length === 0 && !m.close && m.tap >= 24 && m.name > 80, m);
+  await ctx.close();
 });
 
 /* ══ W. Phone widths ════════════════════════════════════════════════════════ */

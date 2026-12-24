@@ -297,11 +297,29 @@ const FAULTS = [
   ['AB12', 'an AI topic is missing from the map',     OUT, sub("  ai_risk:'aegis.ai.risk-management',\n", '')],
   ['AB13', 'the tool may lock a whole team',          P2S, moveItem('An analyst decides', 'The tool may act alone', 'whole sales team'), 'modules/ai-offense-defense.arc-module.json'],
   ['AB14', 'Beyond the CC changes its heading',       OUT, sub("tab:'NOT ON THE EXAM OUTLINE'", "tab:'NOT ON THE CC OUTLINE'")],
+  // ── v1.16.0 · the Security+ map ──
+  ['SM1',  'an objective is missing',               OUT, s => s.replace(/  \['4\.7',.*\n/, '')],
+  ['SM2',  'an objective is listed twice',          OUT, s => s.replace(/(  \['4\.7',.*\n)/, '$1$1')],
+  ['SM3',  'a topic key that does not exist',       OUT, sub("'d5_2 d2_3 d2_4'", "'d5_2 d2_3 d2_9'")],
+  ['SM4',  'a topic with no lesson counts as coverage', OUT, sub("'d4_5 d5_3 d5_2 d3_5 cc_security_testing'", "'d4_5 d5_3 d5_2 d3_5 d4_9'")],
+  ['SM5',  'a level is shown by color alone',       OUT, sub('${o.level.toLowerCase()}">${o.level}</span>', '${o.level.toLowerCase()}"></span>')],
+  ['SM6',  'a level is more generous than the review', OUT, sub("'Protecting data','Little'", "'Protecting data','Partly'")],
+  ['SM7',  'using the map ticks the topic',         OUT, sub('closeSecmap(false);goToTopic(b.dataset.topic);', 'closeSecmap(false);state.objectives[b.dataset.topic]=true;save();goToTopic(b.dataset.topic);')],
+  ['SM8',  'the card says "not checked" again',     OUT, s => s.replace(/Of the '\+SECPLUS_MAP\.length.*only a little\./, "It has not been checked against all the SY0-801 objectives.")],
+  ['SM9',  'a filtered topic stays hidden',         OUT, sub("if(li.classList.contains('hidden'))$('.lvl-chip[data-lvl=\"all\"]').click();", '')],
+  ['SM10', 'the missing line is gone',              OUT, sub('<p class="sm-miss"><b>Missing:</b> ${o.missing}.</p>', '')],
+  ['SM11', 'topic names run off a phone',           OUT, sub('.sm-topics button{max-width:100%;', '.sm-topics button{white-space:nowrap;flex:none;')],
+  ['SM12', 'Escape does not close the map',         OUT, sub("if(e.key==='Escape'&&$('#secmapOverlay')", "if(e.key==='F9'&&$('#secmapOverlay')")],
+  ['SM13', 'the README says "not checked" again',   OUT, sub('it covers 3 mostly,', 'it has not yet been checked,'), 'README.md'],
+  ['SM14', 'a link opens the first domain',         OUT, sub('selectDomain(AREAS.indexOf(areaOfTopic(key)));', 'selectDomain(0);')],
+  ['SM15', 'an exam weight is wrong',               OUT, sub('[16,24,19,27,14]', '[12,22,18,28,20]')],
+  ['SM16', 'ARC states are not shown',              OUT, sub('${topicName(k)}${secmapState(k)}', '${topicName(k)}')],
+  ['SM17', 'the warning is gone',                   OUT, sub('<b>It is not enough for that exam by itself:</b> study', 'Study')],
 ];
 
 const only = process.argv.slice(2);
 const todo = FAULTS.filter(([id]) => !only.length || only.some(o => id === o || id.startsWith(o)));
-const APP_FILES = ['index.html', 'sw.js', 'arc', 'manifest.webmanifest', 'outline-versions.json', 'modules', 'icons'];
+const APP_FILES = ['index.html', 'README.md', 'sw.js', 'arc', 'manifest.webmanifest', 'outline-versions.json', 'modules', 'icons'];
 
 // A fault mutates index.html unless it names another app file (5th element).
 function runOne([id, name, suite, mutate, target = 'index.html'], port) {

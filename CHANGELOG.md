@@ -2,6 +2,13 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.16.0 — Dec 2026
+
+- **Studying for Security+? See what AEGIS covers.** The Security+ card on the Cert Map has a new button, What AEGIS covers. It lists all 27 SY0-801 objectives, the topics here that teach each one, and what is missing.
+- **AEGIS is not enough for Security+ by itself.** It covers 3 objectives mostly, 12 partly and 12 only a little. It is built for the ISC2 CC exam.
+- Tap a topic on the list to open it in Domains.
+- No lessons, questions or gates changed. Your progress, review schedule and CC readiness are the same.
+
 ## v1.15.0 — Dec 2026
 
 - **New section: AI Security.** Five topics, in Domains, after Beyond the CC: attacks on AI systems, when AI leaks data or gets it wrong, limiting AI agents, AI in attack and defense, and managing AI risk.
