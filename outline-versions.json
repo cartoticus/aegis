@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "_comment": "Maintained list of the latest known exam outline per certification. When a vendor publishes a new outline, bump that cert's outline + asOf (and add a note). Every AEGIS install flags it on next online load. Dates are YYYY-MM-DD. Always confirm on the official page linked in the app.",
   "certs": {
     "cc":      { "outline": "Exam outline — effective Sep 1, 2026", "asOf": "2026-09-01", "note": "ISC2 changed the CC outline on Sept 1, 2026. AEGIS follows it from v1.11.0, so update the app to get the new domains." },
     "secplus": { "outline": "SY0-801 (V8)", "asOf": "2026-11-17", "note": "CompTIA launched SY0-801 on Nov 17, 2026. SY0-701 can still be taken in English until June 11, 2027. Update the app to see the new exam." },
-    "cysa":    { "outline": "CS0-003", "asOf": "2023-06-06" },
-    "ceh":     { "outline": "CEH v13", "asOf": "2024-09-01" },
-    "cissp":   { "outline": "Exam outline — effective Apr 15, 2024", "asOf": "2024-04-15" },
-    "cism":    { "outline": "Content outline — 2022 update", "asOf": "2022-06-01" },
+    "cysa":    { "outline": "CS0-004 (V4)", "asOf": "2026-06-23", "note": "CompTIA launched CS0-004 on June 23, 2026. CS0-003 retired in English on Dec 22, 2026. Update the app to see the new exam." },
+    "ceh":     { "outline": "CEH v13", "asOf": "2024-09-23", "note": "CEH v13 is still the current version. Only its date was corrected here." },
+    "cissp":   { "outline": "Exam outline — effective Apr 15, 2027", "asOf": "2027-04-15", "note": "ISC2 has published a new CISSP outline for exams from April 15, 2027. Exams before that date use the April 15, 2024 outline." },
+    "cism":    { "outline": "Content outline — effective Nov 3, 2026", "asOf": "2026-11-03", "note": "ISACA updated the CISM exam on Nov 3, 2026. The four domains are the same, with new weights. Update the app to see it." },
     "oscp":    { "outline": "PEN-200 / OSCP+ (2024)", "asOf": "2024-11-01" },
-    "ccsp":    { "outline": "Exam outline — effective Aug 1, 2022", "asOf": "2022-08-01" }
+    "ccsp":    { "outline": "Exam outline — effective Aug 1, 2026", "asOf": "2026-08-01", "note": "ISC2 changed the CCSP outline on Aug 1, 2026. Update the app to see it." }
   }
 }

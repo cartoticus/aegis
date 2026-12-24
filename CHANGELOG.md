@@ -2,6 +2,15 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.13.1 — Dec 2026
+
+- **Three Cert Map cards were showing old exams.** CySA+ is now CS0-004. CCSP shows the outline of 1 August 2026, and CISM the one of 3 November 2026.
+- CISSP is marked **Upcoming**: a new outline applies from 15 April 2027. Until then, the April 2024 outline is still the exam.
+- OSCP now says that its scoring changed on 1 December 2026. The exam itself is the same.
+- The experience listed for CySA+, CISM and OSCP now matches their official pages.
+- The Check for updates button lines up with the text above it.
+- No lessons, questions or gates changed. Your progress and review schedule are the same.
+
 ## v1.13.0 — Dec 2026
 
 - **Six more topics can be proven, not just ticked.** Business continuity, disaster recovery, backups, subjects and objects, physical and logical access, and data handling now have the full ARC loop. ARC covers 32 topics. On the CC outline, only networking topics are left.

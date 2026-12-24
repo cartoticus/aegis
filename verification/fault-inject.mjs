@@ -242,6 +242,15 @@ const FAULTS = [
   ['Y5',  'the SY0-701 and coverage line is gone',  OUT, sub('${c.scope?`<div class="cur-scope">${c.scope}</div>`:\'\'}', '')],
   ['Y6',  'the scope line runs off a phone',        OUT, sub('.cur-scope{', '.cur-scope{white-space:nowrap;')],
   ['Y7',  'the Cert Map keeps two columns on a phone', OUT, sub('@media(max-width:640px){.cert-grid{grid-template-columns:minmax(0,1fr)}}\n', '')],
+  // ── v1.13.1 · Cert Map editions and the update button ──
+  ['M1',  'the app still shows CS0-003',            OUT, sub("outline:'CS0-004 (V4)',asOf:'2026-06-23'", "outline:'CS0-003',asOf:'2023-06-06'")],
+  ['M2',  'the list still shows the old CCSP outline', OUT, sub('"outline": "Exam outline — effective Aug 1, 2026", "asOf": "2026-08-01"', '"outline": "Exam outline — effective Aug 1, 2022", "asOf": "2022-08-01"'), 'outline-versions.json'],
+  ['M3',  'the app still shows the 2022 CISM outline', OUT, sub("outline:'Content outline — effective Nov 3, 2026',asOf:'2026-11-03'", "outline:'Content outline — 2022 update',asOf:'2022-06-01'")],
+  ['M4',  'the 2027 CISSP outline is not announced', OUT, sub('"outline": "Exam outline — effective Apr 15, 2027", "asOf": "2027-04-15"', '"outline": "Exam outline — effective Apr 15, 2024", "asOf": "2024-04-15"'), 'outline-versions.json'],
+  ['M5',  'an outline in force still reads Upcoming', OUT, sub('const upcoming=normDate(rem.asOf)>today;', 'const upcoming=normDate(rem.asOf)>=today;')],
+  ['M6',  'the OSCP scoring line is gone',          OUT, sub('Since 1 December 2026 the score is scaled from 100 to 500, and 400 passes.', '70 points out of 100 passes.')],
+  ['M7',  'the update button sits off to the right', OUT, sub('<div>\n        <button class="btn sm" id="checkOutlinesBtn">', '<div style="text-align:right">\n        <button class="btn sm" id="checkOutlinesBtn">')],
+  ['M8',  'an old requirement is back',             OUT, sub('5 yrs in infosec management, across ≥3 of the 4 domains', '5 yrs InfoSec, ≥3 yrs in security management')],
 ];
 
 const only = process.argv.slice(2);

@@ -11,6 +11,8 @@
  * v1.13.0 — six topics that had a plain lesson get ARC. Section X checks that the
  * lesson still opens, that it answers the guess, and that readiness does not move.
  *
+ * v1.13.1 — section M: every Cert Map edition, and the Check for updates button.
+ *
  *   node verification/verify-outline.mjs                   # test
  *   node verification/verify-outline.mjs --write-baseline  # re-pin the Domains page,
  *                                                          # only when it changes on purpose
@@ -35,9 +37,12 @@ const V111 = execFileSync('git', ['-C', REPO, 'show', `${V111_COMMIT}:index.html
 const V112_COMMIT = '1b22980';   // v1.12.0: the last release that showed Security+ SY0-701, and before the six modules
 const V112 = execFileSync('git', ['-C', REPO, 'show', `${V112_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
+const V113_COMMIT = 'e72a833';   // v1.13.0: the last release with the old CySA+, CCSP and CISM editions
+const V113 = execFileSync('git', ['-C', REPO, 'show', `${V113_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
+
 const server = createServer((req, res) => {
   const n = req.url.split('?')[0].replace(/^\//, '') || 'index.html';
-  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
+  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : n === 'v113.html' ? V113 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'Content-Type': TYPES[n.slice(n.lastIndexOf('.'))] || 'application/octet-stream' });
   res.end(b);
 }).listen(PORT);
@@ -218,7 +223,9 @@ await part(async () => {
   ok('S: the card gives the SY0-701 end date and does not claim full coverage', /11 June 2027/.test(now.text) && /has not been checked against all the SY0-801 objectives/.test(now.text) && !/AEGIS aligned to/.test(now.text), now.text);
   ok('S: the link goes to the V8 page', /\/security\/v8\/$/.test(now.link), now.link);
   const both = await page.evaluate(() => CERTS.flatMap(t => t.items).map(c => [c.key, c.outline, c.asOf, (outlineRemote.certs[c.key] || {}).outline, (outlineRemote.certs[c.key] || {}).asOf]));
-  ok('S: the app and outline-versions.json agree on every certification', both.length === 8 && both.every(([, o, d, ro, rd]) => o === ro && d === rd), both.filter(([, o, d, ro, rd]) => o !== ro || d !== rd));
+  // CISSP is ahead on purpose since v1.13.1: the list holds the outline of 15 April 2027 (section M)
+  const differ = both.filter(([, o, d, ro, rd]) => o !== ro || d !== rd);
+  ok('S: the app and outline-versions.json agree on every certification but CISSP', both.length === 8 && same(differ.map(x => x[0]), ['cissp']), differ);
   ok('S: only the CC claims that AEGIS is aligned to it', await page.evaluate(() => [...document.querySelectorAll('.cert')].filter(c => /AEGIS aligned to/.test(c.textContent)).map(c => c.querySelector('h4').textContent).join()) === 'ISC2 Certified in Cybersecurity (CC)');
   await ctx.close();
 
@@ -240,6 +247,41 @@ await part(async () => {
     ok(`S ${width}px: the SY0-701 line stays inside the card, and the Cert Map does not scroll sideways`, fit.h > 0 && fit.in && fit.page, fit);
     await w.ctx.close();
   }
+});
+
+/* ══ M. Cert Map editions and the update button (v1.13.1) ═══════════════════ */
+await part(async () => {
+  const cards = page => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.cur-badge')].map(b => { const c = b.closest('.cert'); return [b.dataset.currency, { edition: c.querySelector('.cur-v').textContent, badge: b.textContent, note: (c.querySelector('.cur-note') || {}).textContent || '', scope: (c.querySelector('.cur-scope') || {}).textContent || '', text: c.textContent }]; })));
+  // the clock is fixed, so these keep passing after April 2027
+  const at = async (day, file = 'index.html') => { const o = await open({ file }); await o.page.clock.setFixedTime(new Date(day + 'T12:00:00Z')); await o.page.evaluate(() => checkOutlines(true)); const c = await cards(o.page); await o.ctx.close(); return c; };
+  const NEW = { cysa: ['CS0-004 (V4)', '2026-06-23'], ccsp: ['Exam outline — effective Aug 1, 2026', '2026-08-01'], cism: ['Content outline — effective Nov 3, 2026', '2026-11-03'] };
+  const old = await at('2026-12-24', 'v113.html'), now = await at('2026-12-24');
+  ok('M: v1.13.0 showed the three old editions (precondition)', old.cysa.edition === 'CS0-003' && /2022/.test(old.ccsp.edition) && /2022/.test(old.cism.edition));
+  for (const [k, [edition, day]] of Object.entries(NEW)) {
+    ok(`M ${k}: a phone still on v1.13.0 is told about the new edition`, old[k].badge === 'Update · ' + edition && /Update the app/.test(old[k].note), old[k]);
+    ok(`M ${k}: the new edition reads as current`, now[k].edition === edition && now[k].badge === 'Current ✓ · as of ' + day && !now[k].note, now[k]);
+  }
+  ok('M cysa: the card says when CS0-003 ends', /22 December 2026/.test(now.cysa.scope) && /23 March 2027/.test(now.cysa.scope), now.cysa.scope);
+  ok('M oscp: same edition, and the card gives the scaled pass mark', /^Current/.test(now.oscp.badge) && /1 December 2026/.test(now.oscp.scope) && /100 to 500, and 400 passes/.test(now.oscp.scope), now.oscp);
+  ok('M: the three corrected requirements show', /~4 yrs as a SOC/.test(now.cysa.text) && /≥3 of the 4 domains/.test(now.cism.text) && /None \(solid networking/.test(now.oscp.text));
+  ok('M cissp: before 15 April 2027 the 2024 outline is the exam and the new one is upcoming', /Apr 15, 2024/.test(now.cissp.edition) && /^Upcoming · .*Apr 15, 2027/.test(now.cissp.badge) && /Exams before that date use the April 15, 2024 outline/.test(now.cissp.note), now.cissp);
+  const eve = await at('2027-04-14'), day = await at('2027-04-15');
+  ok('M cissp: the badge turns from Upcoming to Update on 15 April 2027', /^Upcoming/.test(eve.cissp.badge) && /^Update/.test(day.cissp.badge), [eve.cissp.badge, day.cissp.badge]);
+
+  const off = await open();
+  await off.page.route('**/outline-versions.json*', r => r.abort());
+  await off.page.reload(); await off.page.evaluate(() => checkOutlines(true));
+  const o = await cards(off.page);
+  ok('M: with no connection the built-in editions are the new ones', Object.entries(NEW).every(([k, [e, d]]) => o[k].edition === e && o[k].badge === 'as of ' + d), o);
+  await off.ctx.close();
+});
+for (const width of [300, 320, 360, 390, 768, 1280]) await part(async () => {
+  const { ctx, page } = await open({ width });
+  const m = await page.evaluate(async () => { document.querySelector('[data-view="certs"]').click(); await checkOutlines(true);
+    const box = s => document.querySelector(s).getBoundingClientRect(), b = box('#checkOutlinesBtn'), p = box('#currencyBar p'), s = box('#outlineStatus'), c = box('#currencyBar');
+    return { btn: b.left, text: p.left, status: s.left, statusH: s.height, below: b.top >= p.bottom, in: b.right <= c.right && s.right <= c.right, page: document.documentElement.scrollWidth <= innerWidth }; });
+  ok(`M ${width}px: Check for updates lines up with ${width < 1280 ? 'the text above it' : 'its status line'}`, m.statusH > 0 && m.in && m.page && Math.abs(m.btn - m.status) < 1 && (width === 1280 || (m.below && Math.abs(m.btn - m.text) < 1)), m);
+  await ctx.close();
 });
 
 /* ══ B. ARC off: the Domains page, pinned ═══════════════════════════════════
