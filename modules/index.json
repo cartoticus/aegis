@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.15.0",
+  "generated_for": "AEGIS 1.17.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -415,6 +415,42 @@
       "dag_branch": "aegis.ai-security",
       "prerequisites": [
         "isc2.cc.d1.risk-lifecycle"
+      ]
+    },
+    {
+      "file": "secplus-malware.arc-module.json",
+      "id": "aegis.secplus.malware",
+      "title": "Malware: How It Spreads and What It Does",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d1.cia-triad"
+      ]
+    },
+    {
+      "file": "secplus-network-attacks.arc-module.json",
+      "id": "aegis.secplus.network-attacks",
+      "title": "Network Attacks: Flood, Lie, Relay, Listen",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.core-protocols"
+      ]
+    },
+    {
+      "file": "secplus-web-attacks.arc-module.json",
+      "id": "aegis.secplus.web-attacks",
+      "title": "Web Attacks: When Input Becomes an Order",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.core-protocols"
+      ]
+    },
+    {
+      "file": "secplus-account-attacks.arc-module.json",
+      "id": "aegis.secplus.account-attacks",
+      "title": "Stolen Accounts and Warning Signs",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d5.logging-monitoring"
       ]
     }
   ]

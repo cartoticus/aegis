@@ -1,0 +1,885 @@
+{
+ "instructions": "see prompt",
+ "modules": [
+  {
+   "module": "aegis.secplus.malware",
+   "title": "Malware: How It Spreads and What It Does",
+   "reading": "## Two questions, not one\n\n**Malware** is any software made to do harm. The news uses a dozen names for it, and they seem to compete: was it a worm or was it ransomware? Often it was both, because the names answer two different questions:\n\n1. **How does it start or spread?**\n2. **What does it do once it is there?**\n\nKeep the questions apart, and the names fall into place.\n\n## How it starts or spreads\n\n- A **virus** hides inside another file or program. When somebody opens that file, the virus runs and copies itself into more files. It needs a carrier, and usually a person.\n- A **worm** needs neither. It is a complete program that finds the next computer and moves there by itself, often through a hole that hasn't been patched. That makes it fast.\n- A **trojan** poses as something you want. You install it yourself. It doesn't copy itself. Its trick is the disguise, and many trojans really do what they promise.\n- A **logic bomb** is already in place and does nothing until a condition is met, such as a date or an event. It is often planted by somebody with inside access.\n\n## What it does\n\n- **Ransomware** makes files unusable and demands money. Many gangs also steal a copy first and threaten to publish it.\n- **Spyware** collects information about you in secret. A **keylogger** is one kind: it records what you type, passwords included.\n- **Adware** shows unwanted advertising or sends you to pages that pay its maker.\n- A **rootkit** hides. It changes the system so that the malware, and the rootkit itself, don't show up in the usual lists.\n- A **backdoor** lets an attacker return whenever they like. Computers controlled this way in large numbers form a **botnet**.\n\nOne attack can combine several. A trojan may bring in a backdoor, and weeks later the backdoor brings in ransomware.\n\n## When there is no file to find\n\nClassic scanners compare files with a list of known malware. A file's **hash**, a kind of fingerprint, either matches or it doesn't. That works well for old malware and badly for new malware, because changing one character changes the hash.\n\n**Fileless malware** goes further. It runs in the computer's memory and often misuses tools that are already installed. There may be no suspicious file at all.\n\nSo a clean scan means \"nothing known was found\". It doesn't mean \"nothing is there\".\n\n## Signs worth a second look\n\nNo single sign is proof, but these deserve a question:\n\n- a process that nobody recognizes, or a familiar one that was started by a program that normally wouldn't\n- a computer that is busy at night, or that connects to an address it has never used\n- protection that was switched off, or logs that have a gap\n\n## What helps\n\nNo tool stops everything, so use layers. Install patches, because worms live on old holes. Let people work without administrator rights, so that malware they start can do less. Get software from its maker or an official store. Keep backups that the network can't reach. And if a computer is infected, take it off the network first, before it can infect others.\n\n## Worked example\n\nOn Monday, a print shop can't open its files. A note demands money. \"We had a virus,\" says the owner.\n\nThe technician asks the two questions. *What does it do?* It encrypts files for money, so it is ransomware. *How did it get here?* On Friday, an employee installed a \"font viewer\" from a search result. It looked real, and nobody else's computer caught it from hers. The files on the shared drive were encrypted from her computer. So it came as a trojan.\n\nThe second answer decides what to do next. Hunting for a hole in the network would waste the day. The infected computer comes off the network and is set up from scratch. Then the shop restores its files from the backup. From now on, only the technician can install programs.",
+   "items": [
+    {
+     "id": "aegis.secplus.malware::guess",
+     "bank": "guess",
+     "prompt": "Before reading: you download a free program, and it does exactly what it promised. Can it still be malware?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, it can do its job and something else as well"
+      },
+      {
+       "letter": "B",
+       "text": "No, malware doesn't do anything useful"
+      },
+      {
+       "letter": "C",
+       "text": "Only if the computer becomes slow"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.malware::gate",
+     "bank": "gate",
+     "prompt": "Each case tells you how a piece of malware starts or spreads. Sort by that alone, and ignore the damage it does.\n• Virus: hides in other files or programs and copies itself into more of them when they are opened.\n• Worm: moves to other computers by itself.\n• Trojan: poses as something the user wants, and does not copy itself.\n• Logic bomb: is already in place and waits for a certain moment or event.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Logic bomb",
+      "Trojan",
+      "Virus",
+      "Worm"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A colleague opens a spreadsheet from a client. From then on, every spreadsheet opened on that computer carries the same hidden code"
+      },
+      {
+       "n": 2,
+       "text": "A colleague started the office's old label program from a USB stick. Now every other program on her computer has the same extra code attached to it"
+      },
+      {
+       "n": 3,
+       "text": "A paid game is offered for nothing on a forum. Whoever installs it can play, and finds their files locked when they close the game"
+      },
+      {
+       "n": 4,
+       "text": "A phone app shows the weather correctly and secretly reads the messages of everyone who installs it"
+      },
+      {
+       "n": 5,
+       "text": "A server without the latest patch was hit at 2:00. With nobody in the building, its code had reached forty more by 2:20"
+      },
+      {
+       "n": 6,
+       "text": "An email offers a free tax calculator. Everyone who installs it can do their taxes, and a stranger can read their saved passwords"
+      },
+      {
+       "n": 7,
+       "text": "An engineer left a few extra lines in a machine's software. When it has made its 100,000th part, the line stops"
+      },
+      {
+       "n": 8,
+       "text": "Code hidden in the payroll system checks the staff list every night. When its author's name is gone, it deletes the records"
+      },
+      {
+       "n": 9,
+       "text": "It searches the network for machines with the same weakness and sends them a copy of itself"
+      },
+      {
+       "n": 10,
+       "text": "Ransom notes appear on 300 computers overnight. The code went from each one to the next while everybody was asleep"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.malware::aegis.secplus.malware.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: malware that moves from computer to computer by itself is a ______. Spyware that records what you type is a ______. Malware that runs in memory and leaves no suspicious file is called ______ malware.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.malware::aegis.secplus.malware.d7.classify",
+     "bank": "APPLICATION",
+     "prompt": "Now sort by what the malware does, and ignore how it arrived.\n• Ransomware: blocks something and demands money.\n• Spyware: secretly collects information.\n• Adware: earns money with unwanted advertising.\n• Rootkit: hides itself or other malware from the system's own tools.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Adware",
+      "Ransomware",
+      "Rootkit",
+      "Spyware"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A folder exists on the disk, but the system has been changed so that it never appears"
+      },
+      {
+       "n": 2,
+       "text": "A free calculator covers the screen with offers, even when it is closed"
+      },
+      {
+       "n": 3,
+       "text": "A gang locks a law firm's files and says it will publish them unless it is paid"
+      },
+      {
+       "n": 4,
+       "text": "A museum's catalog can't be opened, and a message names a price and a deadline"
+      },
+      {
+       "n": 5,
+       "text": "A program records every key pressed on a hotel's guest computer"
+      },
+      {
+       "n": 6,
+       "text": "An app sends the phone's location to a stranger every hour"
+      },
+      {
+       "n": 7,
+       "text": "Every new browser tab opens on a shop that the user never chose"
+      },
+      {
+       "n": 8,
+       "text": "The list of running programs shows nothing odd, but only because the list itself has been altered"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.malware::aegis.secplus.malware.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: name the two questions that describe any malware, and give an example of a name that answers each. Then explain to a friend why a scan that found nothing does not prove that the computer is clean.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.malware::hint0",
+     "for": "gate",
+     "text": "Tell each case again without the damage, as a chain: \"first this happened, then the malware did that\". Which link in the chain is the malware's own work?"
+    },
+    {
+     "id": "aegis.secplus.malware::hint1",
+     "for": "gate",
+     "text": "For each case, ask what would have to happen before a second computer or file has the same problem."
+    }
+   ],
+   "explanation": [
+    "A trojan is made to look worth having. Many really do what they promise, because a program that works doesn't raise suspicion.",
+    "Being useful is a good disguise. A program that failed at once would be deleted at once.",
+    "Slowness can be a sign, but much malware takes care not to be noticed."
+   ]
+  },
+  {
+   "module": "aegis.secplus.network-attacks",
+   "title": "Network Attacks: Flood, Lie, Relay, Listen",
+   "reading": "## Where is the attacker standing?\n\nAttacks on a network have many names. It is easier to ask where the attacker stands. Outside, making a crowd at the door? At the signpost, pointing the wrong way? In the middle, handing messages on? Or beside the road, only listening?\n\n## Flood: too much of everything\n\nIn a **denial-of-service** attack (**DoS**), the attacker keeps a service so busy that real users can't get through. Nothing has to be broken into or stolen. If many computers take part, it is a **distributed** attack, or **DDoS**. Often they are infected machines whose owners know nothing about it.\n\nFloods aim at three things: the *line*, by filling it; the *connections*, for example by starting thousands and finishing none; or the *application*, by asking for something slow again and again.\n\nIn **amplification**, the attacker sends small questions to public servers, with the victim's address as the sender. The servers send their much larger answers to the victim. It is like ordering a hundred pizzas to somebody else's house.\n\nBlocking one address hardly helps, because there are thousands more and some are faked. Large floods are filtered *before* they reach you, by your internet provider or a specialized service. Arrange that in advance.\n\n## Lie: a false answer from DNS\n\nDNS turns names into addresses, and your computer believes the answer. An attacker can slip a false answer into a DNS server's memory (**cache poisoning**), or break into the account where a name is managed and change the record.\n\n**DNSSEC** adds a signature, so that a server that checks it can notice a false answer. It can't help if the record was changed in the owner's own account, and it doesn't hide the question. Encrypted DNS hides it on the way between you and the server.\n\n## Relay: somebody on the path\n\nIn an **on-path attack**, also called *man in the middle*, traffic goes **through** the attacker's device, which passes it on. Both sides think that they are talking to each other. The attacker can read, change or drop messages.\n\nThere are several ways to get there. Computers on a local network use ARP to find each other's hardware address. By sending false ARP messages, a computer can announce, \"I am the router\". This is called **spoofing**: pretending to be another device or address.\n\nOnce there, an attacker may try a **downgrade**: interfering with the first messages, in which the two sides offer each other ways to encrypt, so that the two sides agree on older, weaker protection or none.\n\nHTTPS is made for this situation. The browser checks the site's certificate, and the one in the middle can't show a valid one. That is why a certificate warning is a reason to stop, not a button to click away. A site can also tell your browser to use only encrypted connections from now on (**HSTS**), so a downgrade to plain HTTP fails. A **VPN** encrypts everything as far as its own server. And a **digital signature** shows whether an update was changed on its way.\n\n## Listen: only taking notes\n\n**Sniffing** means recording traffic that passes by. Nothing is changed or delayed, so there is almost nothing to notice. Administrators use the same tools to find faults. The defense is simple: encrypt, so that the notes are worthless.\n\n## Telling them apart\n\n- The service is slow or gone, and nobody was misled: **flood**.\n- The name was right, but it led to the wrong place: **lie**.\n- Traffic took a detour through somebody's device: **relay**.\n- Everything worked normally, and somebody still knew: **listen**.\n\n## Worked example\n\nA theater's staff complain that the web page for booking rehearsal rooms shows a certificate warning. Outside the building, the same page works normally.\n\nIt isn't a flood, because the page opens quickly. Is it a lie? The technician compares the DNS answer inside and outside. It is the same, and it is correct. So she looks at the way there. The office computers believe that the router has a new hardware address. It belongs to a small box behind a printer, which hands everything on.\n\nShe unplugs the box. Two people had clicked the warning away and signed in, so their sessions are ended and their passwords are changed. Those who stopped at the warning never gave theirs away.",
+   "items": [
+    {
+     "id": "aegis.secplus.network-attacks::guess",
+     "bank": "guess",
+     "prompt": "Before reading: you type your bank's web address without a mistake, and you still land on a stranger's copy of the site. How is that possible?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "It isn't possible if the address was right"
+      },
+      {
+       "letter": "B",
+       "text": "The bank must have moved its website"
+      },
+      {
+       "letter": "C",
+       "text": "Your computer was given a false answer about where that name leads"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-attacks::gate",
+     "bank": "gate",
+     "prompt": "Sort each case by what the attacker does.\n• Flood: keeps a service too busy for its real users.\n• False DNS answer: makes a correct name lead to the wrong address.\n• On-path: traffic goes through the attacker's device, which passes it on.\n• Sniffing: only records traffic, and does not touch it.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "False DNS answer",
+      "Flood",
+      "On-path",
+      "Sniffing"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A box sits in the line between two branches. It lets everything through except the offer to encrypt"
+      },
+      {
+       "n": 2,
+       "text": "A city's server is buried under large replies to questions that it never asked"
+      },
+      {
+       "n": 3,
+       "text": "A computer opens connections to a mail server and never completes them, until there is no room for new ones"
+      },
+      {
+       "n": 4,
+       "text": "A customer and a shop write to each other. A device in between receives each message first, and has changed an account number in one of them"
+      },
+      {
+       "n": 5,
+       "text": "A laptop has taken the router's place in a school's network. Every page that the pupils open still arrives, but by way of the laptop"
+      },
+      {
+       "n": 6,
+       "text": "A recorder is plugged into a switch port that receives a copy of all traffic. It sends nothing"
+      },
+      {
+       "n": 7,
+       "text": "A ticket shop's site stops answering. Two million requests a second arrive from all over the world"
+      },
+      {
+       "n": 8,
+       "text": "Customers in every country type a shop's name correctly and reach a copy of the shop. The shop's own server is running, but nobody asks for it"
+      },
+      {
+       "n": 9,
+       "text": "On open Wi-Fi, a laptop picks up the readable passwords that old devices send. The messages go straight to the router, on time and unchanged"
+      },
+      {
+       "n": 10,
+       "text": "The office's name server has stored a wrong entry. Whoever asks for the payroll site gets the address of a stranger's server"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-attacks::aegis.secplus.network-attacks.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: a denial-of-service attack that comes from many computers at once is called ______. Sending small questions so that large answers hit the victim is called ______. Making two sides agree on older, weaker protection is called a ______ attack.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-attacks::aegis.secplus.network-attacks.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "Someone is on the path between your laptop and the internet, and can read and change what passes. Select everything that stops this person from reading or changing something without being noticed.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A nightly scan checks the files on your laptop"
+      },
+      {
+       "letter": "B",
+       "text": "An old site without HTTPS asks you for a password"
+      },
+      {
+       "letter": "C",
+       "text": "The site refuses any connection that isn't encrypted, and your browser remembers that rule from earlier visits"
+      },
+      {
+       "letter": "D",
+       "text": "The site uses HTTPS, and you stop when the browser warns about the certificate"
+      },
+      {
+       "letter": "E",
+       "text": "The website has enough capacity to survive a flood"
+      },
+      {
+       "letter": "F",
+       "text": "You choose the network with the strongest signal"
+      },
+      {
+       "letter": "G",
+       "text": "You clear the browser's history afterwards"
+      },
+      {
+       "letter": "H",
+       "text": "You click the certificate warning away, because you know the site"
+      },
+      {
+       "letter": "I",
+       "text": "You make your password for the site longer"
+      },
+      {
+       "letter": "J",
+       "text": "You open the site in a private browsing window"
+      },
+      {
+       "letter": "K",
+       "text": "Your company's VPN was set up before the trip and carries all your traffic"
+      },
+      {
+       "letter": "L",
+       "text": "Your laptop installs an update only if its maker's digital signature is valid"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-attacks::aegis.secplus.network-attacks.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a shop's website is down because of a DDoS attack, and the owner wants to block \"the address it comes from\". Explain why that won't be enough, how amplification makes it worse, and what the shop should arrange before the next attack.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.network-attacks::hint0",
+     "for": "gate",
+     "text": "Draw two dots, one for each side that wants to talk. For each case, sketch where the attacker is and which way the traffic goes."
+    },
+    {
+     "id": "aegis.secplus.network-attacks::hint1",
+     "for": "gate",
+     "text": "Imagine the attacker's device being switched off in the middle of the attack. What would change for everybody else at that moment, if anything?"
+    }
+   ],
+   "explanation": [
+    "Computers find each other by number. DNS turns the name you type into a number. If that answer is false, the right name leads to the wrong place.",
+    "The name is only half of the journey. Something else decides which computer it leads to.",
+    "A bank that moves makes sure its name leads to the new place, not to a stranger."
+   ]
+  },
+  {
+   "module": "aegis.secplus.web-attacks",
+   "title": "Web Attacks: When Input Becomes an Order",
+   "reading": "## One mistake with many faces\n\nA web application takes what visitors type and does something with it. It searches, it displays, it opens a file. Most of the attacks below use the same mistake: **something that should be treated as data gets treated as an order.**\n\nSo the best question is: **where does the input end up?**\n\n## In the database: SQL injection\n\nApplications ask databases questions in a language called SQL. Careless code builds the question by gluing the visitor's text into the middle. If the text contains pieces of SQL, it changes the question itself. \"Show the orders of customer 17\" can become \"show the orders of everybody\". A question that checks a password can be changed too, so that the answer is always yes.\n\nThis is **SQL injection**. The attacker can read, change or delete what the application can reach.\n\nThe cure is a **parameterized query**: the question is fixed first, and the input is handed over separately, as a value. Then it can't become part of the question.\n\n## In somebody's browser: cross-site scripting\n\nIn **cross-site scripting** (**XSS**), the attacker gets code into a page of a site that people trust. The victim's browser runs it, because it seems to come from that site. The code may be *stored*, for example in a comment that everybody reads, or it may arrive in a prepared link and be *reflected* by the page.\n\nIt can read what the victim sees, act in their name, or copy the proof that they are signed in. The cure is **output encoding**: the page displays input as plain text and never as code.\n\n## In a request the victim never meant: forged requests\n\nYou are signed in to a site, and in another tab you open a harmful page. That page makes your browser send a request to the first site. Your browser adds your session cookie, the proof that you are signed in, by itself, so the request looks like yours. This is **cross-site request forgery** (**CSRF**).\n\nThe attacker puts no code into the trusted site and doesn't see its answer. The attack only makes *you* do something. The cure is a secret, unpredictable **token** in every form, which other sites can't know. The site can also tell browsers not to send its cookie with requests that begin elsewhere.\n\n## In a file path: directory traversal\n\nA site opens files by name: *report.pdf*. If the visitor may write the name, \"go up one folder, then up another\" may be accepted too, and the server hands over files that were never meant for anyone. This is **directory traversal**. The cure is to let visitors choose from a list, and to check that the final path is still inside the right folder.\n\n## In the computer's memory: buffer overflow\n\nA **buffer** is a space of fixed size in memory. If a program accepts more than fits, the rest spills over whatever lies next to it. The program may crash, or it may run the attacker's code. This is a **buffer overflow**. Some programming languages prevent it, and older ones leave it to the programmer.\n\n## What helps everywhere\n\n- **Check on the server.** A check in the browser helps honest people who make typing mistakes. It stops nobody else.\n- **Accept what is expected,** rather than trying to list everything that is bad.\n- **Give the application few rights,** so that a mistake can reach less.\n\nA **web application firewall** (**WAF**) looks at requests and blocks many known attacks. It buys time, but the flaw is still in the code. Somebody will find a wording that the WAF doesn't know.\n\n## Worked example\n\nA library's site has a box in which readers recommend books. One morning, everybody who opens the page is sent to a shop for watches.\n\n*Where did the input end up?* The developer looks at the database first. It did what it should: it stored a recommendation. But the page then showed the text to every reader, and their browsers ran it. It is stored cross-site scripting.\n\nShe deletes the entry, and the page is fine again. But she isn't finished. The next one would work just as well, so she changes the page to display every recommendation as plain text. The WAF had let the entry through. It looked harmless.",
+   "items": [
+    {
+     "id": "aegis.secplus.web-attacks::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a web form checks what you type in the browser, and refuses strange characters. Is the server behind it safe from bad input?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, bad input never leaves the browser"
+      },
+      {
+       "letter": "B",
+       "text": "No, an attacker can send input without using the form"
+      },
+      {
+       "letter": "C",
+       "text": "Yes, as long as the page uses HTTPS"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.web-attacks::gate",
+     "bank": "gate",
+     "prompt": "Sort each case by what the attacker's text or page achieves.\n• SQL injection: it changes the question that the application asks its database.\n• Cross-site scripting: it runs as code in the browser of somebody who visits a trusted site.\n• Forged request: another site makes a signed-in person's browser send a request they didn't intend.\n• Directory traversal: it leads the server to a file outside the intended folder.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Cross-site scripting",
+      "Directory traversal",
+      "Forged request",
+      "SQL injection"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A club's page shows one member's fees by number. A visitor types a number and a few extra words, and gets the fees of the whole club"
+      },
+      {
+       "n": 2,
+       "text": "A field for discount codes receives text that makes the shop's stored prices disappear"
+      },
+      {
+       "n": 3,
+       "text": "A film search receives an oddly written title, and the page lists the addresses of all members"
+      },
+      {
+       "n": 4,
+       "text": "A link leads to a real shop, with a long and odd search word. The shop repeats the word on its page, and a false sign-in box appears there"
+      },
+      {
+       "n": 5,
+       "text": "A picture viewer opens whatever location it is given, including the settings file two levels above the pictures"
+      },
+      {
+       "n": 6,
+       "text": "A seller puts code into the description of a bicycle. Everyone who looks at the ad sends their session cookie to the seller"
+      },
+      {
+       "n": 7,
+       "text": "A support worker opens a customer's message in the company's web tool. The message starts to act: it copies what else is on her page"
+      },
+      {
+       "n": 8,
+       "text": "A web address ends in the name of a brochure. Someone replaces it with a way up through the folders and gets the server's list of accounts"
+      },
+      {
+       "n": 9,
+       "text": "Someone has her router's settings open. She visits a page about gardening, and the router accepts a new password that she never typed"
+      },
+      {
+       "n": 10,
+       "text": "Someone looks at a page with cat pictures while his bank is open in another tab. The bank receives a transfer from him that he knows nothing about"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.web-attacks::aegis.secplus.web-attacks.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the sentences: writing more into a space in memory than fits is a buffer ______. Input must always be checked on the ______, because the check in the browser can be skipped. A WAF is a web application ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.web-attacks::aegis.secplus.web-attacks.d7.classify",
+     "bank": "APPLICATION",
+     "prompt": "Match each repair to the attack it stops.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Cross-site scripting",
+      "Directory traversal",
+      "Forged request",
+      "SQL injection"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A results page repeats the search word as plain text, whatever it contains"
+      },
+      {
+       "n": 2,
+       "text": "Before a comment is shown, its special characters are encoded, so that they appear on the screen and do nothing"
+      },
+      {
+       "n": 3,
+       "text": "Browsers are told not to send the session cookie with requests that start on another site"
+      },
+      {
+       "n": 4,
+       "text": "Each form carries a secret, unpredictable value that other sites can't know"
+      },
+      {
+       "n": 5,
+       "text": "The program's question about orders is fixed in advance, and the customer number is handed over separately as a value"
+      },
+      {
+       "n": 6,
+       "text": "The server works out the final location and refuses anything outside the documents folder"
+      },
+      {
+       "n": 7,
+       "text": "The visitor's text is no longer glued into the middle of the question that looks up members in the database"
+      },
+      {
+       "n": 8,
+       "text": "Visitors choose a document by number, and the server looks up where it is stored"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.web-attacks::aegis.secplus.web-attacks.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague says, \"Our form checks the input in the browser, and we have a WAF, so we are safe.\" Explain what is wrong with both arguments, what the common mistake behind most web attacks is, and how SQL injection is really prevented.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.web-attacks::hint0",
+     "for": "gate",
+     "text": "For each case, follow the attacker's text or page step by step, and stop at the place where something obeys it instead of only storing it or passing it on."
+    },
+    {
+     "id": "aegis.secplus.web-attacks::hint1",
+     "for": "gate",
+     "text": "Imagine that you may repair only one thing. For each case, think of the repair that would have stopped it, and then ask which attack that repair is for."
+    }
+   ],
+   "explanation": [
+    "The check runs on the visitor's own computer, so the visitor controls it. An attacker can switch it off or write to the server directly.",
+    "That is true only if the visitor uses the form as intended. The form is a convenience, not a guard.",
+    "HTTPS protects input on its way. It delivers bad input just as safely as good input."
+   ]
+  },
+  {
+   "module": "aegis.secplus.account-attacks",
+   "title": "Stolen Accounts and Warning Signs",
+   "reading": "## Why break in if you can sign in?\n\nA stolen account opens the door without a sound. The attacker looks like an employee, and the tools that watch for malware see nothing wrong. You already know how guessing passwords looks in a log. Here are four other ways, and the traces they leave.\n\n## Finding out who has an account\n\nA sign-in page that says \"unknown user\" gives something away. With a long list of names, an attacker learns which ones exist. This is **user enumeration**. Pages for forgotten passwords leak the same way, and sometimes the *time* a reply takes is enough.\n\nA good page gives the same answer in every case: \"If this account exists, we have sent a message.\"\n\n## Trying what was leaked elsewhere\n\nWhen a website is robbed, its list of names and passwords is often sold. Attackers try the pairs on other sites, because many people use one password everywhere. This is **credential stuffing**.\n\nIt isn't guessing. Each name gets *its own* password, usually once. So no account is locked, and a few sign-ins succeed at the first try. A different password for every site ends the problem.\n\n## Tiring people out\n\n**Multi-factor authentication** (**MFA**), a second proof besides the password, stops most of this. If the second proof is only a button on a phone, though, there is a way around. The attacker knows the password and asks for approval again and again, until the owner taps *Yes* to make it stop. This is **MFA fatigue**, or *push bombing*.\n\n**Number matching** helps: you have to type a number that is shown on the sign-in screen, and you can't see the attacker's screen. Better still are methods that don't work on a fake site at all, such as passkeys and security keys. They answer only the real site.\n\n## Taking the session instead\n\nAfter you sign in, the site gives your browser a **session cookie** or *token*. It says \"this one has been checked\". Whoever holds it is treated as you, with no password and no second proof. Copying it and using it is **session hijacking**. It is one kind of **replay attack**: something recorded is simply used again. The copy may come from malware, from a script in a web page, or from a fake sign-in page that sits between you and the real one.\n\nSo a new password isn't always enough. The old session may stay valid until it is **ended on the server**. After a theft, do both: end all sessions, and change the password. If malware made the copy, do it from a clean computer, and have the infected one cleaned before anyone uses it again. Otherwise the new password and the new session are stolen too.\n\n## After the first door\n\nAn ordinary account is often only the start. Getting more rights than you were given is **privilege escalation**, for example through an unpatched flaw or a forgotten administrator password.\n\n## Signs, not proof\n\nA trace that suggests a break-in is an **indicator of compromise**. Some are exact: a file's hash, an address, a web domain. Others are behavior:\n\n- **Impossible travel:** sign-ins from two places too far apart for the time between them.\n- **Concurrent sessions:** one account active in two places at once.\n- **Lockouts** on many accounts.\n- **Odd hours, sudden heavy use, or a gap in the logs.**\n\nEach has innocent explanations. A VPN can make a traveler appear in another country. A phone and a laptop are two sessions. So don't ask \"is this sign bad?\" Ask **\"what else would be true if it were an attack?\"** and look for that.\n\n## Worked example\n\nAn alert reports impossible travel: Dana signed in from Lisbon at 9:00 and from Toronto at 9:20.\n\nBefore locking the account, the analyst looks for more. The company's VPN has an exit in Toronto. The second sign-in came through it, from Dana's own laptop, and it was confirmed with her security key. He closes the alert.\n\nAn hour later there is another one, for Femi. It is the same picture, but the second address doesn't belong to the VPN, the computer is unknown, and a new rule sends Femi's mail to a stranger. Three things agree. He ends the sessions, removes the rule, and calls Femi on the phone. Femi sets a new password on a clean computer, and the laptop is checked for malware before anyone uses it again.",
+   "items": [
+    {
+     "id": "aegis.secplus.account-attacks::guess",
+     "bank": "guess",
+     "prompt": "Before reading: your phone asks you to approve a sign-in that you didn't start. What does the person who started it probably have already?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Your password"
+      },
+      {
+       "letter": "B",
+       "text": "Your phone"
+      },
+      {
+       "letter": "C",
+       "text": "Nothing, it is a random mistake"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.account-attacks::gate",
+     "bank": "gate",
+     "prompt": "These cases come from sign-in records and reports. Sort each by the method.\n• Credential stuffing: names and passwords leaked by one site are tried on another.\n• MFA fatigue: the owner gets approval requests until one is accepted.\n• Stolen session: someone uses a session that the owner had already opened.\n• User enumeration: someone finds out which accounts exist.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Credential stuffing",
+      "MFA fatigue",
+      "Stolen session",
+      "User enumeration"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A florist's customer list is stolen. The next day, a stranger signs in to the bookshop accounts of several of the same people, each at the first try"
+      },
+      {
+       "n": 2,
+       "text": "A sign-in page replies a little faster when a name is unknown. A visitor measures this for a long list, always with the same nonsense password"
+      },
+      {
+       "n": 3,
+       "text": "Attempts arrive from 400 addresses. Each name is tried once, with the password that person had used on a hacked games site"
+      },
+      {
+       "n": 4,
+       "text": "In one hour, 9,000 customers each have one attempt, and each with a different password. Forty of the attempts succeed"
+      },
+      {
+       "n": 5,
+       "text": "Mail is read from an unknown computer. The log shows no sign-in from it, only a cookie that was already valid"
+      },
+      {
+       "n": 6,
+       "text": "Malware copies one small piece of data from a browser. Minutes later, a stranger is inside the owner's mailbox, without having signed in"
+      },
+      {
+       "n": 7,
+       "text": "Someone enters 5,000 names on the page for new customers and notes which ones are \"already taken\""
+      },
+      {
+       "n": 8,
+       "text": "Someone signs in at 9:00 with password and security key. At 9:10, an unknown computer continues where the owner was, and is asked for neither"
+      },
+      {
+       "n": 9,
+       "text": "The right password is entered at 1:02. By 1:30, the owner's phone has shown 31 requests. She accepts the last one"
+      },
+      {
+       "n": 10,
+       "text": "To get some sleep, an employee agrees to the sixth sign-in question on his phone. He hadn't tried to sign in"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.account-attacks::aegis.secplus.account-attacks.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: a trace that suggests a break-in is an indicator of ______. Getting more rights than you were given is called privilege ______. After you sign in, your browser keeps a session ______, which shows the site that you were already checked.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.account-attacks::aegis.secplus.account-attacks.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "Select every record that points to a stolen session.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A session ended by itself after a time without use"
+      },
+      {
+       "letter": "B",
+       "text": "A session jumps to another country within three minutes, and no VPN was used"
+      },
+      {
+       "letter": "C",
+       "text": "An hour after the user signed out, that same session is still being used"
+      },
+      {
+       "letter": "D",
+       "text": "An unknown device reads the user's mail, and no sign-in is recorded for it"
+      },
+      {
+       "letter": "E",
+       "text": "Someone tried forty common passwords on the account"
+      },
+      {
+       "letter": "F",
+       "text": "The account was locked after ten wrong passwords"
+      },
+      {
+       "letter": "G",
+       "text": "The user changed the password and signed in again"
+      },
+      {
+       "letter": "H",
+       "text": "The user has one session on the laptop and another on the phone"
+      },
+      {
+       "letter": "I",
+       "text": "The user signed in on a new phone and confirmed it with a second proof"
+      },
+      {
+       "letter": "J",
+       "text": "The user signed in two hours later than usual"
+      },
+      {
+       "letter": "K",
+       "text": "The user typed the password wrong twice and then got in"
+      },
+      {
+       "letter": "L",
+       "text": "Two computers use the same session at the same moment"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.account-attacks::aegis.secplus.account-attacks.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague's session was stolen by malware. She has changed her password and thinks that this is enough. Explain what a session cookie does, why the attacker may still be inside, and what has to happen now.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.account-attacks::hint0",
+     "for": "gate",
+     "text": "Put the methods in the order in which an attacker could use them, from knowing nothing to being inside. For each case, ask how much the attacker already had at the start."
+    },
+    {
+     "id": "aegis.secplus.account-attacks::hint1",
+     "for": "gate",
+     "text": "Look for the moment when the system said yes, and ask what it had just been shown. Was it a password, a tap, a cookie, or nothing at all?"
+    }
+   ],
+   "explanation": [
+    "The request for approval usually comes after the password was accepted. So refuse it, report it, and change the password.",
+    "If they had your phone, they wouldn't need you to approve anything.",
+    "It can be a mistake, but don't count on it. In most systems the request follows a correct password."
+   ]
+  },
+  {
+   "module": "quiz",
+   "title": "Section quiz",
+   "reading": "(uses the four lessons above)",
+   "hints": [],
+   "items": [
+    {
+     "id": "quiz::1",
+     "bank": "quiz",
+     "prompt": "A program spread to 200 computers in ten minutes, and nobody opened anything. Which step would most likely have prevented it?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Training staff not to open attachments"
+      },
+      {
+       "letter": "B",
+       "text": "A longer password for every user"
+      },
+      {
+       "letter": "C",
+       "text": "Installing security updates quickly"
+      },
+      {
+       "letter": "D",
+       "text": "Hiding the network's name"
+      }
+     ]
+    },
+    {
+     "id": "quiz::2",
+     "bank": "quiz",
+     "prompt": "A scan finds no malware, but the computer still contacts an unknown address every night. What is the best conclusion?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The scan is right, so the computer is clean"
+      },
+      {
+       "letter": "B",
+       "text": "The question is still open, so look further"
+      },
+      {
+       "letter": "C",
+       "text": "The scanner is broken and should be removed"
+      },
+      {
+       "letter": "D",
+       "text": "The contact must be a normal update"
+      }
+     ]
+    },
+    {
+     "id": "quiz::3",
+     "bank": "quiz",
+     "prompt": "A museum's internet line is full. The traffic is long DNS answers from thousands of genuine servers, but the museum asked them nothing. What is this?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "DNS cache poisoning"
+      },
+      {
+       "letter": "B",
+       "text": "A downgrade attack"
+      },
+      {
+       "letter": "C",
+       "text": "Sniffing"
+      },
+      {
+       "letter": "D",
+       "text": "An amplification attack"
+      }
+     ]
+    },
+    {
+     "id": "quiz::4",
+     "bank": "quiz",
+     "prompt": "On hotel Wi-Fi, your browser warns that a site's certificate isn't valid. You have used the site for years. What should you do?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Stop, and use another connection"
+      },
+      {
+       "letter": "B",
+       "text": "Continue, because you know the site"
+      },
+      {
+       "letter": "C",
+       "text": "Continue in a private window"
+      },
+      {
+       "letter": "D",
+       "text": "Reload until the warning goes away"
+      }
+     ]
+    },
+    {
+     "id": "quiz::5",
+     "bank": "quiz",
+     "prompt": "What prevents SQL injection at its root?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A web application firewall"
+      },
+      {
+       "letter": "B",
+       "text": "Parameterized queries"
+      },
+      {
+       "letter": "C",
+       "text": "A check in the visitor's browser"
+      },
+      {
+       "letter": "D",
+       "text": "HTTPS on every page"
+      }
+     ]
+    },
+    {
+     "id": "quiz::6",
+     "bank": "quiz",
+     "prompt": "Somebody reviews a kettle in an online shop. Since then, everyone who opens the kettle's page is asked for their card number by a window that the shop never made. Where does the review do its harm?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "In the site's database"
+      },
+      {
+       "letter": "B",
+       "text": "In the folder with the site's files"
+      },
+      {
+       "letter": "C",
+       "text": "In the customers' browsers"
+      },
+      {
+       "letter": "D",
+       "text": "In the DNS server"
+      }
+     ]
+    },
+    {
+     "id": "quiz::7",
+     "bank": "quiz",
+     "prompt": "A stranger signs in to many customers' accounts at a shop, each at the first try and each with a different, correct password. The shop was not hacked. What is the most likely cause?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The same passwords were stolen from another site"
+      },
+      {
+       "letter": "B",
+       "text": "Somebody guessed common passwords"
+      },
+      {
+       "letter": "C",
+       "text": "The shop's DNS records were changed"
+      },
+      {
+       "letter": "D",
+       "text": "Customers approved too many sign-in requests"
+      }
+     ]
+    },
+    {
+     "id": "quiz::8",
+     "bank": "quiz",
+     "prompt": "An attacker copied an employee's session cookie. What should be done first?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Ask the employee to choose a longer password"
+      },
+      {
+       "letter": "B",
+       "text": "Turn off number matching"
+      },
+      {
+       "letter": "C",
+       "text": "Wait to see whether the attacker signs in"
+      },
+      {
+       "letter": "D",
+       "text": "End the employee's sessions on the server"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

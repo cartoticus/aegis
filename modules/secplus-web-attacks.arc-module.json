@@ -1,0 +1,198 @@
+{
+  "id": "aegis.secplus.web-attacks",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.core-protocols"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "owasp-top10-2025",
+      "cisa-secure-by-design",
+      "owasp-csrf",
+      "mitre-cwe"
+    ]
+  },
+  "content": {
+    "title": "Web Attacks: When Input Becomes an Order",
+    "prequestion": {
+      "prompt": "Before reading: a web form checks what you type in the browser, and refuses strange characters. Is the server behind it safe from bad input?",
+      "options": [
+        "Yes, bad input never leaves the browser",
+        "No, an attacker can send input without using the form",
+        "Yes, as long as the page uses HTTPS",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The check runs on the visitor's own computer, so the visitor controls it. An attacker can switch it off or write to the server directly.",
+      "why_not": [
+        "That is true only if the visitor uses the form as intended. The form is a convenience, not a guard.",
+        null,
+        "HTTPS protects input on its way. It delivers bad input just as safely as good input.",
+        null
+      ]
+    },
+    "reading_markdown": "## One mistake with many faces\n\nA web application takes what visitors type and does something with it. It searches, it displays, it opens a file. Most of the attacks below use the same mistake: **something that should be treated as data gets treated as an order.**\n\nSo the best question is: **where does the input end up?**\n\n## In the database: SQL injection\n\nApplications ask databases questions in a language called SQL. Careless code builds the question by gluing the visitor's text into the middle. If the text contains pieces of SQL, it changes the question itself. \"Show the orders of customer 17\" can become \"show the orders of everybody\". A question that checks a password can be changed too, so that the answer is always yes.\n\nThis is **SQL injection**. The attacker can read, change or delete what the application can reach.\n\nThe cure is a **parameterized query**: the question is fixed first, and the input is handed over separately, as a value. Then it can't become part of the question.\n\n## In somebody's browser: cross-site scripting\n\nIn **cross-site scripting** (**XSS**), the attacker gets code into a page of a site that people trust. The victim's browser runs it, because it seems to come from that site. The code may be *stored*, for example in a comment that everybody reads, or it may arrive in a prepared link and be *reflected* by the page.\n\nIt can read what the victim sees, act in their name, or copy the proof that they are signed in. The cure is **output encoding**: the page displays input as plain text and never as code.\n\n## In a request the victim never meant: forged requests\n\nYou are signed in to a site, and in another tab you open a harmful page. That page makes your browser send a request to the first site. Your browser adds your session cookie, the proof that you are signed in, by itself, so the request looks like yours. This is **cross-site request forgery** (**CSRF**).\n\nThe attacker puts no code into the trusted site and doesn't see its answer. The attack only makes *you* do something. The cure is a secret, unpredictable **token** in every form, which other sites can't know. The site can also tell browsers not to send its cookie with requests that begin elsewhere.\n\n## In a file path: directory traversal\n\nA site opens files by name: *report.pdf*. If the visitor may write the name, \"go up one folder, then up another\" may be accepted too, and the server hands over files that were never meant for anyone. This is **directory traversal**. The cure is to let visitors choose from a list, and to check that the final path is still inside the right folder.\n\n## In the computer's memory: buffer overflow\n\nA **buffer** is a space of fixed size in memory. If a program accepts more than fits, the rest spills over whatever lies next to it. The program may crash, or it may run the attacker's code. This is a **buffer overflow**. Some programming languages prevent it, and older ones leave it to the programmer.\n\n## What helps everywhere\n\n- **Check on the server.** A check in the browser helps honest people who make typing mistakes. It stops nobody else.\n- **Accept what is expected,** rather than trying to list everything that is bad.\n- **Give the application few rights,** so that a mistake can reach less.\n\nA **web application firewall** (**WAF**) looks at requests and blocks many known attacks. It buys time, but the flaw is still in the code. Somebody will find a wording that the WAF doesn't know.\n\n## Worked example\n\nA library's site has a box in which readers recommend books. One morning, everybody who opens the page is sent to a shop for watches.\n\n*Where did the input end up?* The developer looks at the database first. It did what it should: it stored a recommendation. But the page then showed the text to every reader, and their browsers ran it. It is stored cross-site scripting.\n\nShe deletes the entry, and the page is fine again. But she isn't finished. The next one would work just as well, so she changes the page to display every recommendation as plain text. The WAF had let the entry through. It looked harmless."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Sort each case by what the attacker's text or page achieves.\n• SQL injection: it changes the question that the application asks its database.\n• Cross-site scripting: it runs as code in the browser of somebody who visits a trusted site.\n• Forged request: another site makes a signed-in person's browser send a request they didn't intend.\n• Directory traversal: it leads the server to a file outside the intended folder.",
+    "hints": [
+      "For each case, follow the attacker's text or page step by step, and stop at the place where something obeys it instead of only storing it or passing it on.",
+      "Imagine that you may repair only one thing. For each case, think of the repair that would have stopped it, and then ask which attack that repair is for."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "SQL injection": [
+          "A login box accepts a stranger who typed no password, only some punctuation after the name",
+          "A hotel's page checks a booking code. A few odd characters typed into the box delete every booking for July",
+          "A visitor writes extra words into the filter for shoe sizes. The page then lists what other customers paid and where they live"
+        ],
+        "Cross-site scripting": [
+          "A seller puts code into the description of a bicycle. Everyone who looks at the ad sends their session cookie to the seller",
+          "A link leads to a real shop, with a long and odd search word. The shop repeats the word on its page, and a false sign-in box appears there",
+          "A support worker opens a customer's message in the company's web tool. The message starts to act: it copies what else is on her page"
+        ],
+        "Forged request": [
+          "Someone looks at a page with cat pictures while his bank is open in another tab. The bank receives a transfer from him that he knows nothing about",
+          "Someone has her router's settings open. She visits a page about gardening, and the router accepts a new password that she never typed"
+        ],
+        "Directory traversal": [
+          "A web address ends in the name of a brochure. Someone writes a different location there and receives the server's own list of accounts",
+          "A picture viewer opens whatever location it is given, including the settings file two levels above the pictures"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {SQL injection, Cross-site scripting, Forged request, Directory traversal}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, draw a small web shop as five boxes: the visitor's browser, the web server, the database, the folder with files, and another visitor's browser. Draw the path of one piece of text that a visitor types. At each box, write what would go wrong if the text were obeyed there, and the one habit that prevents it.",
+    "calibration_question": "Before checking against the reading: at which box did you write \"check the input\" without saying where the check runs? What would still work if that check were skipped?",
+    "accessible_equivalent": "Describe the same five parts aloud, follow one piece of text through them, and name what could go wrong and what prevents it at each."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.web-attacks.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences: writing more into a space in memory than fits is a buffer ______. Input must always be checked on the ______, because the check in the browser can be skipped. A WAF is a web application ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "overflow",
+            "overflows",
+            "overrun"
+          ],
+          [
+            "server",
+            "server side",
+            "server-side",
+            "web server"
+          ],
+          [
+            "firewall",
+            "fire wall"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "An overflow spills into neighboring memory, only the server's own check counts, and a WAF filters requests without repairing the code."
+    },
+    {
+      "id": "aegis.secplus.web-attacks.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 8
+      },
+      "prompt": "Match each repair to the attack it stops.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "SQL injection": [
+            "The program's question about orders is fixed in advance, and the customer number is handed over separately as a value",
+            "The visitor's text is no longer glued into the middle of the question that looks up members in the database"
+          ],
+          "Cross-site scripting": [
+            "Before a comment is shown, its special characters are encoded, so that they appear on the screen and do nothing",
+            "A results page repeats the search word as plain text, whatever it contains"
+          ],
+          "Forged request": [
+            "Each form carries a secret, unpredictable value that other sites can't know",
+            "Browsers are told not to send the session cookie with requests that start on another site"
+          ],
+          "Directory traversal": [
+            "Visitors choose a document by number, and the server looks up where it is stored",
+            "The server works out the final location and refuses anything outside the documents folder"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {SQL injection, Cross-site scripting, Forged request, Directory traversal}; scored identically as bucket_assignment.",
+      "explanation": "Each repair works at the place where the input would be obeyed: the database question, the page, the request, or the file path."
+    },
+    {
+      "id": "aegis.secplus.web-attacks.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague says, \"Our form checks the input in the browser, and we have a WAF, so we are safe.\" Explain what is wrong with both arguments, what the common mistake behind most web attacks is, and how SQL injection is really prevented.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "browser",
+          "server",
+          "input",
+          "data",
+          "code",
+          "database",
+          "query",
+          "known"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "An attacker can skip the browser, so the server must check the input. A WAF blocks many known attacks, but the flaw stays in the code. The common mistake is that data is treated as an order. A parameterized query keeps the input separate from the question to the database."
+    }
+  ]
+}

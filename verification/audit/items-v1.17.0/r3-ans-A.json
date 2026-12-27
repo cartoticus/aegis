@@ -1,0 +1,429 @@
+{
+ "reviewer": "A",
+ "items": {
+  "aegis.secplus.malware::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.malware::gate": {
+   "answer": {
+    "1": "Virus",
+    "2": "Virus",
+    "3": "Trojan",
+    "4": "Trojan",
+    "5": "Worm",
+    "6": "Trojan",
+    "7": "Logic bomb",
+    "8": "Logic bomb",
+    "9": "Worm",
+    "10": "Worm"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 9 is almost the bucket definition of a worm; the others need real reading. No overlap with previously tested topics."
+  },
+  "aegis.secplus.malware::aegis.secplus.malware.d1.cloze": {
+   "answer": [
+    "worm",
+    "keylogger",
+    "fileless"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.malware::aegis.secplus.malware.d7.classify": {
+   "answer": {
+    "1": "Rootkit",
+    "2": "Adware",
+    "3": "Ransomware",
+    "4": "Ransomware",
+    "5": "Spyware",
+    "6": "Spyware",
+    "7": "Adware",
+    "8": "Rootkit"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.malware::aegis.secplus.malware.d30.freerecall": {
+   "answer": "The first question is how the malware starts or spreads. Worm is one answer: it moves to other computers by itself. The second question is what it does once it is there. Ransomware is one answer: it locks files and demands money. One attack can be both. A clean scan only means that nothing known was found. Classic scanners compare each file with a list of known malware, so a new or slightly changed file has a different hash and doesn't match. Fileless malware runs in memory and misuses tools that are already installed, so there may be no suspicious file to scan. If the computer still behaves strangely, keep looking.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-attacks::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-attacks::gate": {
+   "answer": {
+    "1": "On-path",
+    "2": "Flood",
+    "3": "Flood",
+    "4": "On-path",
+    "5": "On-path",
+    "6": "Sniffing",
+    "7": "Flood",
+    "8": "False DNS answer",
+    "9": "Sniffing",
+    "10": "False DNS answer"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 5 is close to the lesson's 'I am the router' passage, and 3 to 'starting thousands and finishing none'. The Wi-Fi setting in 9 tests passive listening and does not repeat evil twins."
+  },
+  "aegis.secplus.network-attacks::aegis.secplus.network-attacks.d1.cloze": {
+   "answer": [
+    "DDoS",
+    "amplification",
+    "downgrade"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1: 'distributed' and 'distributed denial of service' should also be accepted."
+  },
+  "aegis.secplus.network-attacks::aegis.secplus.network-attacks.d7.constructset": {
+   "answer": [
+    "C",
+    "D",
+    "K",
+    "L"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-attacks::aegis.secplus.network-attacks.d30.freerecall": {
+   "answer": "In a DDoS attack, the traffic comes from many computers at once, often infected machines whose owners know nothing about it. Blocking one address leaves thousands of others, and some sender addresses are faked. Amplification makes it worse: the attacker sends small questions to public servers and gives the shop's address as the sender. The servers then send their much larger answers to the shop, so a little effort becomes a huge flood from genuine servers. Once the line is full, filtering at the shop is too late. The shop should arrange in advance for its internet provider or a specialized service to filter floods before they reach it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.web-attacks::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.web-attacks::gate": {
+   "answer": {
+    "1": "SQL injection",
+    "2": "SQL injection",
+    "3": "SQL injection",
+    "4": "Cross-site scripting",
+    "5": "Directory traversal",
+    "6": "Cross-site scripting",
+    "7": "Cross-site scripting",
+    "8": "Directory traversal",
+    "9": "Forged request",
+    "10": "Forged request"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Statement 1 is nearly the lesson's example with new nouns (orders of customer 17 become orders of everybody; one member's fees become the whole club's). Statement 8 also echoes 'go up one folder'. The rest transfer well."
+  },
+  "aegis.secplus.web-attacks::aegis.secplus.web-attacks.d1.cloze": {
+   "answer": [
+    "overflow",
+    "server",
+    "firewall"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.web-attacks::aegis.secplus.web-attacks.d7.classify": {
+   "answer": {
+    "1": "Cross-site scripting",
+    "2": "Cross-site scripting",
+    "3": "Forged request",
+    "4": "Forged request",
+    "5": "SQL injection",
+    "6": "Directory traversal",
+    "7": "SQL injection",
+    "8": "Directory traversal"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statements 4, 5 and 6 closely repeat the lesson's wording of the cures, so they test recall more than application."
+  },
+  "aegis.secplus.web-attacks::aegis.secplus.web-attacks.d30.freerecall": {
+   "answer": "The check in the browser runs on the visitor's own computer, so an attacker can switch it off or send input straight to the server. The server must check for itself. A WAF blocks many known attacks and buys time, but the flaw stays in the code, and somebody will find a wording that it doesn't recognize. The common mistake behind most web attacks is that input, which should be treated as data, is treated as an order. SQL injection is prevented with parameterized queries: the question to the database is fixed first, and the input is handed over separately as a value, so it can't change the question.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.account-attacks::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.account-attacks::gate": {
+   "answer": {
+    "1": "Credential stuffing",
+    "2": "User enumeration",
+    "3": "Credential stuffing",
+    "4": "Credential stuffing",
+    "5": "Stolen session",
+    "6": "Stolen session",
+    "7": "User enumeration",
+    "8": "Stolen session",
+    "9": "MFA fatigue",
+    "10": "MFA fatigue"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 3 restates the bucket definition (password from a hacked site). Statement 4 is the least direct but 'each with a different password', one attempt each, settles it. Not a repeat of guessing or spraying: it asks learners to tell stuffing from them."
+  },
+  "aegis.secplus.account-attacks::aegis.secplus.account-attacks.d1.cloze": {
+   "answer": [
+    "compromise",
+    "escalation",
+    "cookie"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 3: the lesson says 'session cookie or token', so 'token' must be accepted too."
+  },
+  "aegis.secplus.account-attacks::aegis.secplus.account-attacks.d7.constructset": {
+   "answer": [
+    "B",
+    "C",
+    "D",
+    "L"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.account-attacks::aegis.secplus.account-attacks.d30.freerecall": {
+   "answer": "After you sign in, the site gives your browser a session cookie, which says that you were already checked. Whoever holds a copy is treated as you, without a password or a second proof. A new password may not end sessions that are already open, so the attacker can still be inside. All her sessions must be ended on the server, and the password must be changed. Because malware made the copy, she should do this from a clean computer. The infected one must be cleaned before anyone uses it again, or the new password and session will be stolen too. Her mailbox should also be checked for new rules that forward mail.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::2": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The three wrong options are absolute or careless, so tone alone points to B."
+  },
+  "quiz::3": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::8": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.malware::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Separates the malware's own work from the person's and from the damage."
+  },
+  "aegis.secplus.malware::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good test for virus, worm and trojan; it helps less with logic bombs, where no second computer is involved."
+  },
+  "aegis.secplus.network-attacks::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A sketch shows the position of the attacker without naming a bucket."
+  },
+  "aegis.secplus.network-attacks::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful thought experiment, but 'the attacker's device' fits floods from many computers and a stored DNS entry less well."
+  },
+  "aegis.secplus.web-attacks::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Turns the lesson's main question into a method the learner has to carry out."
+  },
+  "aegis.secplus.web-attacks::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Works backwards from the cure; it needs the lesson's cures to be remembered."
+  },
+  "aegis.secplus.account-attacks::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Asks for what the attacker had at the start; the learner still has to work out the order."
+  },
+  "aegis.secplus.account-attacks::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "The list 'a password, a tap, a cookie, or nothing at all' maps one to one to the four buckets. Ending after 'what it had just been shown' would keep the method without the key."
+  }
+ },
+ "glossary": {
+  "virus": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "worm": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "trojan": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "logicbomb": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "rootkit": {
+   "severity": "LOW",
+   "note": "The example is nearly statement 8 of the malware d7 drill (altered list of running programs). It does not touch the gate."
+  },
+  "spyware": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "keylogger": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "fileless": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "botnet": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "spoofing": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "csrf": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "directorytraversal": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "bufferoverflow": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "credentialstuffing": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "mfafatigue": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "sessionhijacking": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "ioc": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "privilegeescalation": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

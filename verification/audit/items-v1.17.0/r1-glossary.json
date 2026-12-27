@@ -1,0 +1,148 @@
+{
+ "virus": {
+  "term": "Virus",
+  "also": [
+   "viruses",
+   "computer virus"
+  ],
+  "definition": "Malware that hides in another file or program and copies itself into more of them when somebody opens it.",
+  "why": "It needs a carrier and usually a person. That separates it from a worm, which travels by itself.",
+  "example": "A harmful macro that copies itself into every document you open."
+ },
+ "worm": {
+  "term": "Worm",
+  "also": [
+   "computer worm"
+  ],
+  "definition": "Malware that moves from computer to computer by itself.",
+  "why": "It needs nobody to click, so it can spread in minutes. Patches close the holes it uses.",
+  "example": "WannaCry, which spread around the world in 2017 through a flaw in Windows file sharing."
+ },
+ "trojan": {
+  "term": "Trojan",
+  "also": [
+   "trojan horse"
+  ],
+  "definition": "Malware that poses as something useful, so that you install it yourself. It does not copy itself.",
+  "why": "The disguise often works as promised, so a working program is no proof of safety.",
+  "example": "A fake PDF converter that also opens a backdoor."
+ },
+ "logicbomb": {
+  "term": "Logic Bomb",
+  "also": [
+   "time bomb"
+  ],
+  "definition": "Harmful code that waits in a system until a condition is met, such as a date or an event.",
+  "why": "It is often planted by an insider, and it shows no sign until it goes off.",
+  "example": "Code that wipes a server on the first of April."
+ },
+ "rootkit": {
+  "term": "Rootkit",
+  "also": [],
+  "definition": "Software that changes a system so that malware, and the rootkit itself, stay hidden.",
+  "why": "The system's own tools can no longer be trusted. A clean reinstall is often the safest repair.",
+  "example": "A hidden program that is missing from the task list although it is running."
+ },
+ "spyware": {
+  "term": "Spyware",
+  "also": [],
+  "definition": "Malware that secretly collects information about a person or a computer.",
+  "why": "It may run for months, because nothing seems to be wrong.",
+  "example": "An app that copies your contacts and photos."
+ },
+ "keylogger": {
+  "term": "Keylogger",
+  "also": [
+   "keystroke logger"
+  ],
+  "definition": "Spyware or a small device that records what you type.",
+  "why": "It catches passwords before any encryption can protect them.",
+  "example": "A small plug between a keyboard and a library computer."
+ },
+ "fileless": {
+  "term": "Fileless Malware",
+  "also": [],
+  "definition": "Malware that runs in memory and leaves little or nothing as a file.",
+  "why": "A scanner that compares files has nothing to find, so look at behavior too.",
+  "example": "A harmful command run by a scripting tool that came with the system."
+ },
+ "botnet": {
+  "term": "Botnet",
+  "also": [],
+  "definition": "A large number of infected computers or devices that an attacker controls together.",
+  "why": "It gives one attacker the strength for floods, spam and password attacks.",
+  "example": "Thousands of home cameras that all send traffic to one website."
+ },
+ "spoofing": {
+  "term": "Spoofing",
+  "also": [],
+  "definition": "Pretending to be another person, device or address.",
+  "why": "Many attacks start with it, because systems often believe what a message says about its sender.",
+  "example": "A phone call that shows your bank's number but comes from somebody else."
+ },
+ "csrf": {
+  "term": "CSRF",
+  "also": [
+   "cross-site request forgery"
+  ],
+  "definition": "Cross-Site Request Forgery — a harmful page makes your browser send a request to a site where you are signed in.",
+  "why": "The request looks like yours, because your browser adds your session cookie. A secret token in each form stops it.",
+  "example": "A page that secretly changes the email address in your forum profile."
+ },
+ "directorytraversal": {
+  "term": "Directory Traversal",
+  "also": [
+   "path traversal"
+  ],
+  "definition": "Tricking a server into opening files outside the folder it should use.",
+  "why": "It can reveal settings, passwords or program code.",
+  "example": "A download link changed so that it climbs out of the downloads folder."
+ },
+ "bufferoverflow": {
+  "term": "Buffer Overflow",
+  "also": [],
+  "definition": "Writing more data into a space in memory than fits, so that it spills into what lies next to it.",
+  "why": "It can crash a program or let an attacker run code. Some programming languages prevent it.",
+  "example": "A name field made for 50 characters that accepts 5,000 without checking."
+ },
+ "credentialstuffing": {
+  "term": "Credential Stuffing",
+  "also": [],
+  "definition": "Trying names and passwords that leaked from one site on other sites.",
+  "why": "It works because people reuse passwords. A different password for every site stops it.",
+  "example": "A list stolen from a forum, tried on a streaming service."
+ },
+ "mfafatigue": {
+  "term": "MFA Fatigue",
+  "also": [
+   "push bombing"
+  ],
+  "definition": "Sending approval requests to a person's phone again and again until they accept one.",
+  "why": "It means that the attacker already has the password. Refuse, report, and change it.",
+  "example": "Ten sign-in requests in a row while you are watching a film."
+ },
+ "sessionhijacking": {
+  "term": "Session Hijacking",
+  "also": [],
+  "definition": "Taking over a session that somebody else has already signed in to, usually by copying its cookie or token.",
+  "why": "The attacker needs no password and no second proof. The session has to be ended on the server.",
+  "example": "A stolen browser cookie that opens somebody's mailbox."
+ },
+ "ioc": {
+  "term": "Indicator of Compromise",
+  "also": [
+   "indicators of compromise",
+   "IoC"
+  ],
+  "definition": "A trace that suggests a break-in, such as a known bad file, an address or strange behavior.",
+  "why": "It is a reason to look closer, not proof.",
+  "example": "A file whose hash is on a list of known malware."
+ },
+ "privilegeescalation": {
+  "term": "Privilege Escalation",
+  "also": [],
+  "definition": "Getting more rights than you were given.",
+  "why": "A first break-in often lands on an ordinary account. This step makes it dangerous.",
+  "example": "Using an unpatched flaw to turn a guest account into an administrator."
+ }
+}

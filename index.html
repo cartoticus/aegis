@@ -687,7 +687,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.16.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.17.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -998,7 +998,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics and the four Security+ topics have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1100,8 +1100,16 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.16.0';
+const APP_VERSION='1.17.0';
 const CHANGELOG=[
+ {v:'1.17.0',date:'Dec 2026',items:[
+   '<b>New section: Security+ Topics.</b> It starts with four topics on attacks: malware, network attacks, web attacks, and stolen accounts with their warning signs. You find it in Domains, after AI Security.',
+   '<b>Your CC readiness does not change.</b> The CC exam outline does not list these topics, so nothing in the section counts toward it. If you study only for the CC, you can skip it.',
+   'All four open with ARC on or off. With ARC on, each waits for an earlier topic, and the status page names it.',
+   'The section has its own quiz with eight questions. None of them appears in the mixed CC exam.',
+   'The glossary has 18 new terms, such as worm, session hijacking and MFA fatigue. They are left out of the vocabulary part of your readiness.',
+   'The Security+ map is rated again. Signs of an attack rises from Little to Mostly. AEGIS now covers 4 of the 27 objectives mostly, 12 partly and 11 only a little.',
+ ]},
  {v:'1.16.0',date:'Dec 2026',items:[
    '<b>Studying for Security+? See what AEGIS covers.</b> The Security+ card on the Cert Map has a new button, What AEGIS covers. It lists all 27 SY0-801 objectives, the topics here that teach each one, and what is missing.',
    '<b>AEGIS is not enough for Security+ by itself.</b> It covers 3 objectives mostly, 12 partly and 12 only a little. It is built for the ISC2 CC exam.',
@@ -2002,7 +2010,17 @@ const AI_SECURITY={id:'ai',code:null,name:'AI Security',quiz:'ai',counts:false,c
      ['ai_risk','Managing AI risk: govern, map, measure, manage','i']],
    res:[['READ','OWASP Top 10 for LLM Applications 2026'],['READ','NIST AI Risk Management Framework 1.0']],
    scope:'ISC2\'s numbered CC objectives do not list these topics, so they do not count toward your CC readiness. Security+ SY0-801 does test AI security.'};
-const AREAS=[...DOMAINS,BEYOND,AI_SECURITY];
+/* Fills gaps for Security+ SY0-801 (v1.17.0). Later gap batches add their topics here. */
+const SECPLUS_TOPICS={id:'secplus',code:null,name:'Security+ Topics',quiz:'secplus',counts:false,countsTerms:false,
+   tab:'NOT ON THE CC OUTLINE',mark:'S+',eyebrow:'Not on the CC exam outline',
+   where:'Not on the ISC2 CC exam outline. Useful for Security+ SY0-801.',
+   learn:[['sp_malware','Malware: viruses, worms, trojans, logic bombs, and what they do','b'],
+     ['sp_network_attacks','Network attacks: floods, false DNS answers, on-path, sniffing','i'],
+     ['sp_web_attacks','Web attacks: SQL injection, cross-site scripting, forged requests','i'],
+     ['sp_account_attacks','Stolen accounts: leaked passwords, MFA fatigue, stolen sessions','i']],
+   res:[['READ','OWASP Top 10:2025'],['READ','MITRE ATT&CK']],
+   scope:'The CC exam outline does not list these topics, so they do not count toward your CC readiness. If you study only for the CC, you can skip them. They fill gaps for Security+ SY0-801, but they do not cover that exam by themselves.'};
+const AREAS=[...DOMAINS,BEYOND,AI_SECURITY,SECPLUS_TOPICS];
 const countsForCC=a=>a.counts!==false;
 const countsTermForCC=slug=>{const g=GLOSSARY[slug],a=g&&g.d&&areaById(g.d);return !a||a.countsTerms!==false;};
 const areaById=id=>AREAS.find(a=>a.id===id);
@@ -2019,7 +2037,7 @@ const LVL_NAME={b:'Beg',i:'Int',a:'Adv'};
    v1.10.0 adds seven that had no lesson. Key order is the Today card's order, so
    it follows DOMAINS (v1.11.0). v1.13.0 adds the last six topics outside networking.
    v1.14.0 adds the last nine, so every topic on the CC outline is here. v1.15.0
-   adds the AI Security section after them. v1.12.0 adds eight exam topics; their keys carry
+   adds the AI Security section after them, and v1.17.0 the Security+ Topics. v1.12.0 adds eight exam topics; their keys carry
    no domain number, so a later outline change cannot make them wrong. Keys and module ids hold progress: never rename.
    The Domain 1 meters read ONLY the d1_* keys (arcDomain1ModuleIds); everything
    that should see every module uses arcAllModuleIds(). */
@@ -2070,6 +2088,10 @@ const ARC_OBJECTIVE_MAP={
   ai_agents:'aegis.ai.agents',
   ai_offense_defense:'aegis.ai.offense-and-defense',
   ai_risk:'aegis.ai.risk-management',
+  sp_malware:'aegis.secplus.malware',
+  sp_network_attacks:'aegis.secplus.network-attacks',
+  sp_web_attacks:'aegis.secplus.web-attacks',
+  sp_account_attacks:'aegis.secplus.account-attacks',
 };
 
 /* ============================================================
@@ -2348,29 +2370,29 @@ const LABS=[
    is added or changed, check its entries here. Shown only; it feeds no number. */
 const SECPLUS_LEVELS=['Mostly','Partly','Little'];
 const SECPLUS_WEIGHTS=[16,24,19,27,14];
-const SECPLUS_CHECKED='24 December 2026';
+const SECPLUS_CHECKED='27 December 2026';
 const SECPLUS_MAP=[
   ['1.1','Core ideas and kinds of control','Mostly','d1_0 d1_1 d1_2 d3_1 d4_11 cc_defense_in_depth','Operational and directive controls, and accounting, the third A in AAA'],
   ['1.2','Managing change safely','Little','d5_3 cc_asset_lifecycle','Change boards, maintenance windows, side effects such as downtime and restarts, version control'],
   ['1.3','Cryptography','Partly','d5_4 d1_1 cc_asset_lifecycle','Certificates and who issues them, key escrow, levels of encryption, hiding data by other means'],
   ['2.1','Describing threats and weaknesses','Partly','d1_4 cc_threat_intel cc_security_testing d5_3','CVE names and CVSS scores'],
   ['2.2','Who attacks, and why','Partly','cc_threat_intel','Terrorists, competitors and unskilled attackers, and motives such as revenge'],
-  ['2.3','Ways in','Little','d5_1 cc_wireless cc_embedded d3_2 d4_6','Files, browsers, QR codes, USB sticks, Bluetooth, remote desktop, suppliers'],
-  ['2.4','Kinds of weakness','Partly','d5_3 cc_asset_lifecycle d4_2 cc_wireless cc_identity_lifecycle ai_attacks','Zero-days, flaws in code, virtual machines, phones, cloud storage left open'],
-  ['2.5','Signs of an attack','Little','d5_1 d5_2 cc_wireless ai_offense_defense','Kinds of malware, network attacks, web application attacks, most warning signs'],
-  ['2.6','Threats to AI','Mostly','ai_attacks ai_data_output ai_agents ai_risk','Session hijacking'],
+  ['2.3','Ways in','Little','d5_1 cc_wireless cc_embedded d3_2 d4_6 sp_account_attacks','Harmful attachments, browser extensions, QR codes, USB sticks, Bluetooth, remote desktop, suppliers'],
+  ['2.4','Kinds of weakness','Partly','d5_3 cc_asset_lifecycle d4_2 cc_wireless cc_identity_lifecycle cc_embedded ai_attacks sp_web_attacks','Zero-days, race conditions, secrets left in code, virtual machines, phones, cloud storage left open'],
+  ['2.5','Signs of an attack','Mostly','d5_1 d5_2 d3_2 cc_wireless ai_offense_defense sp_malware sp_network_attacks sp_web_attacks sp_account_attacks','Card skimming, looking over a shoulder, forced entry, QR code phishing, altered file times'],
+  ['2.6','Threats to AI','Mostly','ai_attacks ai_data_output ai_agents ai_risk sp_account_attacks','Ethical questions beyond bias and privacy'],
   ['3.1','Ways to build systems','Partly','cc_cloud_models cc_shared_responsibility cc_embedded d4_5 d4_3','Serverless, microservices, infrastructure as code, air gaps, where data may legally be kept'],
   ['3.2','Protecting the infrastructure','Partly','d4_5 d4_3 d4_6 d4_11 d3_1 d3_4 cc_defense_in_depth','What happens when a control fails (open or closed), out-of-band management, encrypted messaging'],
   ['3.3','Protecting data','Little','d5_0 d5_4 cc_asset_lifecycle','Data at rest, in transit and in use, masking and tokenization, roles besides the owner, data types'],
   ['3.4','Resilience and recovery','Partly','d2_0 d2_1 d2_2 d2_5','Load balancing, clusters, backup power, capacity, MTTR and MTBF'],
-  ['4.1','Protective tools and settings','Little','d4_5 d5_3 d5_2 d3_5 cc_security_testing','Endpoint protection, phone management, email checks, web application firewalls, data loss prevention, network access control, decoys, sandboxes'],
+  ['4.1','Protective tools and settings','Little','d4_5 d5_3 d5_2 d3_5 cc_security_testing sp_web_attacks','Endpoint protection, phone management, email checks, data loss prevention, network access control, decoys, sandboxes'],
   ['4.2','Looking after assets','Mostly','cc_asset_lifecycle d5_0','Formal purchasing steps'],
   ['4.3','Managing vulnerabilities','Partly','cc_security_testing d5_3','Severity scores, cloud configuration checks, bug bounties, disclosure'],
-  ['4.4','Monitoring and alerts','Little','d5_2 d2_4 d4_5','Monitoring protocols, packet capture, port mirroring, dashboards, agents, benchmarks'],
-  ['4.5','Identity and access','Partly','cc_identity_lifecycle d3_1 d3_4 d3_5 d1_1 d5_1','Single sign-on, federation and their protocols, passkeys, rule-based access'],
+  ['4.4','Monitoring and alerts','Little','d5_2 d2_4 d4_5 cc_security_testing','Monitoring protocols, reporting, packet capture, port mirroring, dashboards, agents, benchmarks'],
+  ['4.5','Identity and access','Partly','cc_identity_lifecycle d3_1 d3_4 d3_5 d1_1 d5_1 sp_account_attacks','Single sign-on, federation and their protocols, how passkeys work, rule-based access'],
   ['4.6','Automation','Little','ai_agents ai_offense_defense','Automation outside AI: what it is used for, linking tools together, pipelines, costs and risks'],
   ['4.7','Incident response','Partly','d2_3 d2_4 d5_0','Forensics, chain of custody, threat hunting, root cause analysis'],
-  ['4.8','Evidence for investigations','Little','d5_2 d2_3 d2_4','Packet captures, disk and memory images, metadata, most log types'],
+  ['4.8','Evidence for investigations','Little','d5_2 d2_3 d2_4 d3_2','Packet captures, disk and memory images, metadata, most log types'],
   ['5.1','Policies and plans','Partly','d1_5 d5_3 d5_0 d2_0 d2_1 d2_3','Common policies such as acceptable use, own devices and clean desk'],
   ['5.2','Risk management','Partly','d1_4 cc_grc cc_metrics d2_0','Risk registers, and scoring risk in words or in money (SLE, ARO, ALE)'],
   ['5.3','Suppliers','Little','cc_shared_responsibility cc_security_testing','Selecting suppliers, agreement types such as SLA and NDA, the right to audit, being locked in'],
@@ -2624,7 +2646,31 @@ const QUIZ=[
    e:'It touches one thing and undoes itself. Where a step is large or can\'t be undone, the tool should suggest and a person should decide.'},
   {d:'ai',q:'A team gives its AI tool 500 questions with known answers and counts the mistakes. Which function of the NIST AI Risk Management Framework is this?',
    o:['Govern','Map','Manage','Measure'],a:3,
-   e:'<b>Measure</b> finds out how large a risk is and how it changes. <b>Manage</b> is what you then do about it.'}
+   e:'<b>Measure</b> finds out how large a risk is and how it changes. <b>Manage</b> is what you then do about it.'},
+  {d:'secplus',q:'A program spread to 200 computers in ten minutes, and nobody opened anything. Which step would most likely have prevented it?',
+   o:['Training staff not to open attachments','A longer password for every user','Installing security updates quickly','Hiding the network\'s name'],a:2,
+   e:'Malware that spreads by itself is a <b>worm</b>, and worms often enter through unpatched flaws. Training helps against malware that needs a person.'},
+  {d:'secplus',q:'A scan finds no malware, but the computer still contacts an unknown address every night. What is the best conclusion?',
+   o:['The scan is right, so the computer is clean','The question is still open, so look further','The scanner is broken and should be removed','The contact must be a normal update'],a:1,
+   e:'A scanner mostly finds what is already known. New malware, malware that runs only in memory, or a <b>rootkit</b> can be missed.'},
+  {d:'secplus',q:'A museum\'s internet line is full. The traffic is long DNS answers from thousands of genuine servers, but the museum asked them nothing. What is this?',
+   o:['DNS cache poisoning','A downgrade attack','Sniffing','An amplification attack'],a:3,
+   e:'Somebody sent the servers small questions with the museum\'s address as the sender, so the large answers went there. In <b>cache poisoning</b>, a false DNS answer is planted. Here the answers are true, but there are too many.'},
+  {d:'secplus',q:'On hotel Wi-Fi, your browser warns that a site\'s certificate isn\'t valid. You have used the site for years. What should you do?',
+   o:['Stop, and use another connection','Continue, because you know the site','Continue in a private window','Reload until the warning goes away'],a:0,
+   e:'The warning can mean that somebody is <b>on the path</b> between you and the site. Knowing the site doesn\'t help if you are talking to somebody else.'},
+  {d:'secplus',q:'What prevents SQL injection at its root?',
+   o:['A web application firewall','Parameterized queries','A check in the visitor\'s browser','HTTPS on every page'],a:1,
+   e:'The input is handed over separately from the question, so the input can\'t change the question. A <b>WAF</b> only blocks attacks that it recognizes, and a browser check can be skipped.'},
+  {d:'secplus',q:'Somebody reviews a kettle in an online shop. Since then, everyone who opens the kettle\'s page is asked for their card number by a window that the shop never made. Where does the review do its harm?',
+   o:['In the site\'s database','In the folder with the site\'s files','In the customers\' browsers','In the DNS server'],a:2,
+   e:'The page contained the review as code, and the browsers ran it. That is stored <b>cross-site scripting</b>. The database only kept the text.'},
+  {d:'secplus',q:'A stranger signs in to many customers\' accounts at a shop, each at the first try and each with a different, correct password. The shop was not hacked. What is the most likely cause?',
+   o:['The same passwords were stolen from another site','Somebody guessed common passwords','The shop\'s DNS records were changed','Customers approved too many sign-in requests'],a:0,
+   e:'This is <b>credential stuffing</b>: pairs of names and passwords leaked elsewhere are tried here. Guessing common passwords mostly fails. Here each account had its own password, and it was right.'},
+  {d:'secplus',q:'An attacker copied an employee\'s session cookie. What should be done first?',
+   o:['Ask the employee to choose a longer password','Turn off number matching','Wait to see whether the attacker signs in','End the employee\'s sessions on the server'],a:3,
+   e:'Whoever holds the cookie is already signed in. A new password alone may leave that <b>session</b> open. End the sessions, then change the password. If malware copied the cookie, use a clean computer for both.'}
 ];
 
 const IR_TREE={
@@ -3550,7 +3596,25 @@ const GLOSSARY={
  aiagent:{t:'AI Agent',aka:['agentic AI'],d:'ai',def:`An AI that chooses and carries out steps by itself, using tools such as mail or files.`,why:`A wrong answer can be ignored, but a wrong action has already happened. Limit its tools, its access and its freedom.`,ex:`An assistant that reads your invitations and books the meetings.`},
  deepfake:{t:'Deepfake',aka:[],d:'ai',def:`A realistic fake picture, voice or video of a real person, made with AI.`,why:`It can be too good to notice, so check the request through another channel instead of judging the look.`,ex:`A video in which a politician says something they never said.`},
  falsepositive:{t:'False Positive',aka:['false alarm'],d:'ai',def:`An alarm about something harmless. The opposite, a false negative, is an attack that raises no alarm.`,why:`Too many tire people out, and a tool that blocks by itself can stop honest work.`,ex:`A normal backup reported as data theft.`},
- airmf:{t:'AI RMF',aka:['AI risk management framework'],d:'ai',def:`NIST's voluntary framework for managing the risks of AI, with four functions: govern, map, measure and manage.`,why:`It gives teams the same words for AI risk. It is not a law, and there is no certificate for it.`,ex:`A company using the four functions to plan how it looks after its chatbot.`}
+ airmf:{t:'AI RMF',aka:['AI risk management framework'],d:'ai',def:`NIST's voluntary framework for managing the risks of AI, with four functions: govern, map, measure and manage.`,why:`It gives teams the same words for AI risk. It is not a law, and there is no certificate for it.`,ex:`A company using the four functions to plan how it looks after its chatbot.`},
+ virus:{t:'Virus',aka:['viruses','computer virus'],d:'secplus',def:`Malware that hides in another file or program and copies itself into more of them when somebody opens it.`,why:`It needs a carrier and usually a person. That separates it from a worm, which travels by itself.`,ex:`CIH, which hid in Windows programs in 1998.`},
+ worm:{t:'Worm',aka:['computer worm'],d:'secplus',def:`Malware that moves from computer to computer by itself.`,why:`It needs nobody to click, so it can spread in minutes. Patches close the holes it uses.`,ex:`WannaCry, which spread around the world in 2017 through a flaw in Windows file sharing.`},
+ trojan:{t:'Trojan',aka:['trojan horse'],d:'secplus',def:`Malware that poses as something useful, so that you install it yourself. It does not copy itself.`,why:`Many trojans really do what they promise, so a working program is no proof of safety.`,ex:`A fake PDF converter that also opens a backdoor.`},
+ logicbomb:{t:'Logic Bomb',aka:[],d:'secplus',def:`Harmful code that waits in a system until a condition is met, such as a date or an event.`,why:`It is often planted by an insider, and it shows no sign until that moment.`,ex:`Code that wipes a server on the first of April.`},
+ rootkit:{t:'Rootkit',aka:[],d:'secplus',def:`Software that changes a system so that malware, and the rootkit itself, stay hidden.`,why:`The system's own tools can no longer be trusted. A clean reinstall is often the safest repair.`,ex:`A harmful program that runs but never appears in the list of running programs.`},
+ spyware:{t:'Spyware',aka:[],d:'secplus',def:`Malware that secretly collects information about a person or a computer.`,why:`It may run for months, because nothing seems to be wrong.`,ex:`An app that copies your contacts and photos.`},
+ keylogger:{t:'Keylogger',aka:['keystroke logger'],d:'secplus',def:`Spyware or a small device that records what you type.`,why:`It catches passwords before any encryption can protect them.`,ex:`A small plug between a keyboard and a library computer.`},
+ fileless:{t:'Fileless Malware',aka:[],d:'secplus',def:`Malware that runs in memory and leaves little or nothing as a file.`,why:`A scanner that compares files may have nothing to find, so look at behavior too.`,ex:`Harmful commands run by a tool that came with the system.`},
+ botnet:{t:'Botnet',aka:[],d:'secplus',def:`A large number of infected computers or devices that an attacker controls together.`,why:`It gives one attacker the strength for floods, spam and password attacks.`,ex:`Thousands of home cameras that all send traffic to one website.`},
+ spoofing:{t:'Spoofing',aka:[],d:'secplus',def:`Pretending to be another person, device or address.`,why:`Many attacks start with it, because systems often believe what a message says about its sender.`,ex:`A phone call that shows your bank's number but comes from somebody else.`},
+ csrf:{t:'CSRF',aka:['cross-site request forgery'],d:'secplus',def:`Cross-Site Request Forgery — a harmful page makes your browser send a request to a site where you are signed in.`,why:`The request looks like yours, because your browser adds your session cookie. A secret token in each form stops it.`,ex:`A page that secretly changes the email address in your forum profile.`},
+ directorytraversal:{t:'Directory Traversal',aka:['path traversal'],d:'secplus',def:`Tricking a server into opening files outside the folder it should use.`,why:`It can reveal settings, passwords or program code.`,ex:`A download link changed so that it climbs out of the downloads folder.`},
+ bufferoverflow:{t:'Buffer Overflow',aka:[],d:'secplus',def:`Writing more data into a space in memory than fits, so that it spills into what lies next to it.`,why:`It can crash a program or let an attacker run code. Some programming languages prevent it.`,ex:`A name field made for 50 characters that accepts 5,000 without checking.`},
+ credentialstuffing:{t:'Credential Stuffing',aka:[],d:'secplus',def:`Trying names and passwords that leaked from one site on other sites.`,why:`It works because people reuse passwords. A different password for every site stops it.`,ex:`A list stolen from a forum, tried on a streaming service.`},
+ mfafatigue:{t:'MFA Fatigue',aka:['push bombing'],d:'secplus',def:`Multi-Factor Authentication fatigue — sending approval requests to a person's phone again and again until they accept one.`,why:`It usually means that the attacker already has the password. Refuse, report it, and change the password.`,ex:`Ten sign-in requests in a row while you are watching a film.`},
+ sessionhijacking:{t:'Session Hijacking',aka:[],d:'secplus',def:`Taking over a session that somebody else has already signed in to, usually by copying its cookie or token.`,why:`The attacker needs no password and no second proof. The session has to be ended on the server.`,ex:`A copied cookie that lets a stranger shop with somebody else's account.`},
+ ioc:{t:'Indicator of Compromise',aka:['indicators of compromise','IoC'],d:'secplus',def:`A trace that suggests a break-in, such as a known bad file, an address or strange behavior.`,why:`It is a reason to look closer, not proof.`,ex:`A file whose hash is on a list of known malware.`},
+ privilegeescalation:{t:'Privilege Escalation',aka:[],d:'secplus',def:`Getting more rights than you were given.`,why:`A first break-in often lands on an ordinary account. This step makes it dangerous.`,ex:`Using an unpatched flaw to turn a guest account into an administrator.`}
 };
 
 let GLOSS_RE=null; const GLOSS_LOOKUP={};
@@ -4687,7 +4751,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, and the five AI Security topics), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics and the four Security+ topics), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

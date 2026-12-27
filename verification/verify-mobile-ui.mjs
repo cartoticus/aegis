@@ -298,7 +298,9 @@ for (const width of [300, 320, 360, 390, 1280]) {
     // v1.14.0
     'isc2.cc.osi-model', 'isc2.cc.core-protocols', 'isc2.cc.network-hardware', 'isc2.cc.firewalls-segmentation', 'isc2.cc.vpns', 'isc2.cc.zero-trust', 'isc2.cc.wireless-security', 'isc2.cc.embedded-systems', 'isc2.cc.defense-in-depth',
     // v1.15.0
-    'aegis.ai.attacks', 'aegis.ai.data-and-output', 'aegis.ai.agents', 'aegis.ai.offense-and-defense', 'aegis.ai.risk-management'];
+    'aegis.ai.attacks', 'aegis.ai.data-and-output', 'aegis.ai.agents', 'aegis.ai.offense-and-defense', 'aegis.ai.risk-management',
+    // v1.17.0
+    'aegis.secplus.malware', 'aegis.secplus.network-attacks', 'aegis.secplus.web-attacks', 'aegis.secplus.account-attacks'];
   for (const width of [300, 320, 360, 390, 1280]) {
     const { ctx, page } = await open({ width });
     await page.evaluate(async () => { arcCfg().enabled = true; save(); await loadArcCorpus(); });

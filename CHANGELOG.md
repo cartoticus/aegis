@@ -2,6 +2,15 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.17.0 — Dec 2026
+
+- **New section: Security+ Topics.** It starts with four topics on attacks: malware, network attacks, web attacks, and stolen accounts with their warning signs. You find it in Domains, after AI Security.
+- **Your CC readiness does not change.** The CC exam outline does not list these topics, so nothing in the section counts toward it. If you study only for the CC, you can skip it.
+- All four open with ARC on or off. With ARC on, each waits for an earlier topic, and the status page names it.
+- The section has its own quiz with eight questions. None of them appears in the mixed CC exam.
+- The glossary has 18 new terms, such as worm, session hijacking and MFA fatigue. They are left out of the vocabulary part of your readiness.
+- The Security+ map is rated again. Signs of an attack rises from Little to Mostly. AEGIS now covers 4 of the 27 objectives mostly, 12 partly and 11 only a little.
+
 ## v1.16.0 — Dec 2026
 
 - **Studying for Security+? See what AEGIS covers.** The Security+ card on the Cert Map has a new button, What AEGIS covers. It lists all 27 SY0-801 objectives, the topics here that teach each one, and what is missing.

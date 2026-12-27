@@ -1,0 +1,38 @@
+PASS  aegis.secplus.malware::guess                   A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.malware::gate                    A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  aegis.secplus.malware::aegis.secplus.malware.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.malware::aegis.secplus.malware.d7.classify A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.network-attacks::guess           A✓ B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=MED
+PASS  aegis.secplus.network-attacks::gate            A✓ B✓(UNCLEAR) C✓ H✓(GIVEAWAY) sev=MED
+PASS  aegis.secplus.network-attacks::aegis.secplus.network-attacks.d1.cloze A✓ B✓ C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  aegis.secplus.network-attacks::aegis.secplus.network-attacks.d7.constructset A✓ B✓(UNCLEAR) C✓(UNCLEAR) H✓(UNCLEAR) sev=LOW
+PASS  aegis.secplus.web-attacks::guess               A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.web-attacks::gate                A✓(GIVEAWAY) B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  aegis.secplus.web-attacks::aegis.secplus.web-attacks.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.web-attacks::aegis.secplus.web-attacks.d7.classify A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  aegis.secplus.account-attacks::guess           A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.account-attacks::gate            A✓ B✓ C✓ H✓(UNCLEAR) sev=LOW
+PASS  aegis.secplus.account-attacks::aegis.secplus.account-attacks.d1.cloze A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  aegis.secplus.account-attacks::aegis.secplus.account-attacks.d7.constructset A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::1                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::2                                        A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::3                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::4                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::5                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::6                                        A✓ B✓(UNCLEAR) C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::7                                        A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::8                                        A✓ B✓ C✓ H✓(AMBIGUOUS) sev=LOW
+PASS  aegis.secplus.malware::aegis.secplus.malware.d30.freerecall A7/8 B7/8 C8/8 H7/8
+PASS  aegis.secplus.network-attacks::aegis.secplus.network-attacks.d30.freerecall A8/8 B6/8 C5/8 H6/8
+PASS  aegis.secplus.web-attacks::aegis.secplus.web-attacks.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  aegis.secplus.account-attacks::aegis.secplus.account-attacks.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  aegis.secplus.malware::hint0                   CCC/LOW
+PASS  aegis.secplus.malware::hint1                   CCC/LOW
+PASS  aegis.secplus.network-attacks::hint0           CCC/LOW
+PASS  aegis.secplus.network-attacks::hint1           CCC/LOW
+PASS  aegis.secplus.web-attacks::hint0               CCC/LOW
+PASS  aegis.secplus.web-attacks::hint1               CCC/LOW
+PASS  aegis.secplus.account-attacks::hint0           CCC/LOW
+PASS  aegis.secplus.account-attacks::hint1           CCC/MED
+
+UNANIMOUS

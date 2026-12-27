@@ -22,6 +22,8 @@
  * v1.16.0 — the Security+ SY0-801 map. Section V checks it against its own typed-out
  * copy of the reviewed levels, and that it moves no number and saves nothing.
  *
+ * v1.17.0 — a third section that does not count: Security+ Topics (section U).
+ *
  *   node verification/verify-outline.mjs                   # test
  *   node verification/verify-outline.mjs --write-baseline  # re-pin the Domains page,
  *                                                          # only when it changes on purpose
@@ -55,9 +57,12 @@ const V114 = execFileSync('git', ['-C', REPO, 'show', `${V114_COMMIT}:index.html
 const V115_COMMIT = '7c33113';   // v1.15.0: the last release before the Security+ map
 const V115 = execFileSync('git', ['-C', REPO, 'show', `${V115_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
 
+const V116_COMMIT = 'bd9e1a2';   // v1.16.0: the last release before the Security+ Topics
+const V116 = execFileSync('git', ['-C', REPO, 'show', `${V116_COMMIT}:index.html`], { encoding: 'utf8', maxBuffer: 1 << 24 });
+
 const server = createServer((req, res) => {
   const n = req.url.split('?')[0].replace(/^\//, '') || 'index.html';
-  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : n === 'v113.html' ? V113 : n === 'v114.html' ? V114 : n === 'v115.html' ? V115 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
+  let b; try { b = n === 'v110.html' ? V110 : n === 'v111.html' ? V111 : n === 'v112.html' ? V112 : n === 'v113.html' ? V113 : n === 'v114.html' ? V114 : n === 'v115.html' ? V115 : n === 'v116.html' ? V116 : readFileSync(ROOT + n); } catch { res.writeHead(404); return res.end('nf'); }
   res.writeHead(200, { 'Content-Type': TYPES[n.slice(n.lastIndexOf('.'))] || 'application/octet-stream' });
   res.end(b);
 }).listen(PORT);
@@ -91,8 +96,9 @@ const LAYOUT = {
   d5: ['Domain 5 · Security Operations & Incident Response', 'cc_threat_intel d5_0 d5_2 d2_3 d2_4 cc_security_testing d5_3 cc_asset_lifecycle d5_4', 0],
   beyond: ['Beyond the CC', 'd4_4 d4_7 d4_8 d4_9 d4_10 d4_12 d4_13 d4_14 d5_5', 0],
   ai: ['AI Security', 'ai_attacks ai_data_output ai_agents ai_offense_defense ai_risk', 0],
+  secplus: ['Security+ Topics', 'sp_malware sp_network_attacks sp_web_attacks sp_account_attacks', 0],
 };
-const UNCOUNTED = ['beyond', 'ai'];
+const UNCOUNTED = ['beyond', 'ai', 'secplus'];
 const KEYS = Object.values(LAYOUT).flatMap(l => l[1].split(' '));
 const CC = Object.entries(LAYOUT).filter(([k]) => !UNCOUNTED.includes(k)).flatMap(([, l]) => l[1].split(' '));
 const labelOf = k => Object.values(LAYOUT).find(l => l[1].split(' ').includes(k))[0];
@@ -109,7 +115,7 @@ for (const [from, file] of [['v1.10.0', 'v110.html'], ['v1.11.0', 'v111.html']])
   ok(`K ${name}: ${from} shows 39 topics, ${list.length} ticked (precondition)`, old.length === 39 && old.filter(r => r.on).length === list.length, [old.length, old.filter(r => r.on).length]);
   const on = r => r.filter(x => x.on).map(x => x.text).sort();
   ok(`K ${from}, ${name}: the same topics are ticked, by name`, same(on(old), on(now)), on(now).filter(t => !on(old).includes(t)));
-  ok(`K ${from}, ${name}: each key still means the same topic, beside sixteen new ones`, now.length === 55 && old.every(o => now.find(n => n.key === o.key)?.text === o.text));
+  ok(`K ${from}, ${name}: each key still means the same topic, beside twenty new ones`, now.length === 59 && old.every(o => now.find(n => n.key === o.key)?.text === o.text));
 });
 
 /* ══ S. The rest of a v1.10.0 save is not touched ═══════════════════════════ */
@@ -131,7 +137,7 @@ await part(async () => {
   const mods = await page.evaluate(() => Object.entries(ARC_OBJECTIVE_MAP).map(([k, id]) => { const b = document.querySelector(`#domPanels [data-arc="${id}"]`);
     openArcStatus(id); const s = document.querySelector('#arcContent .l-eyebrow').textContent; openArcModule(id); const m = document.querySelector('#arcContent .l-eyebrow').textContent; closeArc();
     return { k, id, panel: +(b?.closest('.dom-panel').dataset.idx ?? 0), row: b?.closest('.obj').dataset.obj, s, m, stored: arcModule(id).domain }; }));
-  ok('S: 46 modules checked (precondition)', mods.length === 46, mods.length);
+  ok('S: 50 modules checked (precondition)', mods.length === 50, mods.length);
   for (const x of mods) {
     ok(`T ${x.k}: ARC button sits on its own topic, in the right domain`, x.row === x.k && Object.values(LAYOUT)[x.panel][1].split(' ').includes(x.k), x);
     ok(`T ${x.k}: status page and module carry the new domain label`, x.s === labelOf(x.k) && x.m === labelOf(x.k), [x.s, x.m]);
@@ -146,7 +152,7 @@ await part(async () => {
 await part(async () => {
   const { ctx, page } = await open();
   const r = await rows(page);
-  ok('L: 55 topics, each exactly once', r.length === 55 && new Set(r.map(x => x.key)).size === 55 && new Set(r.map(x => x.text)).size === 55, r.length);
+  ok('L: 59 topics, each exactly once', r.length === 59 && new Set(r.map(x => x.key)).size === 59 && new Set(r.map(x => x.text)).size === 59, r.length);
   for (const [i, [id, [label, keys]]] of Object.entries(LAYOUT).entries())
     ok(`L ${id}: holds its topics in order`, same(r.filter(x => x.panel === i).map(x => x.key), keys.split(' ')), r.filter(x => x.panel === i).map(x => x.key).join(' '));
   const soon = await page.evaluate(() => AREAS.map((a, i) => { const p = document.querySelectorAll('.dom-panel')[i], s = p.querySelector('.soon');
@@ -189,8 +195,9 @@ await part(async () => {
 await part(async () => {
   const { ctx, page } = await open({ seed: { domQuiz: { d2: 100 } } });
   const n = await page.evaluate(() => { const c = {}; QUIZ.forEach(q => (c[q.d] = (c[q.d] || 0) + 1)); return c; });
-  ok('Q: all 66 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['ai', 'beyond', 'd1', 'd2', 'd3', 'd4', 'd5']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 66, n);
+  ok('Q: all 74 questions have a home, and every domain can fill a six-question quiz', same(Object.keys(n).sort(), ['ai', 'beyond', 'd1', 'd2', 'd3', 'd4', 'd5', 'secplus']) && Object.entries(n).every(([k, v]) => k === 'beyond' || v >= 6) && Object.values(n).reduce((a, b) => a + b) === 74, n);
   ok('Q: the AI quiz has the seven questions the brief asks for, or more', n.ai >= 7, n.ai);
+  ok('Q: the Security+ quiz has eight questions', n.secplus === 8, n.secplus);
   const taken = await page.evaluate(() => { const out = {}; for (const a of AREAS) { document.querySelector(`[data-drill="quiz"][data-dom="${a.id}"]`).click();
     const seen = [], labels = new Set(); while (quiz.i < quiz.order.length) { const q = QUIZ[quiz.order[quiz.i]]; seen.push(q.d); labels.add(document.querySelector('#quizWrap .q-domain').textContent); quiz.score++; quiz.i++; renderQ(); }
     out[a.id] = { seen: [...new Set(seen)], n: seen.length, labels: [...labels], end: document.getElementById('quizWrap').textContent }; } return { out, saved: state.domQuiz }; });
@@ -198,7 +205,7 @@ await part(async () => {
     ok(`Q ${id}: asks only its own questions, under its own label`, same(t.seen, [id]) && same(t.labels, [LAYOUT[id][0]]) && t.n === (id === 'beyond' ? 4 : 6), t);
     ok(`Q ${id}: the result ${UNCOUNTED.includes(id) ? 'claims no domain' : 'counts toward its domain'}`, UNCOUNTED.includes(id) ? !/Counts toward/.test(t.end) : t.end.includes(`Counts toward Domain ${id[1]} completion`), t.end);
   }
-  ok('Q: new scores are saved under new names, beside the old one', same(taken.saved, { d2: 100, d1: 100, governance: 100, iam: 100, netcloud: 100, secops: 100, beyond: 100, ai: 100 }), taken.saved);
+  ok('Q: new scores are saved under new names, beside the old one', same(taken.saved, { d2: 100, d1: 100, governance: 100, iam: 100, netcloud: 100, secops: 100, beyond: 100, ai: 100, secplus: 100 }), taken.saved);
   const mixed = await page.evaluate(() => { const s = new Set(); for (let i = 0; i < 60; i++) { initQuiz(); quiz.order.forEach(q => s.add(QUIZ[q].d)); } return [...s].sort(); });
   ok('Q: the mixed exam covers the five domains and nothing beyond them', same(mixed, ['d1', 'd2', 'd3', 'd4', 'd5']), mixed);
   await ctx.close();
@@ -206,7 +213,7 @@ await part(async () => {
 
 /* ══ T. No old label, and no key, on any screen ═════════════════════════════ */
 await part(async () => {
-  const STALE = [/BC, DR & Incident Response/, /BC\/DR/, /Access Controls Concepts/, /Domain 3 · Access Controls/, /Network Security\b/, /Domain 4 · Network(?!ing)/, /Security Operations(?! & Incident)(?=$|\n)/m, /Oct(ober)?\.? (1, )?2025/, /\bd[1-5]_\d+\b/, /\bcc_[a-z]+/, /\bai_[a-z]+/];
+  const STALE = [/BC, DR & Incident Response/, /BC\/DR/, /Access Controls Concepts/, /Domain 3 · Access Controls/, /Network Security\b/, /Domain 4 · Network(?!ing)/, /Security Operations(?! & Incident)(?=$|\n)/m, /Oct(ober)?\.? (1, )?2025/, /\bd[1-5]_\d+\b/, /\bcc_[a-z]+/, /\bai_[a-z]+/, /\bsp_[a-z]+/];
   const bad = s => STALE.filter(r => r.test(s)).map(String);
   const read = async file => { const { ctx, page } = await open({ file }); const t = await page.evaluate(() => { const o = {}, text = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), a = []; while (w.nextNode()) a.push(w.currentNode.nodeValue.trim()); return a.filter(Boolean).join('\n'); };
       for (const v of ['dash', 'domains', 'range', 'progress', 'labs']) o[v] = text(document.getElementById('view-' + v));
@@ -247,7 +254,7 @@ await part(async () => {
   const now = await card(page);
   ok('S: online, SY0-801 is the edition and reads as current', now.edition === 'SY0-801 (V8)' && /^Current ✓ · as of 2026-11-17/.test(now.badge) && !now.note, now);
   ok('S: the card names the attacks domain, not mitigations', /Vulnerabilities & Attacks/.test(now.text) && !/Mitigations/.test(now.text));
-  ok('S: the card gives the SY0-701 end date and does not claim full coverage', /11 June 2027/.test(now.text) && /Of the 27 SY0-801 objectives, it covers 3 mostly, 12 partly and 12 only a little\./.test(now.text) && !/AEGIS aligned to/.test(now.text), now.text);
+  ok('S: the card gives the SY0-701 end date and does not claim full coverage', /11 June 2027/.test(now.text) && /Of the 27 SY0-801 objectives, it covers 4 mostly, 12 partly and 11 only a little\./.test(now.text) && !/AEGIS aligned to/.test(now.text), now.text);
   ok('S: the link goes to the V8 page', /\/security\/v8\/$/.test(now.link), now.link);
   const both = await page.evaluate(() => CERTS.flatMap(t => t.items).map(c => [c.key, c.outline, c.asOf, (outlineRemote.certs[c.key] || {}).outline, (outlineRemote.certs[c.key] || {}).asOf]));
   // CISSP is ahead on purpose since v1.13.1: the list holds the outline of 15 April 2027 (section M)
@@ -321,7 +328,7 @@ await part(async () => {
   if (process.argv.includes('--write-baseline')) { writeFileSync(BASELINE, html); console.log('baseline written'); }
   const want = readFileSync(BASELINE, 'utf8');
   let i = 0; while (i < want.length && want[i] === html[i]) i++;
-  ok('B: ARC off, the Domains page is exactly the pinned v1.15.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
+  ok('B: ARC off, the Domains page is exactly the pinned v1.17.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
 });
 
 /* ══ V. A v1.11.0 save: only the sums change, and only as promised ══════════ */
@@ -341,7 +348,8 @@ await part(async () => {
 const ONLY_READING = { d5_2: 'd5-02-logging-monitoring', d2_3: 'd2-03-incident-response', d2_4: 'd2-04-triage-escalation', d2_5: 'd2-05-rto-rpo', d3_3: 'd3-03-separation-of-duties', d3_4: 'd3-04-privileged-accounts', d3_5: 'd3-05-access-models', d5_3: 'd5-03-system-hardening', d5_4: 'd5-04-encryption-fundamentals',
   cc_grc: 'cc-grc-planning', cc_metrics: 'cc-measuring-effectiveness', cc_identity_lifecycle: 'cc-identity-lifecycle', cc_cloud_models: 'cc-cloud-models', cc_shared_responsibility: 'cc-shared-responsibility', cc_threat_intel: 'cc-threat-actors-intelligence', cc_security_testing: 'cc-security-testing', cc_asset_lifecycle: 'cc-asset-lifecycle',
   d4_5: 'cc-firewalls-segmentation', d4_6: 'cc-vpns', d4_11: 'cc-zero-trust', cc_wireless: 'cc-wireless-security', cc_embedded: 'cc-embedded-systems', cc_defense_in_depth: 'cc-defense-in-depth',
-  ai_attacks: 'ai-attacks', ai_data_output: 'ai-data-and-output', ai_agents: 'ai-agents', ai_offense_defense: 'ai-offense-defense', ai_risk: 'ai-risk-management' };
+  ai_attacks: 'ai-attacks', ai_data_output: 'ai-data-and-output', ai_agents: 'ai-agents', ai_offense_defense: 'ai-offense-defense', ai_risk: 'ai-risk-management',
+  sp_malware: 'secplus-malware', sp_network_attacks: 'secplus-network-attacks', sp_web_attacks: 'secplus-web-attacks', sp_account_attacks: 'secplus-account-attacks' };
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('aegis.state.v1')));
 const goTo = (page, k) => page.evaluate(k => { window.scrollTo = () => {}; /* no smooth scroll to wait out */ selectDomain(AREAS.indexOf(areaOfTopic(k))); }, k);
 const learn = k => `#domPanels .learn-btn[data-lesson="${k}"]`;
@@ -350,7 +358,7 @@ await part(async () => {
   const { ctx, page } = await open();
   const asked = []; page.on('request', r => { if (/\/(modules|arc)\//.test(r.url())) asked.push(r.url().split('/').pop()); });
   const b = await page.evaluate(() => [...document.querySelectorAll('#domPanels .learn-btn')].map(x => [x.dataset.lesson, x.classList.contains('reading')]));
-  ok('R: 19 lessons and 28 readings have a Learn button', b.length === 47 && same(b.filter(x => x[1]).map(x => x[0]).sort(), Object.keys(ONLY_READING).sort()), b.length);
+  ok('R: 19 lessons and 32 readings have a Learn button', b.length === 51 && same(b.filter(x => x[1]).map(x => x[0]).sort(), Object.keys(ONLY_READING).sort()), b.length);
   for (const [k, file] of Object.entries(ONLY_READING)) {
     const m = JSON.parse(readFileSync(ROOT + 'modules/' + file + '.arc-module.json', 'utf8'));
     await goTo(page, k); await page.evaluate(() => save());
@@ -410,17 +418,17 @@ await part(async () => { // ARC on: one way in, through the guess. ARC on but no
   const vis = () => page.evaluate(() => [...document.querySelectorAll('#domPanels .learn-btn')].filter(b => getComputedStyle(b).display !== 'none').map(b => b.dataset.lesson));
   await goTo(page, 'cc_cloud_models');
   const on = await vis();
-  ok('R ARC on: the 28 use their ARC button only, and lessons keep Learn', on.length === 19 && !on.some(k => ONLY_READING[k]), on);
+  ok('R ARC on: the 32 use their ARC button only, and lessons keep Learn', on.length === 19 && !on.some(k => ONLY_READING[k]), on);
   await page.evaluate(() => openLesson('cc_cloud_models'));
   ok('R ARC on: … and no other route skips the guess', await page.evaluate(() => document.getElementById('arcOverlay').classList.contains('show') && !document.getElementById('lessonOverlay').classList.contains('show')));
   await page.evaluate(() => { closeArc(); switchView('progress'); }); await page.click('#arcToggle'); await goTo(page, 'cc_cloud_models');
-  ok('R: switching ARC off brings the 28 Learn buttons back', (await vis()).length === 47);
+  ok('R: switching ARC off brings the 32 Learn buttons back', (await vis()).length === 51);
   await ctx.close();
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   await c2.addInitScript(() => localStorage.setItem('aegis.state.v1', JSON.stringify({ lastSeenVersion: '__x', arc: { enabled: true, fsm: {}, cards: {}, log: [] } })));
   await c2.route('**/modules/index.json', r => r.abort());
   const p2 = await c2.newPage(); await p2.goto(BASE + 'index.html'); await p2.waitForFunction(() => ARC.status === 'unavailable');
-  ok('R ARC cannot start: the 28 Learn buttons stay', await p2.evaluate(() => { selectDomain(1); return [...document.querySelectorAll('.learn-btn.reading')].filter(b => getComputedStyle(b).display !== 'none').length; }) === 28);
+  ok('R ARC cannot start: the 32 Learn buttons stay', await p2.evaluate(() => { selectDomain(1); return [...document.querySelectorAll('.learn-btn.reading')].filter(b => getComputedStyle(b).display !== 'none').length; }) === 32);
   await c2.close();
 });
 await part(async () => { // offline, through the real service worker
@@ -609,7 +617,7 @@ await part(async () => { // readiness is the same, number for number, as in v1.1
 await part(async () => {
   const { ctx, page } = await open(), o = await open({ file: 'v114.html' });
   const r = await page.evaluate(() => AREAS.map(a => [a.id, a.counts !== false, countsForCC(a)]));
-  ok('Z: five sections count, and two do not', same(r.filter(x => x[2]).map(x => x[0]), ['d1', 'd2', 'd3', 'd4', 'd5']) && same(r.filter(x => !x[2]).map(x => x[0]), ['beyond', 'ai']), r);
+  ok('Z: five sections count, and three do not', same(r.filter(x => x[2]).map(x => x[0]), ['d1', 'd2', 'd3', 'd4', 'd5']) && same(r.filter(x => !x[2]).map(x => x[0]), ['beyond', 'ai', 'secplus']), r);
   // Beyond the CC: the same markup, tab included
   const beyond = p => p.evaluate(() => [document.querySelectorAll('.dom-tab')[5].innerHTML, document.querySelectorAll('.dom-panel')[5].innerHTML]);
   ok('Z: Beyond the CC looks exactly as it did', same(await beyond(page), await beyond(o.page)) && /Beyond the CC/.test((await beyond(page))[0]));
@@ -652,9 +660,53 @@ await part(async () => { // no reading calls a draft final, and every source is 
   ok('Z sources: nobody is taught to spot a fake by its flaws', /Don't build your defense on that/.test(mods[3].content.reading_markdown));
 });
 
+/* ══ U. The Security+ Topics section (v1.17.0) ══════════════════════════════ */
+const SP = LAYOUT.secplus[1].split(' '), SP_TERMS = ['virus', 'worm', 'trojan', 'logicbomb', 'rootkit', 'spyware', 'keylogger', 'fileless', 'botnet', 'spoofing', 'csrf', 'directorytraversal', 'bufferoverflow', 'credentialstuffing', 'mfafatigue', 'sessionhijacking', 'ioc', 'privilegeescalation'];
+await part(async () => { // readiness is the same, number for number, as in v1.16.0
+  const { ctx: c0, page: p0 } = await open({ file: 'v116.html' }); const old = await p0.evaluate(() => Object.fromEntries(Object.entries(GLOSSARY).map(([k, g]) => [k, g.d]))); await c0.close();
+  const mastered = l => Object.fromEntries(l.map(k => [k, true])), ccTerms = Object.keys(old);
+  const quizzes = { d1: 100, governance: 90, iam: 100, netcloud: 90, secops: 100 }, drills = { ethicsjudge: true, phish: true, acl: true, subnet: true, ir: true };
+  const fsm = Object.fromEntries(['malware', 'network-attacks', 'web-attacks', 'account-attacks'].map(m => ['aegis.secplus.' + m, { state: 'MASTERED', gate_attempts: 1, cumulative_attempts: 1, consecutive_failures: 0, pacing_flag: false, repetitions: 5, lapses: 0, has_lapsed: false, previously_mastered: true, consolidation_until: null, interval_days: 70 }]));
+  const extra = { domQuiz: { secplus: 100 }, arc: { enabled: true, fsm, cards: {}, log: [] } };
+  const PROFILES = {
+    'an empty save': [{}, {}],
+    'a full save': [{ objectives: ticks(CC), domQuiz: quizzes, drills, termsMastered: mastered(ccTerms) }, {}],
+    'half the terms, two domains': [{ objectives: ticks(CC.slice(0, 13)), domQuiz: { d1: 80 }, termsMastered: mastered(ccTerms.slice(0, 45)) }, {}],
+    'every Security+ topic, and nothing else': [{}, { objectives: ticks(SP), termsMastered: mastered(SP_TERMS), ...extra }],
+    'a full save with every Security+ topic': [{ objectives: ticks(CC), domQuiz: quizzes, drills, termsMastered: mastered(ccTerms) }, { objectives: ticks([...CC, ...SP]), termsMastered: mastered([...ccTerms, ...SP_TERMS]), ...extra, domQuiz: { ...quizzes, secplus: 100 } }],
+  };
+  const read = async (file, seed) => { const { ctx, page } = await open({ file, seed }); if (seed.arc) await page.waitForFunction(() => ARC.status === 'ready');
+    const r = await page.evaluate(() => { render(); return { nums: [overallPct(), document.getElementById('ringPct').textContent, vocabPct(), DOMAINS.map(domainPct), document.querySelectorAll('#dashDomains .d-row').length, document.getElementById('progCards').textContent.match(/\d\/5/)[0]], n: Object.keys(state.objectives).length }; }); await ctx.close(); return r; };
+  for (const [name, [base, more]] of Object.entries(PROFILES)) {
+    const a = await read('v116.html', base), b = await read('index.html', { ...base, ...more });
+    ok(`U ${name}: every readiness number is what v1.16.0 showed`, same(a.nums, b.nums), [a.nums, b.nums]);
+    if (/^a full/.test(name)) ok(`U ${name}: it reads 100% (precondition)`, b.nums[0] === 100 && b.nums[2] === 100, b);
+    if (more.objectives) ok(`U ${name}: the ticks are in the save (precondition)`, b.n >= 4, b.n);
+  }
+  const meters = async on => { const { ctx, page } = await open({ seed: { objectives: ticks(on ? SP : []), arc: { enabled: true, fsm: { 'isc2.cc.d1.cia-triad': fsm['aegis.secplus.malware'], ...(on ? fsm : {}) }, cards: {}, log: [] } } }); await page.waitForFunction(() => ARC.status === 'ready');
+    const t = await page.evaluate(() => { render(); return [...document.querySelectorAll('#view-dash *')].filter(e => !e.children.length && /^\d+\s*%$/.test(e.textContent.trim())).map(e => e.textContent.trim()); }); await ctx.close(); return t; };
+  const [m0, m1] = [await meters(false), await meters(true)];
+  ok('U meters: mastering every Security+ topic moves no percentage on the Command screen', m0.length > 6 && m0.some(x => x !== '0%') && same(m0, m1), [m0, m1]);
+  // the words
+  const { ctx, page } = await open();
+  const s = await page.evaluate(() => { selectDomain(7); const p = document.querySelector('.dom-panel.active'); return { tab: document.querySelector('.dom-tab.active').textContent, text: p.textContent }; });
+  ok('U: the section says that it does not count, that CC learners can skip it, and that it is not enough', /do not count toward your CC readiness\. If you study only for the CC, you can skip them\./.test(s.text) && /do not cover that exam by themselves/.test(s.text) && /It does not count toward readiness/.test(s.text) && /Security\+ Topics/.test(s.tab) && /NOT ON THE CC OUTLINE/.test(s.tab), s);
+  ok('U: … and never calls itself a domain', !/Domain \d/.test(s.text) && !/Pass this domain/.test(s.text));
+  const g = await page.evaluate(() => Object.fromEntries(Object.entries(GLOSSARY).map(([k, x]) => { openTerm(k); const t = document.getElementById('termContent').textContent; closeTerm(); return [k, [x.d, t]]; })));
+  ok('U glossary: 18 new terms, all in this section', same(Object.keys(g).filter(k => !(k in old)).sort(), [...SP_TERMS].sort()) && SP_TERMS.every(k => g[k][0] === 'secplus'), Object.keys(g).filter(k => !(k in old)));
+  ok('U glossary: none is labelled as on the CC exam', SP_TERMS.every(k => /Not on the ISC2 CC exam outline\. Useful for Security\+ SY0-801\./.test(g[k][1]) && !/, on the ISC2 CC exam/.test(g[k][1])));
+  ok('U glossary: every older term stays in its section', ccTerms.length === 113 && ccTerms.every(k => g[k][0] === old[k]), ccTerms.filter(k => g[k]?.[0] !== old[k]));
+  // quiz questions and glossary entries go into the page as raw HTML, so no attack text may be markup
+  const raw = await page.evaluate(() => JSON.stringify([QUIZ, GLOSSARY]).match(/<(?!\/?(b|i|br|code)\b)[a-z!\/][^>]{0,30}/gi) || []);
+  ok('U: no question or glossary entry holds a tag other than plain formatting', raw.length === 0, raw);
+  await page.evaluate(() => { selectDomain(7); }); await page.locator('.obj[data-obj="sp_malware"] input').check();
+  ok('U: a tick is saved and changes no percentage', await page.evaluate(() => state.objectives.sp_malware === true && overallPct() === 0));
+  await ctx.close();
+});
+
 /* ══ V. The Security+ SY0-801 map (v1.16.0) ═════════════════════════════════ */
 /* Reviewed levels, typed out here so the test does not take them from the app. */
-const M801 = { Mostly: '1.1 2.6 4.2', Partly: '1.3 2.1 2.2 2.4 3.1 3.2 3.4 4.3 4.5 4.7 5.1 5.2', Little: '1.2 2.3 2.5 3.3 4.1 4.4 4.6 4.8 5.3 5.4 5.5 5.6' };
+const M801 = { Mostly: '1.1 2.5 2.6 4.2', Partly: '1.3 2.1 2.2 2.4 3.1 3.2 3.4 4.3 4.5 4.7 5.1 5.2', Little: '1.2 2.3 3.3 4.1 4.4 4.6 4.8 5.3 5.4 5.5 5.6' };
 const COUNT801 = { 1: 3, 2: 6, 3: 4, 4: 8, 5: 6 };
 const openMap = async page => { await page.evaluate(() => switchView('certs')); await page.locator('.secmap-open').click(); };
 await part(async () => { // the content
@@ -669,13 +721,14 @@ await part(async () => { // the content
   ok('V: each stands under its own exam domain', rows.length === 27 && rows.every(r => r.dom === r.id[0]));
   for (const [level, ids] of Object.entries(M801)) ok(`V: rated ${level} exactly as reviewed`, same(rows.filter(r => r.level === level).map(r => r.id), ids.split(' ')), rows.filter(r => r.level === level).map(r => r.id));
   ok('V: every objective has a name, a topic and a visible missing line', rows.length === 27 && rows.every(r => r.name.length > 5 && r.topics.length && /^Missing: \S.{8,}\.$/.test(r.miss)), rows.filter(r => !/^Missing: \S.{8,}\.$/.test(r.miss)));
+  ok('V: the attack topics stand under the objectives they teach', same(Object.fromEntries(rows.map(r => [r.id, r.topics.map(t => t[0]).filter(k => k.startsWith('sp_')).join(' ')]).filter(x => x[1])), { 2.3: 'sp_account_attacks', 2.4: 'sp_web_attacks', 2.5: SP.join(' '), 2.6: 'sp_account_attacks', 4.1: 'sp_web_attacks', 4.5: 'sp_account_attacks' }));
   const bad = await page.evaluate(() => SECPLUS_MAP.flatMap(o => o.topics.filter((k, i) => !areaOfTopic(k) || !(LESSONS[k] || ARC_OBJECTIVE_MAP[k]) || o.topics.indexOf(k) !== i).map(k => o.id + ' ' + k)));
   ok('V: every topic exists, is listed once, and has a lesson or a reading', bad.length === 0, bad);
   ok('V: topic names are short and never a key', rows.every(r => r.topics.every(([k, t]) => t.length > 4 && t.length < 60 && !t.includes(k))), rows.flatMap(r => r.topics.map(t => t[1])).filter(t => t.length >= 60 || t.length <= 4));
   const text = await page.locator('#secmapContent').innerText();
-  ok('V: it says that AEGIS is not enough, what was checked and when', /It is not enough for that exam by itself/.test(text) && /version 2\.0 of the objectives, 24 December 2026/.test(text));
+  ok('V: it says that AEGIS is not enough, what was checked and when', /It is not enough for that exam by itself/.test(text) && /version 2\.0 of the objectives, 27 December 2026/.test(text));
   const sums = await page.evaluate(() => [...document.querySelectorAll('.sm-sum')].map(x => x.textContent));
-  ok('V: each domain gives its weight and its counts', same(sums, ['16% of the exam · 1 mostly · 1 partly · 1 little', '24% of the exam · 1 mostly · 3 partly · 2 little', '19% of the exam · 3 partly · 1 little', '27% of the exam · 1 mostly · 3 partly · 4 little', '14% of the exam · 2 partly · 4 little']), sums);
+  ok('V: each domain gives its weight and its counts', same(sums, ['16% of the exam · 1 mostly · 1 partly · 1 little', '24% of the exam · 2 mostly · 3 partly · 1 little', '19% of the exam · 3 partly · 1 little', '27% of the exam · 1 mostly · 3 partly · 4 little', '14% of the exam · 2 partly · 4 little']), sums);
   ok('V: no total and no percentage of coverage', (text.match(/\d+%/g) || []).length === 5 && !/readiness/i.test(text));
   ok('V: the link goes to CompTIA\'s V8 page', /\/security\/v8\/$/.test(await page.locator('#secmapContent a').getAttribute('href')));
   // closing
@@ -715,7 +768,7 @@ await part(async () => { // ARC on: states show, and nothing is written
   await ctx.close();
 });
 await part(async () => { // no number moves, and the save is untouched
-  const nums = page => page.evaluate(() => ({ all: overallPct(), voc: vocabPct(), doms: AREAS.map(a => domainPct(a)), d1: arcDomain1ModuleIds() }));
+  const nums = page => page.evaluate(() => ({ all: overallPct(), voc: vocabPct(), doms: AREAS.slice(0, 7).map(a => domainPct(a)), d1: arcDomain1ModuleIds() }));
   const full = { objectives: Object.fromEntries(Object.values(LAYOUT).flat().map(k => [k, true])), termsMastered: { cia: true, llm: true, vpn: true }, lastSeenVersion: '1.15.0' };
   for (const [name, seed] of [['empty', {}], ['full', full]]) {
     const a = await open({ file: 'v115.html', seed }), b = await open({ seed });
@@ -727,7 +780,7 @@ await part(async () => { // no number moves, and the save is untouched
     await a.ctx.close(); await b.ctx.close();
   }
   const readme = readFileSync(ROOT + 'README.md', 'utf8');
-  ok('V: the README gives the same result, and the old "not checked" line is gone', /it covers 3 mostly,\s+12 partly and 12 only a little/.test(readme) && !/not yet been checked/.test(readme));
+  ok('V: the README gives the same result, and the old "not checked" line is gone', /it covers 4 mostly,\s+12 partly and 11 only a little/.test(readme) && !/not yet been checked/.test(readme));
 });
 for (const width of [300, 320, 360, 390, 1280]) await part(async () => {
   const { ctx, page } = await open({ width });
@@ -748,7 +801,7 @@ for (const width of [300, 320, 360, 390, 1280]) await part(async () => {
 /* ══ W. Phone widths ════════════════════════════════════════════════════════ */
 for (const width of [300, 320, 360, 390, 1280]) await part(async () => {
   const { ctx, page } = await open({ width });
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 8; i++) {
     const w = await page.evaluate(i => { selectDomain(i); const vw = document.documentElement.clientWidth;
       const out = [...document.querySelectorAll('.dom-tab, .dom-panel.active *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > vw + 0.5 || r.left < -0.5); });
       return { scroll: document.documentElement.scrollWidth, vw, out: out.length, h: document.querySelector('.dom-panel.active h3').getBoundingClientRect().height }; }, i);

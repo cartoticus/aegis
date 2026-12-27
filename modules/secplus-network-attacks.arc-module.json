@@ -1,0 +1,201 @@
+{
+  "id": "aegis.secplus.network-attacks",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.core-protocols"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "cisa-ddos-guide",
+      "nist-sp800-81r3",
+      "mitre-attack",
+      "owasp-session-management",
+      "nist-sp800-12r1"
+    ]
+  },
+  "content": {
+    "title": "Network Attacks: Flood, Lie, Relay, Listen",
+    "prequestion": {
+      "prompt": "Before reading: you type your bank's web address without a mistake, and you still land on a stranger's copy of the site. How is that possible?",
+      "options": [
+        "It isn't possible if the address was right",
+        "The bank must have moved its website",
+        "Your computer was given a false answer about where that name leads",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Computers find each other by number. DNS turns the name you type into a number. If that answer is false, the right name leads to the wrong place.",
+      "why_not": [
+        "The name is only half of the journey. Something else decides which computer it leads to.",
+        "A bank that moves makes sure its name leads to the new place, not to a stranger.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Where is the attacker standing?\n\nAttacks on a network have many names. It is easier to ask where the attacker stands. Outside, making a crowd at the door? At the signpost, pointing the wrong way? In the middle, handing messages on? Or beside the road, only listening?\n\n## Flood: too much of everything\n\nIn a **denial-of-service** attack (**DoS**), the attacker keeps a service so busy that real users can't get through. Nothing has to be broken into or stolen. If many computers take part, it is a **distributed** attack, or **DDoS**. Often they are infected machines whose owners know nothing about it.\n\nFloods aim at three things: the *line*, by filling it; the *connections*, for example by starting thousands and finishing none; or the *application*, by asking for something slow again and again.\n\nIn **amplification**, the attacker sends small questions to public servers, with the victim's address as the sender. The servers send their much larger answers to the victim. It is like ordering a hundred pizzas to somebody else's house.\n\nBlocking one address hardly helps, because there are thousands more and some are faked. Large floods are filtered *before* they reach you, by your internet provider or a specialized service. Arrange that in advance.\n\n## Lie: a false answer from DNS\n\nDNS turns names into addresses, and your computer believes the answer. An attacker can slip a false answer into a DNS server's memory (**cache poisoning**), or break into the account where a name is managed and change the record.\n\n**DNSSEC** adds a signature, so that a server that checks it can notice a false answer. It can't help if the record was changed in the owner's own account, and it doesn't hide the question. Encrypted DNS hides it on the way between you and the server.\n\n## Relay: somebody on the path\n\nIn an **on-path attack**, also called *man in the middle*, traffic goes **through** the attacker's device, which passes it on. Both sides think that they are talking to each other. The attacker can read, change or drop messages.\n\nThere are several ways to get there. Computers on a local network use ARP to find each other's hardware address. By sending false ARP messages, a computer can announce, \"I am the router\". This is called **spoofing**: pretending to be another device or address.\n\nOnce there, an attacker may try a **downgrade**: interfering with the first messages, in which the two sides offer each other ways to encrypt, so that the two sides agree on older, weaker protection or none.\n\nHTTPS is made for this situation. The browser checks the site's certificate, and the one in the middle can't show a valid one. That is why a certificate warning is a reason to stop, not a button to click away. A site can also tell your browser to use only encrypted connections from now on (**HSTS**), so a downgrade to plain HTTP fails. A **VPN** encrypts everything as far as its own server. And a **digital signature** shows whether an update was changed on its way.\n\n## Listen: only taking notes\n\n**Sniffing** means recording traffic that passes by. Nothing is changed or delayed, so there is almost nothing to notice. Administrators use the same tools to find faults. The defense is simple: encrypt, so that the notes are worthless.\n\n## Telling them apart\n\n- The service is slow or gone, and nobody was misled: **flood**.\n- The name was right, but it led to the wrong place: **lie**.\n- Traffic took a detour through somebody's device: **relay**.\n- Everything worked normally, and somebody still knew: **listen**.\n\n## Worked example\n\nA theater's staff complain that the web page for booking rehearsal rooms shows a certificate warning. Outside the building, the same page works normally.\n\nIt isn't a flood, because the page opens quickly. Is it a lie? The technician compares the DNS answer inside and outside. It is the same, and it is correct. So she looks at the way there. The office computers believe that the router has a new hardware address. It belongs to a small box behind a printer, which hands everything on.\n\nShe unplugs the box. Two people had clicked the warning away and signed in, so their sessions are ended and their passwords are changed. Those who stopped at the warning never gave theirs away."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Sort each case by what the attacker does.\n• Flood: keeps a service too busy for its real users.\n• False DNS answer: makes a correct name lead to the wrong address.\n• On-path: traffic goes through the attacker's device, which passes it on.\n• Sniffing: only records traffic, and does not touch it.",
+    "hints": [
+      "Draw two dots, one for each side that wants to talk. For each case, sketch where the attacker is and which way the traffic goes.",
+      "Imagine the attacker's device being switched off in the middle of the attack. What would change for everybody else at that moment, if anything?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Flood": [
+          "A ticket shop's site stops answering. Two million requests a second arrive from all over the world",
+          "A city's server is buried under large replies to questions that it never asked",
+          "A computer opens connections to a mail server and never completes them, until there is no room for new ones"
+        ],
+        "False DNS answer": [
+          "For one hour, one provider's customers are sent to a stranger when they look for a payment service. Customers of every other provider reach the right one",
+          "A newspaper's site shows insults this morning, but its own server is untouched and gets no visitors. Someone had used the account that manages the paper's web name"
+        ],
+        "On-path": [
+          "A laptop has taken the router's place in a school's network. Every page that the pupils open still arrives, but by way of the laptop",
+          "A customer and a shop write to each other. A device in between receives each message first, and has changed an account number in one of them",
+          "A box sits in the line between two branches. It lets everything through except the offer to encrypt"
+        ],
+        "Sniffing": [
+          "A recorder is plugged into a switch port that receives a copy of all traffic. It sends nothing",
+          "On open Wi-Fi, a laptop picks up the readable passwords that old devices send. The messages go straight to the router, on time and unchanged"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Flood, False DNS answer, On-path, Sniffing}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw your own route to a website: your device, the router, a DNS server, the internet, and the site. Mark one place where an attacker could flood, lie, relay and listen. Beside each mark, write what you would notice as a user, and one thing that would protect you.",
+    "calibration_question": "Before checking against the reading: at which mark did you write \"nothing\" under what you would notice? Does your protection still work there?",
+    "accessible_equivalent": "Describe the same route aloud, naming where each of the four attacks could happen, what you would notice, and what would protect you."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.network-attacks.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a denial-of-service attack that comes from many computers at once is called ______. Sending small questions so that large answers hit the victim is called ______. Making two sides agree on older, weaker protection is called a ______ attack.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "ddos",
+            "distributed",
+            "distributed denial of service",
+            "distributed denial-of-service",
+            "a ddos attack",
+            "ddos attack"
+          ],
+          [
+            "amplification",
+            "reflection amplification",
+            "amplification attack",
+            "reflection",
+            "an amplification attack"
+          ],
+          [
+            "downgrade",
+            "protocol downgrade",
+            "down-grade"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Distributed means many senders, amplification makes small questions into large answers, and a downgrade weakens the protection itself."
+    },
+    {
+      "id": "aegis.secplus.network-attacks.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Someone is on the path between your laptop and the internet, and tries to read or change what passes. Select everything that spoils one of these two plans.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The site uses HTTPS, and you stop when the browser warns about the certificate",
+          "Your company's VPN was set up before the trip and carries all your traffic",
+          "The site refuses any connection that isn't encrypted, and your browser remembers that rule from earlier visits",
+          "Your laptop installs an update only if its maker's digital signature is valid"
+        ],
+        "distractors": [
+          "You open the site in a private browsing window",
+          "You click the certificate warning away, because you know the site",
+          "You choose the network with the strongest signal",
+          "The website has enough capacity to survive a flood",
+          "You make your password for the site longer",
+          "You clear the browser's history afterwards",
+          "An old site without HTTPS asks you for a password",
+          "A nightly scan checks the files on your laptop"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "What helps is encryption that also checks who is at the other end, and signatures that show a change. The other measures don't touch the traffic on its way."
+    },
+    {
+      "id": "aegis.secplus.network-attacks.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a shop's website is down because of a DDoS attack, and the owner wants to block \"the address it comes from\". Explain why that won't be enough, how amplification makes it worse, and what the shop should arrange before the next attack.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "many",
+          "addresses",
+          "traffic",
+          "small",
+          "servers",
+          "provider",
+          "filter",
+          "before"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The traffic comes from many addresses, and some are fake. With amplification, small questions to public servers become large answers that hit the victim. The shop should agree with its provider or a protection service, before the next attack, on how to filter the traffic."
+    }
+  ]
+}

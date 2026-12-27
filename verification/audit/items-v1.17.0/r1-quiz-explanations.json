@@ -1,0 +1,10 @@
+{
+ "quiz::1": "Malware that spreads by itself is a <b>worm</b>, and worms usually enter through unpatched flaws. Training helps against malware that needs a person.",
+ "quiz::2": "A scanner mostly finds what is already known. New malware, malware that runs only in memory, or a <b>rootkit</b> can be missed.",
+ "quiz::3": "The servers send their larger answers to the victim. In <b>cache poisoning</b>, a false DNS answer is planted. Here the answers are true, but there are too many.",
+ "quiz::4": "The warning can mean that somebody is <b>on the path</b> between you and the site. Knowing the site doesn't help if you are talking to somebody else.",
+ "quiz::5": "The input is handed over separately from the question, so it can't change it. A <b>WAF</b> only blocks attacks that it recognizes, and a browser check can be skipped.",
+ "quiz::6": "The page showed the comment as code, and the browsers ran it. That is stored <b>cross-site scripting</b>. The database only kept the text.",
+ "quiz::7": "This is <b>credential stuffing</b>: pairs of names and passwords leaked elsewhere are tried here. Guessing would show many failures on each account that was opened.",
+ "quiz::8": "Whoever holds the cookie is already signed in. A new password alone may leave that <b>session</b> open. End the sessions, then change the password."
+}

@@ -1,7 +1,7 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.6.0",
-  "last_reviewed": "2026-12-24",
+  "registry_version": "1.7.0",
+  "last_reviewed": "2026-12-27",
   "sources": [
     {
       "id": "nist-sp800-30r1",
@@ -126,7 +126,8 @@
       "tier": "B",
       "license": "Free to use with attribution under MITRE's ATT&CK terms of use",
       "domains": [
-        "cc.d5.security-ops"
+        "cc.d5.security-ops",
+        "aegis.security-plus"
       ],
       "notes": "Tactics/techniques taxonomy — good structural reference for SOC/incident-response content. Cite technique IDs (e.g. T1566) rather than reproducing MITRE's descriptions. Cite technique IDs (e.g. T1110 Brute Force, T1110.001 Password Guessing, T1110.003 Password Spraying); do not reproduce technique text."
     },
@@ -263,7 +264,8 @@
       "license": "Public domain (US Government work)",
       "domains": [
         "cc.d5.security-ops",
-        "cc.d1.principles"
+        "cc.d1.principles",
+        "aegis.security-plus"
       ],
       "notes": "Final 2025. Password length over composition rules; no periodic forced changes without evidence of compromise."
     },
@@ -312,9 +314,10 @@
       "license": "Public domain (US Government work)",
       "domains": [
         "cc.d3.access-controls",
-        "cc.d1.principles"
+        "cc.d1.principles",
+        "aegis.security-plus"
       ],
-      "notes": "Final June 2017. Separation of duty and least privilege as general principles."
+      "notes": "Final June 2017. Separation of duty and least privilege as general principles. Encryption and digital signatures."
     },
     {
       "id": "cisa-insider-threat",
@@ -892,6 +895,126 @@
         "aegis.ai-security"
       ],
       "notes": "September 2023. CISA marks its own page as archived. It does not mention call-backs: that advice rests on cisa-guidance."
+    },
+    {
+      "id": "nist-sp800-83r1",
+      "title": "NIST SP 800-83 Rev. 1 — Guide to Malware Incident Prevention and Handling for Desktops and Laptops",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/83/r1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "July 2013, still listed as final on 26 Dec 2026. Kinds of malware and limits of scanners. Use for ideas, not products."
+    },
+    {
+      "id": "cisa-ddos-guide",
+      "title": "Understanding and Responding to Distributed Denial-of-Service Attacks (CISA, FBI and MS-ISAC)",
+      "publisher": "CISA / FBI / MS-ISAC",
+      "url": "https://www.cisa.gov/resources-tools/resources/understanding-and-responding-distributed-denial-service-attacks",
+      "tier": "A",
+      "license": "Public guidance (joint government publication); paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Updated March 2024. DoS and DDoS, the three targets of a flood, preparation with a provider."
+    },
+    {
+      "id": "nist-sp800-81r3",
+      "title": "NIST SP 800-81 Rev. 3 — Secure Domain Name System (DNS) Deployment Guide",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/81/r3/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Final, March 2026. False answers, cache poisoning, what DNSSEC and encrypted DNS each protect."
+    },
+    {
+      "id": "owasp-top10-2025",
+      "title": "OWASP Top 10:2025",
+      "publisher": "OWASP Foundation",
+      "url": "https://owasp.org/Top10/2025/",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Current edition. Injection and broken access control. Paraphrase; teach the ideas, not the numbering. The 2021 entry stays while a module cites it."
+    },
+    {
+      "id": "cisa-secure-by-design",
+      "title": "CISA and FBI — Secure by Design Alerts",
+      "publisher": "CISA / FBI",
+      "url": "https://www.cisa.gov/securebydesign/alerts",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Cross-site scripting (Sept 2024) and buffer overflow (Feb 2025) were read. The web pages on SQL injection and directory traversal give no detail, so those rest on OWASP and CWE."
+    },
+    {
+      "id": "owasp-csrf",
+      "title": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "How forged requests work, tokens, SameSite cookies."
+    },
+    {
+      "id": "mitre-cwe",
+      "title": "MITRE CWE — Common Weakness Enumeration",
+      "publisher": "MITRE",
+      "url": "https://cwe.mitre.org/",
+      "tier": "B",
+      "license": "Free to use with attribution under MITRE's CWE terms of use",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "CWE-22 path traversal was read. Paraphrase."
+    },
+    {
+      "id": "cisa-number-matching",
+      "title": "CISA — Implementing Number Matching in MFA Applications",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "October 2022. MFA fatigue, and that the attacker already has the password. An interim measure; phishing-resistant MFA is stronger."
+    },
+    {
+      "id": "owasp-authentication",
+      "title": "OWASP Authentication Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "User enumeration by message, status code and timing."
+    },
+    {
+      "id": "owasp-session-management",
+      "title": "OWASP Session Management Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Session cookies, hijacking, ending a session on the server, HTTP Strict Transport Security."
     }
   ],
   "restricted_do_not_source": [

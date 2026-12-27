@@ -11,6 +11,11 @@
  *   npm run test:faults            # all faults
  *   npm run test:faults -- C H8    # only faults whose id starts with C or H8
  *
+ *   FAULT_FAST=1 npm run test:faults   # stop each suite at its first failed check
+ *
+ * FAULT_FAST gives the same verdict sooner: a suite that prints one ✗ can only
+ * end in failure. It leaves out how many checks noticed the fault.
+ *
  * When you add a fix, add its fault here. Patterns must match exactly; a pattern
  * that no longer matches is reported as BROKEN (the fix moved — update the fault).
  */
@@ -300,8 +305,8 @@ const FAULTS = [
   // ── v1.16.0 · the Security+ map ──
   ['SM1',  'an objective is missing',               OUT, s => s.replace(/  \['4\.7',.*\n/, '')],
   ['SM2',  'an objective is listed twice',          OUT, s => s.replace(/(  \['4\.7',.*\n)/, '$1$1')],
-  ['SM3',  'a topic key that does not exist',       OUT, sub("'d5_2 d2_3 d2_4'", "'d5_2 d2_3 d2_9'")],
-  ['SM4',  'a topic with no lesson counts as coverage', OUT, sub("'d4_5 d5_3 d5_2 d3_5 cc_security_testing'", "'d4_5 d5_3 d5_2 d3_5 d4_9'")],
+  ['SM3',  'a topic key that does not exist',       OUT, sub("'d5_2 d2_3 d2_4 d3_2'", "'d5_2 d2_3 d2_9 d3_2'")],
+  ['SM4',  'a topic with no lesson counts as coverage', OUT, sub("'d4_5 d5_3 d5_2 d3_5 cc_security_testing sp_web_attacks'", "'d4_5 d5_3 d5_2 d3_5 d4_9 sp_web_attacks'")],
   ['SM5',  'a level is shown by color alone',       OUT, sub('${o.level.toLowerCase()}">${o.level}</span>', '${o.level.toLowerCase()}"></span>')],
   ['SM6',  'a level is more generous than the review', OUT, sub("'Protecting data','Little'", "'Protecting data','Partly'")],
   ['SM7',  'using the map ticks the topic',         OUT, sub('closeSecmap(false);goToTopic(b.dataset.topic);', 'closeSecmap(false);state.objectives[b.dataset.topic]=true;save();goToTopic(b.dataset.topic);')],
@@ -310,11 +315,27 @@ const FAULTS = [
   ['SM10', 'the missing line is gone',              OUT, sub('<p class="sm-miss"><b>Missing:</b> ${o.missing}.</p>', '')],
   ['SM11', 'topic names run off a phone',           OUT, sub('.sm-topics button{max-width:100%;', '.sm-topics button{white-space:nowrap;flex:none;')],
   ['SM12', 'Escape does not close the map',         OUT, sub("if(e.key==='Escape'&&$('#secmapOverlay')", "if(e.key==='F9'&&$('#secmapOverlay')")],
-  ['SM13', 'the README says "not checked" again',   OUT, sub('it covers 3 mostly,', 'it has not yet been checked,'), 'README.md'],
+  ['SM13', 'the README says "not checked" again',   OUT, sub('it covers 4 mostly,', 'it has not yet been checked,'), 'README.md'],
   ['SM14', 'a link opens the first domain',         OUT, sub('selectDomain(AREAS.indexOf(areaOfTopic(key)));', 'selectDomain(0);')],
   ['SM15', 'an exam weight is wrong',               OUT, sub('[16,24,19,27,14]', '[12,22,18,28,20]')],
   ['SM16', 'ARC states are not shown',              OUT, sub('${topicName(k)}${secmapState(k)}', '${topicName(k)}')],
   ['SM17', 'the warning is gone',                   OUT, sub('<b>It is not enough for that exam by itself:</b> study', 'Study')],
+  // ── v1.17.0 · Security+ Topics, attacks ──
+  ['SP1',  'Security+ Topics count toward readiness', OUT, sub("quiz:'secplus',counts:false,", "quiz:'secplus',")],
+  ['SP2',  'their terms count in the vocabulary share', OUT, sub("quiz:'secplus',counts:false,countsTerms:false,", "quiz:'secplus',counts:false,")],
+  ['SP3',  'an older term moves to the new section', OUT, sub("malware:{t:'Malware',aka:[],d:'d5'", "malware:{t:'Malware',aka:[],d:'secplus'")],
+  ['SP4',  'a Security+ question appears in the mixed CC exam', OUT, sub('QUIZ[i].d===domId:countsForCC(areaById(QUIZ[i].d))', "QUIZ[i].d===domId:!['beyond','ai'].includes(QUIZ[i].d)")],
+  ['SP5a', 'malware waits for nothing',             P2S, sub('"isc2.cc.d1.cia-triad"', ''), 'modules/secplus-malware.arc-module.json'],
+  ['SP5b', 'network attacks no longer waits for protocols', P2S, sub('"isc2.cc.core-protocols"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-network-attacks.arc-module.json'],
+  ['SP5c', 'web attacks no longer waits for protocols', P2S, sub('"isc2.cc.core-protocols"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-web-attacks.arc-module.json'],
+  ['SP5d', 'stolen accounts no longer waits for logging', P2S, sub('"isc2.cc.d5.logging-monitoring"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-account-attacks.arc-module.json'],
+  ['SP6',  'a quiz question holds raw attack markup', OUT, sub('Somebody reviews a kettle in an online shop.', 'Somebody writes <img src=x onerror=x()> in an online shop.')],
+  ['SP7',  'a map level loses its new topic',       OUT, sub('ai_offense_defense sp_malware sp_network_attacks', 'ai_offense_defense sp_network_attacks')],
+  ['SP8',  'a Security+ topic is missing from the map', OUT, sub("  sp_account_attacks:'aegis.secplus.account-attacks',\n", '')],
+  ['SP9',  'the section no longer says that it does not count', OUT, sub(', so they do not count toward your CC readiness. If you study', '. If you study')],
+  ['SP10', 'the section claims to cover the exam',  OUT, sub(', but they do not cover that exam by themselves', '')],
+  ['SP12', 'kinds of weakness is rated too high',  OUT, sub("'Kinds of weakness','Partly'", "'Kinds of weakness','Mostly'")],
+  ['SP11', 'a sorting gate allows two mistakes',    P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/secplus-web-attacks.arc-module.json'],
 ];
 
 const only = process.argv.slice(2);
@@ -332,7 +353,7 @@ function runOne([id, name, suite, mutate, target = 'index.html'], port) {
     writeFileSync(join(dir, target), html);
     const p = spawn('node', [suite], { cwd: REPO, env: { ...process.env, APP_ROOT: dir + '/', PORT_BASE: String(port) } });
     let out = '';
-    p.stdout.on('data', d => (out += d)); p.stderr.on('data', d => (out += d));
+    p.stdout.on('data', d => { out += d; if (process.env.FAULT_FAST && /^\s*✗.*\n/m.test(out)) p.kill('SIGTERM'); }); p.stderr.on('data', d => (out += d));
     const kill = setTimeout(() => p.kill('SIGKILL'), 400_000);
     p.on('close', code => {
       clearTimeout(kill); rmSync(dir, { recursive: true, force: true });

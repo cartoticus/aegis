@@ -1,0 +1,195 @@
+{
+  "id": "aegis.secplus.account-attacks",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.logging-monitoring"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mitre-attack",
+      "cisa-number-matching",
+      "owasp-authentication",
+      "owasp-session-management",
+      "nist-sp800-63b4"
+    ]
+  },
+  "content": {
+    "title": "Stolen Accounts and Warning Signs",
+    "prequestion": {
+      "prompt": "Before reading: your phone asks you to approve a sign-in that you didn't start. What does the person who started it probably have already?",
+      "options": [
+        "Your password",
+        "Your phone",
+        "Nothing, it is a random mistake",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The request for approval usually comes after the password was accepted. So refuse it, report it, and change the password.",
+      "why_not": [
+        null,
+        "If they had your phone, they wouldn't need you to approve anything.",
+        "It can be a mistake, but don't count on it. In most systems the request follows a correct password.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why break in if you can sign in?\n\nA stolen account opens the door without a sound. The attacker looks like an employee, and the tools that watch for malware see nothing wrong. You already know how guessing passwords looks in a log. Here are four other ways, and the traces they leave.\n\n## Finding out who has an account\n\nA sign-in page that says \"unknown user\" gives something away. With a long list of names, an attacker learns which ones exist. This is **user enumeration**. Pages for forgotten passwords leak the same way, and sometimes the *time* a reply takes is enough.\n\nA good page gives the same answer in every case: \"If this account exists, we have sent a message.\"\n\n## Trying what was leaked elsewhere\n\nWhen a website is robbed, its list of names and passwords is often sold. Attackers try the pairs on other sites, because many people use one password everywhere. This is **credential stuffing**.\n\nIt isn't guessing. Each name gets *its own* password, usually once. So no account is locked, and a few sign-ins succeed at the first try. A different password for every site ends the problem.\n\n## Tiring people out\n\n**Multi-factor authentication** (**MFA**), a second proof besides the password, stops most of this. If the second proof is only a button on a phone, though, there is a way around. The attacker knows the password and asks for approval again and again, until the owner taps *Yes* to make it stop. This is **MFA fatigue**, or *push bombing*.\n\n**Number matching** helps: you have to type a number that is shown on the sign-in screen, and you can't see the attacker's screen. Better still are methods that don't work on a fake site at all, such as passkeys and security keys. They answer only the real site.\n\n## Taking the session instead\n\nAfter you sign in, the site gives your browser a **session cookie** or *token*. It says \"this one has been checked\". Whoever holds it is treated as you, with no password and no second proof. Copying it and using it is **session hijacking**. It is one kind of **replay attack**: something recorded is simply used again. The copy may come from malware, from a script in a web page, or from a fake sign-in page that sits between you and the real one.\n\nSo a new password isn't always enough. The old session may stay valid until it is **ended on the server**. After a theft, do both: end all sessions, and change the password. If malware made the copy, do it from a clean computer, and have the infected one cleaned before anyone uses it again. Otherwise the new password and the new session are stolen too.\n\n## After the first door\n\nAn ordinary account is often only the start. Getting more rights than you were given is **privilege escalation**, for example through an unpatched flaw or a forgotten administrator password.\n\n## Signs, not proof\n\nA trace that suggests a break-in is an **indicator of compromise**. Some are exact: a file's hash, an address, a web domain. Others are behavior:\n\n- **Impossible travel:** sign-ins from two places too far apart for the time between them.\n- **Concurrent sessions:** one account active in two places at once.\n- **Lockouts** on many accounts.\n- **Odd hours, sudden heavy use, or a gap in the logs.**\n\nEach has innocent explanations. A VPN can make a traveler appear in another country. A phone and a laptop are two sessions. So don't ask \"is this sign bad?\" Ask **\"what else would be true if it were an attack?\"** and look for that.\n\n## Worked example\n\nAn alert reports impossible travel: Dana signed in from Lisbon at 9:00 and from Toronto at 9:20.\n\nBefore locking the account, the analyst looks for more. The company's VPN has an exit in Toronto. The second sign-in came through it, from Dana's own laptop, and it was confirmed with her security key. He closes the alert.\n\nAn hour later there is another one, for Femi. It is the same picture, but the second address doesn't belong to the VPN, the computer is unknown, and a new rule sends Femi's mail to a stranger. Three things agree. He blocks the account, ends its sessions, removes the rule, and calls Femi on the phone. Femi sets a new password on a clean computer, and the laptop is checked for malware before anyone uses it again."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "These cases come from sign-in records and reports. Sort each by the method.\n• Credential stuffing: names and passwords leaked by one site are tried on another.\n• MFA fatigue: the owner gets approval requests until one is accepted.\n• Stolen session: someone uses a session that the owner had already opened.\n• User enumeration: someone finds out which accounts exist.",
+    "hints": [
+      "Put the methods in the order in which an attacker could use them, from knowing nothing to being inside. For each case, ask how much the attacker already had at the start.",
+      "Look for the moment when the system said yes, and ask what it had just been shown."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Credential stuffing": [
+          "In one hour, 9,000 customers each have one attempt, and each with a different password. Forty of the attempts succeed",
+          "A florist's list of customers and passwords is stolen. The next day, a stranger signs in to the bookshop accounts of several of the same people, each at the first try",
+          "Attempts arrive from 400 addresses. Each name is tried once, with the password that person had used on a hacked games site"
+        ],
+        "MFA fatigue": [
+          "The right password is entered at 1:02. By 1:30, the owner's phone has shown 31 requests. She accepts the last one",
+          "To get some sleep, an employee agrees to the sixth request on his phone. He hadn't tried to sign in"
+        ],
+        "Stolen session": [
+          "Mail is read from an unknown computer. The log shows no sign-in from it, only a cookie that was already valid",
+          "Someone signs in at 9:00 with password and security key. At 9:10, an unknown computer continues where the owner was, and is asked for neither",
+          "Malware copies one small piece of data from a browser. Minutes later, a stranger is inside the owner's mailbox, without having signed in"
+        ],
+        "User enumeration": [
+          "Someone enters 5,000 names on the page for new customers and notes which ones are \"already taken\"",
+          "A sign-in page replies a little faster when a name is unknown. A visitor measures this for a long list, always with the same nonsense password"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Credential stuffing, MFA fatigue, Stolen session, User enumeration}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, draw a timeline of a stolen account, from \"the attacker knows nothing\" to \"the attacker has administrator rights\". Place on it: user enumeration, credential stuffing, MFA fatigue, session hijacking and privilege escalation. Under each, write the trace it would leave in a log, and one step that would have stopped it there.",
+    "calibration_question": "Before checking against the reading: which step on your timeline can be skipped? Under which one did you write \"no trace\", and what could you still notice?",
+    "accessible_equivalent": "Tell the same story aloud from start to end, naming the trace and the step that would have stopped it at each point."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.account-attacks.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a trace that suggests a break-in is an indicator of ______. Getting more rights than you were given is called privilege ______. After you sign in, your browser keeps a session ______, which shows the site that you were already checked.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "compromise",
+            "compromises"
+          ],
+          [
+            "escalation"
+          ],
+          [
+            "cookie",
+            "token",
+            "cookies",
+            "tokens",
+            "id"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "An indicator of compromise is a reason to look further, privilege escalation follows the first break-in, and the session cookie is worth as much as the sign-in itself."
+    },
+    {
+      "id": "aegis.secplus.account-attacks.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select every record that points to a stolen session.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Two computers use the same session at the same moment",
+          "An hour after the user signed out, that same session is still being used",
+          "A session jumps to another country within three minutes, and no VPN was used",
+          "An unknown device reads the user's mail, and no sign-in is recorded for it"
+        ],
+        "distractors": [
+          "The user typed the password wrong twice and then got in",
+          "The account was locked after ten wrong passwords",
+          "The user signed in on a new phone and confirmed it with a second proof",
+          "Someone tried forty common passwords on the account",
+          "The user signed in two hours later than usual",
+          "A session ended by itself after a time without use",
+          "The user changed the password and signed in again",
+          "The user has one session on the laptop and another on the phone"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "A stolen session shows up as one session in the wrong hands: in two places, after its end, or on a device that never signed in. Wrong passwords belong to other attacks, and a second session of the user's own is normal."
+    },
+    {
+      "id": "aegis.secplus.account-attacks.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague's session was stolen by malware. She has changed her password and thinks that this is enough. Explain what a session cookie does, why the attacker may still be inside, and what has to happen now.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "session",
+          "cookie",
+          "password",
+          "signed",
+          "sessions",
+          "end",
+          "server",
+          "malware"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The session cookie shows the site that she has already signed in, so the attacker needs no password. The session can stay valid after the change. End all sessions on the server, remove the malware, and then change the password from a clean computer."
+    }
+  ]
+}
