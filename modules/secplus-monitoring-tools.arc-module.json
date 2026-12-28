@@ -1,0 +1,191 @@
+{
+  "id": "aegis.secplus.monitoring-tools",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.logging-monitoring"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "cisa-event-logging",
+      "ietf-rfc5424",
+      "ietf-rfc6632",
+      "ietf-rfc7011",
+      "cisa-visibility",
+      "nist-sp800-126r4"
+    ]
+  },
+  "content": {
+    "title": "Monitoring Tools: The Lightest Source That Answers",
+    "prequestion": {
+      "prompt": "Before reading: a screen in the office shows a green light for each of 80 computers. All 80 are green this morning. Is everything fine?",
+      "options": [
+        "Yes, green means that nothing is wrong",
+        "Not necessarily, a light may be green only because no bad news arrived",
+        "No, some computer always has a problem",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "It depends on what green means. If it means \"no bad news\", a computer that has stopped sending anything stays green too.",
+      "why_not": [
+        "Everything is fine only if every computer has really reported. Ask when each one was last heard from.",
+        null,
+        "There may be no problem at all. The point is that this screen can't tell you.",
+        null
+      ]
+    },
+    "reading_markdown": "## Four ways to know what is going on\n\nYou have met logs, and the SIEM that brings them together. But where does the information come from? There are four main sources, from light to heavy.\n\n## Event messages\n\nPrograms and devices write a line when something happens: a sign-in, an error, a changed setting. **Syslog** is a common standard for sending such lines to a central place. Each has a time, the name of the sender, and a severity, from \"debug\" to \"emergency\".\n\nAn event message answers: **what happened, and when?** It can only tell you what somebody decided to write down.\n\n## Device state\n\n**SNMP** (Simple Network Management Protocol) asks a device for its current values: how busy a line is, how long it has been running, how much paper is left. The monitoring system can ask every few minutes. The device can also speak up by itself when something goes wrong. Such a message is called a **trap**.\n\nState answers: **how is the device now?** Use version 3 of SNMP. It can check who is asking, and encrypt the answers. The older versions protect neither.\n\n## Connection records\n\nA router, and many switches, can note the conversations that pass: which address talked to which, when, for how long, and how much was sent. These are **flow records**. **NetFlow** and **IPFIX** are two well-known formats.\n\nThink of a phone bill. It lists the numbers, times and lengths of all calls, but not a word of what was said. That is enough to answer: **who talked to whom, and how much?** Busy routers may note only a part of the traffic, so a missing entry isn't proof that nothing happened.\n\n## Full capture\n\nA **packet capture** keeps the traffic itself. It answers: **what exactly was sent?** It needs a lot of space, it can contain private data, and encryption hides much of the content. So it is used for a short time or in a few chosen places.\n\nTo record other computers' traffic, a switch can send a copy of it to one extra port. This is **port mirroring**, also called *SPAN*. The recording computer is connected there.\n\n## Choosing\n\nStart with the lightest source that can answer your question. A heavier one may answer it too, but it costs more time and space, and it may show you messages that are none of your business.\n\n## With or without an agent\n\nAn **agent** is a small program installed on a computer. It sees what happens inside and can keep collecting while the computer is offline. But somebody has to install and update it on every machine.\n\n**Agentless** monitoring asks from outside, over the network. Nothing has to be installed, which suits printers and switches. But it sees less, often needs an account on the device, and learns nothing while the device can't be reached.\n\n## Comparing settings with a list\n\nA **benchmark** is a published list of secure settings for a product. A tool can compare each computer with it and report the differences. **SCAP** (Security Content Automation Protocol) is a set of standards for writing such lists, and the results, in a form that different tools understand.\n\n## Dashboards and silence\n\nA **dashboard** shows the most important values on one screen. A **report** sums them up over a longer time, often for managers. Both show only what arrives.\n\nSo **silence is a signal too.** A computer that sends nothing may be switched off, its agent may have crashed, or an attacker may have stopped it. A good dashboard shows when each device last reported, and raises an alert when one goes quiet.\n\n## Worked example\n\nIn a furniture factory, the door scanners lose their connection several times a day. The dashboard is green.\n\nThe technician doesn't begin by recording all traffic. She looks at the central event messages first. From the scanners' switch, there has been nothing for nine days. That is strange. Next, state: she asks the switch directly how long it has been running. Only forty minutes! So it restarts by itself. The switch also keeps its messages on its own storage. There, the same line comes before each restart: \"power supply failing\". She replaces the power supply, and the problem is gone.\n\nNobody had to read any private data. But why did nothing arrive, and why was the dashboard green? During a change nine days ago, somebody had mistyped the address of the log server on three devices. The dashboard showed only that no bad news had arrived. She corrects the address, and adds an alert for devices that go quiet."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "For each question, choose the lightest source that can answer it. The list below begins with the lightest source and ends with the heaviest.\n• Event messages: a device or program wrote a line when something happened.\n• Device state: a value that a device can report about itself at this moment.\n• Connection records: who talked to whom, when, and how much was sent.\n• Full capture: the content that was sent.",
+    "hints": [
+      "For each question, write down in your own words what the answer could look like. Then ask which source has exactly this written in it.",
+      "Ask who could tell you the answer: the device or program itself, or only somebody who watches the traffic between two machines? Then decide between the two sources that are left."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Event messages": [
+          "Who changed a rule in the firewall last night, and at what time?",
+          "The print server stopped at 3 am. Which error did it note just before?",
+          "Which people were refused when they tried to sign in to the VPN this morning?"
+        ],
+        "Device state": [
+          "How fast is the fan in the attic switch turning at the moment?",
+          "How many of the 48 network sockets on this switch are in use right now?"
+        ],
+        "Connection records": [
+          "Which addresses on the internet did the new camera in the yard contact last week, and how much did it send to each?",
+          "On Friday from 8 to 9 pm, the line to the internet was overloaded. Which computer used most of it?",
+          "We want to put the cash registers in a network of their own. Which other machines do they talk to?"
+        ],
+        "Full capture": [
+          "An old scale sends the weight to the cash register without encryption. Does it send \"1.50\" or \"1,50\"?",
+          "Program A sends its orders over the network, not encrypted. Program B notes only \"order unreadable\". Which character is wrong?"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Event messages, Device state, Connection records, Full capture}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, think of a house that you know well. Find one example for each source: something that notes events (a guest book), something that shows a value now (a thermometer), something that lists contacts (a phone bill), and something that records everything (a camera). For each, write one question that it answers, and one that it can't.",
+    "calibration_question": "Before checking against the reading: did you give the camera a question that the phone bill could have answered more easily?",
+    "accessible_equivalent": "Name the four examples aloud. For each, say one question that it answers and one that it can't."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.monitoring-tools.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the standard for sending event messages to a central place is called ______. The protocol that asks a device for values such as temperature is called ______. A switch that sends a copy of traffic to an extra port uses port ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "syslog"
+          ],
+          [
+            "snmp",
+            "simple network management protocol",
+            "snmpv3"
+          ],
+          [
+            "mirroring",
+            "mirror"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Syslog carries event messages, SNMP reads a device's state, and port mirroring gives a recording computer a copy of the traffic."
+    },
+    {
+      "id": "aegis.secplus.monitoring-tools.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Sort the statements. Do they describe monitoring with an agent, or without one?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "With an agent": [
+            "A small program has to be updated on every laptop",
+            "The monitoring goes on while the laptop is on a plane without internet",
+            "Each program is noted at the moment when it starts, even without a network"
+          ],
+          "Without an agent": [
+            "This way suits a printer on which nothing can be installed",
+            "The monitoring system signs in to the device over the network and asks",
+            "If the network cable is unplugged, nothing at all is collected during that time"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {With an agent, Without an agent}; scored identically as bucket_assignment.",
+      "explanation": "An agent sits inside the computer: it sees more and works offline, but it must be looked after. Without one, everything depends on asking over the network."
+    },
+    {
+      "id": "aegis.secplus.monitoring-tools.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain to a colleague why a screen full of green lights can be wrong, two reasons why a computer may be silent, and what the dashboard should show or do about it.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "silence",
+          "report",
+          "agent",
+          "stopped",
+          "last",
+          "alert",
+          "attacker",
+          "green"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Green may only mean that no bad news arrived. A silent computer may be switched off, its agent may have crashed, or an attacker may have stopped it. The dashboard should show when each computer last reported, and raise an alert when one goes silent."
+    }
+  ]
+}

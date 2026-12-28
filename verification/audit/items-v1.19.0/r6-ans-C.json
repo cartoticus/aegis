@@ -1,0 +1,76 @@
+{
+ "reviewer": "C",
+ "items": {
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation is true, clear and gives away no gate case. Nit: C is the only moderate option between 'Everything' and 'Nothing at all', so it can be guessed from the wording; harmless in a pre-reading question."
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Readable",
+    "2": "Not recorded",
+    "3": "Readable",
+    "4": "Not recorded",
+    "5": "Readable",
+    "6": "Not recorded",
+    "7": "Readable",
+    "8": "Hidden by encryption",
+    "9": "Hidden by encryption",
+    "10": "Hidden by encryption"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "All ten statements have one defensible answer; the lesson prepares for each without using a near-identical case, and the topic does not merely repeat earlier ones. Lesson checked: no factual errors. Precision nits only: (a) the VPN paragraph says the outer envelope 'shows only the sender and the VPN's server', but time and amount of data also stay visible, worth adding since a learner may think a VPN hides them; (b) a repeated SYN without an answer can also mean that the reply is lost on the way back, not only that the server is off or the SYN is dropped; (c) a firewall log shows a refusal only if logging of blocked connections is on, though the 'probably' in the example covers this."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 1 should also accept '.pcap' and 'pcapng' (Wireshark's default format)."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "A capture is still useful when traffic is encrypted. It shows which addresses talked to each other, on which ports, when, how often and how much was sent. It also shows connection problems, such as a SYN without an answer or an RST. Sometimes the website name is readable too. It can't show the encrypted content, and it misses anything that took another route, happened before or after the recording, or stayed inside a computer. The place matters because you only record what passes there, so first work out which way the traffic goes. Before starting, you need permission and responsibility for that network. Record as little as possible and protect the file.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives the right order of checks: place, time, then encryption. Overlaps with the bucket definitions but adds the method of tracing the path."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Separates metadata from content, the main difficulty. Used alone it skips the check whether the item reached the technician at all (statements 2, 4, 6), but hint 0 covers that."
+  }
+ }
+}

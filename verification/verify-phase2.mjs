@@ -74,14 +74,17 @@ const KEYS7 = { ai_attacks: 'aegis.ai.attacks', ai_data_output: 'aegis.ai.data-a
 const KEYS8 = { sp_malware: 'aegis.secplus.malware', sp_network_attacks: 'aegis.secplus.network-attacks', sp_web_attacks: 'aegis.secplus.web-attacks', sp_account_attacks: 'aegis.secplus.account-attacks' };
 /* v1.18.0: the other five. Network access control stands in Beyond the CC. */
 const KEYS9 = { sp_ways_in: 'aegis.secplus.ways-in', sp_weaknesses: 'aegis.secplus.weaknesses', sp_devices: 'aegis.secplus.device-protection', d4_9: 'aegis.secplus.network-access-control', sp_email_data: 'aegis.secplus.email-data-decoys' };
-const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7, ...KEYS8, ...KEYS9 };
+/* v1.19.0: watching and investigating. Packet analysis stands in Beyond the CC. */
+const KEYS10 = { sp_monitoring: 'aegis.secplus.monitoring-tools', sp_records: 'aegis.secplus.records-and-hunting', sp_evidence: 'aegis.secplus.evidence', d4_7: 'aegis.secplus.packet-analysis' };
+const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7, ...KEYS8, ...KEYS9, ...KEYS10 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
   cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types',
   d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types',
   ai_attacks: 'isc2.cc.d1.cia-triad', ai_data_output: 'isc2.cc.d1.cia-triad',
   ai_agents: [P2.lp, KEYS7.ai_attacks], ai_offense_defense: P2.sa, ai_risk: 'isc2.cc.d1.risk-lifecycle',
   sp_malware: 'isc2.cc.d1.cia-triad', sp_network_attacks: KEYS6.d4_2, sp_web_attacks: KEYS6.d4_2, sp_account_attacks: P2.log,
-  sp_ways_in: P2.sa, sp_weaknesses: KEYS3.d5_3, sp_devices: [KEYS3.d5_3, KEYS8.sp_malware], d4_9: ['isc2.cc.network-hardware', KEYS6.cc_wireless], sp_email_data: [P2.sa, 'isc2.cc.data-handling'] };
+  sp_ways_in: P2.sa, sp_weaknesses: KEYS3.d5_3, sp_devices: [KEYS3.d5_3, KEYS8.sp_malware], d4_9: ['isc2.cc.network-hardware', KEYS6.cc_wireless], sp_email_data: [P2.sa, 'isc2.cc.data-handling'],
+  sp_monitoring: P2.log, sp_records: [KEYS10.sp_monitoring, 'isc2.cc.d2.triage-escalation'], sp_evidence: P2.ir, d4_7: [KEYS6.d4_2, KEYS3.d5_4] };
 const needsOf = key => [].concat(NEEDS[key] || []);
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
@@ -197,7 +200,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 55', c.all.length === 55 && c.ids.length === 55, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 59', c.all.length === 59 && c.ids.length === 59, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
   for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
@@ -543,7 +546,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
   }
   // sorting gates: exactly one miss is allowed, two are not
   for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0,
-    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk, ...Object.values(KEYS8), ...Object.values(KEYS9)]) {
+    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk, ...Object.values(KEYS8), ...Object.values(KEYS9), ...Object.values(KEYS10).filter(id => id !== KEYS10.sp_evidence)]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
     ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
     const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
@@ -599,6 +602,34 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
       const x = await submitGate(page, a);
       ok(`P10 recovery: systems ${i + 1} and ${i + 2} swapped fails`, /not yet/i.test(x.text) && await st(page, K.d2_1) === 'PHASE_2_GATE', x.text);
     }
+  }
+  // evidence: the moment at which each source is lost, worked out from the facts in the prompt
+  {
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const g = await at(K.sp_evidence), key = g.validation_payload.correct, lines = g.prompt.split('\n').filter(l => l.startsWith('•'));
+    const hour = (day, h) => (day - 29) * 24 + h, now = hour(29, 16), pm = (h, half) => +h % 12 + (half === 'pm' ? 12 : 0);
+    const line = re => { const l = lines.filter(x => re.test(x)); return l.length === 1 ? l[0] : ''; };
+    const cam = line(/^• The camera/).match(/exactly (three) days after .* (\d+) June, (\d+) (am|pm)/), router = line(/^• The router/).match(/for (\d+) minutes.* made (\d+) minutes ago/);
+    const lost = {
+      "The router's list of connections": router && now + (+router[1] - +router[2]) / 60,
+      'The working memory of the laptop': /about one more hour/.test(line(/^• The working memory/)) && now + 1,
+      'The camera recording': cam && hour(+cam[2], pm(cam[3], cam[4])) + 72,
+      "The online service's sign-in log": /as soon as June is over.* tomorrow/.test(line(/^• The online service/)) && hour(31, 0),
+      "The laptop's hard disk": /without power/.test(line(/^• The laptop's hard disk/)) && Infinity };
+    ok('P10 evidence: it is Monday, 29 June, 4 pm, and every source has its line', /Monday, 29 June, 4 pm/.test(g.prompt) && lines.length === 5 && key.length === 5 && key.every(k => typeof lost[k] === 'number' && lost[k] > now), JSON.stringify(lost));
+    const byLoss = key.slice().sort((a, b) => lost[a] - lost[b]);
+    ok('P10 evidence: the order of loss is the key, and no two are lost at once', same(byLoss, key) && new Set(Object.values(lost)).size === 5, JSON.stringify(lost));
+    // the trap: sorted by how long each is KEPT, the order would be another one
+    const kept = { "The router's list of connections": +router[1] / 60, 'The working memory of the laptop': 1, 'The camera recording': 72, "The online service's sign-in log": 32, "The laptop's hard disk": Infinity };
+    const wrong = key.slice().sort((a, b) => kept[a] - kept[b]);
+    ok('P10 evidence: the figures as they are printed lead to another order', !same(wrong, key), wrong.join(' | '));
+    ok('P10 evidence: the prompt does not list the sources in the order of the key', !same(lines.map(l => key.findIndex(k => l.includes(k.replace('The working memory of the laptop', 'The working memory').replace("The online service's sign-in log", 'The online service').replace('The camera recording', 'The camera')))), [0, 1, 2, 3, 4]));
+    for (const [name, a] of [['sorted by the printed figures', wrong], ...[0, 1, 2, 3].map(i => [`with sources ${i + 1} and ${i + 2} swapped`, key.map((k, j) => j === i ? key[i + 1] : j === i + 1 ? key[i] : k)])]) {
+      await at(K.sp_evidence); const x = await submitGate(page, a);
+      ok(`P10 evidence: ${name} fails`, /not yet/i.test(x.text) && await st(page, K.sp_evidence) === 'PHASE_2_GATE', x.text);
+    }
+    await at(K.sp_evidence); await submitGate(page, key);
+    ok('P10 evidence: the exact order passes', await st(page, K.sp_evidence) === 'PHASE_3_SYNTHESIS');
   }
   // backups: every copy on the list is settled by the three stated points
   {

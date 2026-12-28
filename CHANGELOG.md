@@ -2,6 +2,16 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.19.0 — Dec 2026
+
+- **Three more Security+ topics:** monitoring tools, choosing the right record and hunting for threats, and evidence. The section now has eleven, in three groups with headings.
+- **Packet Analysis has a lesson.** It stays where it was, in Beyond the CC, and a tick you gave it stays too.
+- **Your CC readiness does not change.** None of these four topics is on the CC exam outline.
+- The Security+ Topics quiz has six new questions, and the Beyond the CC quiz has one. None of them appears in the mixed CC exam.
+- **Fixed:** drawings and tables in four older lessons were squeezed into one long line. They show line by line again.
+- The glossary has 16 new terms, such as flow record, metadata, chain of custody and root cause. They are left out of the vocabulary part of your readiness.
+- The Security+ map on the Cert Map is rated again: 6 objectives mostly, 14 partly and 7 only a little covered. Monitoring, and evidence for investigations, move up from a little to mostly.
+
 ## v1.18.0 — Dec 2026
 
 - **Four more Security+ topics:** ways in and suppliers, weaknesses that a patch does not close, protecting computers and phones, and email checks, data filters and decoys. The section now has eight.

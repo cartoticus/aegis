@@ -1,0 +1,175 @@
+{
+  "id": "aegis.secplus.evidence",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d2.incident-response"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-86",
+      "nist-ir8354",
+      "cisa-ir-playbooks",
+      "hhs-litigation-holds",
+      "nist-sp800-61r3"
+    ]
+  },
+  "content": {
+    "title": "Evidence: Collect It So That Others Can Trust It",
+    "prequestion": {
+      "prompt": "Before reading: on a computer that may have been used for a theft, you open a suspicious file, read it, and close it without saving. Is the computer still exactly as it was?",
+      "options": [
+        "Yes, because nothing was saved",
+        "Probably not, because opening the file can leave traces of its own",
+        "Yes, if you didn't print the file",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Computers often take notes when files are opened: a time of last access, a list of recent files, temporary copies. Now your traces are mixed with the older ones.",
+      "why_not": [
+        "Saving isn't the only thing that writes to a disk. The system keeps its own notes, whether you save or not.",
+        null,
+        "Printing would leave more traces, but opening the file can already leave some.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why evidence needs care\n\n**Digital forensics** means collecting and examining data so that others can rely on the result. It may be needed for a court, an insurer, or a fair decision about an employee. If you can't show that nothing was changed, even a true finding may not be believed.\n\nSo the first rule for everyone who isn't trained: **don't look around on the computer.** Note what you see, keep people away from it, and call the right person.\n\n## What disappears first?\n\nSome data lasts for years, and some for seconds. Data that is lost when the power is switched off is called **volatile**. The word is also used for data that is soon overwritten. Collect first whatever will be lost soonest.\n\nIn a running computer, the **memory** is volatile: open programs, connections, sometimes keys. That is why you leave the computer on until the memory has been copied. If the disk is encrypted, the key may be only in the memory, so ask a specialist before you switch anything off. A disk keeps its contents without power.\n\nIf you know nothing else, the usual order is: working memory and open connections, then the disk, then backups. But in a real case, don't trust a fixed list. Ask of each source: **when will this be gone, and why?** Logs are often overwritten after a set time. An online service may delete old entries on a certain day. A battery runs down. So the order can be different each time.\n\n## Work on a copy\n\nFor a disk, investigators make a **forensic image**: an exact copy, bit by bit, that includes the space where deleted files may still be. An ordinary backup usually copies only the files. A **write blocker** is a device or program that lets you read a disk and stops anything from being written to it.\n\nHow do you show that the copy is exact? With a **hash**. Calculate the hash of the original and of the copy. If the two hashes are the same, the two contents are the same. Write the hash down in a safe place, and calculate it again later. If it still matches, nobody has changed the copy. Then put the original away, and examine only the copy.\n\nMemory is different. It changes while you copy it, so you can't compare it with the original. You calculate the hash of the copy at once, to show that it wasn't changed *after* that.\n\n## Who had it?\n\nThe **chain of custody** is a written record of who had the evidence, from the first moment to the last. For each item it says exactly what it is, for example with a serial number, and who collected it, when, where and how. Then it lists each time the item changed hands: who gave it, who took it, when and why. Both people sign. The rest of the time, the item is locked away. A gap in the chain is a gap in the trust.\n\n## When a lawyer calls\n\nIf a legal dispute or an investigation is expected, the organization may order a **legal hold**: whatever could matter must be kept, even if it would normally be deleted. Automatic deletion has to be stopped for that data, too. Finding and handing over the data that a legal case asks for is called **e-discovery**.\n\nLegal hold, contact with the police and questions about staff aren't decisions for a technician. Bring in the **legal** department, and **HR** (the personnel department) if an employee may be involved. And be careful with words: \"this account copied the files\" is a finding. \"Sam stole the files\" is a judgment.\n\n## Why did it happen?\n\nWhen the incident is over, look for the **root cause**. \"Somebody clicked a link\" is where most people stop. Go on asking *why*. Why did the link run a program? Why could that program reach the server? Stop when you reach something that you can change, so that the same thing can't easily happen again. There is often more than one cause. If the last answer is only a person's name, you have stopped too early.\n\n## Worked example\n\nA museum finds that pictures from its archive are being sold online. One office computer is suspected, and it is still running.\n\nRavi doesn't touch it at first. He writes down the time and what the screen shows, and takes a photo. A trained colleague cuts the network connection at once, because the theft may still be going on. She copies the memory and calculates the hash of the copy. The disk isn't encrypted, so she can safely switch the computer off. She connects its disk to a write blocker and makes an image. The two hashes match. The computer goes into a locked cupboard. Since the first minute, Ravi has written down who had it, and when. Legal asks the IT team to stop the automatic deletion of old mail.\n\nThe image shows that a program copied the archive at night. Why could it? It ran with the rights of a shared account. Why was there a shared account? The scanner in the archive had never been given its own. Now it gets one that can only add pictures. That is the root cause, and it doesn't carry anyone's name."
+  },
+  "gate": {
+    "type": "ORDER_SEQUENCE",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 10,
+      "item_count": 10
+    },
+    "prompt": "It is Monday, 29 June, 4 pm. You are allowed to collect the five sources below, one after the other. For this exercise, each takes only a minute. Put them in order, so that you always collect next whatever would be lost first.\n• The online service deletes its sign-in log for June as soon as June is over, at midnight our time. The last day of June is tomorrow.\n• The working memory (RAM) of the laptop is lost when the laptop has no more power. It is running on its battery, which will last about one more hour. There is no charger.\n• The laptop's hard disk keeps its contents without power.\n• The camera deletes each recording exactly three days after it was made. You need the one from Saturday, 27 June, 9 pm.\n• The router's list of connections keeps each entry for 90 minutes. The connection that you need was made 80 minutes ago.",
+    "hints": [
+      "How long something is kept isn't the same as how long you still have. For each source that will be lost, work out the day and the time.",
+      "Check your order in pairs. Take two sources that stand next to each other. If you wait too long, which of the two is gone first?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "kendall_tau",
+      "correct": [
+        "The router's list of connections",
+        "The working memory of the laptop",
+        "The camera recording",
+        "The online service's sign-in log",
+        "The laptop's hard disk"
+      ]
+    },
+    "accessible_equivalent": "The same five sources as a keyboard-reorderable list with 'move up' / 'move down' controls and a screen-reader-announced position ('source 2 of 5'); scored identically as kendall_tau.",
+    "revisit": "The order in which evidence is collected"
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Take a small object and pretend that it is evidence. On paper, start its chain of custody: what it is, where, when and by whom it was found. Then hand it to somebody, or move it to another place, twice. Each time, write down who gave it, who took it, when and why. Finally, cover one line with your finger.",
+    "calibration_question": "Before checking against the reading: what could a doubtful person now claim about the time under your finger?",
+    "accessible_equivalent": "Say the same record aloud for an object: how it was found and two handovers. Then leave out one handover, and say what somebody could now claim."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.evidence.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: data that is lost when the power is switched off is called ______. The written record of who had the evidence is the chain of ______. The order to keep data that could matter in a legal dispute is a legal ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "volatile",
+            "volatile data"
+          ],
+          [
+            "custody"
+          ],
+          [
+            "hold"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Volatile data disappears first, the chain of custody shows who had the evidence, and a legal hold stops the normal deletion."
+    },
+    {
+      "id": "aegis.secplus.evidence.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "You hand a sealed laptop to a colleague for examination. Select everything that belongs in the chain of custody for this handover.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Which laptop it is, with its serial number",
+          "The date and time of the handover",
+          "The names and signatures of both of you",
+          "The reason for the handover"
+        ],
+        "distractors": [
+          "Your opinion about who is guilty",
+          "How much the laptop cost",
+          "The colleague's home address",
+          "The password policy of the company",
+          "A list of every employee",
+          "A list of the programs on the laptop",
+          "The name of the company's director"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "The record says what changed hands, when, between whom and why. Opinions and unrelated facts don't belong in it."
+    },
+    {
+      "id": "aegis.secplus.evidence.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain why investigators examine a copy of a disk and not the disk itself, how they show that the copy is exact, and what they do with the original.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "change",
+          "original",
+          "image",
+          "hash",
+          "same",
+          "compare",
+          "write blocker",
+          "locked"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "Examining a disk can change it. So they make an image through a write blocker, calculate the hash of the original and of the copy, and compare them. If the two are the same, the copy is exact. The original is locked away, and the chain of custody records it."
+    }
+  ]
+}

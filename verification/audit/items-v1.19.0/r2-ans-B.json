@@ -1,0 +1,402 @@
+{
+ "reviewer": "B",
+ "items": {
+  "aegis.secplus.monitoring-tools::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Question is clear. In the explanations, line 2 ('Only if every computer has really reported') starts without a subject, and it is not clear which option each line belongs to; write 'Everything is fine only if...'."
+  },
+  "aegis.secplus.monitoring-tools::gate": {
+   "answer": {
+    "1": "Full capture",
+    "2": "Device state",
+    "3": "Device state",
+    "4": "Full capture",
+    "5": "Connection records",
+    "6": "Event messages",
+    "7": "Connection records",
+    "8": "Connection records",
+    "9": "Event messages",
+    "10": "Event messages"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 7: the lesson says a missing flow entry isn't proof that nothing happened, and that flows are noted at a router; two phones on the same Wi-Fi may not pass it, so a literal reader can say connection records can't answer 'Is that true?' and choose Full capture. Statement 3: Event messages is listed as lighter, and the lesson has a switch writing 'power supply failing', so a fan fault line is a tempting second answer. Statement 4: program B's own error message could name the bad character. Statement 1: 'till' can be read as 'until' and 'scale' has several meanings; say 'cash register' as in 8. Statements 2 and 3 are partly signalled by 'right now' / 'at the moment'. Lesson: the rule is 'start with the lightest', but the worked example says 'First, state', and only then reads event messages, which the gate calls lighter. The switch 'last reported nine days ago' yet 'says' its running time: explain that she asked the switch directly."
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d1.cloze": {
+   "answer": [
+    "Syslog",
+    "SNMP",
+    "mirroring"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d7.classify": {
+   "answer": {
+    "1": "With an agent",
+    "2": "With an agent",
+    "3": "Without an agent",
+    "4": "With an agent",
+    "5": "Without an agent",
+    "6": "Without an agent"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d30.freerecall": {
+   "answer": "A green light often means only that no bad news has arrived. A dashboard can show only what is sent to it, so a computer that has stopped reporting may stay green although it has a problem. A computer may be silent because it is switched off, because its monitoring agent has crashed, or because an attacker has stopped the agent. So silence is a signal too. The dashboard should show when each device last reported, and it should raise an alert when a device has been quiet for too long. Then somebody can check that device.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "'show or do about it': 'it' could mean the silence or the wrong green light; the answer is the same."
+  },
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Not recorded",
+    "2": "Readable",
+    "3": "Not recorded",
+    "4": "Readable",
+    "5": "Not recorded",
+    "6": "Readable",
+    "7": "Hidden by encryption",
+    "8": "Hidden by encryption",
+    "9": "Hidden by encryption",
+    "10": "Readable"
+   },
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statement 3: 'menu' can mean a computer menu; say 'list of dishes', and say that the printer is on the hotel's own network. Statement 8: a literal reader may ask whether the chat goes over the internet or directly to another guest; add 'to a friend at home'. Statement 10: 'Whether ... sent more than it received' is a comparison, not a thing in the recording, so 'readable' feels strange; 'the amount of data' is easier. Lesson: 'a laptop connected to a wall socket' sounds like an electricity socket; say 'network socket in the wall'."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "A capture is still useful when the content is encrypted. It shows which addresses talked to each other, on which ports, when, how often, and how much data was sent. It also shows failed connections, for example a SYN without an answer. It can't show the encrypted content, things that happen only inside a computer, or traffic that took another way or passed at another time. The place matters because a capture shows only what passes there, so I must first think about the way the traffic takes. Before I start, I need permission, and I should record as little as possible and store the file safely.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Question is clear, but option C is much longer and more careful than the others, so it looks right. Explanation lines 2 and 3 use 'that' and 'it' ('doesn't rule that out', 'could have changed it') without naming the option they answer; 'rule out' is also a hard phrase for a language learner."
+  },
+  "aegis.secplus.records-and-hunting::gate": {
+   "answer": {
+    "1": "Application log",
+    "2": "Computer log",
+    "3": "Network records",
+    "4": "Sign-in log",
+    "5": "Network records",
+    "6": "Network records",
+    "7": "Application log",
+    "8": "Computer log",
+    "9": "Application log",
+    "10": "Sign-in log"
+   },
+   "confidence": 4,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statement 2: 'on a stick' should be 'USB stick'; the log shows that a stick was plugged in, not that files were brought. Statement 3: 'somebody outside' next to 'back door' can mean a person standing outside the door; say 'an address on the internet'. The record shows data sent, not that it was pictures. Statement 9: 'look at the file' can mean a computer file or paper, which may pull to the Computer log; say 'open the patient's entry'. Statement 10: 'account came in' and 'was the password alone enough?' are indirect; a literal reader may think of password strength. 'signed in ... or was a second proof used?' is clearer. Statement 4: 'tried the director's password' really means tried to sign in to the director's account."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d1.cloze": {
+   "answer": [
+    "metadata",
+    "hunting",
+    "endpoint"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d7.constructset": {
+   "answer": [
+    "E",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d30.freerecall": {
+   "answer": "In triage, an alert comes to you and you decide what to do with it. In threat hunting there is no alert, but you search anyway, because some attackers get past every alarm. A hunt starts with an idea that can be proven wrong, for example that a stolen account has signed in from a strange address. Then I ask which record would show this, and I choose that one. If I find no attacker, the hunt is still useful. I write down what I searched, where and for which period. I may find a missing log to repair, and I can turn the search into an automatic alert.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::gate": {
+   "answer": [
+    "D",
+    "E",
+    "C",
+    "A",
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "C: 'midnight on Tuesday, 30 June' can mean the start or the end of Tuesday; 'when June ends' helps and the order is the same both ways, but '24:00 at the end of Tuesday' is safer. The prompt lists the sources almost in the final order (only the first two are exchanged), so a guess in list order gets most of it right; mix the list. Lesson: 'you leave the computer on until it has been copied' - 'it' can mean the whole computer; say 'until the memory has been copied'. 'when the power goes' (goes where?) and 'cuts the network connection' can be taken literally. 'If they are the same, so is the content' is hard grammar."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d1.cloze": {
+   "answer": [
+    "volatile",
+    "custody",
+    "hold"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "'when the power goes' is an idiom; 'when the power is off' is clearer."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d7.constructset": {
+   "answer": [
+    "E",
+    "G",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "D 'private address' can be read as a private IP address; 'home address' is clearer."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d30.freerecall": {
+   "answer": "Investigators examine a copy because every look at the original disk could change it, and then others might not trust the evidence. They connect the disk to a write blocker, so that nothing can be written to it, and make a forensic image. This is an exact copy, bit by bit, including the space where deleted files may still be. Then they calculate a hash of the original and a hash of the copy. If both are the same, the content is the same. They write the hash down so that they can check it again later. The original is locked away, and the chain of custody records who had it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "If the file server is in the same office network, the traffic may never pass the router; say 'a file server in another building'. Explanation: does not mention 'how long', although the question asks it."
+  },
+  "quiz::2": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "'which customers it opened' is strange if taken literally; 'which customers' entries it opened'. Explanation: 'the account came in' is indirect; say 'signed in'."
+  },
+  "quiz::4": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "C can be misread as a wrong idea; 'an idea that can be tested in the records' is clearer. Explanation: does not explain 'prove wrong', the difficult part of the correct option."
+  },
+  "quiz::5": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The question itself already names the address and the sixty seconds, so C mostly repeats the prompt."
+  }
+ },
+ "hints": {
+  "aegis.secplus.monitoring-tools::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful step. 'has exactly this written in it' fits a file better than device state, which is a value you ask for."
+  },
+  "aegis.secplus.monitoring-tools::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "For statement 3 it can push toward Event messages, the lighter one. 'Is something still missing from your answer?' gives no next step; add 'If yes, take the next heavier one.'"
+  },
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Clear order of two checks. 'at that moment' could say 'between 2 and 3 pm'."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good: separates the address or amount from the content."
+  },
+  "aegis.secplus.records-and-hunting::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Works for most; in statement 10 the action (signing in) is hidden behind 'came in'."
+  },
+  "aegis.secplus.records-and-hunting::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Concrete test that a beginner can do."
+  },
+  "aegis.secplus.evidence::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "'a day and a time for each source' is impossible for the hard disk, which has no end time; say 'for each source that will be lost'."
+  },
+  "aegis.secplus.evidence::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A checking method; it helps only after hint 1 has been used to find the moments."
+  }
+ },
+ "glossary": {
+  "syslog": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "snmp": {
+   "severity": "LOW",
+   "note": "'how busy a line is': 'line' can be a line of text or a queue; 'network connection' is clearer."
+  },
+  "flowrecord": {
+   "severity": "LOW",
+   "note": "'talked for nine minutes' is about computers; 'exchanged data for nine minutes' avoids thinking of voices."
+  },
+  "packetcapture": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "portmirroring": {
+   "severity": "LOW",
+   "note": "'from one place' is vague; say 'from other ports'."
+  },
+  "monitoringagent": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "scap": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "metadata": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "threathunting": {
+   "severity": "MED",
+   "note": "'although no alarm has gone off': 'gone off' can be read as 'switched off', the opposite of the meaning. Say 'although there was no alarm'."
+  },
+  "volatiledata": {
+   "severity": "LOW",
+   "note": "'when the power goes' is an idiom; say 'when the power is switched off'."
+  },
+  "forensicimage": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "writeblocker": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "chainofcustody": {
+   "severity": "LOW",
+   "note": "'changes hands' is an idiom; say 'is given to another person'."
+  },
+  "legalhold": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "ediscovery": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "rootcause": {
+   "severity": "LOW",
+   "note": "'underlying' is a hard word and 'the reason' suggests only one, while the lesson says there is often more than one cause."
+  }
+ }
+}

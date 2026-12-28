@@ -1,0 +1,76 @@
+{
+ "reviewer": "H",
+ "items": {
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "A says 'Everything' and B says 'Nothing at all'; C is the only measured and most detailed option, so test-taking sense finds it. Acceptable for a pre-reading guess. Explanations are true and clear; they state the principle (destination visible, content hidden) behind gate 1 and 3 but no gate case."
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Readable",
+    "2": "Not recorded",
+    "3": "Readable",
+    "4": "Not recorded",
+    "5": "Readable",
+    "6": "Not recorded",
+    "7": "Readable",
+    "8": "Hidden by encryption",
+    "9": "Hidden by encryption",
+    "10": "Hidden by encryption"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "No defensible second answer found; keyword sorting on 'HTTPS' fails on 1 and 3, and on time fails on 4 and 6. Nits: in 1 the amount is not a field that is 'readable' but is added up from packet sizes (encrypted size, so approximate); 5 ('without encryption') and 7 ('plain HTTP') state the deciding fact in the wording. Lesson: found no factual error; it prepares all ten statements, gives no near-identical case, and does not merely repeat the sniffing topic."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Unique order ('over HTTPS', 'first time', 'using TCP' close the DNS-cache and QUIC gaps). It is the lesson's six-line list in words, so it tests recall more than application."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "A capture is still useful when the content is encrypted. The addresses and ports stay readable, so I can see who talked to whom, when, how often and how much was sent. I can also see whether a connection was answered, refused or ignored. I can't read encrypted content, and a VPN also hides the real destination. The place matters because a capture holds only the traffic that passes that point while I am recording. Traffic on another path, at another time or inside a computer is missing. Before I start, I need permission on a network I am responsible for. I should record as little as possible and store the file safely.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives an order of checks: place and time first, encryption second. Overlaps with the bucket definitions but the learner must still trace each path."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Separates the piece asked for from the connection it belongs to, which is the key to 1 and 3, without naming a case."
+  }
+ }
+}

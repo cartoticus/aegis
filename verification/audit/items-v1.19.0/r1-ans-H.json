@@ -1,0 +1,402 @@
+{
+ "reviewer": "H",
+ "items": {
+  "aegis.secplus.monitoring-tools::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation line 2 says fine 'only if every computer has really reported'; even then green covers only what is measured. Nit."
+  },
+  "aegis.secplus.monitoring-tools::gate": {
+   "answer": {
+    "1": "Full capture",
+    "2": "Connection records",
+    "3": "Device state",
+    "4": "Connection records",
+    "5": "Event messages",
+    "6": "Full capture",
+    "7": "Connection records",
+    "8": "Device state",
+    "9": "Event messages",
+    "10": "Event messages"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Statement 4 is nearly the lesson's worked example (evening line full, flow records show one computer sending to one address) and is asked again as quiz 1. Statements 3 and 8 reuse the lesson's own SNMP examples (temperature, free memory). Change the case in 4 or in the worked example, and replace one of 3/8. Statement 2 is also almost the same as statement 10 of the records-and-hunting gate. The other statements need real application."
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d1.cloze": {
+   "answer": [
+    "syslog",
+    "SNMP",
+    "mirroring"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d7.classify": {
+   "answer": {
+    "1": "With an agent",
+    "2": "Without an agent",
+    "3": "With an agent",
+    "4": "With an agent",
+    "5": "Without an agent",
+    "6": "Without an agent"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d30.freerecall": {
+   "answer": "A green light often means only that no bad news has arrived. If a computer stops sending anything, its light can stay green although nobody knows how it is doing. There are several possible reasons for the silence: the computer may be switched off, the monitoring agent on it may have crashed, or an attacker may have stopped the agent on purpose. So the dashboard should show when each device last reported, not only a colour. When a device has been quiet for longer than expected, the dashboard should raise an alert, so that somebody checks it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The case (HTTPS site; address, time and amount visible, password hidden) and its explanation give the answers to gate statements 1, 3 and 7, and quiz 7 is almost the same question. The explanation's reason is also loose: the network needs the addresses for delivery, but times and amounts are visible because the packets can be observed, not because the network needs them."
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Readable",
+    "2": "Not recorded",
+    "3": "Readable",
+    "4": "Not recorded",
+    "5": "Readable",
+    "6": "Not recorded",
+    "7": "Hidden by encryption",
+    "8": "Readable",
+    "9": "Hidden by encryption",
+    "10": "Hidden by encryption"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 9: a VPN between two hotels is commonly made by the edge router or firewall. She records 'inside', so the report could pass her before it is encrypted and be Readable; say that the VPN program runs on the office computer. Statements 7 and 10 assume that the manager and the guest use the hotel's network, not mobile data. Statement 6 is handed over by the lesson's 'such as deleting a file'. Lesson: line 6 of the listing is labelled 'TLS (encrypted)', but the text says the sides only agree on encryption from there; the first TLS messages are readable and often show the site name, which the lesson leaves out. A RST from the server's address can also come from a firewall on the way, so the worked example's 'So ... the other side refuses' is a little too certain."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Same sequence as the lesson's listing, so it tests recall more than application. Acceptable for a drill."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "Encryption hides the content, not the whole conversation. A capture still shows which addresses talked to each other, on which ports, when, how often and how much was sent, and sometimes the website's name in a DNS question. It can't show encrypted passwords or messages, and it can't show things that never cross the network, such as a file deleted on a disk. The place matters because a capture contains only traffic that passes that point while you are recording, so I first think about which way the traffic goes. Before starting I need permission, and I should record as little as possible and protect the file.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::gate": {
+   "answer": {
+    "1": "Sign-in log",
+    "2": "Sign-in log",
+    "3": "Network records",
+    "4": "Network records",
+    "5": "Application log",
+    "6": "Application log",
+    "7": "Application log",
+    "8": "Computer log",
+    "9": "Computer log",
+    "10": "Network records"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 1 doesn't say what the accountant confirmed. Accountants confirm payments inside a program, so Application log is defensible; write 'confirm the sign-in' or 'sign in with'. Statement 7 follows the worked example (sign-in log can't say, application log shows what was opened) and returns as quiz 3. Statement 10 nearly repeats statement 2 of the monitoring-tools gate. Lesson: the model hypothesis is weak, because a stolen supplier account can be used in working hours, so finding no odd-hour sign-ins doesn't prove the idea wrong. Door records show who entered, not that it was 'a training day'."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d1.cloze": {
+   "answer": [
+    "metadata",
+    "hunting",
+    "endpoint"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d7.constructset": {
+   "answer": [
+    "E",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The three right options are the lesson's own list (time, type of phone, place). B, C, D and F are easy to reject."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d30.freerecall": {
+   "answer": "In triage an alert comes to you and you decide how serious it is. In threat hunting there is no alert, and you search because some attackers get past every alarm. A hunt starts with an idea that can be proven wrong, for example that an account belonging to nobody has signed in during the last ninety days. Then I ask which record would show it, here the sign-in log, and look there. If I find no attacker, the hunt was still useful: I may find something to repair, such as a missing log, I can write down what I searched and for which period, and I can turn the search into an automatic alert.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::gate": {
+   "answer": [
+    "E",
+    "C",
+    "D",
+    "A",
+    "B"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "D and A are the weak pair. 72 hours from Sunday 9 am gives Wednesday 1 July 9 am, after the log goes at the end of 30 June. But a learner who counts Sunday, Monday and Tuesday as the three days gets the end of 30 June for both, a tie. Write 'deletes each recording exactly 72 hours after it was made' or widen the gap. The lesson names most of the same sources (battery, camera, online service, disk) but not the times, so the order still has to be worked out. Lesson nit: some ordinary backups are also full disk images."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d1.cloze": {
+   "answer": [
+    "volatile",
+    "custody",
+    "hold"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d7.constructset": {
+   "answer": [
+    "E",
+    "G",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Several wrong options are implausible (A, C, F, H). Signatures (G) and the serial number (J) aren't named in the lesson but are easy to infer."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d30.freerecall": {
+   "answer": "Examining a disk directly can change it, because even opening a file may leave new traces, and then others can't trust the result. So investigators connect the disk through a write blocker, which prevents any writing, and make a forensic image, an exact copy bit by bit that includes the space where deleted files may lie. They calculate a hash of the original and of the copy. If the two are the same, the content is the same. They write the hash down so that they can check later that the copy hasn't changed. The original is locked away, with its chain of custody recorded, and only the copy is examined.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Same case as monitoring-tools gate statement 4 and the worked example. C and D are not plausible."
+  },
+  "quiz::2": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "The prompt's 'customer program' is repeated in option A, so it can be matched by wording. B is still a fair distractor."
+  },
+  "quiz::4": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "A and B are not plausible."
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Almost the same question as the packet-analysis guess item, whose answer the learner was already shown."
+  }
+ },
+ "hints": {
+  "aegis.secplus.monitoring-tools::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "The four note types match the four buckets one to one, so it works partly as a key. The learner still has to picture the answer."
+  },
+  "aegis.secplus.monitoring-tools::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a method for comparing two sources."
+  },
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Puts place and time before encryption, which is the right order of checks."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "MED",
+   "note": "The router test fails for statements 5 and 8: a router needs neither the DNS name nor the HTTP text, and both are meant for the receiver, yet both are readable because they aren't encrypted. A learner could move them to Hidden. Ask whether that exact piece is inside something encrypted instead."
+  },
+  "aegis.secplus.records-and-hunting::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Directs attention to the action and who could observe it."
+  },
+  "aegis.secplus.records-and-hunting::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A usable self-check that gives no answer."
+  },
+  "aegis.secplus.evidence::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches the calculation without giving any result."
+  },
+  "aegis.secplus.evidence::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The check is logically correct, though the wording is hard for a second-language reader."
+  }
+ },
+ "glossary": {
+  "syslog": {
+   "severity": "MED",
+   "note": "The example (a firewall sends a line when a rule is changed) is the case in monitoring-tools gate statement 10, so it gives that answer away. Use another example."
+  },
+  "snmp": {
+   "severity": "LOW",
+   "note": "Temperature and free memory are the cases in monitoring-tools gate statements 3 and 8."
+  },
+  "flowrecord": {
+   "severity": "LOW",
+   "note": "The example is close to monitoring-tools gate statement 4 (which computer sent the most data, and where)."
+  },
+  "packetcapture": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "portmirroring": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "monitoringagent": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "scap": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "metadata": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "threathunting": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "volatiledata": {
+   "severity": "LOW",
+   "note": "'It has to be collected first' is simpler than the lesson's rule, which is to collect first whatever will be gone soonest."
+  },
+  "forensicimage": {
+   "severity": "LOW",
+   "note": "'Disk image' as another name is loose: many disk images are not exact bit-by-bit copies."
+  },
+  "writeblocker": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "chainofcustody": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "legalhold": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "ediscovery": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "rootcause": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "syslog": {
+  "term": "Syslog",
+  "also": [],
+  "definition": "A standard for sending event messages to a central place.",
+  "why": "It brings the notes of many different devices together in one place.",
+  "example": "A printer that reports a paper jam to the log server."
+ },
+ "snmp": {
+  "term": "SNMP",
+  "also": [
+   "simple network management protocol"
+  ],
+  "definition": "Simple Network Management Protocol — asks network devices for their current values, such as how busy a line is.",
+  "why": "It shows how a device is right now. Use version 3, which can encrypt and check who is asking.",
+  "example": "A screen that shows how busy each switch in a school is."
+ },
+ "flowrecord": {
+  "term": "Flow Record",
+  "also": [
+   "flow records",
+   "NetFlow",
+   "IPFIX"
+  ],
+  "definition": "A note about one network conversation: who talked to whom, when, for how long, and how much was sent. NetFlow and IPFIX are formats for such notes.",
+  "why": "It needs little space and leaves out the content, like a phone bill.",
+  "example": "A line that says: these two computers were connected for nine minutes and exchanged 3 MB."
+ },
+ "packetcapture": {
+  "term": "Packet Capture",
+  "also": [
+   "packet captures",
+   "PCAP"
+  ],
+  "definition": "A recording of network traffic, packet by packet. It is often saved as a PCAP file.",
+  "why": "It shows exactly what was sent. But it is large, it may hold private data, and encrypted content usually can't be read in it.",
+  "example": "A ten-minute recording that explains why a card reader loses its connection."
+ },
+ "portmirroring": {
+  "term": "Port Mirroring",
+  "also": [
+   "SPAN port"
+  ],
+  "definition": "A switch sends a copy of the traffic on some of its ports to one extra port.",
+  "why": "Without it, a recording computer on a switch sees mostly its own traffic.",
+  "example": "A sensor that gets a copy of everything that goes to the internet."
+ },
+ "monitoringagent": {
+  "term": "Monitoring Agent",
+  "also": [],
+  "definition": "A small program on a computer that collects information and reports it.",
+  "why": "It sees more than questions from outside, but it must be installed and updated. Monitoring without one is called agentless.",
+  "example": "A program on each laptop that reports which software starts."
+ },
+ "scap": {
+  "term": "SCAP",
+  "also": [
+   "security content automation protocol"
+  ],
+  "definition": "Security Content Automation Protocol — a set of standards for checking a computer's settings and weaknesses with different tools.",
+  "why": "All these tools can use the same list, and their results can be compared.",
+  "example": "A weekly check of all servers against one list of secure settings."
+ },
+ "metadata": {
+  "term": "Metadata",
+  "also": [],
+  "definition": "Data that describes other data, such as the time, place or author of a file.",
+  "why": "It can help to put events in order. It can also be missing, wrong or changed.",
+  "example": "A photo that carries the place where it was taken."
+ },
+ "threathunting": {
+  "term": "Threat Hunting",
+  "also": [
+   "threat hunt"
+  ],
+  "definition": "Searching for attackers although there was no alarm.",
+  "why": "Some attackers get past every alarm. A hunt starts with an idea that the records can prove wrong.",
+  "example": "Looking for sign-ins by accounts whose owners have left the company."
+ },
+ "volatiledata": {
+  "term": "Volatile Data",
+  "also": [],
+  "definition": "Data that is lost when the power is switched off. The word is also used for data that is soon overwritten.",
+  "why": "Collect first whatever will be lost soonest.",
+  "example": "The list of open connections in a running computer's memory."
+ },
+ "forensicimage": {
+  "term": "Forensic Image",
+  "also": [
+   "forensic images"
+  ],
+  "definition": "An exact copy of a disk, bit by bit, with the space where deleted files may still be.",
+  "why": "Investigators examine the copy, so that the original stays unchanged.",
+  "example": "A copy whose hash is the same as that of the original disk."
+ },
+ "writeblocker": {
+  "term": "Write Blocker",
+  "also": [
+   "write blockers"
+  ],
+  "definition": "A device or program that lets you read a disk but stops anything from being written to it.",
+  "why": "Even connecting a disk to a computer can change it.",
+  "example": "A small box between a suspect's disk and the investigator's computer."
+ },
+ "chainofcustody": {
+  "term": "Chain of Custody",
+  "also": [],
+  "definition": "A written record of who had a piece of evidence, when, and why.",
+  "why": "If there is a gap, it is hard to show that nobody changed the evidence.",
+  "example": "A form that two people sign when a sealed phone is given to a laboratory."
+ },
+ "legalhold": {
+  "term": "Legal Hold",
+  "also": [
+   "litigation hold"
+  ],
+  "definition": "An order to keep data that may matter in a legal dispute or investigation.",
+  "why": "Automatic deletion must stop for that data.",
+  "example": "A company that keeps all mail about a building project, because the customer has gone to court."
+ },
+ "ediscovery": {
+  "term": "E-Discovery",
+  "also": [
+   "ediscovery"
+  ],
+  "definition": "Finding, collecting and handing over the electronic data that a legal case asks for.",
+  "why": "It is much easier if you know where your data is.",
+  "example": "A search for every message about one contract."
+ },
+ "rootcause": {
+  "term": "Root Cause",
+  "also": [
+   "root cause analysis"
+  ],
+  "definition": "The deeper reason for an incident. If you remove it, the same thing can't easily happen again. There can be more than one.",
+  "why": "If you stop at the first reason, or at a person, the same thing can happen again.",
+  "example": "Not \"she clicked the link\" but \"every user could install programs\"."
+ }
+}

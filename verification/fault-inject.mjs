@@ -42,6 +42,8 @@ const sub = (old, neu) => s => {
 // move one answer to another group in a module's key
 const moveItem = (from, to, text) => s => { const m = JSON.parse(s), vp = m.gate.validation_payload, g = vp.buckets || vp, i = g[from].findIndex(x => x.includes(text));
   if (i < 0) throw new Error('answer not found: ' + text); g[to].push(...g[from].splice(i, 1)); return JSON.stringify(m, null, 2) + '\n'; };
+// swap two steps in the key of an ordering gate
+const swapSteps = (i, j) => s => { const m = JSON.parse(s), c = m.gate.validation_payload.correct; [c[i], c[j]] = [c[j], c[i]]; return JSON.stringify(m, null, 2) + '\n'; };
 const both = (...fs) => s => fs.reduce((acc, f) => f(acc), s);
 
 const ROOM = '.sub-tag,.streak-unit,.rank-chip .rk-name{display:none}';
@@ -305,7 +307,7 @@ const FAULTS = [
   // ── v1.16.0 · the Security+ map ──
   ['SM1',  'an objective is missing',               OUT, s => s.replace(/  \['4\.7',.*\n/, '')],
   ['SM2',  'an objective is listed twice',          OUT, s => s.replace(/(  \['4\.7',.*\n)/, '$1$1')],
-  ['SM3',  'a topic key that does not exist',       OUT, sub("'d5_2 d2_3 d2_4 d3_2'", "'d5_2 d2_3 d2_9 d3_2'")],
+  ['SM3',  'a topic key that does not exist',       OUT, sub("'d5_2 d2_3 d2_4 d3_2 sp_monitoring sp_records sp_evidence d4_7'", "'d5_2 d2_3 d2_9 d3_2 sp_monitoring sp_records sp_evidence d4_7'")],
   ['SM4',  'a topic with no lesson counts as coverage', OUT, sub("sp_web_attacks sp_devices sp_email_data d4_9'", "sp_web_attacks sp_devices sp_email_data d4_10'")],
   ['SM5',  'a level is shown by color alone',       OUT, sub('${o.level.toLowerCase()}">${o.level}</span>', '${o.level.toLowerCase()}"></span>')],
   ['SM6',  'a level is more generous than the review', OUT, sub("'Protecting data','Little'", "'Protecting data','Partly'")],
@@ -315,7 +317,7 @@ const FAULTS = [
   ['SM10', 'the missing line is gone',              OUT, sub('<p class="sm-miss"><b>Missing:</b> ${o.missing}.</p>', '')],
   ['SM11', 'topic names run off a phone',           OUT, sub('.sm-topics button{max-width:100%;', '.sm-topics button{white-space:nowrap;flex:none;')],
   ['SM12', 'Escape does not close the map',         OUT, sub("if(e.key==='Escape'&&$('#secmapOverlay')", "if(e.key==='F9'&&$('#secmapOverlay')")],
-  ['SM13', 'the README says "not checked" again',   OUT, sub('it covers 4 mostly,', 'it has not yet been checked,'), 'README.md'],
+  ['SM13', 'the README says "not checked" again',   OUT, sub('it covers 6 mostly,', 'it has not yet been checked,'), 'README.md'],
   ['SM14', 'a link opens the first domain',         OUT, sub('selectDomain(AREAS.indexOf(areaOfTopic(key)));', 'selectDomain(0);')],
   ['SM15', 'an exam weight is wrong',               OUT, sub('[16,24,19,27,14]', '[12,22,18,28,20]')],
   ['SM16', 'ARC states are not shown',              OUT, sub('${topicName(k)}${secmapState(k)}', '${topicName(k)}')],
@@ -351,6 +353,26 @@ const FAULTS = [
   ['SQ8',  'a new question lands in the mixed CC exam', OUT, sub("{d:'beyond',q:'A laptop has every update", "{d:'netcloud',q:'A laptop has every update")],
   ['SQ9',  'the ways-in topic is missing from the map', OUT, sub('sp_account_attacks sp_ways_in', 'sp_account_attacks')],
   ['SQ10', 'the ways-in gate allows three mistakes', P2S, sub('"min_correct": 9', '"min_correct": 7'), 'modules/secplus-ways-in.arc-module.json'],
+  // ── v1.19.0 · Security+ Topics, watching and investigating ──
+  ['SR1a', 'monitoring tools no longer waits for logging', P2S, sub('"isc2.cc.d5.logging-monitoring"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-monitoring-tools.arc-module.json'],
+  ['SR1b', 'records and hunting no longer waits for monitoring tools', P2S, sub('"aegis.secplus.monitoring-tools",\n    ', ''), 'modules/secplus-records-and-hunting.arc-module.json'],
+  ['SR1c', 'evidence no longer waits for incident response', P2S, sub('"isc2.cc.d2.incident-response"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-evidence.arc-module.json'],
+  ['SR1d', 'packet analysis no longer waits for encryption', P2S, sub(',\n    "isc2.cc.d5.encryption-fundamentals"', ''), 'modules/secplus-packet-analysis.arc-module.json'],
+  ['SR2a', 'the evidence key puts the memory before the router', P2S, swapSteps(0, 1), 'modules/secplus-evidence.arc-module.json'],
+  ['SR2b', 'the evidence prompt says that the connection was made 20 minutes ago', P2S, sub('was made 80 minutes ago', 'was made 20 minutes ago'), 'modules/secplus-evidence.arc-module.json'],
+  ['SR2c', 'the evidence gate accepts two neighbours in the wrong order', P2S, sub('"min_correct": 10', '"min_correct": 9'), 'modules/secplus-evidence.arc-module.json'],
+  ['SR3',  'the monitoring gate allows two mistakes', P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/secplus-monitoring-tools.arc-module.json'],
+  ['SR4a', 'packet analysis gets a new key, so its tick is lost', OUT, s => { if (!s.includes("'d4_7'")) throw new Error('no key'); return s.replaceAll('d4_7', 'sp_packets'); }],
+  ['SR4b', 'packet analysis moves to the Security+ section', OUT, s => { const row = s.match(/\n *(\['d4_7',[^\n]*\],)/); if (!row || !s.includes("learn:[['sp_malware'")) throw new Error('no place'); return s.replace(row[0], '').replace("learn:[['sp_malware'", 'learn:[' + row[1] + "['sp_malware'"); }],
+  ['SR4c', 'the packet analysis reading is not connected', OUT, sub("d4_7:'aegis.secplus.packet-analysis'", "d4_77:'aegis.secplus.packet-analysis'")],
+  ['SR5a', 'a heading stands above the wrong topic', OUT, sub("sp_devices:'Protection'", "sp_email_data:'Protection'")],
+  ['SR5b', 'a heading stays when the filter leaves nothing under it', OUT, sub("h.classList.toggle('hidden',!any);", '')],
+  ['SR5c', 'a heading hides the topic below it', OUT, sub("</h5></li>`:''}<li data-lvl", "</h5></li>`:''}<li${g?' class=\"hidden\"':''} data-lvl")],
+  ['SR6',  'a new term counts in the vocabulary share', OUT, sub("metadata:{t:'Metadata',aka:[],d:'secplus'", "metadata:{t:'Metadata',aka:[],d:'d5'")],
+  ['SR7',  'a new question lands in the mixed CC exam', OUT, sub("{d:'beyond',q:'A computer sends the same small encrypted message", "{d:'netcloud',q:'A computer sends the same small encrypted message")],
+  ['SR8a', 'the evidence topic is missing from the map', OUT, sub('sp_monitoring sp_records sp_evidence d4_7', 'sp_monitoring sp_records d4_7')],
+  ['SR8b', 'the map calls incident response mostly covered', OUT, sub("'Incident response','Partly'", "'Incident response','Mostly'")],
+  ['SR9',  'the lines of a drawing run together', OUT, sub("out.push(esc(raw)+'\\n')", 'out.push(esc(raw))')],
   ['SP11', 'a sorting gate allows two mistakes',    P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/secplus-web-attacks.arc-module.json'],
 ];
 

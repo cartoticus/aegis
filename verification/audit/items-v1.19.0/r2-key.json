@@ -1,0 +1,281 @@
+{
+ "items": {
+  "aegis.secplus.monitoring-tools::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.secplus.monitoring-tools::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Full capture",
+    "2": "Device state",
+    "3": "Device state",
+    "4": "Full capture",
+    "5": "Connection records",
+    "6": "Event messages",
+    "7": "Connection records",
+    "8": "Connection records",
+    "9": "Event messages",
+    "10": "Event messages"
+   }
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "syslog"
+    ],
+    [
+     "snmp",
+     "simple network management protocol",
+     "snmpv3"
+    ],
+    [
+     "mirroring",
+     "mirror"
+    ]
+   ]
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "With an agent",
+    "2": "With an agent",
+    "3": "Without an agent",
+    "4": "With an agent",
+    "5": "Without an agent",
+    "6": "Without an agent"
+   }
+  },
+  "aegis.secplus.packet-analysis::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Not recorded",
+    "2": "Readable",
+    "3": "Not recorded",
+    "4": "Readable",
+    "5": "Not recorded",
+    "6": "Readable",
+    "7": "Hidden by encryption",
+    "8": "Hidden by encryption",
+    "9": "Hidden by encryption",
+    "10": "Readable"
+   }
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "pcap",
+     "pcapng"
+    ],
+    [
+     "syn"
+    ],
+    [
+     "wireshark"
+    ]
+   ]
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "kind": "ORDER",
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ]
+  },
+  "aegis.secplus.records-and-hunting::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.records-and-hunting::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Application log",
+    "2": "Computer log",
+    "3": "Network records",
+    "4": "Sign-in log",
+    "5": "Network records",
+    "6": "Network records",
+    "7": "Application log",
+    "8": "Computer log",
+    "9": "Application log",
+    "10": "Sign-in log"
+   }
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "metadata",
+     "meta data"
+    ],
+    [
+     "hunting",
+     "hunt"
+    ],
+    [
+     "endpoint"
+    ]
+   ]
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "E",
+    "I",
+    "J"
+   ]
+  },
+  "aegis.secplus.evidence::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.secplus.evidence::gate": {
+   "kind": "ORDER",
+   "answer": [
+    "D",
+    "E",
+    "C",
+    "A",
+    "B"
+   ]
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "volatile",
+     "volatile data"
+    ],
+    [
+     "custody"
+    ],
+    [
+     "hold"
+    ]
+   ]
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "E",
+    "G",
+    "I",
+    "J"
+   ]
+  },
+  "quiz::1": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::2": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  },
+  "quiz::3": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::4": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::5": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::6": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  },
+  "quiz::7": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  }
+ },
+ "recall": {
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d30.freerecall": {
+   "required_keywords": [
+    "silence",
+    "report",
+    "agent",
+    "stopped",
+    "last",
+    "alert",
+    "attacker",
+    "green"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "required_keywords": [
+    "address",
+    "when",
+    "how much",
+    "content",
+    "encrypt",
+    "place",
+    "permission",
+    "pass"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d30.freerecall": {
+   "required_keywords": [
+    "alert",
+    "idea",
+    "search",
+    "record",
+    "wrong",
+    "attacker",
+    "write",
+    "gap"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d30.freerecall": {
+   "required_keywords": [
+    "change",
+    "original",
+    "image",
+    "hash",
+    "same",
+    "compare",
+    "write blocker",
+    "locked"
+   ],
+   "min_correct": 5
+  }
+ }
+}

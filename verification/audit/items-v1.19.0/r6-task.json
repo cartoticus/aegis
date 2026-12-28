@@ -1,0 +1,155 @@
+{
+ "instructions": "see prompt",
+ "modules": [
+  {
+   "module": "aegis.secplus.packet-analysis",
+   "title": "Packet Analysis: What a Capture Can Tell You",
+   "reading": "## A recording of the network\n\nA **packet capture** is a recording of network traffic, packet by packet. It is often saved as a **PCAP** file. Two free tools are well known. **tcpdump** is typed on a command line and suits a server without a screen. **Wireshark** shows the packets in a window, explains each part and can filter the list. A recording made with one can be opened in the other.\n\nThe network attacks topic calls this *sniffing*, seen from the attacker's side. Defenders use the same tools to find faults and to investigate.\n\n## First: may you?\n\nA capture can hold passwords, messages and health data. **Record only with permission**, on a network that you are responsible for. Record as little as possible, for as short a time as possible, and store the file like any other sensitive data. The law and the organization's rules both matter.\n\n## The place decides\n\nA capture shows only what passes the place of recording, while you are recording. A switch sends traffic only where it needs to go, so a laptop connected to a network socket in the wall sees mostly its own packets.\n\nSo think before you start: which way does the traffic take? Then record there, for example at the port to the internet, using port mirroring.\n\nThree things are therefore missing from any capture:\n\n- traffic that took another way,\n- traffic from before or after the recording,\n- things that happen inside a computer and never travel, such as starting a program.\n\n## Envelope and letter\n\nEach packet is like a letter in an envelope. On the envelope are the two **IP addresses** and the **ports**, the numbers that say which service is meant. The network needs them, so they are readable. The letter is the content. Without encryption, you can read that too. With HTTPS or another encrypted protocol, you see only meaningless characters.\n\nEven then you learn a lot: who talked to whom, when, how often, and how much was sent. A computer that sends far more at night than during the day deserves a question, whatever it sends.\n\nWhat about the name of the website? It can often be read in two places: in the DNS question, and in the first message that sets up the encryption. Newer methods can encrypt both. Don't count on finding the name, and don't count on it being hidden.\n\nWith a VPN, the whole letter with its envelope is encrypted and put into a second envelope. That one shows only the sender and the VPN's server. This is true from the place where the VPN begins, for example on the laptop or at the router.\n\n## Reading a short exchange\n\nHere is a simplified list. Real tools show addresses instead of these words. The laptop is 10.0.0.7, the DNS server is 10.0.0.1, and the web server turns out to be 203.0.113.9.\n\n```\n1 laptop > DNS: shop.example?\n2 DNS > laptop: 203.0.113.9\n3 laptop > server: SYN\n4 server > laptop: SYN, ACK\n5 laptop > server: ACK\n6 laptop > server: TLS begins\n```\n\nLines 1 and 2 turn the name into an address. Lines 3 to 5 are the **TCP handshake**: \"May I talk to you?\", \"Yes, and may I talk to you?\", \"Yes.\" In line 6, the two begin to agree on encryption. A few packets later, the content can't be read any more.\n\nIf line 3 is repeated again and again without an answer, the server is off, or something on the way drops the packets, such as a firewall. If **RST** comes back, the connection is refused, by the server or by a firewall in front of it. Such small signs often solve the problem.\n\n## Worked example\n\nIn a library, the self-service machine for returning books stops working every afternoon. The maker blames the network. The library blames the maker.\n\nWith the director's permission, a technician records the traffic at the machine's switch port for twenty minutes. The content is encrypted, but he doesn't need it. At 2:10 the machine sends a SYN to the maker's server, and an RST comes back from the server's address. It tries again, with the same result. Something refuses the connection. Is it the library's own firewall? He checks its log, and it blocked nothing. So the refusal probably comes from further away.\n\nHe sends the maker these few lines, without any reader's data. The maker finds that its firewall refuses more than fifty connections at once, and raises the limit. The technician deletes the file.",
+   "items": [
+    {
+     "id": "aegis.secplus.packet-analysis::guess",
+     "bank": "guess",
+     "prompt": "Before reading: with permission, you record all traffic between a laptop and a website that uses HTTPS. What can you learn from the recording?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Everything, including the password"
+      },
+      {
+       "letter": "B",
+       "text": "Nothing at all, because it is encrypted"
+      },
+      {
+       "letter": "C",
+       "text": "Which address the laptop contacted, when, and how much was sent"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::gate",
+     "bank": "gate",
+     "prompt": "With permission, a technician records the traffic at a hotel for one hour, from 2 to 3 pm. She records just inside the router, where all traffic between the hotel and the internet passes. All guests and staff use the hotel's Wi-Fi or cables. Can she find each of these things in the recording?\n\u2022 Readable: it passed that place during the hour, and this part isn't encrypted.\n\u2022 Hidden by encryption: it passed that place during the hour, but this part is encrypted.\n\u2022 Not recorded: it didn't pass that place during the hour.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Hidden by encryption",
+      "Not recorded",
+      "Readable"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "How much a guest's phone sent to an HTTPS photo site between 2:30 and 2:40"
+      },
+      {
+       "n": 2,
+       "text": "The address of the server from which a guest downloaded a film at 11 that morning"
+      },
+      {
+       "n": 3,
+       "text": "The IP address of the HTTPS server that the reception computer contacted at 2:05"
+      },
+      {
+       "n": 4,
+       "text": "The list of dishes that the office computer sent to the printer in the kitchen, through the switch that both are plugged into, at 2:10"
+      },
+      {
+       "n": 5,
+       "text": "The name that a tablet asked an internet DNS server for at 2:50, without encryption"
+      },
+      {
+       "n": 6,
+       "text": "The names of the photos that a clerk copied from a USB stick to his own computer at 2:35"
+      },
+      {
+       "n": 7,
+       "text": "The text on a web page that a guest opened over plain HTTP at 2:20"
+      },
+      {
+       "n": 8,
+       "text": "The text that the manager sent through a form on an HTTPS page at 2:15"
+      },
+      {
+       "n": 9,
+       "text": "The title of a report that the office computer sent to the head office at 2:45, through the VPN program on that computer"
+      },
+      {
+       "n": 10,
+       "text": "What a guest wrote to a friend in another town in an encrypted chat at 2:25"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: a recording of network traffic is often saved as a ______ file. The first packet of a TCP handshake is called ______. A well-known free tool that shows packets in a window is called ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order",
+     "bank": "APPLICATION",
+     "prompt": "A laptop opens a website over HTTPS for the first time, using TCP. Put the steps in the order in which a capture shows them.",
+     "kind": "ORDER",
+     "steps": [
+      {
+       "letter": "A",
+       "text": "The DNS answer arrives with the address"
+      },
+      {
+       "letter": "B",
+       "text": "The laptop asks DNS for the address of the name"
+      },
+      {
+       "letter": "C",
+       "text": "The laptop sends ACK"
+      },
+      {
+       "letter": "D",
+       "text": "The laptop sends SYN to that address"
+      },
+      {
+       "letter": "E",
+       "text": "The server answers with SYN, ACK"
+      },
+      {
+       "letter": "F",
+       "text": "The two sides agree on encryption"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague says, \"All traffic is encrypted today, so a capture is useless.\" Explain what a capture still shows, what it can't show, why the place of recording matters, and what you need before you start.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.packet-analysis::hint0",
+     "for": "gate",
+     "text": "Follow each thing on its way, like a parcel. Does it come past the technician at all, and is she recording at that moment? Only then think about encryption."
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::hint1",
+     "for": "gate",
+     "text": "For each case, name the exact piece of information that is asked for. Then ask of that piece alone: did anything encrypt it before it reached the technician?"
+    }
+   ],
+   "explanation": [
+    "Encryption hides the content of the packets. But somebody who records can still see that packets pass, and where they are going.",
+    "HTTPS is made to protect the content from everybody on the way. The person who records is on the way too.",
+    "The content is hidden, but the outside of each packet isn't. The lesson shows how much that can tell you."
+   ]
+  }
+ ]
+}

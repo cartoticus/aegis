@@ -1,0 +1,402 @@
+{
+ "reviewer": "C",
+ "items": {
+  "aegis.secplus.monitoring-tools::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; no gate answer given away."
+  },
+  "aegis.secplus.monitoring-tools::gate": {
+   "answer": {
+    "1": "Full capture",
+    "2": "Connection records",
+    "3": "Device state",
+    "4": "Connection records",
+    "5": "Event messages",
+    "6": "Full capture",
+    "7": "Connection records",
+    "8": "Device state",
+    "9": "Event messages",
+    "10": "Event messages"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Statement 4 is close to the lesson: 'Choosing' says flow records find the busiest computer, and the worked example finds one computer sending to one outside address over a full line. Statement 3 (temperature) is the lesson's own SNMP example. Lesson nits: the lowest syslog severity is 'debug', not 'for information'; many routers sample flows, so 'every conversation' is not always true, which matters for statement 2 (absence in sampled records proves little). Topic does not just repeat the SIEM lesson."
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d1.cloze": {
+   "answer": [
+    "Syslog",
+    "SNMP",
+    "mirroring"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d7.classify": {
+   "answer": {
+    "1": "With an agent",
+    "2": "Without an agent",
+    "3": "With an agent",
+    "4": "With an agent",
+    "5": "Without an agent",
+    "6": "Without an agent"
+   },
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 3: agentless tools can also read program starts later from the computer's own log over the network; 'at the moment when it starts' keeps the agent as the best answer."
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d30.freerecall": {
+   "answer": "A green light often means only that no bad news has arrived. The screen shows what it receives, so a computer that stopped reporting can stay green although something is wrong. A computer may be silent because it is switched off or has lost its network connection, because its monitoring agent has crashed, or because an attacker has stopped the agent on purpose. So silence is a signal too. The dashboard should show when each device last reported, and it should raise an alert when a device has been quiet for longer than expected. Then somebody can check the machine, instead of trusting an old green light for days.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "The explanation says the password is inside the encrypted part and that addresses and amounts stay visible. That is nearly gate statements 7, 1 and 3. True and clear otherwise; it is also the lesson's central idea, so changing the gate cases or dropping the password example would be enough."
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Readable",
+    "2": "Not recorded",
+    "3": "Readable",
+    "4": "Not recorded",
+    "5": "Readable",
+    "6": "Not recorded",
+    "7": "Hidden by encryption",
+    "8": "Readable",
+    "9": "Hidden by encryption",
+    "10": "Hidden by encryption"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 9: a VPN between two offices usually starts at the edge router or firewall. She records 'inside', so the report could pass her before the VPN encrypts it, and 'Readable' is defensible to someone who knows VPNs. Fix: say the office computer itself opens the VPN. Lesson: (a) it names only DNS as the place to read a site's name, but the first TLS message (ClientHello, SNI) normally shows it unencrypted, and line 6 of the listing marks TLS simply '(encrypted)', which is misleading; (b) an RST 'from the server's address' does not prove the server refused, because a firewall on the way can send an RST with that address, so the worked example's conclusion and 'somebody is there but refuses' are too strong."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Correct for HTTPS over TCP. With HTTP/3 (QUIC, over UDP) there is no SYN; adding 'over TCP' would make it exact."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "Encryption hides the content, such as passwords, messages and page text, but not the outside of each packet. A capture still shows which addresses and ports talked to each other, when, how often and how much was sent. Names in unencrypted DNS questions and refused connections can be visible too. It can't show encrypted content, traffic that took another way or came before or after the recording, or things that happened only inside a computer. The place matters because a capture holds only what passes that point, so you must first think about the traffic's path. Before you start, you need permission, and you should record as little as possible and store the file safely.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation is true. Its line that what an account did afterwards 'is written somewhere else' prepares gate statement 7, but does not name the record."
+  },
+  "aegis.secplus.records-and-hunting::gate": {
+   "answer": {
+    "1": "Sign-in log",
+    "2": "Sign-in log",
+    "3": "Network records",
+    "4": "Network records",
+    "5": "Application log",
+    "6": "Application log",
+    "7": "Application log",
+    "8": "Computer log",
+    "9": "Computer log",
+    "10": "Network records"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Several statements repeat the definitions in the prompt or lesson and can be matched by words: statement 8 (USB stick connected / 'devices were plugged in'), statement 9 (tool started / 'programs started'), statement 3 ('keeps no log itself' / lesson: 'cover machines that keep no log themselves'), statement 7 (which files she opened / lesson: 'which customer they opened'). Reword some so the learner must infer the record. Lesson is technically sound; nit: the 'list of servers' in an email can be partly forged, like other metadata."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d1.cloze": {
+   "answer": [
+    "metadata",
+    "hunting",
+    "endpoint"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d7.constructset": {
+   "answer": [
+    "E",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d30.freerecall": {
+   "answer": "In triage, an alert comes to you and you decide how serious it is. In threat hunting there is no alert, and you search anyway, because some attackers get past every alarm. A hunt starts with an idea that can be proven wrong, for example that a stolen supplier account would show sign-ins outside working hours. Then you ask which record would show this, and choose that one, here the sign-in log. A hunt that finds no attacker is still useful. You know what was searched, where and for which period, you may discover a missing log or another weakness to repair, and a good search can become an automatic alert.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "The explanation states as a fact that computers note 'a time of last access'. Many systems do not update that time at every opening, or have it switched off. 'Often' or 'may' would be exact, as in option B."
+  },
+  "aegis.secplus.evidence::gate": {
+   "answer": [
+    "E",
+    "C",
+    "D",
+    "A",
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "One order only: router about 4:20 pm, memory about 5 pm, sign-in log at the end of 30 June, camera 1 July 9 am, disk last. The lesson names the same kinds of source (battery, online service, camera versus disk), but the times still have to be worked out. Nit: imaging a disk in 'a few minutes' is unrealistic. Lesson gaps: the worked example images the disk through a write blocker without saying that the computer was shut down first, and nobody considers its network connection although it is still running and suspected. The lesson also stretches 'volatile' to anything lost 'as time passes'; the usual meaning is lost without power."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d1.cloze": {
+   "answer": [
+    "volatile",
+    "custody",
+    "hold"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d7.constructset": {
+   "answer": [
+    "E",
+    "G",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d30.freerecall": {
+   "answer": "Opening files or starting a disk can change times and leave new traces, and then others may doubt the result. So investigators read the disk through a write blocker and make a forensic image, an exact copy bit by bit that includes the space where deleted files may still lie. They calculate a hash of the original and of the copy. If the two are the same, the content is the same. They write the hash down and can calculate it again later to show that the copy wasn't changed. The original is locked away and recorded in the chain of custody, and only the copy is examined. If something goes wrong, a new copy can be made.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "Options C and D are not plausible, so only A and B compete, and 'lightest' rules out A. 'The router's event messages' would be a better distractor than D."
+  },
+  "quiz::2": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Almost the same question and answer as this section's packet-analysis guess item, so it tests memory of that item."
+  }
+ },
+ "hints": {
+  "aegis.secplus.monitoring-tools::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Good method, but the four forms match the four buckets one to one, so it nearly works as a lookup table."
+  },
+  "aegis.secplus.monitoring-tools::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches the comparison that 'lightest source' needs, without pointing to an item."
+  },
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a useful order of checks: place, then time, then encryption."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "For statements 5 (unencrypted DNS name) and 8 (plain HTTP text) a router does not need the information and it is meant for the receiver, so the test points to 'Hidden', although both are readable. The amount in statement 1 is not needed for delivery either. Add: 'If it is meant only for the receiver, is it encrypted?'"
+  },
+  "aegis.secplus.records-and-hunting::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Moves attention from the nouns to the action and to who could notice it."
+  },
+  "aegis.secplus.records-and-hunting::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A real self-check against the listed facts; no item is given away."
+  },
+  "aegis.secplus.evidence::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Turns storage periods into deadlines, which is the needed method; the learner must still calculate."
+  },
+  "aegis.secplus.evidence::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful check, but it doesn't say that 'yes' means the order is right, and it fits badly with the disk, which is never 'gone'."
+  }
+ },
+ "glossary": {
+  "syslog": {
+   "severity": "MED",
+   "note": "The example (a firewall sends a line when a rule is changed) is nearly monitoring-tools gate statement 10. Use another event, such as a printer reporting a paper jam."
+  },
+  "snmp": {
+   "severity": "LOW",
+   "note": "True. 'Use version 3, which can encrypt' is correct. It could mention that devices can also send traps by themselves."
+  },
+  "flowrecord": {
+   "severity": "LOW",
+   "note": "True, but the example (one laptop sending 40 GB to an unknown address) is close to monitoring-tools gate statement 4. NetFlow and IPFIX are formats for flow records, not synonyms."
+  },
+  "packetcapture": {
+   "severity": "LOW",
+   "note": "PCAP is the file format, not a synonym. 'Can't show encrypted content' should say 'can't show it in readable form', because the encrypted bytes are recorded."
+  },
+  "portmirroring": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "monitoringagent": {
+   "severity": "LOW",
+   "note": "'Agentless' as an alias leads a learner who looks up that word to a definition of its opposite. The last sentence of 'why' repairs this only partly."
+  },
+  "scap": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "metadata": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "threathunting": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "volatiledata": {
+   "severity": "MED",
+   "note": "'It has to be collected first' is too absolute and works against the evidence gate, where a learner could put the laptop's memory first although the router's list disappears sooner. Better: 'Collect first what will be lost soonest'. The usual meaning of volatile is 'lost without power'; 'as time passes' widens it."
+  },
+  "forensicimage": {
+   "severity": "LOW",
+   "note": "'Disk image' is broader: an ordinary disk image need not include the unused space, so it is not an exact synonym."
+  },
+  "writeblocker": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "chainofcustody": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "legalhold": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "ediscovery": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "rootcause": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

@@ -301,7 +301,9 @@ for (const width of [300, 320, 360, 390, 1280]) {
     'aegis.ai.attacks', 'aegis.ai.data-and-output', 'aegis.ai.agents', 'aegis.ai.offense-and-defense', 'aegis.ai.risk-management',
     // v1.17.0
     'aegis.secplus.malware', 'aegis.secplus.network-attacks', 'aegis.secplus.web-attacks', 'aegis.secplus.account-attacks',
-    'aegis.secplus.ways-in', 'aegis.secplus.weaknesses', 'aegis.secplus.device-protection', 'aegis.secplus.network-access-control', 'aegis.secplus.email-data-decoys'];
+    'aegis.secplus.ways-in', 'aegis.secplus.weaknesses', 'aegis.secplus.device-protection', 'aegis.secplus.network-access-control', 'aegis.secplus.email-data-decoys',
+    // v1.19.0
+    'aegis.secplus.monitoring-tools', 'aegis.secplus.packet-analysis', 'aegis.secplus.records-and-hunting', 'aegis.secplus.evidence'];
   for (const width of [300, 320, 360, 390, 1280]) {
     const { ctx, page } = await open({ width });
     await page.evaluate(async () => { arcCfg().enabled = true; save(); await loadArcCorpus(); });

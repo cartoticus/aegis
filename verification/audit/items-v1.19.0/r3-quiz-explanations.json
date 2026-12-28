@@ -1,0 +1,9 @@
+{
+ "quiz::1": "<b>Flow records</b> list who talked to whom, for how long, and how much was sent. Current values can't tell you about Monday. A full recording could tell you too, but it takes far more space and may contain private data.",
+ "quiz::2": "The light shows only that no bad news arrived. <b>Silence</b> is not good news. The server may be off, its agent may have stopped, or an attacker may have stopped it.",
+ "quiz::3": "The <b>application log</b> records what users do inside a program. The sign-in log only shows that the account signed in, and the computer's log only that the program was started.",
+ "quiz::4": "<b>Threat hunting</b> doesn't wait for an alert. You think of what an attacker would leave behind, and look for exactly that. If it isn't there, your idea was probably wrong, and you write that down.",
+ "quiz::5": "Equal <b>hashes</b> show that the content is the same. They say nothing about what the content means, or what happened before the copy was made.",
+ "quiz::6": "A <b>legal hold</b> tells the organization to keep whatever could matter, even if it would normally be deleted.",
+ "quiz::7": "Encryption hides the text, but not the address or the times. A steady rhythm to an unknown address is a good reason to look at that computer."
+}

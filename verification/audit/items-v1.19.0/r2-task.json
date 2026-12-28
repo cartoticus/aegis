@@ -1,0 +1,798 @@
+{
+ "instructions": "see prompt",
+ "modules": [
+  {
+   "module": "aegis.secplus.monitoring-tools",
+   "title": "Monitoring Tools: The Lightest Source That Answers",
+   "reading": "## Four ways to know what is going on\n\nYou have met logs, and the SIEM that brings them together. But where does the information come from? There are four main sources, from light to heavy.\n\n## Event messages\n\nPrograms and devices write a line when something happens: a sign-in, an error, a changed setting. **Syslog** is a common standard for sending such lines to a central place. Each has a time, the name of the sender, and a severity, from \"debug\" to \"emergency\".\n\nAn event message answers: **what happened, and when?** It can only tell you what somebody decided to write down.\n\n## Device state\n\n**SNMP** (Simple Network Management Protocol) asks a device for its current values: how busy a line is, how long it has been running, how much paper is left. The monitoring system can ask every few minutes. The device can also speak up by itself when something goes wrong. Such a message is called a **trap**.\n\nState answers: **how is the device now?** Use version 3 of SNMP. It can check who is asking, and encrypt the answers. The older versions protect neither.\n\n## Connection records\n\nA router can note the conversations that pass: which address talked to which, when, for how long, and how much was sent. These are **flow records**. **NetFlow** and **IPFIX** are two well-known formats.\n\nThink of a phone bill. It lists the numbers, times and lengths of all calls, but not a word of what was said. That is enough to answer: **who talked to whom, and how much?** Busy routers may note only a part of the traffic, so a missing entry isn't proof that nothing happened.\n\n## Full capture\n\nA **packet capture** keeps the traffic itself. It answers: **what exactly was sent?** It needs a lot of space, it can contain private data, and encryption hides much of the content. So it is used for a short time or in a few chosen places.\n\nTo record other computers' traffic, a switch can send a copy of it to one extra port. This is **port mirroring**, also called *SPAN*. The recording computer is connected there.\n\n## Choosing\n\nStart with the lightest source that can answer your question. A heavier one may answer it too, but it costs more time and space, and it may show you messages that are none of your business.\n\n## With or without an agent\n\nAn **agent** is a small program installed on a computer. It sees what happens inside and can keep collecting while the computer is offline. But somebody has to install and update it on every machine.\n\n**Agentless** monitoring asks from outside, over the network. Nothing has to be installed, which suits printers and switches. But it sees less, needs an account on the device, and learns nothing while the device can't be reached.\n\n## Comparing settings with a list\n\nA **benchmark** is a published list of secure settings for a product. A tool can compare each computer with it and report the differences. **SCAP** (Security Content Automation Protocol) is a set of standards for writing such lists, and the results, in a form that different tools understand.\n\n## Dashboards and silence\n\nA **dashboard** shows the most important values on one screen. A **report** sums them up over a longer time, often for managers. Both show only what arrives.\n\nSo **silence is a signal too.** A computer that sends nothing may be switched off, its agent may have crashed, or an attacker may have stopped it. A good dashboard shows when each device last reported, and raises an alert when one goes quiet.\n\n## Worked example\n\nIn a furniture factory, the door scanners lose their connection several times a day. The dashboard is green.\n\nThe technician doesn't begin by recording all traffic. First, state: the scanners' switch says that it has been running for only forty minutes. So it restarts by itself. Next, its event messages. Before each restart there is the same line: \"power supply failing\". She replaces the power supply, and the problem is gone.\n\nNobody had to read any private data. But why was the dashboard green? She finds that this switch last reported nine days ago, and so did two others. She repairs that, and adds an alert for devices that go quiet.",
+   "items": [
+    {
+     "id": "aegis.secplus.monitoring-tools::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a screen in the office shows a green light for each of 80 computers. All 80 are green this morning. Is everything fine?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, green means that nothing is wrong"
+      },
+      {
+       "letter": "B",
+       "text": "Not necessarily, a light may be green only because no bad news arrived"
+      },
+      {
+       "letter": "C",
+       "text": "No, some computer always has a problem"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.monitoring-tools::gate",
+     "bank": "gate",
+     "prompt": "For each question, choose the lightest source that can answer it. The list below begins with the lightest source and ends with the heaviest.\n• Event messages: a device or program wrote a line when something happened.\n• Device state: a value that a device can report about itself at this moment.\n• Connection records: who talked to whom, when, and how much was sent.\n• Full capture: the content that was sent.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Connection records",
+      "Device state",
+      "Event messages",
+      "Full capture"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "An old scale sends the weight to the till without encryption. Does it send \"1.50\" or \"1,50\"?"
+      },
+      {
+       "n": 2,
+       "text": "How many of the 48 sockets on this switch have a working connection right now?"
+      },
+      {
+       "n": 3,
+       "text": "Is the fan in the attic switch still turning at the moment?"
+      },
+      {
+       "n": 4,
+       "text": "Program A sends an order to program B, and B can't read it. Which character in the text is wrong?"
+      },
+      {
+       "n": 5,
+       "text": "The heating controller should speak only to its own server. Did it send anything to another address last week?"
+      },
+      {
+       "n": 6,
+       "text": "The print server stopped at 3 am. Which error did it note just before?"
+      },
+      {
+       "n": 7,
+       "text": "Two guests say that their phones never sent anything to each other over our Wi-Fi. Is that true?"
+      },
+      {
+       "n": 8,
+       "text": "We want to put the cash registers in a network of their own. Which other machines do they talk to?"
+      },
+      {
+       "n": 9,
+       "text": "Which people were refused when they tried to sign in to the VPN this morning?"
+      },
+      {
+       "n": 10,
+       "text": "Who changed a rule in the firewall last night, and at what time?"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: the standard for sending event messages to a central place is called ______. The protocol that asks a device for values such as temperature is called ______. A switch that sends a copy of traffic to an extra port uses port ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d7.classify",
+     "bank": "APPLICATION",
+     "prompt": "Sort the statements. Do they describe monitoring with an agent, or without one?",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "With an agent",
+      "Without an agent"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A small program has to be updated on every laptop"
+      },
+      {
+       "n": 2,
+       "text": "Each program is noted at the moment when it starts, even without a network"
+      },
+      {
+       "n": 3,
+       "text": "If the network cable is unplugged, nothing at all is collected during that time"
+      },
+      {
+       "n": 4,
+       "text": "The monitoring goes on while the laptop is on a plane without internet"
+      },
+      {
+       "n": 5,
+       "text": "The monitoring system signs in to the device over the network and asks"
+      },
+      {
+       "n": 6,
+       "text": "This way suits a printer on which nothing can be installed"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: explain to a colleague why a screen full of green lights can be wrong, two reasons why a computer may be silent, and what the dashboard should show or do about it.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.monitoring-tools::hint0",
+     "for": "gate",
+     "text": "For each question, write down in your own words what the answer could look like. Then ask which source has exactly this written in it."
+    },
+    {
+     "id": "aegis.secplus.monitoring-tools::hint1",
+     "for": "gate",
+     "text": "When two sources seem possible, take the lighter one first. Is something still missing from your answer?"
+    }
+   ],
+   "explanation": [
+    "It depends on what green means. If it means \"no bad news\", a computer that has stopped sending anything stays green too.",
+    "Only if every computer has really reported. Ask when each one was last heard from.",
+    "There may be no problem at all. The point is that this screen can't tell you."
+   ]
+  },
+  {
+   "module": "aegis.secplus.packet-analysis",
+   "title": "Packet Analysis: What a Capture Can Tell You",
+   "reading": "## A recording of the network\n\nA **packet capture** is a recording of network traffic, packet by packet. It is often saved as a **PCAP** file. Two free tools are well known. **tcpdump** is typed on a command line and suits a server without a screen. **Wireshark** shows the packets in a window, explains each part and can filter the list. A recording made with one can be opened in the other.\n\nThe network attacks topic calls this *sniffing*, seen from the attacker's side. Defenders use the same tools to find faults and to investigate.\n\n## First: may you?\n\nA capture can hold passwords, messages and health data. **Record only with permission**, on a network that you are responsible for. Record as little as possible, for as short a time as possible, and store the file like any other sensitive data. The law and the organization's rules both matter.\n\n## The place decides\n\nA capture shows only what passes the place of recording, while you are recording. A switch sends traffic only where it needs to go, so a laptop connected to a wall socket sees mostly its own packets.\n\nSo think before you start: which way does the traffic take? Then record there, for example at the port to the internet, using port mirroring.\n\nThree things are therefore missing from any capture:\n\n- traffic that took another way,\n- traffic from before or after the recording,\n- things that happen inside a computer and never travel, such as starting a program.\n\n## Envelope and letter\n\nEach packet is like a letter in an envelope. On the envelope are the two **IP addresses** and the **ports**, the numbers that say which service is meant. The network needs them, so they are readable. The letter is the content. Without encryption, you can read that too. With HTTPS or another encrypted protocol, you see only meaningless characters.\n\nEven then you learn a lot: who talked to whom, when, how often, and how much was sent. A computer that sends the same small message to an unknown address every sixty seconds deserves a question, whatever the message says.\n\nWhat about the name of the website? It can often be read in two places: in the DNS question, and in the first message that sets up the encryption. Newer methods can encrypt both. Don't count on finding the name, and don't count on it being hidden.\n\nWith a VPN, the whole letter with its envelope is encrypted and put into a second envelope. That one shows only the VPN's server. This is true from the place where the VPN begins, for example on the laptop or at the router.\n\n## Reading a short exchange\n\nHere is a simplified list. The laptop is 10.0.0.7.\n\n```\n1  10.0.0.7  -> 10.0.0.1   DNS  where is shop.example?\n2  10.0.0.1  -> 10.0.0.7   DNS  it is at 203.0.113.9\n3  10.0.0.7  -> 203.0.113.9  TCP  SYN\n4  203.0.113.9 -> 10.0.0.7   TCP  SYN, ACK\n5  10.0.0.7  -> 203.0.113.9  TCP  ACK\n6  10.0.0.7  -> 203.0.113.9  TLS  let us agree on encryption\n```\n\nLines 1 and 2 turn the name into an address. Lines 3 to 5 are the **TCP handshake**: \"May I talk to you?\", \"Yes, and may I talk to you?\", \"Yes.\" In line 6, the two begin to agree on encryption. A few packets later, the content can't be read any more.\n\nIf line 3 is repeated again and again without an answer, the server is off, or something on the way drops the packets, such as a firewall. If **RST** comes back, the connection is refused, by the server or by a firewall in front of it. Such small signs often solve the problem.\n\n## Worked example\n\nIn a library, the self-service machine for returning books stops working every afternoon. The maker blames the network. The library blames the maker.\n\nWith the director's permission, a technician records the traffic at the machine's switch port for twenty minutes. The content is encrypted, but he doesn't need it. At 2:10 the machine sends a SYN to the maker's server, and an RST comes back from the server's address. It tries again, with the same result. So the packets leave the library and an answer comes back. The library's own firewall log shows that it blocked nothing. The refusal must come from further away.\n\nHe sends the maker these few lines, without any reader's data. The maker finds that its firewall refuses more than fifty connections at once, and raises the limit. The technician deletes the file.",
+   "items": [
+    {
+     "id": "aegis.secplus.packet-analysis::guess",
+     "bank": "guess",
+     "prompt": "Before reading: with permission, you record all traffic between a laptop and a website that uses HTTPS. What can you learn from the recording?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Everything, including the password"
+      },
+      {
+       "letter": "B",
+       "text": "Nothing at all, because it is encrypted"
+      },
+      {
+       "letter": "C",
+       "text": "Which address the laptop contacted, when, and how much was sent"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::gate",
+     "bank": "gate",
+     "prompt": "With permission, a technician records the traffic at a hotel for one hour, from 2 to 3 pm. She records at the one place where all traffic between the hotel and the internet passes. All guests and staff use the hotel's Wi-Fi or cables. Can she find each of these things in the recording?\n• Readable: it passed that place during the hour, and this part isn't encrypted.\n• Hidden by encryption: it passed that place during the hour, but this part is encrypted.\n• Not recorded: it didn't pass that place during the hour.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Hidden by encryption",
+      "Not recorded",
+      "Readable"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "The address of the server from which a guest downloaded a film at 11 that morning"
+      },
+      {
+       "n": 2,
+       "text": "The IP address of the HTTPS server that the reception computer contacted at 2:05"
+      },
+      {
+       "n": 3,
+       "text": "The menu that the office computer sent to the printer in the kitchen at 2:10"
+      },
+      {
+       "n": 4,
+       "text": "The name that a tablet asked an internet DNS server for at 2:50, without encryption"
+      },
+      {
+       "n": 5,
+       "text": "The names of the photos that a clerk copied from a USB stick to his own computer at 2:35"
+      },
+      {
+       "n": 6,
+       "text": "The text on a web page that a guest opened over plain HTTP at 2:20"
+      },
+      {
+       "n": 7,
+       "text": "The title of a report that the office computer sent to the head office at 2:45, through the VPN program on that computer"
+      },
+      {
+       "n": 8,
+       "text": "What a guest wrote at 2:25 in a chat app that encrypts its messages"
+      },
+      {
+       "n": 9,
+       "text": "What the manager wrote in the message field of an HTTPS page at 2:15"
+      },
+      {
+       "n": 10,
+       "text": "Whether a guest's phone sent more to an HTTPS photo site than it received, between 2:30 and 2:40"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: a recording of network traffic is often saved as a ______ file. The first packet of a TCP handshake is called ______. A well-known free tool that shows packets in a window is called ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order",
+     "bank": "APPLICATION",
+     "prompt": "A laptop opens a website over HTTPS for the first time, using TCP. Put the steps in the order in which a capture shows them.",
+     "kind": "ORDER",
+     "steps": [
+      {
+       "letter": "A",
+       "text": "The DNS answer arrives with the address"
+      },
+      {
+       "letter": "B",
+       "text": "The laptop asks DNS for the address of the name"
+      },
+      {
+       "letter": "C",
+       "text": "The laptop sends ACK"
+      },
+      {
+       "letter": "D",
+       "text": "The laptop sends SYN to that address"
+      },
+      {
+       "letter": "E",
+       "text": "The server answers with SYN, ACK"
+      },
+      {
+       "letter": "F",
+       "text": "The two sides agree on encryption"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague says, \"All traffic is encrypted today, so a capture is useless.\" Explain what a capture still shows, what it can't show, why the place of recording matters, and what you need before you start.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.packet-analysis::hint0",
+     "for": "gate",
+     "text": "Follow each thing on its way, like a parcel. Does it come past the technician at all, and is she there at that moment? Only then think about encryption."
+    },
+    {
+     "id": "aegis.secplus.packet-analysis::hint1",
+     "for": "gate",
+     "text": "For each case, name the exact piece of information that is asked for. Then ask of that piece alone: did anything encrypt it before it reached the technician?"
+    }
+   ],
+   "explanation": [
+    "Encryption hides the content of the packets. But somebody who records can still see that packets pass, and where they are going.",
+    "HTTPS is made to protect the content from everybody on the way, and that includes you.",
+    "The content is hidden, but the outside of each packet isn't. The lesson shows how much that can tell you."
+   ]
+  },
+  {
+   "module": "aegis.secplus.records-and-hunting",
+   "title": "The Right Record, and Hunting Without an Alarm",
+   "reading": "## Each record answers its own question\n\nAfter an incident, people like to say \"check the logs\". Which ones? Every record is written for a purpose, and it is silent about everything else. So begin with the question, and then choose the record.\n\n## Four kinds of log\n\n- The **sign-in log** knows who came in: which account, when, from where, with which proof, and whether it worked.\n- The **computer's own log**, or *endpoint log*, knows what happened on one machine: which programs started, what was installed, which devices were plugged in.\n- **Network records** know who talked to whom: firewall logs, flow records, DNS questions. They are often the only trace of simple devices.\n- The **application log** knows what people did *inside* a program: which price they changed, which order they cancelled, which page they printed. The computer below it sees only that the program was running.\n\nTwo more sources are easily forgotten. **Cameras** and **door records** show who was really there. And the results of **vulnerability scans** show which weakness was open at the time.\n\n## Information about information\n\n**Metadata** describes other data. A photo can carry the time, the type of phone and even the place where it was taken. A document may name its author and the last person who changed it. An email carries a list of the servers that it passed. A file on a disk has times for when it was created and last changed.\n\nMetadata is useful, but it can be missing, and it can be wrong. A clock may be set incorrectly, and a skilled attacker can change the times on a file. Treat it as a lead, and look for a second source.\n\n## Can you trust the log?\n\nAn intruder with administrator rights may delete or change the log on that computer. So compare it with a copy that was sent to another place at once. And look for **gaps**: a machine that writes a line every minute and then nothing for an hour is telling you something.\n\n## Putting it together\n\nOne record gives one point. Two or three, in the order of time, make a story. For this, all clocks must agree, or you must know how much each one is off. Write down what each record shows, and separately what you think it means.\n\nBe fair, too. A record shows what an *account* or a *computer* did. It doesn't prove which person was sitting there.\n\n## Hunting: a question without an alarm\n\nIn triage, an alert comes to you. In **threat hunting**, there is no alert, and you search anyway. The idea behind it is simple: some attackers get past every alarm, so somebody has to look for them.\n\nA hunt isn't scrolling through logs in the hope of finding something. It starts with an **idea that can be proven wrong**: \"If somebody were using a supplier's stolen account, we would see it sign in from an address that the supplier doesn't use.\" Ideas come from reports about other victims, from what attackers are known to do, and from what is valuable to you.\n\nThen you choose the record that would show it, and you look. There are three good results. You find an intruder. You find something else to repair, such as a missing log. Or you find nothing, and you write down what you searched, where, and for which period. If the search is worth repeating, turn it into an automatic alert.\n\n## Worked example\n\nAn animal hospital reads that thieves have attacked similar clinics. They enter through forgotten test accounts. There was no alarm here, but Ines decides to hunt.\n\nHer idea: \"If it happened to us, an account that belongs to nobody has signed in during the last ninety days.\" The sign-in log is the right record. She compares it with the staff list, and one name is left over: *training2*. It signed in twice in November.\n\nWhat did it do? The sign-in log can't say. The clinic's own application has a log, and it shows that *training2* printed only practice forms. The staff calendar has a training day on both dates, and the door records show the new staff arriving. It was harmless. She has the account closed anyway, notes what she checked, and sets an alert for sign-ins by accounts without an owner.",
+   "items": [
+    {
+     "id": "aegis.secplus.records-and-hunting::guess",
+     "bank": "guess",
+     "prompt": "Before reading: customer data was copied last night. You check the sign-in log. It shows only known employees, at normal times. What can you conclude?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Nobody from outside was involved"
+      },
+      {
+       "letter": "B",
+       "text": "The log has been changed"
+      },
+      {
+       "letter": "C",
+       "text": "Only that the sign-ins look normal, so another record has to show what was done afterwards"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.records-and-hunting::gate",
+     "bank": "gate",
+     "prompt": "For each question, choose the record that can answer it. Each record holds only what is written here.\n• Sign-in log: which account signed in or tried to, when, from where and with which proof.\n• Computer log: which programs started on a computer, what was installed on it, and which devices were plugged in.\n• Network records: which machines contacted each other, when, and how much data was sent.\n• Application log: what a user did inside one program, such as opening or changing an entry.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Application log",
+      "Computer log",
+      "Network records",
+      "Sign-in log"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "200 orders cost nothing last night. Which voucher did the customers enter?"
+      },
+      {
+       "n": 2,
+       "text": "Did somebody bring files to the laptop in the meeting room on a stick, or was no stick ever used there?"
+      },
+      {
+       "n": 3,
+       "text": "Did the camera above the back door ever send its pictures to somebody outside?"
+      },
+      {
+       "n": 4,
+       "text": "Had somebody already tried the director's password from abroad before Monday?"
+      },
+      {
+       "n": 5,
+       "text": "How many gigabytes left the building for the unknown address between midnight and 2 am?"
+      },
+      {
+       "n": 6,
+       "text": "One infected laptop reported to the attacker's server. Are there more machines in the building that do the same?"
+      },
+      {
+       "n": 7,
+       "text": "The driver's wages went to a stranger. Who replaced his bank account number?"
+      },
+      {
+       "n": 8,
+       "text": "The files on the workshop laptop are encrypted. Did the harmful program run on this laptop, or on another one that could reach the files?"
+      },
+      {
+       "n": 9,
+       "text": "The nurse's sign-in was normal. Did she look at the file of the famous patient after that?"
+      },
+      {
+       "n": 10,
+       "text": "When the accountant's account came in on Friday night, was the password alone enough?"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: data that describes other data, such as the time and place of a photo, is called ______. Searching for attackers although no alert has come is called threat ______. A log of what happened on one computer is also called an ______ log.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "A photo was sent to your company by somebody who wants money. Select everything that the phone may have stored in the photo file's metadata.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A list of the networks that the sender uses"
+      },
+      {
+       "letter": "B",
+       "text": "Proof that the time is correct"
+      },
+      {
+       "letter": "C",
+       "text": "The name of everyone who has looked at the photo"
+      },
+      {
+       "letter": "D",
+       "text": "The password of the phone"
+      },
+      {
+       "letter": "E",
+       "text": "The place where it was taken"
+      },
+      {
+       "letter": "F",
+       "text": "The reason why it was taken"
+      },
+      {
+       "letter": "G",
+       "text": "The sender's bank account"
+      },
+      {
+       "letter": "H",
+       "text": "The text of the message that came with it"
+      },
+      {
+       "letter": "I",
+       "text": "The time at which the camera says that it was taken"
+      },
+      {
+       "letter": "J",
+       "text": "The type of camera or phone"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: explain how threat hunting differs from triage, what a hunt starts with, how you choose the record, and why a hunt that finds no attacker was still useful.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.records-and-hunting::hint0",
+     "for": "gate",
+     "text": "Look for the action in each question: what was done, and to what? Then ask where that action leaves a trace."
+    },
+    {
+     "id": "aegis.secplus.records-and-hunting::hint1",
+     "for": "gate",
+     "text": "Test your choice. Imagine one line from that record, with only the facts listed for it. Does the line answer the question, or do you still need another record?"
+    }
+   ],
+   "explanation": [
+    "A sign-in log answers one question: which accounts came in, and when? What an account did after that is written somewhere else.",
+    "A stolen account looks like an employee in this log. So the log doesn't rule that out.",
+    "Somebody could have changed it, but nothing here points to that. An unchanged log would look exactly the same."
+   ]
+  },
+  {
+   "module": "aegis.secplus.evidence",
+   "title": "Evidence: Collect It So That Others Can Trust It",
+   "reading": "## Why evidence needs care\n\n**Digital forensics** means collecting and examining data so that others can rely on the result. It may be needed for a court, an insurer, or a fair decision about an employee. If you can't show that nothing was changed, even a true finding may not be believed.\n\nSo the first rule for everyone who isn't trained: **don't look around on the computer.** Note what you see, keep people away from it, and call the right person.\n\n## What disappears first?\n\nSome data lasts for years, and some for seconds. Data that is lost when the power goes is called **volatile**. The word is also used for data that is soon overwritten. Collect first whatever will be lost soonest.\n\nIn a running computer, the **memory** is volatile: open programs, connections, sometimes keys. That is why you leave the computer on until it has been copied. A disk keeps its contents without power.\n\nBut don't learn a fixed list by heart. Ask of each source: **when will this be gone, and why?** Logs are often overwritten after a set time. An online service may delete old entries on a certain day. A battery runs down. So the order can be different each time.\n\n## Work on a copy\n\nFor a disk, investigators make a **forensic image**: an exact copy, bit by bit, that includes the space where deleted files may still be. An ordinary backup usually copies only the files. A **write blocker** is a device or program that lets you read a disk and stops anything from being written to it.\n\nHow do you show that the copy is exact? With a **hash**. Calculate the hash of the original and of the copy. If they are the same, so is the content. Write the hash down in a safe place, and calculate it again later. If it still matches, nobody has changed the copy. Then put the original away, and examine only the copy.\n\nMemory is different. It changes while you copy it, so you can't compare it with the original. You calculate the hash of the copy at once, to show that it wasn't changed *after* that.\n\n## Who had it?\n\nThe **chain of custody** is a written record of who had the evidence, from the first moment to the last. For each item it says exactly what it is, for example with a serial number, and who collected it, when, where and how. Then it lists each time the item changed hands: who gave it, who took it, when and why. Both people sign. The rest of the time, the item is locked away. A gap in the chain is a gap in the trust.\n\n## When a lawyer calls\n\nIf a legal dispute or an investigation is expected, the organization may order a **legal hold**: whatever could matter must be kept, even if it would normally be deleted. Automatic deletion has to be stopped for that data, too. Finding and handing over the data that a legal case asks for is called **e-discovery**.\n\nLegal hold, contact with the police and questions about staff aren't decisions for a technician. Bring in the **legal** department, and **HR** (the personnel department) if an employee may be involved. And be careful with words: \"this account copied the files\" is a finding. \"Sam stole the files\" is a judgment.\n\n## Why did it happen?\n\nWhen the incident is over, look for the **root cause**. \"Somebody clicked a link\" is where most people stop. Go on asking *why*. Why did the link run a program? Why could that program reach the server? Stop when you reach something that you can change, so that the same thing can't easily happen again. There is often more than one cause. If the last answer is only a person's name, you have stopped too early.\n\n## Worked example\n\nA museum finds that pictures from its archive are being sold online. One office computer is suspected, and it is still running.\n\nRavi doesn't touch it at first. He writes down the time and what the screen shows, and takes a photo. A trained colleague cuts the network connection, copies the memory and calculates the hash of the copy. Then she switches the computer off, connects its disk to a write blocker and makes an image. The two hashes match. The computer goes into a locked cupboard, and Ravi writes down who put it there and when. Legal asks the IT team to stop the automatic deletion of old mail.\n\nThe image shows that a program copied the archive at night. Why could it? It ran with the rights of a shared account. Why was there a shared account? The scanner in the archive had never been given its own. Now it gets one that can only add pictures. That is the root cause, and it doesn't carry anyone's name.",
+   "items": [
+    {
+     "id": "aegis.secplus.evidence::guess",
+     "bank": "guess",
+     "prompt": "Before reading: on a computer that may have been used for a theft, you open a suspicious file, read it, and close it without saving. Is the computer still exactly as it was?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, because nothing was saved"
+      },
+      {
+       "letter": "B",
+       "text": "Probably not, because opening the file can leave traces of its own"
+      },
+      {
+       "letter": "C",
+       "text": "Yes, if you didn't print the file"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.evidence::gate",
+     "bank": "gate",
+     "prompt": "It is Monday, 29 June, 4 pm. You are allowed to collect the five sources below, one after the other. For this exercise, each takes only five minutes. Put them in order, so that you always collect next whatever would be lost first.\n• The working memory (RAM) of the laptop is lost when the laptop goes off. The laptop is running on its battery, which will last about one more hour. There is no charger.\n• The router's list of connections holds only the last 30 minutes. The connection that you need was made 10 minutes ago.\n• The online service deletes its sign-in log for June when June ends, at midnight on Tuesday, 30 June.\n• The camera deletes each recording exactly four days after it was made. You need the one from Sunday, 28 June, 9 am.\n• The laptop's hard disk keeps its contents without power. After you have collected everything else, the laptop will be locked in a safe.",
+     "kind": "ORDER",
+     "steps": [
+      {
+       "letter": "A",
+       "text": "The camera recording"
+      },
+      {
+       "letter": "B",
+       "text": "The laptop's hard disk"
+      },
+      {
+       "letter": "C",
+       "text": "The online service's sign-in log"
+      },
+      {
+       "letter": "D",
+       "text": "The router's list of connections"
+      },
+      {
+       "letter": "E",
+       "text": "The working memory of the laptop"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.evidence::aegis.secplus.evidence.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: data that is lost when the power goes is called ______. The written record of who had the evidence is the chain of ______. The order to keep data that could matter in a legal dispute is a legal ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.evidence::aegis.secplus.evidence.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "You hand a sealed laptop to a colleague for examination. Select everything that belongs in the chain of custody for this handover.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A list of every employee"
+      },
+      {
+       "letter": "B",
+       "text": "A list of the programs on the laptop"
+      },
+      {
+       "letter": "C",
+       "text": "How much the laptop cost"
+      },
+      {
+       "letter": "D",
+       "text": "The colleague's private address"
+      },
+      {
+       "letter": "E",
+       "text": "The date and time of the handover"
+      },
+      {
+       "letter": "F",
+       "text": "The name of the company's director"
+      },
+      {
+       "letter": "G",
+       "text": "The names and signatures of both of you"
+      },
+      {
+       "letter": "H",
+       "text": "The password policy of the company"
+      },
+      {
+       "letter": "I",
+       "text": "The reason for the handover"
+      },
+      {
+       "letter": "J",
+       "text": "Which laptop it is, with its serial number"
+      },
+      {
+       "letter": "K",
+       "text": "Your opinion about who is guilty"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.evidence::aegis.secplus.evidence.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: explain why investigators examine a copy of a disk and not the disk itself, how they show that the copy is exact, and what they do with the original.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.evidence::hint0",
+     "for": "gate",
+     "text": "How long something is kept isn't the same as how long you still have. Work out a day and a time for each source."
+    },
+    {
+     "id": "aegis.secplus.evidence::hint1",
+     "for": "gate",
+     "text": "Check your order in pairs. Take two sources that stand next to each other, and compare the moments at which they will be lost. The earlier moment belongs first."
+    }
+   ],
+   "explanation": [
+    "Computers often take notes when files are opened: a time of last access, a list of recent files, temporary copies. Now your traces are mixed with the older ones.",
+    "Saving isn't the only thing that writes to a disk. The system keeps its own notes, whether you save or not.",
+    "Printing would leave more traces, but opening the file can already leave some."
+   ]
+  },
+  {
+   "module": "quiz",
+   "title": "Section quiz",
+   "reading": "(uses the four lessons above)",
+   "hints": [],
+   "items": [
+    {
+     "id": "quiz::1",
+     "bank": "quiz",
+     "prompt": "Somebody asks how long the office computers talked to a file server on Monday, and how much data they sent. Which source is the lightest one that can tell you?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A full recording of all traffic"
+      },
+      {
+       "letter": "B",
+       "text": "Flow records from the router"
+      },
+      {
+       "letter": "C",
+       "text": "The router's current values over SNMP"
+      },
+      {
+       "letter": "D",
+       "text": "A list of secure settings"
+      }
+     ]
+    },
+    {
+     "id": "quiz::2",
+     "bank": "quiz",
+     "prompt": "A server on the monitoring screen has been green for days. Then you see that it last reported on Monday. What does the green light tell you?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The server has had no problems since Monday"
+      },
+      {
+       "letter": "B",
+       "text": "The server is protected against attacks"
+      },
+      {
+       "letter": "C",
+       "text": "The server needs no agent"
+      },
+      {
+       "letter": "D",
+       "text": "Nothing about the time since Monday"
+      }
+     ]
+    },
+    {
+     "id": "quiz::3",
+     "bank": "quiz",
+     "prompt": "A stolen account signed in to the customer program. Where do you see which customers it opened?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "In the application log"
+      },
+      {
+       "letter": "B",
+       "text": "In the sign-in log"
+      },
+      {
+       "letter": "C",
+       "text": "In the flow records"
+      },
+      {
+       "letter": "D",
+       "text": "In the computer's own log of started programs"
+      }
+     ]
+    },
+    {
+     "id": "quiz::4",
+     "bank": "quiz",
+     "prompt": "What does a threat hunt start with?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "An alert from the SIEM"
+      },
+      {
+       "letter": "B",
+       "text": "A complaint from a customer"
+      },
+      {
+       "letter": "C",
+       "text": "An idea that the records could prove wrong"
+      },
+      {
+       "letter": "D",
+       "text": "A new antivirus program"
+      }
+     ]
+    },
+    {
+     "id": "quiz::5",
+     "bank": "quiz",
+     "prompt": "An investigator copies a disk and calculates a hash of the disk and of the copy. The two hashes are the same. What does that show?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The disk holds no malware"
+      },
+      {
+       "letter": "B",
+       "text": "The copy has the same content as the disk"
+      },
+      {
+       "letter": "C",
+       "text": "The suspect is guilty"
+      },
+      {
+       "letter": "D",
+       "text": "Nobody used the disk before"
+      }
+     ]
+    },
+    {
+     "id": "quiz::6",
+     "bank": "quiz",
+     "prompt": "The company expects a legal dispute about a contract. What does a legal hold change?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Email must be encrypted from now on"
+      },
+      {
+       "letter": "B",
+       "text": "Old files are deleted sooner than usual"
+      },
+      {
+       "letter": "C",
+       "text": "Only lawyers may open the files"
+      },
+      {
+       "letter": "D",
+       "text": "Data that may matter is no longer deleted automatically"
+      }
+     ]
+    },
+    {
+     "id": "quiz::7",
+     "bank": "quiz",
+     "prompt": "A computer sends the same small encrypted message to an unknown address every sixty seconds. What can a capture show you?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The text of the messages"
+      },
+      {
+       "letter": "B",
+       "text": "The name of the person at the computer"
+      },
+      {
+       "letter": "C",
+       "text": "The address and the regular rhythm"
+      },
+      {
+       "letter": "D",
+       "text": "The file from which the program was started"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

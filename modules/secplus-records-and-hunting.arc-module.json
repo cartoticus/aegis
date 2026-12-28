@@ -1,0 +1,192 @@
+{
+  "id": "aegis.secplus.records-and-hunting",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "aegis.secplus.monitoring-tools",
+    "isc2.cc.d2.triage-escalation"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-92",
+      "cisa-event-logging",
+      "nist-sp800-86",
+      "nist-ir8354",
+      "nist-sp800-53r5",
+      "mitre-attack"
+    ]
+  },
+  "content": {
+    "title": "The Right Record, and Hunting Without an Alarm",
+    "prequestion": {
+      "prompt": "Before reading: customer data was copied last night. You check the sign-in log. It shows only known employees, at normal times. What can you conclude?",
+      "options": [
+        "Nobody from outside was involved",
+        "The log has been changed",
+        "Only that the sign-ins look normal, so another record has to show what was done afterwards",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A sign-in log answers one question: which accounts came in, and when? What an account did after that is written somewhere else.",
+      "why_not": [
+        "A stolen account looks like an employee in this log. So the log can't show that nobody from outside was involved.",
+        "Somebody could have changed it, but nothing here points to that. An unchanged log would look exactly the same.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Each record answers its own question\n\nAfter an incident, people like to say \"check the logs\". Which ones? Every record is written for a purpose, and it is silent about everything else. So begin with the question, and then choose the record.\n\n## Four kinds of log\n\n- The **sign-in log** knows who came in: which account, when, from where, with which proof, and whether it worked.\n- The **computer's own log**, or *endpoint log*, knows what happened on one machine: which programs started, what was installed, which devices were plugged in. Some of this is noted only if it has been switched on beforehand.\n- **Network records** know who talked to whom: firewall logs, flow records, DNS questions. They are often the only trace of simple devices.\n- The **application log** knows what people did *inside* a program: which price they changed, which order they cancelled, which page they printed. The computer below it sees only that the program was running.\n\nTwo more sources are easily forgotten. **Cameras** and **door records** show who was really there. And the results of **vulnerability scans** show which weakness was open at the time.\n\n## Information about information\n\n**Metadata** describes other data. A photo can carry the time, the type of phone and even the place where it was taken. A document may name its author and the last person who changed it. An email carries a list of the servers that it passed. A file on a disk has times for when it was created and last changed.\n\nMetadata is useful, but it can be missing, and it can be wrong. A clock may be set incorrectly, and a skilled attacker can change the times on a file. Treat it as a lead, and look for a second source.\n\n## Can you trust the log?\n\nAn intruder with administrator rights may delete or change the log on that computer. So compare it with a copy that was sent to another place at once. And look for **gaps**: a machine that writes a line every minute and then nothing for an hour is telling you something.\n\n## Putting it together\n\nOne record gives one point. Two or three, in the order of time, make a story. For this, all clocks must agree, or you must know how much each one is off. Write down what each record shows, and separately what you think it means.\n\nBe fair, too. A record shows what an *account* or a *computer* did. It doesn't prove which person was sitting there.\n\n## Hunting: a question without an alarm\n\nIn triage, an alert comes to you. In **threat hunting**, there is no alert, and you search anyway. The idea behind it is simple: some attackers get past every alarm, so somebody has to look for them.\n\nA hunt isn't scrolling through logs in the hope of finding something. It starts with an **idea that can be proven wrong**: \"If somebody were using a supplier's stolen account, we would see it sign in from an address that the supplier doesn't use.\" Ideas come from reports about other victims, from what attackers are known to do, and from what is valuable to you.\n\nThen you choose the record that would show it, and you look. There are three good results. You find an intruder. You find something else to repair, such as a missing log. Or you find nothing, and you write down what you searched, where, and for which period. If the search is worth repeating, turn it into an automatic alert.\n\n## Worked example\n\nAn animal hospital reads that thieves have attacked similar clinics. They enter through forgotten test accounts. There was no alarm here, but Ines decides to hunt.\n\nHer idea: \"If it happened to us, an account that belongs to nobody has signed in during the last ninety days.\" The sign-in log is the right record. She compares it with the staff list, and one name is left over: *training2*. It signed in twice in November.\n\nWhat did it do? The sign-in log can't say. The clinic's own application has a log, and it shows that *training2* printed only practice forms. The staff calendar has a training day on both dates, and the door records show the new staff arriving. It was harmless. She has the account closed anyway, notes what she checked, and sets an alert for sign-ins by accounts without an owner."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "For each question, choose the record that can answer it. Each record holds only what is written here.\n• Sign-in log: which account signed in or tried to, when, from where and with which proof.\n• Computer log: which programs started on a computer, what was installed on it, and which devices were plugged in.\n• Network records: which machines contacted each other, when, and how much data was sent.\n• Application log: what a user did inside one program, such as opening or changing an entry.",
+    "hints": [
+      "Look for the action in each question: what was done, and to what? Then ask where that action leaves a trace.",
+      "Test your choice. Imagine one line from that record, with only the facts listed for it. Does the line answer the question, or do you still need another record?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Sign-in log": [
+          "Before Monday, had somebody abroad already tried to sign in to the director's account?",
+          "When the accountant's account signed in on Friday night, was a second proof used besides the password?"
+        ],
+        "Computer log": [
+          "Was a USB stick plugged into the laptop in the meeting room during the visit?",
+          "The files on the workshop laptop are encrypted. Did the harmful program run on this laptop, or on another one that could reach the files?"
+        ],
+        "Network records": [
+          "One infected laptop contacted the attacker's server. Are there more machines in the building that contacted it?",
+          "How many gigabytes left the building for the unknown address between midnight and 2 am?",
+          "Did the new coffee machine ever send anything to an address on the internet?"
+        ],
+        "Application log": [
+          "The driver's wages went to a stranger. When were his bank details replaced, and by which user?",
+          "The nurse's account signed in normally. Did it open the entry of the famous patient after that?",
+          "200 orders cost nothing last night. Which voucher did the customers enter?"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Sign-in log, Computer log, Network records, Application log}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, think of yesterday. Write down four traces that you left, each in a different kind of record: somewhere you signed in or showed a card, a device that you used, a contact that was made, and something you did inside an app. Then write one thing that you did and that none of them shows.",
+    "calibration_question": "Before checking against the reading: could somebody else have left one of these traces in your name, and which other record would show it?",
+    "accessible_equivalent": "Say aloud four traces that you left yesterday, each in a different kind of record, and one thing that none of them shows."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.records-and-hunting.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: data that describes other data, such as the time and place of a photo, is called ______. Searching for attackers although no alert has come is called threat ______. A log of what happened on one computer is also called an ______ log.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "metadata",
+            "meta data"
+          ],
+          [
+            "hunting",
+            "hunt"
+          ],
+          [
+            "endpoint"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "Metadata describes data, threat hunting searches without an alert, and an endpoint log is written by the computer itself."
+    },
+    {
+      "id": "aegis.secplus.records-and-hunting.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A photo was sent to your company by somebody who wants money. Select everything that the phone may have stored in the photo file's metadata.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The time at which the camera says that it was taken",
+          "The type of camera or phone",
+          "The place where it was taken"
+        ],
+        "distractors": [
+          "Proof that the time is correct",
+          "The name of everyone who has looked at the photo",
+          "The password of the phone",
+          "A list of the networks that the sender uses",
+          "The reason why it was taken",
+          "The sender's bank account",
+          "The text of the message that came with it"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "A photo may carry the time, the type of device and the place. Each can be missing or changed, so the metadata is a lead and not proof."
+    },
+    {
+      "id": "aegis.secplus.records-and-hunting.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain how threat hunting differs from triage, what a hunt starts with, how you choose the record, and why a hunt that finds no attacker was still useful.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "alert",
+          "idea",
+          "search",
+          "record",
+          "wrong",
+          "attacker",
+          "write",
+          "gap"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "In triage, an alert comes to you. In a hunt, you search without one. You start with an idea that can be proven wrong, and choose the record that would show it. If you find no attacker, you write down what you searched. You may also find a gap in the logs, or make a new alert."
+    }
+  ]
+}

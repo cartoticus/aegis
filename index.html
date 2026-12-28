@@ -655,6 +655,9 @@ li.hidden{display:none}
    the Domains grid gives this column ~340px even at 1280px, and below 880px it
    gives it the whole window. A viewport query is wrong at both ends. */
 .obj-list{container-type:inline-size}
+.obj-group{margin-top:12px}
+.obj-group:first-child{margin-top:0}
+.obj-group h5{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
 @container (max-width:420px){
   .obj{flex-wrap:wrap;position:relative;padding-left:26px;row-gap:7px;column-gap:8px}
   .obj input{position:absolute;left:0;top:0}
@@ -687,7 +690,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.18.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.19.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -998,7 +1001,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics, the eight Security+ topics and Network Access Control have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics, the eleven Security+ topics, Network Access Control and Packet Analysis have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1100,8 +1103,17 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.18.0';
+const APP_VERSION='1.19.0';
 const CHANGELOG=[
+ {v:'1.19.0',date:'Dec 2026',items:[
+   '<b>Three more Security+ topics:</b> monitoring tools, choosing the right record and hunting for threats, and evidence. The section now has eleven, in three groups with headings.',
+   '<b>Packet Analysis has a lesson.</b> It stays where it was, in Beyond the CC, and a tick you gave it stays too.',
+   '<b>Your CC readiness does not change.</b> None of these four topics is on the CC exam outline.',
+   'The Security+ Topics quiz has six new questions, and the Beyond the CC quiz has one. None of them appears in the mixed CC exam.',
+   '<b>Fixed:</b> drawings and tables in four older lessons were squeezed into one long line. They show line by line again.',
+   'The glossary has 16 new terms, such as flow record, metadata, chain of custody and root cause. They are left out of the vocabulary part of your readiness.',
+   'The Security+ map on the Cert Map is rated again: 6 objectives mostly, 14 partly and 7 only a little covered. Monitoring, and evidence for investigations, move up from a little to mostly.',
+ ]},
  {v:'1.18.0',date:'Dec 2026',items:[
    '<b>Four more Security+ topics:</b> ways in and suppliers, weaknesses that a patch does not close, protecting computers and phones, and email checks, data filters and decoys. The section now has eight.',
    '<b>Network Access Control has a lesson.</b> It stays where it was, in Beyond the CC, and a tick you gave it stays too.',
@@ -2029,7 +2041,11 @@ const SECPLUS_TOPICS={id:'secplus',code:null,name:'Security+ Topics',quiz:'secpl
      ['sp_ways_in','Ways in: attachments, QR codes, browsers, remote access, suppliers','b'],
      ['sp_weaknesses','Kinds of weakness: zero-days, secrets in code, open storage, shadow IT','i'],
      ['sp_devices','Protecting computers and phones: allow lists, sandboxes, EDR, MDM','i'],
-     ['sp_email_data','Email checks, data filters and decoys: DMARC, DLP, honeypots','i']],
+     ['sp_email_data','Email checks, data filters and decoys: DMARC, DLP, honeypots','i'],
+     ['sp_monitoring','Monitoring tools: syslog, SNMP, flow records, agents, dashboards','i'],
+     ['sp_records','Choosing the right log, metadata, and threat hunting','i'],
+     ['sp_evidence','Evidence: what to collect first, exact copies, custody, root cause','i']],
+   groups:{sp_malware:'Attacks and weaknesses',sp_devices:'Protection',sp_monitoring:'Watching and investigating'},
    res:[['READ','OWASP Top 10:2025'],['READ','MITRE ATT&CK']],
    scope:'The CC exam outline does not list these topics, so they do not count toward your CC readiness. If you study only for the CC, you can skip them. They fill gaps for Security+ SY0-801, but they do not cover that exam by themselves.'};
 const AREAS=[...DOMAINS,BEYOND,AI_SECURITY,SECPLUS_TOPICS];
@@ -2108,6 +2124,10 @@ const ARC_OBJECTIVE_MAP={
   sp_weaknesses:'aegis.secplus.weaknesses',
   sp_devices:'aegis.secplus.device-protection',
   sp_email_data:'aegis.secplus.email-data-decoys',
+  sp_monitoring:'aegis.secplus.monitoring-tools',
+  sp_records:'aegis.secplus.records-and-hunting',
+  sp_evidence:'aegis.secplus.evidence',
+  d4_7:'aegis.secplus.packet-analysis',
   d4_9:'aegis.secplus.network-access-control',
 };
 
@@ -2396,7 +2416,7 @@ const SECPLUS_MAP=[
   ['2.2','Who attacks, and why','Partly','cc_threat_intel','Terrorists, competitors and unskilled attackers, and motives such as revenge'],
   ['2.3','Ways in','Partly','d5_1 cc_wireless cc_embedded d3_2 d4_6 sp_account_attacks sp_ways_in sp_web_attacks','Skilled attackers who stay for months, virtual network devices, PDF files, attacks on password managers and biometrics'],
   ['2.4','Kinds of weakness','Partly','d5_3 cc_asset_lifecycle d4_2 cc_wireless cc_identity_lifecycle cc_embedded ai_attacks sp_web_attacks sp_weaknesses','Weak handling of errors in code, weak algorithms and short keys, flaws in sign-in providers and operating systems'],
-  ['2.5','Signs of an attack','Mostly','d5_1 d5_2 d3_2 cc_wireless ai_offense_defense sp_malware sp_network_attacks sp_web_attacks sp_account_attacks sp_ways_in','Card skimming, looking over a shoulder, forced entry, altered file times'],
+  ['2.5','Signs of an attack','Mostly','d5_1 d5_2 d3_2 cc_wireless ai_offense_defense sp_malware sp_network_attacks sp_web_attacks sp_account_attacks sp_ways_in sp_records','Card skimming, looking over a shoulder, forced entry, readable text inside a program file'],
   ['2.6','Threats to AI','Mostly','ai_attacks ai_data_output ai_agents ai_risk sp_account_attacks','Ethical questions beyond bias and privacy'],
   ['3.1','Ways to build systems','Partly','cc_cloud_models cc_shared_responsibility cc_embedded d4_5 d4_3','Serverless, microservices, infrastructure as code, air gaps, where data may legally be kept'],
   ['3.2','Protecting the infrastructure','Partly','d4_5 d4_3 d4_6 d4_11 d3_1 d3_4 cc_defense_in_depth d4_9','What happens when a control fails (open or closed), out-of-band management, encrypted messaging'],
@@ -2405,11 +2425,11 @@ const SECPLUS_MAP=[
   ['4.1','Protective tools and settings','Partly','d4_5 d5_3 d5_2 d3_5 cc_security_testing sp_web_attacks sp_devices sp_email_data d4_9','Combined and layer 7 firewalls, request limits, secure cookies, scanning code for secrets, protection built into operating systems'],
   ['4.2','Looking after assets','Mostly','cc_asset_lifecycle d5_0','Formal purchasing steps'],
   ['4.3','Managing vulnerabilities','Partly','cc_security_testing d5_3','Severity scores, cloud configuration checks, bug bounties, disclosure'],
-  ['4.4','Monitoring and alerts','Little','d5_2 d2_4 d4_5 cc_security_testing','Monitoring protocols, reporting, packet capture, port mirroring, dashboards, agents, benchmarks'],
+  ['4.4','Monitoring and alerts','Mostly','d5_2 d2_4 d4_5 cc_security_testing sp_monitoring sp_records d4_7 sp_devices sp_email_data','Orchestration, network management systems, archiving old records'],
   ['4.5','Identity and access','Partly','cc_identity_lifecycle d3_1 d3_4 d3_5 d1_1 d5_1 sp_account_attacks','Single sign-on, federation and their protocols, how passkeys work, rule-based access'],
   ['4.6','Automation','Little','ai_agents ai_offense_defense','Automation outside AI: what it is used for, linking tools together, pipelines, costs and risks'],
-  ['4.7','Incident response','Partly','d2_3 d2_4 d5_0','Forensics, chain of custody, threat hunting, root cause analysis'],
-  ['4.8','Evidence for investigations','Little','d5_2 d2_3 d2_4 d3_2','Packet captures, disk and memory images, metadata, most log types'],
+  ['4.7','Incident response','Partly','d2_3 d2_4 d5_0 sp_records sp_evidence','Training and practice runs, advisories, negotiation, rules on whom to notify, the report afterwards'],
+  ['4.8','Evidence for investigations','Mostly','d5_2 d2_3 d2_4 d3_2 sp_monitoring sp_records sp_evidence d4_7','Techniques for searching logs, snapshots, communication and audit logs'],
   ['5.1','Policies and plans','Partly','d1_5 d5_3 d5_0 d2_0 d2_1 d2_3','Common policies such as acceptable use, own devices and clean desk'],
   ['5.2','Risk management','Partly','d1_4 cc_grc cc_metrics d2_0','Risk registers, and scoring risk in words or in money (SLE, ARO, ALE)'],
   ['5.3','Suppliers','Little','cc_shared_responsibility cc_security_testing sp_ways_in','Selecting suppliers, agreement types such as SLA and NDA, the right to audit, being locked in'],
@@ -2714,7 +2734,28 @@ const QUIZ=[
    e:'A <b>decoy</b> has no real use, so any touch is unusual. It can be harmless, but check.'},
   {d:'beyond',q:'A laptop has every update, but the network lets it reach only the internet. What is the most likely reason?',
    o:['Its protection is out of date','The network doesn\'t know the laptop as one of its own','The update server is switched off','Someone has reported it as stolen'],a:1,
-   e:'<b>Network access control</b> asks whether a device is healthy, and also whose it is. A visitor\'s healthy laptop still belongs on the guest network.'}
+   e:'<b>Network access control</b> asks whether a device is healthy, and also whose it is. A visitor\'s healthy laptop still belongs on the guest network.'},
+  {d:'secplus',q:'Somebody asks how long the office computers were connected to a file server in another town on Monday, and how much data they sent. Which source is the lightest one that can tell you?',
+   o:['A full recording of all traffic','Flow records from the router','The router\'s current values over SNMP','A list of secure settings'],a:1,
+   e:'<b>Flow records</b> list who talked to whom, for how long, and how much was sent. Current values can\'t tell you about Monday. A full recording could tell you too, but it takes far more space and may contain private data.'},
+  {d:'secplus',q:'A server on the monitoring screen has been green for days. Then you see that it last reported on Monday. What does the green light tell you?',
+   o:['The server has had no problems since Monday','The server is protected against attacks','The server needs no agent','Nothing about the time since Monday'],a:3,
+   e:'The light shows only that no bad news arrived. <b>Silence</b> is not good news. The server may be off, its agent may have stopped, or an attacker may have stopped it.'},
+  {d:'secplus',q:'A stolen account signed in to the customer program. Where do you see which customers\' entries it changed?',
+   o:['In the application log','In the sign-in log','In the flow records','In the computer\'s own log of started programs'],a:0,
+   e:'The <b>application log</b> records what users do inside a program. The sign-in log only shows that the account signed in, and the computer\'s log only that the program was started.'},
+  {d:'secplus',q:'What does a threat hunt start with?',
+   o:['An alert from the SIEM','A complaint from a customer','An idea that can be tested in the records','A new antivirus program'],a:2,
+   e:'<b>Threat hunting</b> doesn\'t wait for an alert. You think of what an attacker would leave behind, and look for exactly that. If it isn\'t there, you write down that you found no sign of it in these records.'},
+  {d:'secplus',q:'An investigator copies a disk and calculates a hash of the disk and of the copy. The two hashes are the same. What does that show?',
+   o:['The disk holds no malware','The copy has the same content as the disk','The suspect is guilty','Nobody used the disk before'],a:1,
+   e:'Equal <b>hashes</b> show that the content is the same. They say nothing about what the content means, or what happened before the copy was made.'},
+  {d:'secplus',q:'The company expects a legal dispute about a contract. What does a legal hold change?',
+   o:['Email must be encrypted from now on','Old files are deleted sooner than usual','Only lawyers may open the files','Data that may matter is no longer deleted automatically'],a:3,
+   e:'A <b>legal hold</b> tells the organization to keep whatever could matter, even if it would normally be deleted.'},
+  {d:'beyond',q:'A computer sends the same small encrypted message to an unknown address every sixty seconds. What can a capture show you?',
+   o:['The text of the messages','The name of the person at the computer','The address and the regular rhythm','The file from which the program was started'],a:2,
+   e:'Encryption hides the text, but not the address or the times. A steady rhythm to an unknown address is a good reason to look at that computer.'}
 ];
 
 const IR_TREE={
@@ -3012,7 +3053,7 @@ function buildDomains(){
           <div class="lp-card lp-learn">
             <h4><span class="lp-ico">📖</span> Learn</h4>
             <p class="k">Tap <b style="color:var(--cyan)">Learn ›</b> to read the lesson, then tick.</p>
-            <ul class="obj-list">${d.learn.map(([key,...o])=>{const L=LESSONS[key],hasL=L||ARC_OBJECTIVE_MAP[key];return `<li data-lvl="${o[1]}"><label class="obj" data-obj="${key}"><input type="checkbox"><span>${o[0]}</span><span class="lvl ${o[1]}">${LVL_NAME[o[1]]}</span>${hasL?`<button class="learn-btn${L?'':' reading'}" type="button" data-lesson="${key}">Learn ›</button>`:''}</label></li>`;}).join('')}</ul>
+            <ul class="obj-list">${d.learn.map(([key,...o])=>{const L=LESSONS[key],hasL=L||ARC_OBJECTIVE_MAP[key],g=d.groups&&d.groups[key];return `${g?`<li class="obj-group"><h5>${g}</h5></li>`:''}<li data-lvl="${o[1]}"><label class="obj" data-obj="${key}"><input type="checkbox"><span>${o[0]}</span><span class="lvl ${o[1]}">${LVL_NAME[o[1]]}</span>${hasL?`<button class="learn-btn${L?'':' reading'}" type="button" data-lesson="${key}">Learn ›</button>`:''}</label></li>`;}).join('')}</ul>
             ${d.missing?`<div class="soon"><h5>On the exam, not in AEGIS yet</h5><ul>${d.missing.map(t=>`<li>${t}</li>`).join('')}</ul><p>These do not count in any percentage.</p></div>`:''}
             ${d.ai?`<div class="ai-note"><b>AI in this domain</b>${d.ai} <a href="#" class="ai-link">More in AI Security →</a></div>`:''}
             ${d.scope?`<div class="ai-note" style="background:rgba(232,176,75,.06);border-color:rgba(232,176,75,.22)"><b style="color:var(--gold)">Scope note</b>${d.scope}</div>`:''}
@@ -3061,6 +3102,8 @@ function buildDomains(){
     $$('.lvl-chip').forEach(x=>x.classList.toggle('active',x===c));
     const lvl=c.dataset.lvl;
     $$('#domPanels li[data-lvl]').forEach(li=>li.classList.toggle('hidden',lvl!=='all'&&li.dataset.lvl!==lvl));
+    // a heading goes when the filter leaves no topic under it
+    $$('#domPanels .obj-group').forEach(h=>{let li=h.nextElementSibling,any=false;while(li&&!li.classList.contains('obj-group')){any=any||!li.classList.contains('hidden');li=li.nextElementSibling;}h.classList.toggle('hidden',!any);});
   });
 }
 function selectDomain(i){
@@ -3679,7 +3722,23 @@ const GLOSSARY={
  dkim:{t:'DKIM',aka:['domainkeys identified mail'],d:'secplus',def:`DomainKeys Identified Mail — a digital signature that a domain puts on its messages.`,why:`It shows that the signed parts weren't changed on the way.`,ex:`A receiver that fetches a shop's public key and checks its newsletter.`},
  dmarc:{t:'DMARC',aka:[],d:'secplus',def:`Domain-based Message Authentication, Reporting and Conformance — a rule that a domain's owner publishes: what to do with mail that names the domain in "From" when neither SPF nor DKIM confirms that domain.`,why:`If the owner asks for refusal, receivers can turn away mail that forges the exact domain. Similar domains still get through.`,ex:`A shop that reads the reports for a month, and then asks receivers to refuse forged mail.`},
  honeypot:{t:'Honeypot',aka:['honeypots'],d:'secplus',def:`A system that only pretends to be real, so that an attacker shows up there.`,why:`Nobody has a reason to use it, so any visit is worth a look. Several together form a honeynet.`,ex:`A pretend printer that reports everyone who connects to it.`},
- honeytoken:{t:'Honeytoken',aka:['honeytokens'],d:'secplus',def:`A piece of false data, such as a password or a key, that raises an alarm when somebody uses it.`,why:`It is cheap, and it can show that somebody is inside. A whole false document is called a honeyfile.`,ex:`An invented card number in an old order list.`}
+ honeytoken:{t:'Honeytoken',aka:['honeytokens'],d:'secplus',def:`A piece of false data, such as a password or a key, that raises an alarm when somebody uses it.`,why:`It is cheap, and it can show that somebody is inside. A whole false document is called a honeyfile.`,ex:`An invented card number in an old order list.`},
+ syslog:{t:'Syslog',aka:[],d:'secplus',def:`A standard for sending event messages to a central place.`,why:`It brings the notes of many different devices together in one place.`,ex:`A printer that reports a paper jam to the log server.`},
+ snmp:{t:'SNMP',aka:['simple network management protocol'],d:'secplus',def:`Simple Network Management Protocol — asks network devices for their current values, such as how busy a line is. A device can also report trouble by itself.`,why:`It shows how a device is right now. Use version 3, which can encrypt and check who is asking.`,ex:`A screen that shows how busy each switch in a school is.`},
+ flowrecord:{t:'Flow Record',aka:['flow records','NetFlow','IPFIX'],d:'secplus',def:`A note about one network conversation: who talked to whom, when, for how long, and how much was sent. NetFlow and IPFIX are formats for such notes.`,why:`It needs little space and leaves out the content, like a phone bill.`,ex:`A line that says: these two computers were connected for nine minutes and exchanged 3 MB.`},
+ packetcapture:{t:'Packet Capture',aka:['packet captures','PCAP'],d:'secplus',def:`A recording of network traffic, packet by packet. It is often saved as a PCAP file.`,why:`It shows exactly what was sent. But it is large, it may hold private data, and encrypted content usually can't be read in it.`,ex:`A ten-minute recording that explains why a card reader loses its connection.`},
+ portmirroring:{t:'Port Mirroring',aka:['SPAN port'],d:'secplus',def:`A switch sends a copy of the traffic on some of its ports to one extra port.`,why:`Without it, a recording computer on a switch sees mostly its own traffic.`,ex:`A sensor that gets a copy of everything that goes to the internet.`},
+ monitoringagent:{t:'Monitoring Agent',aka:[],d:'secplus',def:`A small program on a computer that collects information and reports it.`,why:`It sees more than a system that asks from outside, but it must be installed and updated. Monitoring without one is called agentless.`,ex:`A program on each laptop that reports which software starts.`},
+ scap:{t:'SCAP',aka:['security content automation protocol'],d:'secplus',def:`Security Content Automation Protocol — a set of standards for checking a computer's settings and weaknesses with different tools.`,why:`All these tools can use the same list, and their results can be compared.`,ex:`A weekly check of all servers against one list of secure settings.`},
+ metadata:{t:'Metadata',aka:[],d:'secplus',def:`Data that describes other data, such as the time, place or author of a file.`,why:`It can help to put events in order. It can also be missing, wrong or changed.`,ex:`A photo that carries the place where it was taken.`},
+ threathunting:{t:'Threat Hunting',aka:['threat hunt'],d:'secplus',def:`Searching for attackers although there was no alarm.`,why:`Some attackers get past every alarm. A hunt starts with an idea that the records can prove wrong.`,ex:`Looking for sign-ins by accounts whose owners have left the company.`},
+ volatiledata:{t:'Volatile Data',aka:[],d:'secplus',def:`Data that is lost when the power is switched off. The word is also used for data that is soon overwritten.`,why:`Collect first whatever will be lost soonest.`,ex:`The list of open connections in a running computer's memory.`},
+ forensicimage:{t:'Forensic Image',aka:['forensic images'],d:'secplus',def:`An exact copy of a disk, bit by bit, with the space where deleted files may still be.`,why:`Investigators examine the copy, so that the original stays unchanged.`,ex:`A copy whose hash is the same as that of the original disk.`},
+ writeblocker:{t:'Write Blocker',aka:['write blockers'],d:'secplus',def:`A device or program that lets you read a disk but stops anything from being written to it.`,why:`Even connecting a disk to a computer can change it.`,ex:`A small box between a suspect's disk and the investigator's computer.`},
+ chainofcustody:{t:'Chain of Custody',aka:[],d:'secplus',def:`A written record of who had a piece of evidence, when, and why.`,why:`If there is a gap, it is hard to show that nobody changed the evidence.`,ex:`A form that two people sign when a sealed phone is given to a laboratory.`},
+ legalhold:{t:'Legal Hold',aka:['litigation hold'],d:'secplus',def:`An order to keep data that may matter in a legal dispute or investigation.`,why:`Automatic deletion must stop for that data.`,ex:`A company that keeps all mail about a building project, because the customer has gone to court.`},
+ ediscovery:{t:'E-Discovery',aka:['ediscovery'],d:'secplus',def:`Finding, collecting and handing over the electronic data that a legal case asks for.`,why:`It is much easier if you know where your data is.`,ex:`A search for every message about one contract.`},
+ rootcause:{t:'Root Cause',aka:['root cause analysis'],d:'secplus',def:`The deeper reason for an incident. If you remove it, the same thing can't easily happen again. There can be more than one.`,why:`If you stop at the first reason, or at a person, the same thing can happen again.`,ex:`Not "she clicked the link" but "every user could install programs".`}
 };
 
 let GLOSS_RE=null; const GLOSS_LOOKUP={};
@@ -4253,7 +4312,7 @@ function arcMd(md){
   const out=[];let inList=false,inPre=false;
   for(const raw of String(md).split('\n')){
     if(/^```/.test(raw)){ if(inPre){out.push('</pre>');inPre=false;} else {out.push('<pre class="l-diagram">');inPre=true;} continue; }
-    if(inPre){out.push(esc(raw));continue;}
+    if(inPre){out.push(esc(raw)+'\n');continue;}   // the lines of a drawing stay lines (v1.19.0)
     let l=esc(raw);
     l=l.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|\W)\*([^*]+)\*/g,'$1<i>$2</i>');
     if(/^## /.test(raw)){ if(inList){out.push('</ul>');inList=false;} out.push('<h4>'+l.slice(3)+'</h4>'); continue; }
@@ -4816,7 +4875,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics, the eight Security+ topics and Network Access Control), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics, the eleven Security+ topics, Network Access Control and Packet Analysis), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

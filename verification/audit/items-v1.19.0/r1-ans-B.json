@@ -1,0 +1,402 @@
+{
+ "reviewer": "B",
+ "items": {
+  "aegis.secplus.monitoring-tools::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear."
+  },
+  "aegis.secplus.monitoring-tools::gate": {
+   "answer": {
+    "1": "Full capture",
+    "2": "Connection records",
+    "3": "Device state",
+    "4": "Connection records",
+    "5": "Event messages",
+    "6": "Full capture",
+    "7": "Connection records",
+    "8": "Device state",
+    "9": "Event messages",
+    "10": "Event messages"
+   },
+   "confidence": 4,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statement 1: 'ERR' on the display sounds like an error, so a beginner may think of Event messages; 'its readings' is also hard to picture. Statement 6: 'the message that the first one sends' uses the same word as the bucket 'Event messages'. Statements 3 and 8 use the lesson's own SNMP examples (temperature, free memory), and 4 is close to the 'busiest computer' example and the worked example. 'The list goes from light to heavy' could confuse if the answer buttons are in another order. Lesson: 'its line is full' is a figure of speech."
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d1.cloze": {
+   "answer": [
+    "Syslog",
+    "SNMP",
+    "mirroring"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d7.classify": {
+   "answer": {
+    "1": "With an agent",
+    "2": "Without an agent",
+    "3": "With an agent",
+    "4": "With an agent",
+    "5": "Without an agent",
+    "6": "Without an agent"
+   },
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statements 3, 4 and 5 start with 'It' and nothing says what 'It' is (the program, or this kind of monitoring)."
+  },
+  "aegis.secplus.monitoring-tools::aegis.secplus.monitoring-tools.d30.freerecall": {
+   "answer": "A green light may only mean that no bad news has arrived. If a computer stops sending anything, the dashboard gets no bad news from it, so the light can stay green although something is wrong. A computer may be silent because it is switched off, or because its monitoring agent has crashed. An attacker may also have stopped the agent on purpose. So silence is a signal too. The dashboard should show when each computer last reported, and not only a colour. It should raise an alert when a computer has been quiet for too long, so that somebody goes and checks it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "The explanation gives away gate cases: 'The password travels inside the encrypted part' answers gate statement 7 (password on an HTTPS page), and 'addresses ... amounts stay visible' answers statements 1 and 3."
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Readable",
+    "2": "Not recorded",
+    "3": "Readable",
+    "4": "Not recorded",
+    "5": "Readable",
+    "6": "Not recorded",
+    "7": "Hidden by encryption",
+    "8": "Readable",
+    "9": "Hidden by encryption",
+    "10": "Hidden by encryption"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 9: neither the item nor the lesson says that a VPN encrypts the content (the lesson only says the real destination is 'inside'), and because she records 'inside', a VPN that starts in the hotel's router would still be readable there, so Readable is defensible. Statement 4: 'She records inside' can be read as recording the hotel's inside traffic, so Readable is tempting. Statements 1, 8 and 10: it isn't said that the guests use the hotel's Wi-Fi and not their phone's mobile network. Lesson: 'port' means a number on the envelope and also a socket on a switch, without explanation; line 6 is marked '(encrypted)' but the text says the content is hidden only 'soon' after."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "A capture is still useful. Encryption hides the content, but the outside of each packet stays readable: the IP addresses, the ports, the time, how often two computers talk and how much they send. So you can see that a computer contacts an unknown address every minute, or that a server refuses a connection. You can't read encrypted messages or passwords. You also can't see things that happen only inside a computer. The place matters because a capture shows only the traffic that passes there while you are recording. Before you start, you need permission, and you should record as little as possible and store the file safely.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.records-and-hunting::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Explanation 3: 'It could have been' has no clear subject; say 'The log could have been changed'. The first explanation also points at gate statement 7 (what an account did after signing in), but only by excluding one bucket."
+  },
+  "aegis.secplus.records-and-hunting::gate": {
+   "answer": {
+    "1": "Sign-in log",
+    "2": "Sign-in log",
+    "3": "Network records",
+    "4": "Network records",
+    "5": "Application log",
+    "6": "Application log",
+    "7": "Application log",
+    "8": "Computer log",
+    "9": "Computer log",
+    "10": "Network records"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "Statement 1: 'confirm' doesn't say what was confirmed. An accountant may confirm a payment inside a program, so Application log is defensible; write 'sign in with a security key'. A literal reader may also think that a 'security key' opens a door. Statement 9: 'scrambled the files' is a hard word for encrypted. Statements 5 and 6 begin with 'In the payroll program' and 'In the web shop', which repeats the bucket's 'inside one program'. Lesson: 'which customer they opened', 'No alarm has gone off' and 'how much each one is off' are hard if taken literally."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d1.cloze": {
+   "answer": [
+    "metadata",
+    "hunting",
+    "endpoint"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Blank 3: 'host log' is also a real term, but the lesson uses only 'endpoint'."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d7.constructset": {
+   "answer": [
+    "E",
+    "I",
+    "J"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "G: if the photo was taken at home, the place in the metadata is the home address, so a literal reader could select 'may contain' G as well."
+  },
+  "aegis.secplus.records-and-hunting::aegis.secplus.records-and-hunting.d30.freerecall": {
+   "answer": "In triage, an alert comes to you and you decide how important it is. In threat hunting there is no alert, but you search anyway, because some attackers get past every alarm. A hunt starts with an idea that can be proven wrong, for example: if a supplier account were stolen, we would see sign-ins at night. Then you choose the record that would show this, here the sign-in log. If you find no attacker, the hunt was still useful. You may find something to repair, such as a missing log. You also write down what you searched and for which period, and you can turn the search into an automatic alert.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear."
+  },
+  "aegis.secplus.evidence::gate": {
+   "answer": [
+    "E",
+    "C",
+    "D",
+    "A",
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "One order only: E about 20 minutes, C about one hour, D end of 30 June, A Wednesday 9 am, B last. The learner must know that June has 30 days. C: many people say 'memory' for the storage of a phone or laptop, so C and B can be mixed up. The lesson sentence 'Sometimes a disk is in no hurry, while a camera recording is' gives the A-before-B part. Copying a disk in 'a few minutes' isn't realistic. Lesson: 'Between these times it lies locked away' is hard to read."
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d1.cloze": {
+   "answer": [
+    "volatile",
+    "custody",
+    "hold"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d7.constructset": {
+   "answer": [
+    "E",
+    "G",
+    "I",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.evidence::aegis.secplus.evidence.d30.freerecall": {
+   "answer": "Investigators examine a copy because looking at the disk itself can change it, and then others can't trust the result. They connect the disk through a write blocker, which lets them read it but stops anything from being written. Then they make a forensic image, an exact copy bit by bit, including the space where deleted files may still be. To show that the copy is exact, they calculate a hash of the original and of the copy. If both are the same, the content is the same. They write the hash down so they can check it again later. The original is locked away, and the chain of custody records who had it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "D (visitors' book) and C (temperature) are not serious options, so the real choice is only between A and B. It is also nearly the same case as monitoring gate statement 4."
+  },
+  "quiz::2": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "The question says 'customer program' and only option A repeats 'customer program', so it can be matched by words."
+  },
+  "quiz::4": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "C: 'an attack that the records could prove wrong' can be read as if the attack is proven wrong, not the idea. Better: 'An idea that the records could prove wrong'."
+  },
+  "quiz::5": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nearly the same question as the packet-analysis guess item, whose explanation already gave this answer."
+  }
+ },
+ "hints": {
+  "aegis.secplus.monitoring-tools::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "The four note types match the four buckets one to one, so it narrows items, but the learner still has to imagine the answer. 'A copy of a message' could be mixed up with 'Event messages'."
+  },
+  "aegis.secplus.monitoring-tools::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good method. The sentence 'what you would still not know if you had only the lighter one' is long for a second-language reader."
+  },
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a useful order of checks: place, time, then encryption."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "MED",
+   "note": "A router doesn't need the text of a plain HTTP page (8), the name in an unencrypted DNS question (5) or the total amount of data (1), so the test points to Hidden, but all three are Readable. It never asks whether that part was encrypted."
+  },
+  "aegis.secplus.records-and-hunting::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "'Put your finger on the verb' is an idiom, and 'who was in a position to notice' sounds like a person, not a record. 'Which record could notice that?' is clearer."
+  },
+  "aegis.secplus.records-and-hunting::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Clear test that sends the learner back to the listed facts."
+  },
+  "aegis.secplus.evidence::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Clear; makes the learner calculate the time left."
+  },
+  "aegis.secplus.evidence::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "'Held up' can mean robbed or lifted, and 'neighbours' sounds like people next door. 'Imagine that you are delayed' and 'two steps next to each other' are clearer."
+  }
+ },
+ "glossary": {
+  "syslog": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "snmp": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "flowrecord": {
+   "severity": "LOW",
+   "note": "The example (one laptop sending 40 GB to an unknown address) is close to monitoring gate statement 4. NetFlow and IPFIX are formats, not other names for a flow record."
+  },
+  "packetcapture": {
+   "severity": "LOW",
+   "note": "'Shows exactly what was sent' and 'can't show encrypted content' seem to contradict each other in one sentence."
+  },
+  "portmirroring": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "monitoringagent": {
+   "severity": "LOW",
+   "note": "'Agentless' is listed as another name but it is the opposite."
+  },
+  "scap": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "metadata": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "threathunting": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "volatiledata": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "forensicimage": {
+   "severity": "LOW",
+   "note": "'Deleted files may still lie' can confuse: 'lie' also means not telling the truth. 'May still be' is simpler."
+  },
+  "writeblocker": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "chainofcustody": {
+   "severity": "LOW",
+   "note": "'Doubt whether the evidence was changed' is hard to follow; say 'then nobody can be sure that the evidence is unchanged'."
+  },
+  "legalhold": {
+   "severity": "LOW",
+   "note": "The example doesn't mention the dispute, so it looks like ordinary storage of mail."
+  },
+  "ediscovery": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "rootcause": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

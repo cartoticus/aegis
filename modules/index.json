@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.18.0",
+  "generated_for": "AEGIS 1.19.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -498,6 +498,44 @@
       "prerequisites": [
         "isc2.cc.d5.security-awareness",
         "isc2.cc.data-handling"
+      ]
+    },
+    {
+      "file": "secplus-monitoring-tools.arc-module.json",
+      "id": "aegis.secplus.monitoring-tools",
+      "title": "Monitoring Tools: The Lightest Source That Answers",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d5.logging-monitoring"
+      ]
+    },
+    {
+      "file": "secplus-records-and-hunting.arc-module.json",
+      "id": "aegis.secplus.records-and-hunting",
+      "title": "The Right Record, and Hunting Without an Alarm",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "aegis.secplus.monitoring-tools",
+        "isc2.cc.d2.triage-escalation"
+      ]
+    },
+    {
+      "file": "secplus-evidence.arc-module.json",
+      "id": "aegis.secplus.evidence",
+      "title": "Evidence: Collect It So That Others Can Trust It",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d2.incident-response"
+      ]
+    },
+    {
+      "file": "secplus-packet-analysis.arc-module.json",
+      "id": "aegis.secplus.packet-analysis",
+      "title": "Packet Analysis: What a Capture Can Tell You",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.core-protocols",
+        "isc2.cc.d5.encryption-fundamentals"
       ]
     }
   ]

@@ -1,0 +1,180 @@
+{
+  "id": "aegis.secplus.packet-analysis",
+  "version": "1.0.0",
+  "domain": "Beyond the CC",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.core-protocols",
+    "isc2.cc.d5.encryption-fundamentals"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-86",
+      "ietf-rfc9293",
+      "ietf-rfc9849",
+      "cisa-visibility",
+      "wireshark-wiki"
+    ]
+  },
+  "content": {
+    "title": "Packet Analysis: What a Capture Can Tell You",
+    "prequestion": {
+      "prompt": "Before reading: with permission, you record all traffic between a laptop and a website that uses HTTPS. What can you learn from the recording?",
+      "options": [
+        "Everything, including the password",
+        "Nothing at all, because it is encrypted",
+        "Which address the laptop contacted, when, and how much was sent",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Encryption hides the content of the packets. But somebody who records can still see that packets pass, and where they are going.",
+      "why_not": [
+        "HTTPS is made to protect the content from everybody on the way. The person who records is on the way too.",
+        "The content is hidden, but the outside of each packet isn't. The lesson shows how much that can tell you.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## A recording of the network\n\nA **packet capture** is a recording of network traffic, packet by packet. It is often saved as a **PCAP** file. Two free tools are well known. **tcpdump** is typed on a command line and suits a server without a screen. **Wireshark** shows the packets in a window, explains each part and can filter the list. A recording made with one can be opened in the other.\n\nThe network attacks topic calls this *sniffing*, seen from the attacker's side. Defenders use the same tools to find faults and to investigate.\n\n## First: may you?\n\nA capture can hold passwords, messages and health data. **Record only with permission**, on a network that you are responsible for. Record as little as possible, for as short a time as possible, and store the file like any other sensitive data. The law and the organization's rules both matter.\n\n## The place decides\n\nA capture shows only what passes the place of recording, while you are recording. A switch sends traffic only where it needs to go, so a laptop connected to a network socket in the wall sees mostly its own packets.\n\nSo think before you start: which way does the traffic take? Then record there, for example at the port to the internet, using port mirroring.\n\nThree things are therefore missing from any capture:\n\n- traffic that took another way,\n- traffic from before or after the recording,\n- things that happen inside a computer and never travel, such as starting a program.\n\n## Envelope and letter\n\nEach packet is like a letter in an envelope. On the envelope are the two **IP addresses** and the **ports**, the numbers that say which service is meant. The network needs them, so they are readable. The letter is the content. Without encryption, you can read that too. With HTTPS or another encrypted protocol, you see only meaningless characters.\n\nEven then you learn a lot: who talked to whom, when, how often, and how much was sent. A computer that sends far more at night than during the day deserves a question, whatever it sends.\n\nWhat about the name of the website? It can often be read in two places: in the DNS question, and in the first message that sets up the encryption. Newer methods can encrypt both. Don't count on finding the name, and don't count on it being hidden.\n\nWith a VPN, the whole letter with its envelope is encrypted and put into a second envelope. That one shows only the sender and the VPN's server. This is true from the place where the VPN begins, for example on the laptop or at the router.\n\n## Reading a short exchange\n\nHere is a simplified list. Real tools show addresses instead of these words. The laptop is 10.0.0.7, the DNS server is 10.0.0.1, and the web server turns out to be 203.0.113.9.\n\n```\n1 laptop > DNS: shop.example?\n2 DNS > laptop: 203.0.113.9\n3 laptop > server: SYN\n4 server > laptop: SYN, ACK\n5 laptop > server: ACK\n6 laptop > server: TLS begins\n```\n\nLines 1 and 2 turn the name into an address. Lines 3 to 5 are the **TCP handshake**: \"May I talk to you?\", \"Yes, and may I talk to you?\", \"Yes.\" In line 6, the two begin to agree on encryption. A few packets later, the content can't be read any more.\n\nIf line 3 is repeated again and again without an answer, the server is off, or something on the way drops the packets, such as a firewall. If **RST** comes back, the connection is refused, by the server or by a firewall in front of it. Such small signs often solve the problem.\n\n## Worked example\n\nIn a library, the self-service machine for returning books stops working every afternoon. The maker blames the network. The library blames the maker.\n\nWith the director's permission, a technician records the traffic at the machine's switch port for twenty minutes. The content is encrypted, but he doesn't need it. At 2:10 the machine sends a SYN to the maker's server, and an RST comes back from the server's address. It tries again, with the same result. Something refuses the connection. Is it the library's own firewall? He checks its log, and it blocked nothing. So the refusal probably comes from further away.\n\nHe sends the maker these few lines, without any reader's data. The maker finds that its firewall refuses more than fifty connections at once, and raises the limit. The technician deletes the file."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "With permission, a technician records the traffic at a hotel for one hour, from 2 to 3 pm. She records just inside the router, where all traffic between the hotel and the internet passes. All guests and staff use the hotel's Wi-Fi or cables. Can she find each of these things in the recording?\n• Readable: it passed that place during the hour, and this part isn't encrypted.\n• Hidden by encryption: it passed that place during the hour, but this part is encrypted.\n• Not recorded: it didn't pass that place during the hour.",
+    "hints": [
+      "Follow each thing on its way, like a parcel. Does it come past the technician at all, and is she recording at that moment? Only then think about encryption.",
+      "For each case, name the exact piece of information that is asked for. Then ask of that piece alone: did anything encrypt it before it reached the technician?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Readable": [
+          "The IP address of the HTTPS server that the reception computer contacted at 2:05",
+          "The text on a web page that a guest opened over plain HTTP at 2:20",
+          "How much a guest's phone sent to an HTTPS photo site between 2:30 and 2:40",
+          "The name that a tablet asked an internet DNS server for at 2:50, without encryption"
+        ],
+        "Hidden by encryption": [
+          "The text that the manager sent through a form on an HTTPS page at 2:15",
+          "What a guest wrote to a friend in another town in an encrypted chat at 2:25",
+          "The title of a report that the office computer sent to the head office at 2:45, through the VPN program on that computer"
+        ],
+        "Not recorded": [
+          "The list of dishes that the office computer sent to the printer in the kitchen, through the switch that both are plugged into, at 2:10",
+          "The address of the server from which a guest downloaded a film at 11 that morning",
+          "The names of the photos that a clerk copied from a USB stick to his own computer at 2:35"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Readable, Hidden by encryption, Not recorded}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Take a sheet of paper and an envelope, or draw them. Write a short message on the sheet, and an address and sender on the envelope. Close it. Beside the envelope, list what a postal worker can learn without opening it. Then add what they could learn by seeing a hundred such envelopes in one week.",
+    "calibration_question": "Before checking against the reading: did your second list contain something about habits or amounts that one envelope alone doesn't show?",
+    "accessible_equivalent": "Describe a closed letter aloud. Say what a postal worker can learn from the outside of one letter, and what more a hundred letters in one week would show."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.packet-analysis.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a recording of network traffic is often saved as a ______ file. The first packet of a TCP handshake is called ______. A well-known free tool that shows packets in a window is called ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "pcap",
+            "pcapng"
+          ],
+          [
+            "syn"
+          ],
+          [
+            "wireshark"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "PCAP is the usual file format, SYN opens the TCP handshake, and Wireshark shows the packets in a window. On a command line, tcpdump does the recording."
+    },
+    {
+      "id": "aegis.secplus.packet-analysis.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "A laptop opens a website over HTTPS for the first time, using TCP. Put the steps in the order in which a capture shows them.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "The laptop asks DNS for the address of the name",
+          "The DNS answer arrives with the address",
+          "The laptop sends SYN to that address",
+          "The server answers with SYN, ACK",
+          "The laptop sends ACK",
+          "The two sides agree on encryption"
+        ]
+      },
+      "accessible_equivalent": "The same steps as a keyboard-reorderable list with 'move up' / 'move down' controls and screen-reader-announced positions; scored identically as kendall_tau.",
+      "explanation": "First the name becomes an address. Then the TCP handshake opens the connection: SYN, SYN-ACK, ACK. Only then do the two sides agree on encryption."
+    },
+    {
+      "id": "aegis.secplus.packet-analysis.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague says, \"All traffic is encrypted today, so a capture is useless.\" Explain what a capture still shows, what it can't show, why the place of recording matters, and what you need before you start.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "address",
+          "when",
+          "how much",
+          "content",
+          "encrypt",
+          "place",
+          "permission",
+          "pass"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The content is encrypted, but you still see the addresses, when packets were sent, and how much. The capture shows only traffic that passes the place of recording while you record. Before you start, you need permission, because the file may hold private data."
+    }
+  ]
+}

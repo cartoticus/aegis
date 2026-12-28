@@ -1,6 +1,6 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.8.0",
+  "registry_version": "1.9.0",
   "last_reviewed": "2026-12-27",
   "sources": [
     {
@@ -204,7 +204,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d2.bcdr"
+        "cc.d2.bcdr",
+        "aegis.security-plus"
       ],
       "notes": "Final April 2025; supersedes Rev. 2. Frames incident response through the six CSF 2.0 functions rather than a stand-alone lifecycle. Verified 26 Nov 2026."
     },
@@ -216,7 +217,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d2.bcdr"
+        "cc.d2.bcdr",
+        "aegis.security-plus"
       ],
       "notes": "Playbook concept and phase structure; paraphrase only."
     },
@@ -278,7 +280,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d5.security-ops"
+        "cc.d5.security-ops",
+        "aegis.security-plus"
       ],
       "notes": "Final 2006 and still the current final as of 26 Nov 2026. SP 800-92 Rev. 1 (Cybersecurity Log Management Planning Guide) exists only as an initial public draft (Oct 2023); re-check before citing the draft."
     },
@@ -290,7 +293,8 @@
       "tier": "A",
       "license": "Public guidance (joint government publication); paraphrase",
       "domains": [
-        "cc.d5.security-ops"
+        "cc.d5.security-ops",
+        "aegis.security-plus"
       ],
       "notes": "August 2024. Centralised logging, time synchronisation, log protection and retention."
     },
@@ -1175,6 +1179,138 @@
         "aegis.security-plus"
       ],
       "notes": "16 September 2026. What decoys are and why they help. The guide it announces could not be opened, so it is not cited."
+    },
+    {
+      "id": "ietf-rfc5424",
+      "title": "RFC 5424 — The Syslog Protocol",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc5424",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "March 2009. Event messages; time, host and program in the header; eight severities from emergency to debug."
+    },
+    {
+      "id": "ietf-rfc6632",
+      "title": "RFC 6632 — An Overview of the IETF Network Management Standards",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc6632",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "June 2012. SNMP polling, traps, and why version 3; syslog; IPFIX and NetFlow version 9."
+    },
+    {
+      "id": "ietf-rfc7011",
+      "title": "RFC 7011 — Specification of the IP Flow Information Export (IPFIX) Protocol",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc7011",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "September 2013. What a flow and a flow record are."
+    },
+    {
+      "id": "ietf-rfc9293",
+      "title": "RFC 9293 — Transmission Control Protocol (TCP)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9293",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "August 2022, replaces RFC 793. Three-way handshake; a reset answers a connection that does not exist."
+    },
+    {
+      "id": "ietf-rfc9849",
+      "title": "RFC 9849 — TLS Encrypted Client Hello",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9849",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "March 2026. The site name can be hidden; IP addresses and unencrypted DNS questions stay visible."
+    },
+    {
+      "id": "cisa-visibility",
+      "title": "Enhanced Visibility and Hardening Guidance for Communications Infrastructure (CISA, NSA, FBI and partners)",
+      "publisher": "CISA and partners",
+      "url": "https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure",
+      "tier": "A",
+      "license": "Public guidance (joint government publication); paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "4 December 2024. Flow monitoring, packet capture where appropriate, central logs, only SNMP version 3."
+    },
+    {
+      "id": "nist-sp800-126r4",
+      "title": "NIST SP 800-126 Rev. 4 — The Technical Specification for SCAP 1.4",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/126/r4/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Final June 2026. Only the landing page was read: what SCAP is for."
+    },
+    {
+      "id": "nist-sp800-86",
+      "title": "NIST SP 800-86 — Guide to Integrating Forensic Techniques into Incident Response",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "August 2006. Volatile data first, custody log, work on a copy, compare digests, bit stream image. Use for ideas, not tools. Its chapters on file times and network traffic could not be opened."
+    },
+    {
+      "id": "nist-ir8354",
+      "title": "NIST IR 8354 — Digital Investigation Techniques: A NIST Scientific Foundation Review",
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "November 2022. File times and their limits, wrong clocks, hashes, memory that changes, deleted files."
+    },
+    {
+      "id": "hhs-litigation-holds",
+      "title": "HHS Policy for Litigation Holds",
+      "publisher": "US Department of Health and Human Services",
+      "url": "https://www.hhs.gov/digital/governance/it-policy-archive/litigation-holds.html",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Archived policy. Use only for the idea: keep relevant data and suspend normal deletion."
+    },
+    {
+      "id": "wireshark-wiki",
+      "title": "Wireshark Wiki — Capture Setup",
+      "publisher": "Wireshark Foundation",
+      "url": "https://wiki.wireshark.org/CaptureSetup",
+      "tier": "C",
+      "license": "GNU GPL; paraphrase only",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Permission before capturing; what a computer on a switch can see; port mirroring."
     }
   ],
   "restricted_do_not_source": [

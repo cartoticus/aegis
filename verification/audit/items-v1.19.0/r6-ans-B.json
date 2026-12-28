@@ -1,0 +1,76 @@
+{
+ "reviewer": "B",
+ "items": {
+  "aegis.secplus.packet-analysis::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The explanation is true and gives away no gate answer by itself. Nit: its lines do not say which option they mean; the first line seems to answer B and the second A, so if they are shown in A, B, C order, a literal reader may match them wrongly."
+  },
+  "aegis.secplus.packet-analysis::gate": {
+   "answer": {
+    "1": "Readable",
+    "2": "Not recorded",
+    "3": "Readable",
+    "4": "Not recorded",
+    "5": "Readable",
+    "6": "Not recorded",
+    "7": "Readable",
+    "8": "Hidden by encryption",
+    "9": "Hidden by encryption",
+    "10": "Hidden by encryption"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "I found one answer for each statement. Nits: in 1, 'how much' is something you add up, not text you read, so 'Readable' feels slightly odd; the bucket text 'this part isn't encrypted' does settle it. In 9, the learner must notice that 'on that computer' means the VPN begins before the router; the lesson prepares this. Lesson: the word 'port' has two meanings (a number for a service under 'Envelope and letter'; a physical socket in 'the port to the internet' and 'switch port'), and the socket meaning comes first without explanation. 'Port mirroring' is also never explained; one short sentence (the switch sends a copy of the traffic to the recorder) would help a beginner. No false statements found, and it does not simply repeat the sniffing topic."
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d1.cloze": {
+   "answer": [
+    "PCAP",
+    "SYN",
+    "Wireshark"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d7.order": {
+   "answer": [
+    "B",
+    "A",
+    "D",
+    "E",
+    "C",
+    "F"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.packet-analysis::aegis.secplus.packet-analysis.d30.freerecall": {
+   "answer": "A capture is still useful. Encryption hides the content, such as passwords and messages, but the outside of each packet stays readable: which addresses talked, the ports, when, how often and how much. With a VPN you see only the sender and the VPN server. A capture can't show things that happen only inside a computer, traffic from before or after the recording, or traffic that took another way. So the place matters: on a switch, a laptop sees mostly its own packets, so record where the traffic passes, for example at the internet connection. Before you start, you need permission and a network you are responsible for. Record little, for a short time, and store the file safely.",
+   "confidence": 4,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.packet-analysis::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a good order of work: place, time, then encryption. Nit: 'come past the technician' is a picture; a literal reader should understand the place where she records."
+  },
+  "aegis.secplus.packet-analysis::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Helps separate address, amount and content. It asks only about encryption, so a learner who opens it without using hint 0 could forget the place and time check for 2, 4 and 6."
+  }
+ }
+}
