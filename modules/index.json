@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.17.0",
+  "generated_for": "AEGIS 1.18.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -451,6 +451,53 @@
       "dag_branch": "aegis.security-plus",
       "prerequisites": [
         "isc2.cc.d5.logging-monitoring"
+      ]
+    },
+    {
+      "file": "secplus-ways-in.arc-module.json",
+      "id": "aegis.secplus.ways-in",
+      "title": "Ways In: From a Parcel Label to a Supplier",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d5.security-awareness"
+      ]
+    },
+    {
+      "file": "secplus-weaknesses.arc-module.json",
+      "id": "aegis.secplus.weaknesses",
+      "title": "Kinds of Weakness: Holes That a Patch Won't Close",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d5.system-hardening"
+      ]
+    },
+    {
+      "file": "secplus-device-protection.arc-module.json",
+      "id": "aegis.secplus.device-protection",
+      "title": "Protecting Computers and Phones",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "aegis.secplus.malware"
+      ]
+    },
+    {
+      "file": "secplus-network-access-control.arc-module.json",
+      "id": "aegis.secplus.network-access-control",
+      "title": "Network Access Control: Who May Plug In?",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.network-hardware",
+        "isc2.cc.wireless-security"
+      ]
+    },
+    {
+      "file": "secplus-email-data-decoys.arc-module.json",
+      "id": "aegis.secplus.email-data-decoys",
+      "title": "Email Checks, Data Filters and Decoys",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d5.security-awareness",
+        "isc2.cc.data-handling"
       ]
     }
   ]

@@ -1,0 +1,196 @@
+{
+  "id": "aegis.secplus.device-protection",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.system-hardening",
+    "aegis.secplus.malware"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-167",
+      "nist-sp800-124r2",
+      "nist-sp800-83r1",
+      "mitre-attack"
+    ]
+  },
+  "content": {
+    "title": "Protecting Computers and Phones",
+    "prequestion": {
+      "prompt": "Before reading: your company blocks 5,000 programs that are known to be harmful. A new harmful program appears this morning. What happens to it?",
+      "options": [
+        "It is blocked, because it is harmful",
+        "It runs, because it isn't on the list yet",
+        "It runs only on phones",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A list of bad programs can only name what somebody has already seen. A list of good programs works the other way round.",
+      "why_not": [
+        "The list doesn't know what is harmful. It only knows names and files that somebody has added.",
+        null,
+        "The kind of device doesn't matter here. What matters is whether the program is on the list.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two ways to keep a list\n\nWhich programs may run on a computer? There are two opposite answers.\n\n- A **block list** names what is forbidden. Everything else runs. It is easy to live with, but always one step behind, because somebody has to meet a harmful program before it can be listed.\n- An **allow list** names what is permitted. Everything else is stopped. A brand-new harmful program is stopped too, although nobody has ever seen it. But an approved program can still be misused. The price is work: each new program and many updates have to be approved, and somebody will be waiting for it.\n\nHow does an allow list recognize a program? A file name is easy to fake. A **digital signature** shows who made the file. A **hash**, the file's fingerprint, changes if even one character changes. Many organizations combine the two. They usually start in *watch mode*, which only writes down what would have been stopped, until the list is good enough.\n\n## In between: the sandbox\n\nBetween \"known good\" and \"known bad\" there is a large group of programs that nobody has judged yet. A **sandbox** is a closed-off place in which a program can run without touching anything real. You watch what it does: does it open other files, or call unknown addresses? It isn't perfect. Some malware notices the sandbox and behaves well until it is out.\n\n## Watching what runs\n\n**Antivirus** compares files with known malware, and often looks for suspicious behavior too. It judges each computer by itself.\n\n**Endpoint detection and response**, or **EDR**, goes further. *Endpoint* simply means a device that people work on, or a server. EDR records what programs do on all of them, looks for suspicious chains of events, and lets the security team act from a distance, for example by cutting one laptop off the network. **XDR** extends the idea beyond the devices, to email, cloud services and the network. Sellers use these names loosely, so ask what a product really does.\n\nNone of this runs itself. An alert that nobody reads protects nobody.\n\n## Phones\n\nPhones get lost, and they hold work and private life together. **Mobile device management**, or **MDM**, lets an organization set rules for them: a screen lock, encryption, updates, and which apps may be installed. It can refuse a phone whose protections were removed.\n\nWho owns the phone makes a difference:\n\n- **It belongs to the company:** the company may manage all of it, and erase all of it if it is lost.\n- **It belongs to the employee**, and is used for work too: work apps and work data live in a **separate, protected area**. The company manages that area only. If the phone is lost or the person leaves, it erases the area and not the holiday photos.\n\nThe company can also end the phone's sessions with email and other services, and refuse the lost phone from then on.\n\nErasing at a distance has a limit: the phone must be switched on and connected. So don't rely on it alone. A phone that was encrypted and locked from the start protects its data even if the command never arrives.\n\n## Worked example\n\nA small theater used a block list. In March, a ticket clerk opened a \"seating plan\" that was really a new trojan. No list knew it.\n\nNow the box office computers have an allow list, because they run the same six programs every day. After two weeks in watch mode, the list was ready. In the design workshop, somebody tries a new tool almost every week. An allow list there would mean daily requests, so unknown tools start in a sandbox first. EDR watches both rooms.\n\nIn May, a designer loses her own phone on a train. The theater erases its work area. The command arrives only the next morning, when somebody switches the phone on. But it was locked and encrypted, so the night didn't matter."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "A company has these four rules. \"Approved\" means that it is on the allow list. Go through them in order, and use the FIRST one that fits.\n1. The program is on the block list: block it.\n2. It is started from a USB stick: block it.\n3. It is on the allow list, and its file is exactly the approved one: let it run.\n4. Anything else: test it in the sandbox first.\nA case that doesn't mention the block list or a USB stick has nothing to do with them. Apply the rules as written, and decide what happens to each program.",
+    "hints": [
+      "Make four columns on paper: block list, USB stick, allow list, file matches. Fill in yes or no for each program before you decide anything.",
+      "Imagine that the rules are followed by a machine that can't be impressed. Which words in the case would it never look at?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Let it run": [
+          "The video call program is approved, and its file matches. It is on the hard disk, but nobody in this office has ever used it before",
+          "The approved accounting program, with a matching file, is started from the hard disk at midnight",
+          "An approved picture viewer has a matching file. It is on the hard disk of a new employee's computer"
+        ],
+        "Sandbox first": [
+          "The approved PDF reader is on the hard disk, but its file is no longer the one that was approved",
+          "The director needs a drawing tool within the hour. It is on neither list, and she has downloaded it to her disk",
+          "A game from a famous company has a valid signature. It isn't on any list, and it is on the hard disk",
+          "The approved browser on the hard disk updated itself last night. The new file hasn't been approved yet"
+        ],
+        "Block": [
+          "A remote control program is on the block list. The antivirus finds nothing wrong with it",
+          "The approved text editor has a matching file. A colleague starts it from the stick on his key ring",
+          "A chat program is still on the allow list, and since Monday it is on the block list as well"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Let it run, Sandbox first, Block}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, list six devices that you or your family use. For each, decide: would an allow list, a block list or a sandbox suit it best? Write one sentence on what would annoy the people who use it. Then choose the one that would hurt most if it were lost tonight, and write what should already be switched on.",
+    "calibration_question": "Before checking against the reading: for which device did you choose an allow list? How often does somebody install something new on it?",
+    "accessible_equivalent": "Name six devices aloud, choose the kind of list that suits each, and say what should already be switched on for the one whose loss would hurt most."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.device-protection.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a list that stops everything it doesn't name is called an ______ list. A closed-off place where an unknown program can be watched is a ______. Rules for an organization's phones are set with mobile device ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "allow",
+            "allowed",
+            "approved",
+            "allowlist",
+            "white"
+          ],
+          [
+            "sandbox",
+            "sand box",
+            "sandboxes"
+          ],
+          [
+            "management",
+            "management (mdm)",
+            "mdm"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "An allow list stops everything that isn't on it, a sandbox lets you watch safely, and MDM sets the rules for phones."
+    },
+    {
+      "id": "aegis.secplus.device-protection.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "An employee uses her own phone for work, with a separate work area that the company manages. She leaves it in a taxi. Select everything that really helps to protect the work data. Steps that were taken before the loss count too.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Erase the work area as soon as the phone is online",
+          "End the phone's sessions with email and other company services",
+          "The phone was locked and encrypted from the first day",
+          "Mark the phone as lost, so that it can no longer reach company files"
+        ],
+        "distractors": [
+          "Erase her private photos as well, to be safe",
+          "Wait a week, in case the driver calls",
+          "Rely on the erase command, even if the phone stays switched off",
+          "Install an antivirus program on the lost phone",
+          "Ask all other employees to restart their phones",
+          "Change the company's Wi-Fi name",
+          "Ask the taxi company to describe the phone",
+          "Put the phone's make on a block list"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Lock and encryption work even when the phone is offline. The rest cuts the phone off and removes the work data as soon as it can be reached. Her private data isn't the company's to erase."
+    },
+    {
+      "id": "aegis.secplus.device-protection.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a friend asks why anybody would use an allow list, when a block list is so much easier. Explain the difference with a brand-new harmful program, say what an allow list costs, and where you would use one.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "block",
+          "allow",
+          "new",
+          "known",
+          "approve",
+          "work",
+          "same",
+          "programs"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A block list stops only programs that are already known. An allow list stops a new harmful one too, because it isn't on the list. The cost is work: somebody has to approve new programs and updates. It suits computers that run the same few programs every day."
+    }
+  ]
+}

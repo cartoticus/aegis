@@ -1,0 +1,517 @@
+{
+ "reviewer": "C",
+ "items": {
+  "aegis.secplus.ways-in::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.ways-in::gate": {
+   "answer": {
+    "1": "Message or code",
+    "2": "Browser",
+    "3": "Message or code",
+    "4": "Supplier",
+    "5": "Remote access",
+    "6": "Supplier",
+    "7": "Browser",
+    "8": "Remote access",
+    "9": "Message or code",
+    "10": "Supplier"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Facts in the lesson are sound. Statements 1, 3 and 9 overlap a little with earlier phishing material, but sorting by first step is new."
+  },
+  "aegis.secplus.ways-in::aegis.secplus.ways-in.d1.cloze": {
+   "answer": [
+    "hole",
+    "quishing",
+    "land"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.ways-in::aegis.secplus.ways-in.d7.constructset": {
+   "answer": [
+    "B",
+    "C",
+    "I",
+    "L"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.ways-in::aegis.secplus.ways-in.d30.freerecall": {
+   "answer": "A valid signature proves who signed the update and that the file has not been changed since then. It doesn't prove that the content is harmless. In a supply chain attack, somebody breaks into the maker first and slips harmful code into the product before it is signed. The maker then signs it without noticing, so the check still succeeds on the customer's side. We can't inspect every maker, but we can limit the harm. The program should reach only the systems that it really needs, so that an attacker can't move on easily. The contract should also say that the maker must report a break-in quickly. A list of software components helps us to see whether we are affected.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.weaknesses::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.weaknesses::gate": {
+   "answer": {
+    "1": "Unknown to IT",
+    "2": "Open storage",
+    "3": "Secret in the code",
+    "4": "Unknown to IT",
+    "5": "No fix yet",
+    "6": "Secret in the code",
+    "7": "Unknown to IT",
+    "8": "No fix yet",
+    "9": "Secret in the code",
+    "10": "Open storage"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Two lesson nits: 'until one exists, keep very sensitive systems on a computer of their own' suggests that separation can end once a patch is out, but the next escape flaw is unknown, so it should be standing advice; and jailbreaking 'switches off the phone's own protection' is too absolute, 'removes important parts of' is more exact."
+  },
+  "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d1.cloze": {
+   "answer": [
+    "day",
+    "shadow",
+    "race"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d7.constructset": {
+   "answer": [
+    "E",
+    "F",
+    "I",
+    "L"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d30.freerecall": {
+   "answer": "Taking the line out changes only the newest version. The old one is still in the project's history, and ten people have copies on their computers. Somebody may already have copied the password, and we can't know who has seen it. So the first step is to make it worthless: cancel the old password in the database and issue a new one. After that, the line can be removed from the code. The new password must not be typed into the program again. It belongs in a secrets manager, a protected store that gives it to the program when it is needed. It is also wise to check the database logs for strange sign-ins.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.device-protection::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.device-protection::gate": {
+   "answer": {
+    "1": "Block",
+    "2": "Sandbox first",
+    "3": "Block",
+    "4": "Let it run",
+    "5": "Let it run",
+    "6": "Sandbox first",
+    "7": "Sandbox first",
+    "8": "Block",
+    "9": "Sandbox first",
+    "10": "Let it run"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.device-protection::aegis.secplus.device-protection.d1.cloze": {
+   "answer": [
+    "allow",
+    "sandbox",
+    "management"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.device-protection::aegis.secplus.device-protection.d7.constructset": {
+   "answer": [
+    "D",
+    "F",
+    "H",
+    "I"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "H is a measure from before the loss, but the prompt says that she has already left the phone in a taxi. A learner may leave H out because it is too late now. Say 'before or after the loss' in the prompt."
+  },
+  "aegis.secplus.device-protection::aegis.secplus.device-protection.d30.freerecall": {
+   "answer": "A block list names forbidden programs and lets everything else run. A brand-new harmful program isn't on it yet, so it starts without trouble. An allow list works the other way round: it names the approved programs and stops all others. The new program is stopped too, although nobody has ever seen it. The price is work. New programs and many updates have to be approved, and people sometimes wait for a tool that they need. I would use an allow list on computers that do the same few jobs every day, such as cash registers or box office computers. Where people try new tools every week, a sandbox and close monitoring fit better.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-access-control::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-access-control::gate": {
+   "answer": {
+    "1": "Staff network",
+    "2": "No access",
+    "3": "Staff network",
+    "4": "No access",
+    "5": "Guest network",
+    "6": "Guest network",
+    "7": "Repair network",
+    "8": "No access",
+    "9": "Repair network",
+    "10": "Guest network"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Lesson checked: 802.1X roles, the RADIUS and TACACS+ split, and the December 2025 TACACS+ over TLS standard are correct."
+  },
+  "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d1.cloze": {
+   "answer": [
+    "1X",
+    "TACACS+",
+    "portal"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d7.classify": {
+   "answer": {
+    "1": "Who are you?",
+    "2": "Where may you go?",
+    "3": "Are you healthy?",
+    "4": "Where may you go?",
+    "5": "Are you healthy?",
+    "6": "Who are you?",
+    "7": "Who are you?",
+    "8": "Are you healthy?"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d30.freerecall": {
+   "answer": "Your laptop has answered the question \"Are you healthy?\", because its updates are installed. It hasn't answered \"Who are you?\" in a way that we can accept: it isn't one of our devices and has no certificate from us. A healthy stranger is still a stranger, so it has no place in the staff network. We could put its hardware address on a list, but that would be weak proof. A device tells others its own address, and anyone can copy it and set it on a different laptop. What you can have is our guest network. It leads to the internet and to nothing else, so you can work without reaching our internal systems.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.email-data-decoys::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.email-data-decoys::gate": {
+   "answer": {
+    "1": "Decoy",
+    "2": "Data loss prevention",
+    "3": "Sender check (DMARC)",
+    "4": "Data loss prevention",
+    "5": "Web filter",
+    "6": "Web filter",
+    "7": "Sender check (DMARC)",
+    "8": "Decoy",
+    "9": "Web filter",
+    "10": "Decoy"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 5: a link in a text message is normally opened on a phone, perhaps on mobile data, where the company's web filter may not see it; 'on his work computer' would remove the doubt. Lesson nit: a DMARC pass means 'the message was authorized by this domain'; 'this domain is real' is loose, because the fraudster's look-alike is also 'real'."
+  },
+  "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d1.cloze": {
+   "answer": [
+    "SPF",
+    "DKIM",
+    "DMARC"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d7.classify": {
+   "answer": {
+    "1": "Honeyfile",
+    "2": "Honeytoken",
+    "3": "Honeytoken",
+    "4": "Honeypot",
+    "5": "Honeypot",
+    "6": "Honeyfile",
+    "7": "Honeytoken",
+    "8": "Honeypot"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d30.freerecall": {
+   "answer": "A decoy is something that looks valuable but has no real use, for example a file with a tempting name or an account that belongs to nobody. Because no one has a reason to touch it, any touch is unusual. It is true that nothing real was lost at that point. But the alert may mean that an attacker is already inside and is looking around, perhaps with a stolen account. The next file could be a real one, so we should quickly find out which account and computer were used. There are harmless reasons too, such as a backup program that reads every file, or a curious colleague. We should still check this, and not simply assume it.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::2": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::8": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::9": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.ways-in::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner trace the chain back to its start."
+  },
+  "aegis.secplus.ways-in::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Place and person of the first event separate the four groups; still needs understanding."
+  },
+  "aegis.secplus.weaknesses::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The repair points to the cause without naming a group."
+  },
+  "aegis.secplus.weaknesses::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good for settings, secrets and unknown tools; weaker for the no-fix cases (5, 8), where nobody at the customer could have done the decisive thing."
+  },
+  "aegis.secplus.device-protection::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A method that supports applying the rules in order."
+  },
+  "aegis.secplus.device-protection::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Teaches to ignore irrelevant detail without naming which."
+  },
+  "aegis.secplus.network-access-control::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Collecting the facts first is a sound method."
+  },
+  "aegis.secplus.network-access-control::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "It names the distractors of statements 3, 6, 9 and 10. Also, crossing out a job title removes the evidence in 1 and 3 ('assistant', 'drivers') that the person is staff, which rule 4 does ask about."
+  },
+  "aegis.secplus.email-data-decoys::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Direction and place separate the tools."
+  },
+  "aegis.secplus.email-data-decoys::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Leads to what each tool compares against."
+  }
+ },
+ "glossary": {
+  "quishing": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "wateringhole": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "supplychainattack": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "lotl": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "zeroday": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "shadowit": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "racecondition": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "vmescape": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "sideloading": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "allowlist": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "sandbox": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "edr": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "mdm": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "dot1x": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "tacacs": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "captiveportal": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "spf": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "dkim": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "dmarc": {
+   "severity": "LOW",
+   "note": "'others can't use the exact domain' is too absolute: anyone can still write it, but receivers that check DMARC will normally refuse the message. Suggest 'receivers can refuse mail that forges the exact domain'."
+  },
+  "honeypot": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "honeytoken": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

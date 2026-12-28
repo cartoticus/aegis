@@ -2,6 +2,15 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.18.0 — Dec 2026
+
+- **Four more Security+ topics:** ways in and suppliers, weaknesses that a patch does not close, protecting computers and phones, and email checks, data filters and decoys. The section now has eight.
+- **Network Access Control has a lesson.** It stays where it was, in Beyond the CC, and a tick you gave it stays too.
+- **Your CC readiness does not change.** None of these five topics is on the CC exam outline.
+- The Security+ Topics quiz has eight new questions, and the Beyond the CC quiz has one. None of them appears in the mixed CC exam.
+- The glossary has 21 new terms, such as zero-day, sandbox, DMARC and honeypot. They are left out of the vocabulary part of your readiness.
+- The Security+ map on the Cert Map is rated again: 4 objectives mostly, 14 partly and 9 only a little covered. Ways in, and protective tools, move up from a little to partly.
+
 ## v1.17.0 — Dec 2026
 
 - **New section: Security+ Topics.** It starts with four topics on attacks: malware, network attacks, web attacks, and stolen accounts with their warning signs. You find it in Domains, after AI Security.

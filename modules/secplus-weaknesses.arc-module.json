@@ -1,0 +1,193 @@
+{
+  "id": "aegis.secplus.weaknesses",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.system-hardening"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "owasp-top10-2025",
+      "nsa-cloud-data",
+      "nist-sp800-40r4",
+      "owasp-secrets",
+      "mitre-cwe",
+      "mitre-attack",
+      "nist-sp800-124r2"
+    ]
+  },
+  "content": {
+    "title": "Kinds of Weakness: Holes That a Patch Won't Close",
+    "prequestion": {
+      "prompt": "Before reading: every update is installed on your company's systems. Can there still be a hole that attackers know about?",
+      "options": [
+        "Yes, a hole can be known to attackers before its maker has a fix",
+        "No, that is what updates are for",
+        "Only if somebody uses a weak password",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "An update can only close holes that its maker knows about. Somebody else may find one first.",
+      "why_not": [
+        null,
+        "Updates close the holes that have been reported and repaired. They can't close one that the maker hasn't heard of.",
+        "A weak password is one kind of weakness, but the software itself can have holes too.",
+        null
+      ]
+    },
+    "reading_markdown": "## Patched, and still open\n\nYou already know the routine: keep a list of systems, install patches in time, compare with the baseline. This topic is about weaknesses that slip past that routine. Ask of each one: **why didn't patching help?**\n\n## Nobody has a fix yet\n\nA **zero-day** is a flaw that attackers use before its maker has a fix. The maker has had zero days to repair it. You can't install a patch that doesn't exist, but you aren't helpless:\n\n- switch off the feature that has the flaw, or take the system off the internet\n- let fewer people and systems reach it\n- watch it more closely than usual\n- follow the maker's news, and install the fix as soon as it appears.\n\nGood habits from before help as well. If the attacker lands on a system with few rights and few connections, the flaw is worth less.\n\n## A secret in the code\n\nPrograms need passwords and keys, for example to reach a database. Some developers type them directly into the code. From there they spread: to every colleague, every copy, and sometimes a public website for code. Automatic searches find them there within minutes. A stolen cloud key is quickly used, for example to run computers at the owner's cost.\n\nDeleting the line isn't enough. The old version is still in the project's history, and somebody may already have copied it. So first make the secret worthless: **cancel it and issue a new one**. Then remove it, and keep the new one in a **secrets manager**, a protected store that hands it to the program when it is needed.\n\n## Storage open to everyone\n\nCloud storage is easy to share, and that is the trouble. One wrong setting, and a folder of customer files can be read by anyone who finds its address. No break-in is needed, and nothing is broken. The large providers let you block public access for the whole organization and allow single exceptions. Do that first.\n\n## Something that nobody told IT about\n\nA team wants to work, and the official way is slow. So somebody signs up for a free online tool, or puts a small server under a desk. This is **shadow IT**: technology used for work without the IT team's knowledge. Usually nobody means any harm. But nobody updates it, backs it up or closes the accounts of people who leave. Forbidding it is only half an answer. Ask why it was needed, and offer something that is as easy.\n\n## Three more to recognize\n\n- **Race condition:** a program checks something and uses it a moment later. If somebody changes it in between, the check is worth nothing. Imagine a cash machine that checks the balance for two withdrawals at the same time, and says yes to both.\n- **Virtual machine escape:** several virtual computers share one real one and shouldn't notice each other. In an escape, an attacker breaks out of one and reaches the real computer below, and so perhaps all the others. Patches help here, but only against escapes that are already known. So keep very sensitive systems on a computer of their own.\n- **Phones without their protections:** some owners remove the built-in limits, which is called **jailbreaking** or **rooting**. Others install apps from outside the official store, which is called **sideloading**. The first removes important parts of the phone's own protection. The second skips the store's checks.\n\n## Worked example\n\nA travel agency is told that its booking data is for sale. All systems are patched. The team goes through the questions.\n\n*Was there a flaw without a fix?* The maker of the booking system knows of none, and nobody else has reported one. *Was storage open?* The settings show that nothing is public. *Is there a tool that nobody told IT about?* The team asks every department, and checks which sites the office computers use. It finds none.\n\n*Was there a secret in the code?* Yes. In May, a developer had put a test program on a public website, with the database password inside. He noticed it an hour later and deleted the file. The password stayed the same.\n\nNow it is changed, and the next one goes into a secrets manager. The patches were never the problem."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Each finding explains why a patch didn't help. Sort by that reason.\n• No fix yet: attackers use a flaw that the maker hasn't repaired.\n• Secret in the code: a password or key was written into a program.\n• Open storage: files can be read by anyone, because of a setting.\n• Unknown to IT: people use something for work that the IT team hasn't heard of.",
+    "hints": [
+      "For each case, imagine that you are called in to repair it. Write down the first thing that you would change, and only then look at the groups.",
+      "Finish this sentence for each case: \"This would not have happened if, a month ago, somebody had …\" Then see which cases end in the same way."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "No fix yet": [
+          "Hospitals report break-ins through their newest, fully updated firewalls. The company that builds them learns of it from the news",
+          "The maker of a mail server writes: \"Please switch off the calendar for now. We are working on it.\" Break-ins have already begun"
+        ],
+        "Secret in the code": [
+          "To save time, a trainee writes the mail server's sign-in straight into the script that sends the weekly menu. Everyone in the firm can open that script",
+          "Someone takes a children's toy app apart and finds the key to the maker's whole customer database",
+          "A printer's own software contains a fixed service password. It is the same in every printer of that model"
+        ],
+        "Open storage": [
+          "A newspaper types a web address and sees 40,000 scanned passports. It needed no password, and no flaw was used",
+          "To share one film with a customer, someone sets a whole cloud folder to \"anyone\". The contracts lie in the same folder"
+        ],
+        "Unknown to IT": [
+          "A warehouse bought its own cameras in a supermarket and put them on the office Wi-Fi. They turn up when somebody counts the devices",
+          "The drivers have been arranging their routes in a private messenger group since spring. The IT team first reads about it in a customer's complaint",
+          "A manager uses a private account with a translation site for contracts. The administrator hears about it by chance over lunch"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {No fix yet, Secret in the code, Open storage, Unknown to IT}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Away from the screen, take a sheet and write \"All patches are installed\" in the middle. Around it, draw four ways in which data could still get out: a flaw without a fix, a secret in code, open storage, and something IT doesn't know about. For each, write who would notice first, and what they would do in the first hour.",
+    "calibration_question": "Before checking against the reading: in which of the four did you write \"delete it\"? Would that have been enough?",
+    "accessible_equivalent": "Say aloud the four ways in which data could still get out, who would notice each first, and what they would do in the first hour."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.weaknesses.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: a flaw that attackers use before there is a fix is called a zero-______. Technology that is used for work without the IT team's knowledge is called ______ IT. When a program checks something and it changes before it is used, that is a ______ condition.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "day",
+            "days"
+          ],
+          [
+            "shadow"
+          ],
+          [
+            "race"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The maker has had zero days to fix it, shadow IT stays in the dark, and in a race condition somebody is faster than the program."
+    },
+    {
+      "id": "aegis.secplus.weaknesses.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Attackers use a flaw in your company's file-sharing server. Its maker is still working on a fix. Select everything that helps today.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Make the server reachable only through the VPN",
+          "Switch off the feature that has the flaw",
+          "Watch the server's logs more closely and set alerts",
+          "Reduce what the server is allowed to reach in your network"
+        ],
+        "distractors": [
+          "Install last month's updates again",
+          "Wait for the next regular maintenance day",
+          "Ask everyone to choose a longer password",
+          "Give the server a new name",
+          "Run a scan for missing patches",
+          "Tell the staff not to open attachments",
+          "Buy a second server of the same kind",
+          "Restart the server every night"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Without a patch, you can still make the flaw harder to reach, remove the part that has it, notice an attack sooner, and limit what the attacker gains."
+    },
+    {
+      "id": "aegis.secplus.weaknesses.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague finds a database password in a program that ten people work on. He says, \"I'll take the line out, then it's fine.\" Explain why removing the line isn't enough, what has to happen first, and where the new password belongs.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "history",
+          "copied",
+          "change",
+          "new",
+          "password",
+          "secrets",
+          "manager",
+          "old"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The old version is still in the project's history, and somebody may have copied the password already. First cancel it and change it to a new one. Keep the new password in a secrets manager, not in the code."
+    }
+  ]
+}

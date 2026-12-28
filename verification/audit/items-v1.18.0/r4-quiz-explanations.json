@@ -1,0 +1,11 @@
+{
+ "quiz::1": "Anyone can put a sticker over a real code. Phishing with QR codes is called <b>quishing</b>.",
+ "quiz::2": "In a <b>supply chain attack</b>, the trusted partner is the way in. What the account can reach decides how far the attacker gets.",
+ "quiz::3": "A <b>zero-day</b> has no patch, but you can still make it harder to reach and watch it closely.",
+ "quiz::4": "Old versions stay in the project's history, and somebody may have copied the password. Make it worthless first.",
+ "quiz::5": "An <b>allow list</b> stops everything that hasn't been approved. A block list or a virus list can only name what is already known, and open ports say nothing about programs.",
+ "quiz::6": "With <b>mobile device management</b>, work data can live in its own area. On a private phone, the company manages only that area.",
+ "quiz::7": "<b>DMARC</b> confirms the domain that is written in the message. It doesn't know that you expected another one.",
+ "quiz::8": "A <b>decoy</b> has no real use, so any touch is unusual. It can be harmless, but check.",
+ "quiz::9": "<b>Network access control</b> asks whether a device is healthy, and also whose it is. A visitor's healthy laptop still belongs on the guest network."
+}

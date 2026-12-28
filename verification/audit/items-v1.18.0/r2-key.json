@@ -1,0 +1,372 @@
+{
+ "items": {
+  "aegis.secplus.ways-in::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.ways-in::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Message or code",
+    "2": "Message or code",
+    "3": "Supplier",
+    "4": "Remote access",
+    "5": "Supplier",
+    "6": "Browser",
+    "7": "Browser",
+    "8": "Remote access",
+    "9": "Message or code",
+    "10": "Supplier"
+   }
+  },
+  "aegis.secplus.ways-in::aegis.secplus.ways-in.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "hole",
+     "holes",
+     "watering hole"
+    ],
+    [
+     "quishing",
+     "qr phishing",
+     "qr code phishing"
+    ],
+    [
+     "land"
+    ]
+   ]
+  },
+  "aegis.secplus.ways-in::aegis.secplus.ways-in.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "B",
+    "C",
+    "I",
+    "L"
+   ]
+  },
+  "aegis.secplus.weaknesses::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "aegis.secplus.weaknesses::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Unknown to IT",
+    "2": "Open storage",
+    "3": "Secret in the code",
+    "4": "Secret in the code",
+    "5": "Unknown to IT",
+    "6": "No fix yet",
+    "7": "Secret in the code",
+    "8": "No fix yet",
+    "9": "Unknown to IT",
+    "10": "Open storage"
+   }
+  },
+  "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "day",
+     "days"
+    ],
+    [
+     "shadow"
+    ],
+    [
+     "race"
+    ]
+   ]
+  },
+  "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "E",
+    "F",
+    "I",
+    "L"
+   ]
+  },
+  "aegis.secplus.device-protection::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "aegis.secplus.device-protection::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Block",
+    "2": "Sandbox first",
+    "3": "Block",
+    "4": "Let it run",
+    "5": "Let it run",
+    "6": "Sandbox first",
+    "7": "Sandbox first",
+    "8": "Block",
+    "9": "Sandbox first",
+    "10": "Let it run"
+   }
+  },
+  "aegis.secplus.device-protection::aegis.secplus.device-protection.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "allow",
+     "allowed",
+     "approved",
+     "allowlist",
+     "white"
+    ],
+    [
+     "sandbox",
+     "sand box",
+     "sandboxes"
+    ],
+    [
+     "management",
+     "management (mdm)",
+     "mdm"
+    ]
+   ]
+  },
+  "aegis.secplus.device-protection::aegis.secplus.device-protection.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "C",
+    "E",
+    "G",
+    "K"
+   ]
+  },
+  "aegis.secplus.network-access-control::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.network-access-control::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Staff network",
+    "2": "No access",
+    "3": "Staff network",
+    "4": "No access",
+    "5": "Guest network",
+    "6": "Guest network",
+    "7": "Repair network",
+    "8": "No access",
+    "9": "Repair network",
+    "10": "Guest network"
+   }
+  },
+  "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "1x",
+     "1 x",
+     "1-x",
+     "802.1x"
+    ],
+    [
+     "tacacs+",
+     "tacacs",
+     "tacacs plus"
+    ],
+    [
+     "portal",
+     "portals"
+    ]
+   ]
+  },
+  "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Who are you?",
+    "2": "Where may you go?",
+    "3": "Are you healthy?",
+    "4": "Where may you go?",
+    "5": "Are you healthy?",
+    "6": "Who are you?",
+    "7": "Who are you?",
+    "8": "Are you healthy?"
+   }
+  },
+  "aegis.secplus.email-data-decoys::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "aegis.secplus.email-data-decoys::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Decoy",
+    "2": "Web filter",
+    "3": "Data loss prevention",
+    "4": "Sender check (DMARC)",
+    "5": "Data loss prevention",
+    "6": "Sender check (DMARC)",
+    "7": "Web filter",
+    "8": "Decoy",
+    "9": "Web filter",
+    "10": "Decoy"
+   }
+  },
+  "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "spf"
+    ],
+    [
+     "dkim"
+    ],
+    [
+     "dmarc"
+    ]
+   ]
+  },
+  "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Honeyfile",
+    "2": "Honeytoken",
+    "3": "Honeytoken",
+    "4": "Honeypot",
+    "5": "Honeypot",
+    "6": "Honeyfile",
+    "7": "Honeytoken",
+    "8": "Honeypot"
+   }
+  },
+  "quiz::1": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  },
+  "quiz::2": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::3": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::4": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::5": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::6": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::7": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  },
+  "quiz::8": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::9": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  }
+ },
+ "recall": {
+  "aegis.secplus.ways-in::aegis.secplus.ways-in.d30.freerecall": {
+   "required_keywords": [
+    "signature",
+    "maker",
+    "update",
+    "inside",
+    "access",
+    "limit",
+    "contract",
+    "supplier"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d30.freerecall": {
+   "required_keywords": [
+    "history",
+    "copied",
+    "change",
+    "new",
+    "password",
+    "secrets",
+    "manager",
+    "old"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.device-protection::aegis.secplus.device-protection.d30.freerecall": {
+   "required_keywords": [
+    "block",
+    "allow",
+    "new",
+    "known",
+    "approve",
+    "work",
+    "same",
+    "programs"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d30.freerecall": {
+   "required_keywords": [
+    "healthy",
+    "who",
+    "known",
+    "address",
+    "copy",
+    "certificate",
+    "guest",
+    "internet"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d30.freerecall": {
+   "required_keywords": [
+    "decoy",
+    "nobody",
+    "reason",
+    "touch",
+    "inside",
+    "real",
+    "alarm",
+    "backup"
+   ],
+   "min_correct": 5
+  }
+ }
+}

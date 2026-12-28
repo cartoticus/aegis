@@ -1,0 +1,183 @@
+{
+ "quishing": {
+  "term": "Quishing",
+  "also": [
+   "QR code phishing"
+  ],
+  "definition": "Phishing with a QR code instead of a visible link.",
+  "why": "You can't read where the code leads, and it moves you to your phone, away from the protection of your work computer.",
+  "example": "A fake parcel notice on your door with a code for \"new delivery\"."
+ },
+ "wateringhole": {
+  "term": "Watering Hole Attack",
+  "also": [
+   "watering hole"
+  ],
+  "definition": "Infecting a website that the intended victims visit anyway.",
+  "why": "The victims do nothing unusual, so warnings about strange messages don't help.",
+  "example": "A hacked site of a trade fair that waits for engineers of one industry."
+ },
+ "supplychainattack": {
+  "term": "Supply Chain Attack",
+  "also": [
+   "supply chain attacks"
+  ],
+  "definition": "Attacking a supplier, or its product, in order to reach its customers.",
+  "why": "One break-in can open the door to thousands of customers, and the update looks genuine.",
+  "example": "SolarWinds, whose signed updates carried a backdoor to customers in 2020."
+ },
+ "lotl": {
+  "term": "Living off the Land",
+  "also": [
+   "LOTL"
+  ],
+  "definition": "Using tools that are already on a system, instead of bringing malware.",
+  "why": "It looks like ordinary administration. You need to know what is normal to notice it.",
+  "example": "An intruder who copies files with the system's own copy command."
+ },
+ "zeroday": {
+  "term": "Zero-Day",
+  "also": [
+   "zero day",
+   "zero-days"
+  ],
+  "definition": "A flaw that attackers use before its maker has a fix.",
+  "why": "You can't patch it, but you can limit who reaches it and what it can touch.",
+  "example": "A hole in a browser that is repaired only after the first break-ins."
+ },
+ "shadowit": {
+  "term": "Shadow IT",
+  "also": [],
+  "definition": "Technology that people use for work without the IT team's knowledge.",
+  "why": "Nobody updates it, backs it up or closes old accounts.",
+  "example": "A department that runs its own small server without telling anyone."
+ },
+ "racecondition": {
+  "term": "Race Condition",
+  "also": [
+   "race conditions"
+  ],
+  "definition": "A flaw in which the result depends on what happens first, for example when something changes between a check and its use.",
+  "why": "The check was right, but only for a moment.",
+  "example": "Two orders sent at the same second that both use the last gift card."
+ },
+ "vmescape": {
+  "term": "Virtual Machine Escape",
+  "also": [
+   "VM escape"
+  ],
+  "definition": "Breaking out of a virtual computer into the real one below it.",
+  "why": "Other virtual computers on the same machine may then be in danger too.",
+  "example": "Malware in a rented virtual server that reaches the provider's real one."
+ },
+ "sideloading": {
+  "term": "Sideloading",
+  "also": [],
+  "definition": "Installing an app from outside the official store.",
+  "why": "The store's checks are skipped.",
+  "example": "A \"free\" version of a paid app from a forum."
+ },
+ "allowlist": {
+  "term": "Allow List",
+  "also": [
+   "allowlist"
+  ],
+  "definition": "A list of what is permitted. Everything else is stopped.",
+  "why": "It stops programs that nobody has seen before, but somebody has to keep the list up to date.",
+  "example": "A till that can run only its own cash program."
+ },
+ "sandbox": {
+  "term": "Sandbox",
+  "also": [
+   "sandboxes",
+   "sandboxing"
+  ],
+  "definition": "A closed-off place in which a program can run without touching anything real.",
+  "why": "You can watch an unknown file before you trust it.",
+  "example": "A mail system that opens every attachment in a test computer first."
+ },
+ "edr": {
+  "term": "EDR",
+  "also": [
+   "endpoint detection and response"
+  ],
+  "definition": "Endpoint Detection and Response — records what programs do on computers, and helps the security team notice an attack and act.",
+  "why": "It can notice behavior, not only known files.",
+  "example": "A laptop that is cut off the network from a distance after it starts to encrypt files."
+ },
+ "mdm": {
+  "term": "MDM",
+  "also": [
+   "mobile device management"
+  ],
+  "definition": "Mobile Device Management — setting and checking rules for an organization's phones and tablets.",
+  "why": "It can demand a screen lock and encryption, and erase work data at a distance.",
+  "example": "A lost work phone that is locked by the help desk."
+ },
+ "dot1x": {
+  "term": "802.1X",
+  "also": [],
+  "definition": "A standard for checking a device or user before a switch or access point lets them in.",
+  "why": "The way stays closed until a central server says yes.",
+  "example": "A wall socket that sends a stranger's laptop to the guest network."
+ },
+ "tacacs": {
+  "term": "TACACS+",
+  "also": [],
+  "definition": "A protocol that checks administrators who sign in to network devices, and what they may do there.",
+  "why": "It can check and record every command.",
+  "example": "A trainee who may look at a router's settings but not change them."
+ },
+ "captiveportal": {
+  "term": "Captive Portal",
+  "also": [
+   "captive portals"
+  ],
+  "definition": "A web page that appears before a guest can go online.",
+  "why": "It is made for rules and sign-in. It doesn't make the connection secure.",
+  "example": "The page on a train's Wi-Fi with the button \"Connect me\"."
+ },
+ "spf": {
+  "term": "SPF",
+  "also": [
+   "sender policy framework"
+  ],
+  "definition": "Sender Policy Framework — a public list of the servers that may send mail for a domain.",
+  "why": "A receiver can check whether the sending server is on it.",
+  "example": "A shop that lists its newsletter service as a permitted sender."
+ },
+ "dkim": {
+  "term": "DKIM",
+  "also": [
+   "domainkeys identified mail"
+  ],
+  "definition": "DomainKeys Identified Mail — a digital signature that a domain puts on its messages.",
+  "why": "It shows that the signed parts weren't changed on the way.",
+  "example": "A receiver that fetches a shop's public key and checks its newsletter."
+ },
+ "dmarc": {
+  "term": "DMARC",
+  "also": [],
+  "definition": "A rule that a domain's owner publishes: what to do with mail that names the domain in \"From\" when neither SPF nor DKIM confirms that domain.",
+  "why": "If the owner asks for refusal, others can't use the exact domain. Similar domains still work.",
+  "example": "A shop that reads the reports for a month, and then asks receivers to refuse forged mail."
+ },
+ "honeypot": {
+  "term": "Honeypot",
+  "also": [
+   "honeypots"
+  ],
+  "definition": "A system that only pretends to be real, so that an attacker shows up there.",
+  "why": "Nobody has a reason to use it, so any visit is worth a look. Several together form a honeynet.",
+  "example": "An empty \"backup server\" that reports every sign-in."
+ },
+ "honeytoken": {
+  "term": "Honeytoken",
+  "also": [
+   "honeytokens"
+  ],
+  "definition": "A piece of false data, such as a password or a key, that raises an alarm when somebody uses it.",
+  "why": "It is cheap, and it can show that somebody is inside. A whole false document is called a honeyfile.",
+  "example": "An invented card number in an old order list."
+ }
+}

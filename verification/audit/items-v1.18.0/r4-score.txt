@@ -1,0 +1,45 @@
+PASS  aegis.secplus.ways-in::guess                   A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.ways-in::gate                    A✓ B✓(UNCLEAR) C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=MED
+PASS  aegis.secplus.ways-in::aegis.secplus.ways-in.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.ways-in::aegis.secplus.ways-in.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.weaknesses::guess                A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.weaknesses::gate                 A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.weaknesses::aegis.secplus.weaknesses.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.weaknesses::aegis.secplus.weaknesses.d7.constructset A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.device-protection::guess         A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.device-protection::gate          A✓ B✓ C✓(UNCLEAR) H✓(GIVEAWAY) sev=MED
+PASS  aegis.secplus.device-protection::aegis.secplus.device-protection.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.device-protection::aegis.secplus.device-protection.d7.constructset A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.network-access-control::guess    A✓ B✓(GIVEAWAY) C✓ H✓ sev=NONE
+PASS  aegis.secplus.network-access-control::gate     A✓ B✓ C✓ H✓(GIVEAWAY) sev=MED
+PASS  aegis.secplus.network-access-control::aegis.secplus.network-access-control.d1.cloze A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.network-access-control::aegis.secplus.network-access-control.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.email-data-decoys::guess         A✓ B✓(UNCLEAR) C✓ H✓ sev=LOW
+PASS  aegis.secplus.email-data-decoys::gate          A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::1                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::2                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::3                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::4                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::5                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::6                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::7                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::8                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::9                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.ways-in::aegis.secplus.ways-in.d30.freerecall A5/8 B5/8 C5/8 H5/8
+PASS  aegis.secplus.weaknesses::aegis.secplus.weaknesses.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  aegis.secplus.device-protection::aegis.secplus.device-protection.d30.freerecall A6/8 B6/8 C6/8 H6/8
+PASS  aegis.secplus.network-access-control::aegis.secplus.network-access-control.d30.freerecall A6/8 B7/8 C6/8 H6/8
+PASS  aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d30.freerecall A7/8 B7/8 C7/8 H7/8
+PASS  aegis.secplus.ways-in::hint0                   CCC/LOW
+PASS  aegis.secplus.ways-in::hint1                   CCC/LOW
+PASS  aegis.secplus.weaknesses::hint0                CCC/LOW
+PASS  aegis.secplus.weaknesses::hint1                CCC/LOW
+PASS  aegis.secplus.device-protection::hint0         CCC/MED
+PASS  aegis.secplus.device-protection::hint1         CCC/LOW
+PASS  aegis.secplus.network-access-control::hint0    CCC/MED
+PASS  aegis.secplus.network-access-control::hint1    CCC/LOW
+PASS  aegis.secplus.email-data-decoys::hint0         CCC/LOW
+PASS  aegis.secplus.email-data-decoys::hint1         CCC/LOW
+UNANIMOUS

@@ -72,13 +72,16 @@ const KEYS7 = { ai_attacks: 'aegis.ai.attacks', ai_data_output: 'aegis.ai.data-a
   ai_offense_defense: 'aegis.ai.offense-and-defense', ai_risk: 'aegis.ai.risk-management' };
 // v1.17.0: Security+ Topics. Not on the CC outline either (verify-outline.mjs, section U).
 const KEYS8 = { sp_malware: 'aegis.secplus.malware', sp_network_attacks: 'aegis.secplus.network-attacks', sp_web_attacks: 'aegis.secplus.web-attacks', sp_account_attacks: 'aegis.secplus.account-attacks' };
-const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7, ...KEYS8 };
+/* v1.18.0: the other five. Network access control stands in Beyond the CC. */
+const KEYS9 = { sp_ways_in: 'aegis.secplus.ways-in', sp_weaknesses: 'aegis.secplus.weaknesses', sp_devices: 'aegis.secplus.device-protection', d4_9: 'aegis.secplus.network-access-control', sp_email_data: 'aegis.secplus.email-data-decoys' };
+const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7, ...KEYS8, ...KEYS9 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
   cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types',
   d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types',
   ai_attacks: 'isc2.cc.d1.cia-triad', ai_data_output: 'isc2.cc.d1.cia-triad',
   ai_agents: [P2.lp, KEYS7.ai_attacks], ai_offense_defense: P2.sa, ai_risk: 'isc2.cc.d1.risk-lifecycle',
-  sp_malware: 'isc2.cc.d1.cia-triad', sp_network_attacks: KEYS6.d4_2, sp_web_attacks: KEYS6.d4_2, sp_account_attacks: P2.log };
+  sp_malware: 'isc2.cc.d1.cia-triad', sp_network_attacks: KEYS6.d4_2, sp_web_attacks: KEYS6.d4_2, sp_account_attacks: P2.log,
+  sp_ways_in: P2.sa, sp_weaknesses: KEYS3.d5_3, sp_devices: [KEYS3.d5_3, KEYS8.sp_malware], d4_9: ['isc2.cc.network-hardware', KEYS6.cc_wireless], sp_email_data: [P2.sa, 'isc2.cc.data-handling'] };
 const needsOf = key => [].concat(NEEDS[key] || []);
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
@@ -194,7 +197,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 50', c.all.length === 50 && c.ids.length === 50, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 55', c.all.length === 55 && c.ids.length === 55, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
   for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
@@ -540,7 +543,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
   }
   // sorting gates: exactly one miss is allowed, two are not
   for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0,
-    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk, ...Object.values(KEYS8)]) {
+    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk, ...Object.values(KEYS8), ...Object.values(KEYS9)]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
     ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
     const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
@@ -614,6 +617,16 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
     ok('P10 firewall: five rules read from the prompt, each with a caller', rules.length === 5 && rules.every(r => r.who.length), JSON.stringify(rules));
     ok('P10 firewall: the key is the first rule that matches', key.length === 10 && key.every(([x, b]) => hits(x)[0] === b), JSON.stringify(key.filter(([x, b]) => hits(x)[0] !== b)));
     ok('P10 firewall: order matters, because at least two lines match a later rule too, besides the last one', key.filter(([x]) => hits(x).length > 2).length >= 2);
+  }
+  // devices and network access control: every answer worked out from the numbered rules, first match wins
+  for (const [name, id, n, facts, groups, twice] of [
+    ['devices', K.sp_devices, 10, x => [/on the block list/.test(x), /from the stick|from a USB stick/.test(x), /approved/i.test(x) && /matching file|file matches/.test(x), true], ['Block', 'Block', 'Let it run', 'Sandbox first'], 1],
+    ['network access', K.d4_9, 10, x => [/reported (it )?as stolen/.test(x), !/company (laptop|tablet|phone|computer)/i.test(x), /updates are missing|lacks three updates|protection is switched off/.test(x), /signs in on (her|his|it)/i.test(x), true], ['No access', 'Guest network', 'Repair network', 'Staff network', 'No access'], 2]]) {
+    const g = await at(id), key = Object.entries(g.validation_payload.buckets).flatMap(([b, xs]) => xs.map(x => [x, b])), rules = [...g.prompt.matchAll(/^(\d)\. .+: (.+)\.$/gm)];
+    const says = { 'block it': 'Block', 'let it run': 'Let it run', 'test it in the sandbox first': 'Sandbox first' }, word = t => says[t] || t[0].toUpperCase() + t.slice(1);
+    ok(`P10 ${name}: the rules in the prompt lead to these groups, in this order`, JSON.stringify(rules.map(r => word(r[2]))) === JSON.stringify(groups) && rules.every((r, i) => +r[1] === i + 1), JSON.stringify(rules.map(r => r[2])));
+    ok(`P10 ${name}: the key is the first rule that fits`, key.length === n && key.every(([x, b]) => groups[facts(x).indexOf(true)] === b), JSON.stringify(key.filter(([x, b]) => groups[facts(x).indexOf(true)] !== b)));
+    ok(`P10 ${name}: order matters, because ${twice === 1 ? 'a case fits' : 'at least two cases fit'} a later rule with another answer`, key.filter(([x, b]) => facts(x).slice(0, -1).some((f, i) => f && groups[i] !== b)).length >= twice);
   }
   // zero trust: the key follows from the three points, and the place never helps
   {

@@ -687,7 +687,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.17.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.18.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -998,7 +998,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics and the four Security+ topics have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics, the eight Security+ topics and Network Access Control have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1100,8 +1100,16 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.17.0';
+const APP_VERSION='1.18.0';
 const CHANGELOG=[
+ {v:'1.18.0',date:'Dec 2026',items:[
+   '<b>Four more Security+ topics:</b> ways in and suppliers, weaknesses that a patch does not close, protecting computers and phones, and email checks, data filters and decoys. The section now has eight.',
+   '<b>Network Access Control has a lesson.</b> It stays where it was, in Beyond the CC, and a tick you gave it stays too.',
+   '<b>Your CC readiness does not change.</b> None of these five topics is on the CC exam outline.',
+   'The Security+ Topics quiz has eight new questions, and the Beyond the CC quiz has one. None of them appears in the mixed CC exam.',
+   'The glossary has 21 new terms, such as zero-day, sandbox, DMARC and honeypot. They are left out of the vocabulary part of your readiness.',
+   'The Security+ map on the Cert Map is rated again: 4 objectives mostly, 14 partly and 9 only a little covered. Ways in, and protective tools, move up from a little to partly.',
+ ]},
  {v:'1.17.0',date:'Dec 2026',items:[
    '<b>New section: Security+ Topics.</b> It starts with four topics on attacks: malware, network attacks, web attacks, and stolen accounts with their warning signs. You find it in Domains, after AI Security.',
    '<b>Your CC readiness does not change.</b> The CC exam outline does not list these topics, so nothing in the section counts toward it. If you study only for the CC, you can skip it.',
@@ -2017,7 +2025,11 @@ const SECPLUS_TOPICS={id:'secplus',code:null,name:'Security+ Topics',quiz:'secpl
    learn:[['sp_malware','Malware: viruses, worms, trojans, logic bombs, and what they do','b'],
      ['sp_network_attacks','Network attacks: floods, false DNS answers, on-path, sniffing','i'],
      ['sp_web_attacks','Web attacks: SQL injection, cross-site scripting, forged requests','i'],
-     ['sp_account_attacks','Stolen accounts: leaked passwords, MFA fatigue, stolen sessions','i']],
+     ['sp_account_attacks','Stolen accounts: leaked passwords, MFA fatigue, stolen sessions','i'],
+     ['sp_ways_in','Ways in: attachments, QR codes, browsers, remote access, suppliers','b'],
+     ['sp_weaknesses','Kinds of weakness: zero-days, secrets in code, open storage, shadow IT','i'],
+     ['sp_devices','Protecting computers and phones: allow lists, sandboxes, EDR, MDM','i'],
+     ['sp_email_data','Email checks, data filters and decoys: DMARC, DLP, honeypots','i']],
    res:[['READ','OWASP Top 10:2025'],['READ','MITRE ATT&CK']],
    scope:'The CC exam outline does not list these topics, so they do not count toward your CC readiness. If you study only for the CC, you can skip them. They fill gaps for Security+ SY0-801, but they do not cover that exam by themselves.'};
 const AREAS=[...DOMAINS,BEYOND,AI_SECURITY,SECPLUS_TOPICS];
@@ -2092,6 +2104,11 @@ const ARC_OBJECTIVE_MAP={
   sp_network_attacks:'aegis.secplus.network-attacks',
   sp_web_attacks:'aegis.secplus.web-attacks',
   sp_account_attacks:'aegis.secplus.account-attacks',
+  sp_ways_in:'aegis.secplus.ways-in',
+  sp_weaknesses:'aegis.secplus.weaknesses',
+  sp_devices:'aegis.secplus.device-protection',
+  sp_email_data:'aegis.secplus.email-data-decoys',
+  d4_9:'aegis.secplus.network-access-control',
 };
 
 /* ============================================================
@@ -2377,15 +2394,15 @@ const SECPLUS_MAP=[
   ['1.3','Cryptography','Partly','d5_4 d1_1 cc_asset_lifecycle','Certificates and who issues them, key escrow, levels of encryption, hiding data by other means'],
   ['2.1','Describing threats and weaknesses','Partly','d1_4 cc_threat_intel cc_security_testing d5_3','CVE names and CVSS scores'],
   ['2.2','Who attacks, and why','Partly','cc_threat_intel','Terrorists, competitors and unskilled attackers, and motives such as revenge'],
-  ['2.3','Ways in','Little','d5_1 cc_wireless cc_embedded d3_2 d4_6 sp_account_attacks','Harmful attachments, browser extensions, QR codes, USB sticks, Bluetooth, remote desktop, suppliers'],
-  ['2.4','Kinds of weakness','Partly','d5_3 cc_asset_lifecycle d4_2 cc_wireless cc_identity_lifecycle cc_embedded ai_attacks sp_web_attacks','Zero-days, race conditions, secrets left in code, virtual machines, phones, cloud storage left open'],
-  ['2.5','Signs of an attack','Mostly','d5_1 d5_2 d3_2 cc_wireless ai_offense_defense sp_malware sp_network_attacks sp_web_attacks sp_account_attacks','Card skimming, looking over a shoulder, forced entry, QR code phishing, altered file times'],
+  ['2.3','Ways in','Partly','d5_1 cc_wireless cc_embedded d3_2 d4_6 sp_account_attacks sp_ways_in sp_web_attacks','Skilled attackers who stay for months, virtual network devices, PDF files, attacks on password managers and biometrics'],
+  ['2.4','Kinds of weakness','Partly','d5_3 cc_asset_lifecycle d4_2 cc_wireless cc_identity_lifecycle cc_embedded ai_attacks sp_web_attacks sp_weaknesses','Weak handling of errors in code, weak algorithms and short keys, flaws in sign-in providers and operating systems'],
+  ['2.5','Signs of an attack','Mostly','d5_1 d5_2 d3_2 cc_wireless ai_offense_defense sp_malware sp_network_attacks sp_web_attacks sp_account_attacks sp_ways_in','Card skimming, looking over a shoulder, forced entry, altered file times'],
   ['2.6','Threats to AI','Mostly','ai_attacks ai_data_output ai_agents ai_risk sp_account_attacks','Ethical questions beyond bias and privacy'],
   ['3.1','Ways to build systems','Partly','cc_cloud_models cc_shared_responsibility cc_embedded d4_5 d4_3','Serverless, microservices, infrastructure as code, air gaps, where data may legally be kept'],
-  ['3.2','Protecting the infrastructure','Partly','d4_5 d4_3 d4_6 d4_11 d3_1 d3_4 cc_defense_in_depth','What happens when a control fails (open or closed), out-of-band management, encrypted messaging'],
-  ['3.3','Protecting data','Little','d5_0 d5_4 cc_asset_lifecycle','Data at rest, in transit and in use, masking and tokenization, roles besides the owner, data types'],
+  ['3.2','Protecting the infrastructure','Partly','d4_5 d4_3 d4_6 d4_11 d3_1 d3_4 cc_defense_in_depth d4_9','What happens when a control fails (open or closed), out-of-band management, encrypted messaging'],
+  ['3.3','Protecting data','Little','d5_0 d5_4 cc_asset_lifecycle sp_email_data','Data at rest, in transit and in use, masking and tokenization, roles besides the owner, data types'],
   ['3.4','Resilience and recovery','Partly','d2_0 d2_1 d2_2 d2_5','Load balancing, clusters, backup power, capacity, MTTR and MTBF'],
-  ['4.1','Protective tools and settings','Little','d4_5 d5_3 d5_2 d3_5 cc_security_testing sp_web_attacks','Endpoint protection, phone management, email checks, data loss prevention, network access control, decoys, sandboxes'],
+  ['4.1','Protective tools and settings','Partly','d4_5 d5_3 d5_2 d3_5 cc_security_testing sp_web_attacks sp_devices sp_email_data d4_9','Combined and layer 7 firewalls, request limits, secure cookies, scanning code for secrets, protection built into operating systems'],
   ['4.2','Looking after assets','Mostly','cc_asset_lifecycle d5_0','Formal purchasing steps'],
   ['4.3','Managing vulnerabilities','Partly','cc_security_testing d5_3','Severity scores, cloud configuration checks, bug bounties, disclosure'],
   ['4.4','Monitoring and alerts','Little','d5_2 d2_4 d4_5 cc_security_testing','Monitoring protocols, reporting, packet capture, port mirroring, dashboards, agents, benchmarks'],
@@ -2395,10 +2412,10 @@ const SECPLUS_MAP=[
   ['4.8','Evidence for investigations','Little','d5_2 d2_3 d2_4 d3_2','Packet captures, disk and memory images, metadata, most log types'],
   ['5.1','Policies and plans','Partly','d1_5 d5_3 d5_0 d2_0 d2_1 d2_3','Common policies such as acceptable use, own devices and clean desk'],
   ['5.2','Risk management','Partly','d1_4 cc_grc cc_metrics d2_0','Risk registers, and scoring risk in words or in money (SLE, ARO, ALE)'],
-  ['5.3','Suppliers','Little','cc_shared_responsibility cc_security_testing','Selecting suppliers, agreement types such as SLA and NDA, the right to audit, being locked in'],
+  ['5.3','Suppliers','Little','cc_shared_responsibility cc_security_testing sp_ways_in','Selecting suppliers, agreement types such as SLA and NDA, the right to audit, being locked in'],
   ['5.4','Compliance and privacy','Little','d5_0 d1_1 cc_grc','Privacy rights, controller and processor, compliance training, sign-offs, what non-compliance costs'],
   ['5.5','Audits and assessments','Little','cc_security_testing cc_threat_intel cc_grc','Internal and external audits, sampling, how much testers know in advance, reconnaissance'],
-  ['5.6','Security awareness','Little','d5_1 ai_offense_defense','Running a training program, remote work, own devices, removable media'],
+  ['5.6','Security awareness','Little','d5_1 ai_offense_defense sp_ways_in sp_devices','Running a training program, measuring behavior, awareness of your surroundings, malicious cables'],
 ].map(([id,name,level,topics,missing])=>({id,name,level,topics:topics.split(' '),missing}));
 const secplusCount=(level,dom)=>SECPLUS_MAP.filter(o=>o.level===level&&(!dom||o.id[0]===String(dom))).length;
 
@@ -2670,7 +2687,34 @@ const QUIZ=[
    e:'This is <b>credential stuffing</b>: pairs of names and passwords leaked elsewhere are tried here. Guessing common passwords mostly fails. Here each account had its own password, and it was right.'},
   {d:'secplus',q:'An attacker copied an employee\'s session cookie. What should be done first?',
    o:['Ask the employee to choose a longer password','Turn off number matching','Wait to see whether the attacker signs in','End the employee\'s sessions on the server'],a:3,
-   e:'Whoever holds the cookie is already signed in. A new password alone may leave that <b>session</b> open. End the sessions, then change the password. If malware copied the cookie, use a clean computer for both.'}
+   e:'Whoever holds the cookie is already signed in. A new password alone may leave that <b>session</b> open. End the sessions, then change the password. If malware copied the cookie, use a clean computer for both.'},
+  {d:'secplus',q:'A QR code on a poster leads to a page that asks for your work password. What is the safest reaction?',
+   o:['Type it in, because a printed poster is hard to fake','Scan the code again with another phone','Type an old password first, to test the page','Close the page and report the poster'],a:3,
+   e:'Anyone can put a sticker over a real code. Phishing with QR codes is called <b>quishing</b>.'},
+  {d:'secplus',q:'A supplier is hacked, and the attacker uses its account in your network. Which measure limits the harm most?',
+   o:['The account reaches only the system that the supplier maintains','The supplier has a good reputation','Your staff know how to recognize phishing','The supplier\'s updates are signed'],a:0,
+   e:'In a <b>supply chain attack</b>, the trusted partner is the way in. What the account can reach decides how far the attacker gets.'},
+  {d:'secplus',q:'A flaw is being used by attackers, and its maker has no fix yet. What should you do first?',
+   o:['Wait for the fix, because nothing else helps','Install all older updates again','Reduce who can reach the system, or switch off the part with the flaw','Change every employee\'s password'],a:2,
+   e:'A <b>zero-day</b> has no patch, but you can still make it harder to reach and watch it closely.'},
+  {d:'secplus',q:'A password for the payroll database was written in a program\'s code. It has been taken out of the newest version. What is still missing?',
+   o:['Nothing, the password is gone','The password must be cancelled and replaced','The code must be renamed','The developer must install updates'],a:1,
+   e:'Old versions stay in the project\'s history, and somebody may have copied the password. Make it worthless first.'},
+  {d:'secplus',q:'Which list stops a harmful program that nobody has ever seen before?',
+   o:['An allow list','A block list','A list of known malware','A list of open ports'],a:0,
+   e:'An <b>allow list</b> stops everything that hasn\'t been approved. A block list or a virus list can only name what is already known, and open ports say nothing about programs.'},
+  {d:'secplus',q:'An employee\'s private phone has a separate, managed work area. The employee leaves the company. What should the company erase?',
+   o:['The whole phone','Nothing, because the phone is private','Only the separate work area','Only the employee\'s contacts'],a:2,
+   e:'With <b>mobile device management</b>, work data can live in its own area. On a private phone, the company manages only that area.'},
+  {d:'secplus',q:'A message passes DMARC, and its domain is one letter different from your bank\'s. What does the pass tell you?',
+   o:['The bank sent the message','The message has no harmful link','The domain is on no block list','The message comes from that similar domain'],a:3,
+   e:'<b>DMARC</b> confirms the domain that is written in the message. It doesn\'t know that you expected another one.'},
+  {d:'secplus',q:'An alert says that somebody opened a honeyfile. Why should you look at it quickly?',
+   o:['The file holds your most important data','Nobody has a reason to open it, so an attacker may be inside','A honeyfile spreads malware','The file will soon be deleted'],a:1,
+   e:'A <b>decoy</b> has no real use, so any touch is unusual. It can be harmless, but check.'},
+  {d:'beyond',q:'A laptop has every update, but the network lets it reach only the internet. What is the most likely reason?',
+   o:['Its protection is out of date','The network doesn\'t know the laptop as one of its own','The update server is switched off','Someone has reported it as stolen'],a:1,
+   e:'<b>Network access control</b> asks whether a device is healthy, and also whose it is. A visitor\'s healthy laptop still belongs on the guest network.'}
 ];
 
 const IR_TREE={
@@ -3614,7 +3658,28 @@ const GLOSSARY={
  mfafatigue:{t:'MFA Fatigue',aka:['push bombing'],d:'secplus',def:`Multi-Factor Authentication fatigue — sending approval requests to a person's phone again and again until they accept one.`,why:`It usually means that the attacker already has the password. Refuse, report it, and change the password.`,ex:`Ten sign-in requests in a row while you are watching a film.`},
  sessionhijacking:{t:'Session Hijacking',aka:[],d:'secplus',def:`Taking over a session that somebody else has already signed in to, usually by copying its cookie or token.`,why:`The attacker needs no password and no second proof. The session has to be ended on the server.`,ex:`A copied cookie that lets a stranger shop with somebody else's account.`},
  ioc:{t:'Indicator of Compromise',aka:['indicators of compromise','IoC'],d:'secplus',def:`A trace that suggests a break-in, such as a known bad file, an address or strange behavior.`,why:`It is a reason to look closer, not proof.`,ex:`A file whose hash is on a list of known malware.`},
- privilegeescalation:{t:'Privilege Escalation',aka:[],d:'secplus',def:`Getting more rights than you were given.`,why:`A first break-in often lands on an ordinary account. This step makes it dangerous.`,ex:`Using an unpatched flaw to turn a guest account into an administrator.`}
+ privilegeescalation:{t:'Privilege Escalation',aka:[],d:'secplus',def:`Getting more rights than you were given.`,why:`A first break-in often lands on an ordinary account. This step makes it dangerous.`,ex:`Using an unpatched flaw to turn a guest account into an administrator.`},
+ quishing:{t:'Quishing',aka:['QR code phishing'],d:'secplus',def:`Phishing with a QR code instead of a visible link.`,why:`You can't read where the code leads, and it moves you to your phone, away from the protection of your work computer.`,ex:`A fake parcel notice on your door with a code for "new delivery".`},
+ wateringhole:{t:'Watering Hole Attack',aka:['watering hole'],d:'secplus',def:`Infecting a website that the intended victims visit anyway.`,why:`The victims do nothing unusual, so warnings about strange messages don't help.`,ex:`Attackers infect the website of a trade fair, because engineers of one industry read it.`},
+ supplychainattack:{t:'Supply Chain Attack',aka:['supply chain attacks'],d:'secplus',def:`Attacking a supplier, or its product, in order to reach its customers.`,why:`One break-in can open the door to thousands of customers, and the update looks genuine.`,ex:`SolarWinds, a maker of network software. In 2020, its signed updates carried a hidden way in to its customers.`},
+ lotl:{t:'Living off the Land',aka:['LOTL'],d:'secplus',def:`Using tools that are already on a system, instead of bringing new ones.`,why:`It looks like ordinary administration. You need to know what is normal to notice it.`,ex:`An intruder who copies files with the system's own copy command.`},
+ zeroday:{t:'Zero-Day',aka:['zero day','zero-days'],d:'secplus',def:`A flaw that attackers use before its maker has a fix.`,why:`You can't patch it, but you can limit who reaches it and what it can touch.`,ex:`A hole in a browser that is repaired only after the first break-ins.`},
+ shadowit:{t:'Shadow IT',aka:[],d:'secplus',def:`Technology that people use for work without the IT team's knowledge.`,why:`Nobody updates it, backs it up or closes old accounts.`,ex:`A teacher who keeps grades in a private spreadsheet service.`},
+ racecondition:{t:'Race Condition',aka:['race conditions'],d:'secplus',def:`A flaw in which the result depends on what happens first, for example when something changes between a check and its use.`,why:`The check was right, but only for a moment.`,ex:`Two orders that use the same gift card at the same second.`},
+ vmescape:{t:'Virtual Machine Escape',aka:['VM escape'],d:'secplus',def:`Breaking out of a virtual computer into the real one below it.`,why:`Other virtual computers on the same machine may then be in danger too.`,ex:`Malware in a rented virtual server that reaches the provider's real one.`},
+ sideloading:{t:'Sideloading',aka:[],d:'secplus',def:`Installing an app from outside the official store.`,why:`The store's checks are skipped.`,ex:`A "free" version of a paid app from a forum.`},
+ allowlist:{t:'Allow List',aka:['allowlist'],d:'secplus',def:`A list of what is permitted. Everything else is stopped.`,why:`It stops programs that nobody has seen before, but somebody has to keep the list up to date.`,ex:`A cash register that can run only its own sales program.`},
+ sandbox:{t:'Sandbox',aka:['sandboxes','sandboxing'],d:'secplus',def:`A closed-off place in which a program can run without touching anything real.`,why:`You can watch an unknown file before you trust it.`,ex:`A mail system that opens every attachment in a test computer first.`},
+ edr:{t:'EDR',aka:['endpoint detection and response'],d:'secplus',def:`Endpoint Detection and Response — records what programs do on computers and servers, and helps the security team notice an attack and act.`,why:`It can notice behavior, not only known files.`,ex:`A laptop that is cut off the network from a distance after it starts to encrypt files.`},
+ mdm:{t:'MDM',aka:['mobile device management'],d:'secplus',def:`Mobile Device Management — setting and checking rules for the phones and tablets that people use for work.`,why:`It can demand a screen lock and encryption, and erase work data at a distance.`,ex:`A lost work phone that is locked by the help desk.`},
+ dot1x:{t:'802.1X',aka:[],d:'secplus',def:`A standard for checking a device or user before a switch or access point lets them in.`,why:`The way stays closed until a central server says yes.`,ex:`A wall socket that stays closed until the laptop shows its certificate.`},
+ tacacs:{t:'TACACS+',aka:[],d:'secplus',def:`A protocol that checks administrators who sign in to network devices, and what they may do there.`,why:`It can check and record every command.`,ex:`A trainee who may look at a router's settings but not change them.`},
+ captiveportal:{t:'Captive Portal',aka:['captive portals'],d:'secplus',def:`A web page that appears before a guest can go online.`,why:`It is made for rules and sign-in. It doesn't make the connection secure.`,ex:`The page on a train's Wi-Fi with the button "Connect me".`},
+ spf:{t:'SPF',aka:['sender policy framework'],d:'secplus',def:`Sender Policy Framework — a public list of the servers that may send mail for a domain.`,why:`A receiver can check whether the sending server is on it.`,ex:`A shop that lists its newsletter service as a permitted sender.`},
+ dkim:{t:'DKIM',aka:['domainkeys identified mail'],d:'secplus',def:`DomainKeys Identified Mail — a digital signature that a domain puts on its messages.`,why:`It shows that the signed parts weren't changed on the way.`,ex:`A receiver that fetches a shop's public key and checks its newsletter.`},
+ dmarc:{t:'DMARC',aka:[],d:'secplus',def:`Domain-based Message Authentication, Reporting and Conformance — a rule that a domain's owner publishes: what to do with mail that names the domain in "From" when neither SPF nor DKIM confirms that domain.`,why:`If the owner asks for refusal, receivers can turn away mail that forges the exact domain. Similar domains still get through.`,ex:`A shop that reads the reports for a month, and then asks receivers to refuse forged mail.`},
+ honeypot:{t:'Honeypot',aka:['honeypots'],d:'secplus',def:`A system that only pretends to be real, so that an attacker shows up there.`,why:`Nobody has a reason to use it, so any visit is worth a look. Several together form a honeynet.`,ex:`A pretend printer that reports everyone who connects to it.`},
+ honeytoken:{t:'Honeytoken',aka:['honeytokens'],d:'secplus',def:`A piece of false data, such as a password or a key, that raises an alarm when somebody uses it.`,why:`It is cheap, and it can show that somebody is inside. A whole false document is called a honeyfile.`,ex:`An invented card number in an old order list.`}
 };
 
 let GLOSS_RE=null; const GLOSS_LOOKUP={};
@@ -4751,7 +4816,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics and the four Security+ topics), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics, the eight Security+ topics and Network Access Control), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>

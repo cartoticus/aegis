@@ -1,0 +1,1081 @@
+{
+ "instructions": "see prompt",
+ "modules": [
+  {
+   "module": "aegis.secplus.ways-in",
+   "title": "Ways In: From a Parcel Label to a Supplier",
+   "reading": "## The first step\n\nBefore an attacker can do anything, they need a way in. Ask one question about any incident: **what was the first step?** What happened later can look the same in every case.\n\n## Something you receive\n\nEmail is the classic way, but text messages, chat tools and paper work too.\n\n- An **attachment** can hold more than text. A document may contain a **macro**, a small program that runs if you allow it. That is why a file that asks you to \"enable content\" deserves suspicion.\n- A **QR code** is a link that you can't read. Phishing with such codes is called **quishing**. It moves you from a protected work computer to your own phone, and a sticker on a poster is enough.\n\n## Something you browse\n\n- A **browser extension** can often read every page that you open. Install few, and check what they are allowed to do.\n- In a **watering hole** attack, the attacker doesn't chase the victims. They infect a site that those people visit anyway, and wait.\n\nAn up-to-date browser makes the second one much harder. For the first, only a careful choice helps.\n\n## A door for working from outside\n\nRemote desktops, VPNs and support tools exist to let people in from outside. If such a door faces the whole internet, strangers try the handle day and night. Close the doors that nobody needs. Protect the others with a second proof besides the password, and install their updates quickly.\n\n## Somebody you trust\n\nIn a **supply chain attack**, the attacker breaks into one company to reach its customers. There are two main routes:\n\n- **The product:** harmful code is slipped into an update, or into a small free component that many programs use. The signature can still be valid, because a signature proves who signed the update. It doesn't prove that nobody was inside the maker's workshop.\n- **The access:** a supplier has an account in your network, for maintenance or support. Whoever takes over the supplier has that account too.\n\nYou can't inspect every supplier's office. You can limit the harm. Know which suppliers you depend on. Give each one only the access that the job needs, and only while it is needed. Agree in the contract that they tell you quickly about a break-in. Keep a list of the components in your software, so that you know within minutes whether a bad one is among them.\n\n## Something you plug in or stand next to\n\nA **USB** device may carry malware, or it may only look like a stick and really be a keyboard that types commands. Use the ones that your organization hands out, and switch off USB ports that nobody needs. **Bluetooth** usually reaches some metres, and **NFC** a few centimetres. An attacker has to be near, but a device that accepts every request makes it easy. Turn off what you don't use, and refuse connections that you didn't start.\n\n## Once inside: no new tools needed\n\nMany attackers bring almost nothing with them. They use the administration tools that are already on the computer. This is called **living off the land**. No strange file appears, and each command looks like ordinary work. To notice it, you have to know what is normal: who uses these tools, when, and from where. Detailed logs, kept somewhere else, make that comparison possible. An alert at an unusual hour is a good start.\n\n## Worked example\n\nA dental practice finds that its appointment system sends patient lists to a stranger. The staff are asked about odd emails. There were none.\n\nThe technician goes back to the first step. The system was fine until Tuesday evening, when it installed an update. The update came from the maker, with a valid signature. On Thursday the maker reports that somebody had been in its network for a month.\n\nNo training would have stopped this. Two other things helped. The appointment system could reach only one server in the practice, so nothing else was touched. And the contract said that the maker must report a break-in within two days.",
+   "items": [
+    {
+     "id": "aegis.secplus.ways-in::guess",
+     "bank": "guess",
+     "prompt": "Before reading: you find a USB stick marked \"Salaries\" in the car park. You own an old laptop that is never online. Is it safe to look at the stick there?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, an offline laptop can't be harmed"
+      },
+      {
+       "letter": "B",
+       "text": "Yes, if a virus scan runs first"
+      },
+      {
+       "letter": "C",
+       "text": "No, hand it in without plugging it in"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.ways-in::gate",
+     "bank": "gate",
+     "prompt": "Sort each case by the attacker's first step, and ignore what happens later.\n• Message or code: someone receives a file or a link, or scans a printed code.\n• Browser: someone visits a site as usual, or adds something to the browser.\n• Remote access: a service that lets staff in from outside is used directly.\n• Supplier: the attacker first takes over a company or a maker that the victim depends on.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Browser",
+      "Message or code",
+      "Remote access",
+      "Supplier"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "\"Here are the photos from the party\", somebody writes in the team chat. Behind the link, a page asks for the company password"
+      },
+      {
+       "n": 2,
+       "text": "A designer adds a button to her browser that saves pictures from any page. It also reads the bank pages that she opens"
+      },
+      {
+       "n": 3,
+       "text": "A flyer on the windscreen promises free parking. The driver points her phone at the square on it and types in her card number"
+      },
+      {
+       "n": 4,
+       "text": "A volunteer looks after a free component that thousands of apps contain. Her account is stolen, and the next version copies passwords"
+      },
+      {
+       "n": 5,
+       "text": "An old VPN device hasn't been updated for a year. An attacker uses a known flaw in it and is in the office network"
+      },
+      {
+       "n": 6,
+       "text": "New cash registers arrive from the factory with a hidden program on them. Someone had tampered with them on the production line"
+      },
+      {
+       "n": 7,
+       "text": "Pilots like to check one small weather site. For a week it infects everyone who looks at the forecast"
+      },
+      {
+       "n": 8,
+       "text": "The owner can control the till from home. A stranger finds the same sign-in on the internet and guesses the password"
+      },
+      {
+       "n": 9,
+       "text": "The payroll clerk opens a job application. It says that the text will appear once she allows the content, and she does"
+      },
+      {
+       "n": 10,
+       "text": "Thieves break into a lift company. With its maintenance account, they then sign in to the networks of forty hotels"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.ways-in::aegis.secplus.ways-in.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: infecting a site that the victims visit anyway is a watering ______ attack. Phishing with QR codes is called ______. Using the administration tools that are already on a computer is called living off the ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.ways-in::aegis.secplus.ways-in.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "A company that maintains your heating system has an account in your network. Select everything that limits the harm if that company is hacked.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The account has administrator rights, so that repairs are quick"
+      },
+      {
+       "letter": "B",
+       "text": "The account is switched on for the visit and off afterwards"
+      },
+      {
+       "letter": "C",
+       "text": "The account reaches only the heating controls"
+      },
+      {
+       "letter": "D",
+       "text": "The account's password is written in the contract"
+      },
+      {
+       "letter": "E",
+       "text": "The company has worked for you for twenty years"
+      },
+      {
+       "letter": "F",
+       "text": "The company promises never to be hacked"
+      },
+      {
+       "letter": "G",
+       "text": "The company's updates have a valid signature"
+      },
+      {
+       "letter": "H",
+       "text": "The company's website uses HTTPS"
+      },
+      {
+       "letter": "I",
+       "text": "The contract says that they must report a break-in within a day"
+      },
+      {
+       "letter": "J",
+       "text": "The technicians share one account, so that nobody is locked out"
+      },
+      {
+       "letter": "K",
+       "text": "Your staff learn to recognize phishing emails"
+      },
+      {
+       "letter": "L",
+       "text": "Your team gets an alert when the account signs in at an unusual hour"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.ways-in::aegis.secplus.ways-in.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague says, \"The update had a valid signature, so it can't be harmful.\" Explain what the signature proves, how a supply chain attack can get around it, and two things that limit the harm.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.ways-in::hint0",
+     "for": "gate",
+     "text": "Tell each case backwards: what had to happen just before that? Stop when nothing earlier is mentioned."
+    },
+    {
+     "id": "aegis.secplus.ways-in::hint1",
+     "for": "gate",
+     "text": "Imagine that you may put one camera anywhere, to film the moment when things first went wrong. Where would it stand, and who would be in the picture?"
+    }
+   ],
+   "explanation": [
+    "The label is there to make you curious. Hand it to the people who can examine it safely.",
+    "The laptop itself can be infected, and the next stick that you use there carries the problem further.",
+    "A scan mostly finds what is already known. And some sticks aren't storage at all: they pretend to be a keyboard and type commands."
+   ]
+  },
+  {
+   "module": "aegis.secplus.weaknesses",
+   "title": "Kinds of Weakness: Holes That a Patch Won't Close",
+   "reading": "## Patched, and still open\n\nYou already know the routine: keep a list of systems, install patches in time, compare with the baseline. This topic is about weaknesses that slip past that routine. Ask of each one: **why didn't patching help?**\n\n## Nobody has a fix yet\n\nA **zero-day** is a flaw that attackers use before its maker has a fix. The maker has had zero days to repair it. You can't install a patch that doesn't exist, but you aren't helpless:\n\n- switch off the feature that has the flaw, or take the system off the internet\n- let fewer people and systems reach it\n- watch it more closely than usual\n- follow the maker's news, and install the fix as soon as it appears.\n\nGood habits from before help as well. If the attacker lands on a system with few rights and few connections, the flaw is worth less.\n\n## A secret in the code\n\nPrograms need passwords and keys, for example to reach a database. Some developers type them directly into the code. From there they spread: to every colleague, every copy, and sometimes a public website for code. Automatic searches find them there within minutes. A stolen cloud key is quickly used, for example to run computers at the owner's cost.\n\nDeleting the line isn't enough. The old version is still in the project's history, and somebody may already have copied it. So first make the secret worthless: **cancel it and issue a new one**. Then remove it, and keep the new one in a **secrets manager**, a protected store that hands it to the program when it is needed.\n\n## Storage open to everyone\n\nCloud storage is easy to share, and that is the trouble. One wrong setting, and a folder of customer files can be read by anyone who finds its address. No break-in is needed, and nothing is broken. The large providers let you block public access for the whole organization and allow single exceptions. Do that first.\n\n## Something that nobody told IT about\n\nA team wants to work, and the official way is slow. So somebody signs up for a free online tool, or puts a small server under a desk. This is **shadow IT**: technology used for work without the IT team's knowledge. Usually nobody means any harm. But nobody updates it, backs it up or closes the accounts of people who leave. Forbidding it is only half an answer. Ask why it was needed, and offer something that is as easy.\n\n## Three more to recognize\n\n- **Race condition:** a program checks something and uses it a moment later. If somebody changes it in between, the check is worth nothing. Imagine a cash machine that checks the balance for two withdrawals at the same time, and says yes to both.\n- **Virtual machine escape:** several virtual computers share one real one and shouldn't notice each other. In an escape, an attacker breaks out of one and reaches the real computer below, and so perhaps all the others. Patches do help here, but until one exists, keep very sensitive systems on a computer of their own.\n- **Phones without their protections:** some owners remove the built-in limits, which is called **jailbreaking** or **rooting**. Others install apps from outside the official store, which is called **sideloading**. The first switches off the phone's own protection. The second skips the store's checks.\n\n## Worked example\n\nA travel agency is told that its booking data is for sale. All systems are patched. The team goes through the questions.\n\n*Was there a flaw without a fix?* The maker of the booking system knows of none, and nobody else has reported one. *Was storage open?* The settings show that nothing is public. *Is there a tool that nobody told IT about?* The team asks every department, and checks which sites the office computers use. It finds none.\n\n*Was there a secret in the code?* Yes. In May, a developer had put a test program on a public website, with the database password inside. He noticed it an hour later and deleted the file. The password stayed the same.\n\nNow it is changed, and the next one goes into a secrets manager. The patches were never the problem.",
+   "items": [
+    {
+     "id": "aegis.secplus.weaknesses::guess",
+     "bank": "guess",
+     "prompt": "Before reading: every update is installed on your company's systems. Can there still be a hole that attackers know about?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, a hole can be known to attackers before its maker has a fix"
+      },
+      {
+       "letter": "B",
+       "text": "No, that is what updates are for"
+      },
+      {
+       "letter": "C",
+       "text": "Only if somebody uses a weak password"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.weaknesses::gate",
+     "bank": "gate",
+     "prompt": "Each finding explains why a patch didn't help. Sort by that reason.\n• No fix yet: attackers use a flaw that the maker hasn't repaired.\n• Secret in the code: a password or key was written into a program.\n• Open storage: files can be read by anyone, because of a setting.\n• Unknown to IT: people use something for work that the IT team hasn't heard of.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "No fix yet",
+      "Open storage",
+      "Secret in the code",
+      "Unknown to IT"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A manager uses a private account with a translation site for contracts. The administrator hears about it by chance over lunch"
+      },
+      {
+       "n": 2,
+       "text": "A newspaper types a web address and sees 40,000 scanned passports. It needed no password, and no flaw was used"
+      },
+      {
+       "n": 3,
+       "text": "A printer's own software contains a fixed service password. It is the same in every printer of that model"
+      },
+      {
+       "n": 4,
+       "text": "A warehouse bought its own cameras in a supermarket and put them on the office Wi-Fi. They turn up when somebody counts the devices"
+      },
+      {
+       "n": 5,
+       "text": "Hospitals report break-ins through their newest, fully updated firewalls. The company that builds them learns of it from the news"
+      },
+      {
+       "n": 6,
+       "text": "Someone takes a children's toy app apart and finds the key to the maker's whole customer database"
+      },
+      {
+       "n": 7,
+       "text": "The drivers have been arranging their routes in a private messenger group since spring. The IT team first reads about it in a customer's complaint"
+      },
+      {
+       "n": 8,
+       "text": "The maker of a mail server writes: \"Please switch off the calendar for now. We are working on it.\" Break-ins have already begun"
+      },
+      {
+       "n": 9,
+       "text": "To save time, a trainee writes the mail server's sign-in straight into the script that sends the weekly menu. Everyone in the firm can open that script"
+      },
+      {
+       "n": 10,
+       "text": "To share one film with a customer, someone sets a whole cloud folder to \"anyone\". The contracts lie in the same folder"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: a flaw that attackers use before there is a fix is called a zero-______. Technology that is used for work without the IT team's knowledge is called ______ IT. When a program checks something and it changes before it is used, that is a ______ condition.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "Attackers use a flaw in your company's file-sharing server. Its maker is still working on a fix. Select everything that helps today.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Ask everyone to choose a longer password"
+      },
+      {
+       "letter": "B",
+       "text": "Buy a second server of the same kind"
+      },
+      {
+       "letter": "C",
+       "text": "Give the server a new name"
+      },
+      {
+       "letter": "D",
+       "text": "Install last month's updates again"
+      },
+      {
+       "letter": "E",
+       "text": "Make the server reachable only through the VPN"
+      },
+      {
+       "letter": "F",
+       "text": "Reduce what the server is allowed to reach in your network"
+      },
+      {
+       "letter": "G",
+       "text": "Restart the server every night"
+      },
+      {
+       "letter": "H",
+       "text": "Run a scan for missing patches"
+      },
+      {
+       "letter": "I",
+       "text": "Switch off the feature that has the flaw"
+      },
+      {
+       "letter": "J",
+       "text": "Tell the staff not to open attachments"
+      },
+      {
+       "letter": "K",
+       "text": "Wait for the next regular maintenance day"
+      },
+      {
+       "letter": "L",
+       "text": "Watch the server's logs more closely and set alerts"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.weaknesses::aegis.secplus.weaknesses.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague finds a database password in a program that ten people work on. He says, \"I'll take the line out, then it's fine.\" Explain why removing the line isn't enough, what has to happen first, and where the new password belongs.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.weaknesses::hint0",
+     "for": "gate",
+     "text": "For each case, imagine that you are called in to repair it. Write down the first thing that you would change, and only then look at the groups."
+    },
+    {
+     "id": "aegis.secplus.weaknesses::hint1",
+     "for": "gate",
+     "text": "Finish this sentence for each case: \"This would not have happened if, a month ago, somebody had …\" Then see which cases end in the same way."
+    }
+   ],
+   "explanation": [
+    "An update can only close holes that its maker knows about. Somebody else may find one first.",
+    "Updates close the holes that have been reported and repaired. They can't close one that the maker hasn't heard of.",
+    "A weak password is one kind of weakness, but the software itself can have holes too."
+   ]
+  },
+  {
+   "module": "aegis.secplus.device-protection",
+   "title": "Protecting Computers and Phones",
+   "reading": "## Two ways to keep a list\n\nWhich programs may run on a computer? There are two opposite answers.\n\n- A **block list** names what is forbidden. Everything else runs. It is easy to live with, but always one step behind, because somebody has to meet a harmful program before it can be listed.\n- An **allow list** names what is permitted. Everything else is stopped. A brand-new harmful program is stopped too, although nobody has ever seen it. But an approved program can still be misused. The price is work: each new program and many updates have to be approved, and somebody will be waiting for it.\n\nHow does an allow list recognize a program? A file name is easy to fake. A **digital signature** shows who made the file. A **hash**, the file's fingerprint, changes if even one character changes. Many organizations combine the two. They usually start in *watch mode*, which only writes down what would have been stopped, until the list is good enough.\n\n## In between: the sandbox\n\nBetween \"known good\" and \"known bad\" there is a large group of programs that nobody has judged yet. A **sandbox** is a closed-off place in which a program can run without touching anything real. You watch what it does: does it open other files, or call unknown addresses? It isn't perfect. Some malware notices the sandbox and behaves well until it is out.\n\n## Watching what runs\n\n**Antivirus** compares files with known malware, and often looks for suspicious behavior too. It judges each computer by itself.\n\n**Endpoint detection and response**, or **EDR**, goes further. *Endpoint* simply means a device that people work on, or a server. EDR records what programs do on all of them, looks for suspicious chains of events, and lets the security team act from a distance, for example by cutting one laptop off the network. **XDR** extends the idea beyond the devices, to email, cloud services and the network. Sellers use these names loosely, so ask what a product really does.\n\nNone of this runs itself. An alert that nobody reads protects nobody.\n\n## Phones\n\nPhones get lost, and they hold work and private life together. **Mobile device management**, or **MDM**, lets an organization set rules for them: a screen lock, encryption, updates, and which apps may be installed. It can refuse a phone whose protections were removed.\n\nWho owns the phone makes a difference:\n\n- **It belongs to the company:** the company may manage all of it, and erase all of it if it is lost.\n- **It belongs to the employee**, and is used for work too: work apps and work data live in a **separate, protected area**. The company manages that area only. If the phone is lost or the person leaves, it erases the area and not the holiday photos.\n\nThe company can also end the phone's sessions with email and other services, and refuse the lost phone from then on.\n\nErasing at a distance has a limit: the phone must be switched on and connected. So don't rely on it alone. A phone that was encrypted and locked from the start protects its data even if the command never arrives.\n\n## Worked example\n\nA small theater used a block list. In March, a ticket clerk opened a \"seating plan\" that was really a new trojan. No list knew it.\n\nNow the box office computers have an allow list, because they run the same six programs every day. After two weeks in watch mode, the list was ready. In the design workshop, somebody tries a new tool almost every week. An allow list there would mean daily requests, so unknown tools start in a sandbox first. EDR watches both rooms.\n\nIn May, a designer loses her own phone on a train. The theater erases its work area. The command arrives only the next morning, when somebody switches the phone on. But it was locked and encrypted, so the night didn't matter.",
+   "items": [
+    {
+     "id": "aegis.secplus.device-protection::guess",
+     "bank": "guess",
+     "prompt": "Before reading: your company blocks 5,000 programs that are known to be harmful. A new harmful program appears this morning. What happens to it?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "It is blocked, because it is harmful"
+      },
+      {
+       "letter": "B",
+       "text": "It runs, because it isn't on the list yet"
+      },
+      {
+       "letter": "C",
+       "text": "It runs only on phones"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.device-protection::gate",
+     "bank": "gate",
+     "prompt": "A company has these four rules. \"Approved\" means that it is on the allow list. Go through them in order, and use the FIRST one that fits.\n1. The program is on the block list: block it.\n2. It is started from a USB stick: block it.\n3. It is on the allow list, and its file is exactly the approved one: let it run.\n4. Anything else: test it in the sandbox first.\nApply the rules as written, and decide what happens to each program.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Block",
+      "Let it run",
+      "Sandbox first"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A chat program is still on the allow list, and since Monday it is on the block list as well"
+      },
+      {
+       "n": 2,
+       "text": "A game from a famous company has a valid signature. It isn't on any list, and it is on the hard disk"
+      },
+      {
+       "n": 3,
+       "text": "A remote control program is on the block list. The antivirus finds nothing wrong with it"
+      },
+      {
+       "n": 4,
+       "text": "An approved picture viewer has a matching file. It is on the hard disk of a new employee's computer"
+      },
+      {
+       "n": 5,
+       "text": "The approved accounting program, with a matching file, is started from the hard disk at midnight"
+      },
+      {
+       "n": 6,
+       "text": "The approved browser on the hard disk updated itself last night. The new file hasn't been approved yet"
+      },
+      {
+       "n": 7,
+       "text": "The approved PDF reader is on the hard disk, but its file is no longer the one that was approved"
+      },
+      {
+       "n": 8,
+       "text": "The approved text editor has a matching file. A colleague starts it from the stick on his key ring"
+      },
+      {
+       "n": 9,
+       "text": "The director needs a drawing tool within the hour. It is on neither list, and she has downloaded it to her disk"
+      },
+      {
+       "n": 10,
+       "text": "The video call program is approved, and its file matches. It is on the hard disk, but nobody in this office has ever used it before"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.device-protection::aegis.secplus.device-protection.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: a list that stops everything it doesn't name is called an ______ list. A closed-off place where an unknown program can be watched is a ______. Rules for an organization's phones are set with mobile device ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.device-protection::aegis.secplus.device-protection.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "An employee uses her own phone for work, with a separate work area that the company manages. She leaves it in a taxi. Select everything that really helps to protect the work data.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Ask all other employees to restart their phones"
+      },
+      {
+       "letter": "B",
+       "text": "Ask the taxi company to describe the phone"
+      },
+      {
+       "letter": "C",
+       "text": "Change the company's Wi-Fi name"
+      },
+      {
+       "letter": "D",
+       "text": "End the phone's sessions with email and other company services"
+      },
+      {
+       "letter": "E",
+       "text": "Erase her private photos as well, to be safe"
+      },
+      {
+       "letter": "F",
+       "text": "Erase the work area as soon as the phone is online"
+      },
+      {
+       "letter": "G",
+       "text": "Install an antivirus program on the lost phone"
+      },
+      {
+       "letter": "H",
+       "text": "Lock and encrypt every phone from the first day, before anything happens"
+      },
+      {
+       "letter": "I",
+       "text": "Mark the phone as lost, so that it can no longer reach company files"
+      },
+      {
+       "letter": "J",
+       "text": "Put the phone's make on a block list"
+      },
+      {
+       "letter": "K",
+       "text": "Rely on the erase command, even if the phone stays switched off"
+      },
+      {
+       "letter": "L",
+       "text": "Wait a week, in case the driver calls"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.device-protection::aegis.secplus.device-protection.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a friend asks why anybody would use an allow list, when a block list is so much easier. Explain the difference with a brand-new harmful program, say what an allow list costs, and where you would use one.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.device-protection::hint0",
+     "for": "gate",
+     "text": "Make four columns on paper: block list, USB stick, allow list, file matches. Fill in yes or no for each program before you decide anything."
+    },
+    {
+     "id": "aegis.secplus.device-protection::hint1",
+     "for": "gate",
+     "text": "Imagine that the rules are followed by a machine that can't be impressed. Which words in the case would it never look at?"
+    }
+   ],
+   "explanation": [
+    "A list of bad programs can only name what somebody has already seen. A list of good programs works the other way round.",
+    "The list doesn't know what is harmful. It only knows names and files that somebody has added.",
+    "The kind of device doesn't matter here. What matters is whether the program is on the list."
+   ]
+  },
+  {
+   "module": "aegis.secplus.network-access-control",
+   "title": "Network Access Control: Who May Plug In?",
+   "reading": "## The socket that asks no questions\n\nWi-Fi usually asks for something before it lets you in. A network socket in the wall often doesn't. Whoever plugs in is inside, and that includes a visitor, a cleaner or a small box that somebody leaves behind a plant.\n\n**Network access control**, or **NAC**, puts a check in front of every way in. It asks up to three questions:\n\n1. **Who are you?** Is this a known device, and who is using it?\n2. **Are you healthy?** Are the updates installed and is the protection switched on?\n3. **Where may you go?** The answer isn't only yes or no. It can be *this* network and not *that* one.\n\n## Three parts that work together\n\nThe standard for the first question is called **802.1X**. Three parts take part:\n\n- the **device** that wants to get in\n- the **switch or access point**, which keeps the way closed and lets only the sign-in through\n- a **central server**, which knows the accounts and certificates, and decides.\n\nThink of a club. The guest is the device, the doorman is the switch, and the manager with the guest list is the server. The doorman doesn't know the list. He asks, and does what he is told.\n\nThe strongest version uses a **certificate** on each device, because a certificate is hard to copy. It is more work to set up.\n\n## RADIUS and TACACS+\n\nThe doorman and the manager need a common language. There are two well-known ones, and they are mainly used for different jobs:\n\n- **RADIUS** mainly answers: *may this user or device join the network?* It is the usual partner of 802.1X.\n- **TACACS+** mainly answers: *may this administrator sign in to this router, and may they type this command?* It can check and record every single command.\n\nBoth are old, and by themselves they protect their messages only weakly. Current advice is to run them inside an encrypted connection. For TACACS+, a standard for that appeared in December 2025.\n\n## The simple way, and its weakness\n\n**Port security** is a function of the switch: a socket accepts only certain hardware addresses, also called MAC addresses. It is easy to understand, and it stops the honest mistake. But a device tells others its own address, and anyone can make a laptop use a different one. An attacker reads the address on the sticker of a printer and copies it. So port security is a small extra and not a proof of identity.\n\n## Is it healthy?\n\nA known device can still be a danger, for example a laptop that spent six months in a drawer. With a **health check**, NAC looks at its state. If something is missing, the device goes to a **repair network**, sometimes called *quarantine*. There it can reach the update server and little else. When it is healthy, it may move on.\n\nA healthy device isn't automatically welcome, though. A visitor's laptop can be in perfect order, and it still has no business in your staff network. That is what a **guest network** is for: it leads to the internet and to nothing else.\n\n## The page before the internet\n\nIn a hotel, a web page often appears before you can go online. This is a **captive portal**. It may ask for a room number, or only for a click on \"I agree\". It is good for guests and rules of use. It doesn't make the connection secure, and it says little about who you are.\n\n## Worked example\n\nA museum has sockets in the exhibition rooms. One night, somebody connects a small computer to one of them and copies the staff files.\n\nThe technician first allows only the hardware addresses of the museum's own screens. A week later a tester gets in anyway: the address was printed on the back of a screen.\n\nSo the museum moves to 802.1X. Each of its devices gets a certificate. Now an unknown device in any socket reaches the guest network and nothing else. One old projector can't use certificates. It gets a network of its own, in which it can reach a single server.",
+   "items": [
+    {
+     "id": "aegis.secplus.network-access-control::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a visitor connects a laptop by cable to a free network socket in your meeting room. Are they on your internal network?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "No, a stranger's laptop needs a password first"
+      },
+      {
+       "letter": "B",
+       "text": "No, a network socket is off until someone calls IT"
+      },
+      {
+       "letter": "C",
+       "text": "Often yes, unless something checks devices first"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-access-control::gate",
+     "bank": "gate",
+     "prompt": "Every company device has a company certificate, and no other device has one. The company checks every device with these five rules. Go through them in order, and use the FIRST one that fits.\n1. The device is reported as stolen: no access.\n2. The device has no company certificate: guest network.\n3. Its updates or its protection are not in order: repair network.\n4. A staff member has signed in on it: staff network.\n5. Anything else: no access.\nIf a case doesn't mention a problem with updates or protection, there is none. Apply the rules as written. Where does each device go?",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Guest network",
+      "No access",
+      "Repair network",
+      "Staff network"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A company laptop with everything in order. An assistant signs in on her first day"
+      },
+      {
+       "n": 2,
+       "text": "A company phone was reported as stolen on Friday. Today someone signs in on it with the right password"
+      },
+      {
+       "n": 3,
+       "text": "A company tablet comes back from repair with all updates and its protection on. One of the company's own drivers signs in on it in the warehouse"
+      },
+      {
+       "n": 4,
+       "text": "A company tablet lacks three updates. Its owner reported it as stolen this morning"
+      },
+      {
+       "n": 5,
+       "text": "A consultant's laptop, which belongs to her own firm, hasn't been updated for a year"
+      },
+      {
+       "n": 6,
+       "text": "A visitor brings a brand-new laptop. All its updates are installed, and it has never been in this building"
+      },
+      {
+       "n": 7,
+       "text": "On a company computer the virus protection is switched off. Nobody has signed in yet"
+      },
+      {
+       "n": 8,
+       "text": "On a company laptop with everything in order, somebody types five wrong passwords and gives up"
+      },
+      {
+       "n": 9,
+       "text": "The director signs in on her company laptop. She has clicked on \"later\" for eight weeks, so four updates are missing"
+      },
+      {
+       "n": 10,
+       "text": "The director uses her own private phone. It is in perfect order, and she signs in with her staff account"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the sentences: the standard for checking a device before a switch lets it in is called 802.______. The protocol that checks an administrator's sign-in to a router, and every command, is ______. The web page that appears before a guest can go online is a captive ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d7.classify",
+     "bank": "APPLICATION",
+     "prompt": "Which question does each check answer?\n• Who are you?\n• Are you healthy?\n• Where may you go?",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Are you healthy?",
+      "Where may you go?",
+      "Who are you?"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A server compares a name and a password with its accounts"
+      },
+      {
+       "n": 2,
+       "text": "A supplier's tablet reaches only the page for deliveries"
+      },
+      {
+       "n": 3,
+       "text": "NAC looks for missing updates"
+      },
+      {
+       "n": 4,
+       "text": "The coffee machine may talk to its maker, but not to the office computers"
+      },
+      {
+       "n": 5,
+       "text": "The laptop reports that its disk is encrypted"
+      },
+      {
+       "n": 6,
+       "text": "The laptop shows a certificate that the company put on it"
+      },
+      {
+       "n": 7,
+       "text": "The switch compares the device's hardware address with a list, although that is weak proof"
+      },
+      {
+       "n": 8,
+       "text": "The virus protection has to be switched on"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.network-access-control::aegis.secplus.network-access-control.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a visitor says, \"My laptop is brand-new and has every update. Why can't I use your network?\" Explain which question the laptop has answered and which it hasn't, why a known hardware address would be weak proof, and what the visitor can have instead.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.network-access-control::hint0",
+     "for": "gate",
+     "text": "For each device, write down four facts before you choose: stolen or not, company device or not, in order or not, staff member signed in or not. Only then read the rules again."
+    },
+    {
+     "id": "aegis.secplus.network-access-control::hint1",
+     "for": "gate",
+     "text": "Some details are only there to impress you, such as a job title, a place or a brand-new device. Cross out every word that no rule asks about, and decide with what is left."
+    }
+   ],
+   "explanation": [
+    "By itself, a socket doesn't ask who you are. Many networks trust whatever is plugged in.",
+    "That is true only if somebody has set up such a check. A plain socket doesn't ask.",
+    "Some offices do that, and it is a good habit. But a socket that leads to a switch often works at once."
+   ]
+  },
+  {
+   "module": "aegis.secplus.email-data-decoys",
+   "title": "Email Checks, Data Filters and Decoys",
+   "reading": "## Four tools, four moments\n\nA stranger writes to you. You click on something. Files leave the building. Somebody walks through your network at night. Each moment has its own tool, and none of them can replace another.\n\n## When a message arrives: is the sender's domain real?\n\nEmail was designed without any proof of the sender. Anyone can write any address into the \"From\" line. Three checks now work together:\n\n- **SPF** is a public list of the servers that may send mail for a domain.\n- **DKIM** is a digital signature on the message. It shows that a domain signed it, and that the signed parts weren't changed on the way.\n- **DMARC** connects the two with the \"From\" address that you see. If neither check matches that domain, DMARC tells the receiver what the domain's owner wants: do nothing, treat it as suspicious, or refuse it. Receivers can also send reports to the owner.\n\nOwners often start with \"do nothing\", read the reports, repair their own forgotten mail systems, and only then ask for refusal.\n\nKnow the limit. If the owner asks for refusal, DMARC stops a stranger who forges **that exact domain**. It doesn't stop a similar domain that the stranger bought, such as one with an extra letter. It doesn't check the friendly name beside the address. And it doesn't help if the real mailbox was taken over. A pass means \"this domain is real\". It doesn't mean \"this is safe\".\n\n## When you go somewhere: the web filter\n\nA **web filter** checks which sites people open. It blocks addresses that are known to be harmful, and kinds of sites that the organization doesn't allow. It helps right after the click, when somebody has already believed the message. Like every list, it doesn't know the site that was made this morning.\n\n## When data leaves: data loss prevention\n\n**Data loss prevention**, or **DLP**, looks at what goes *out*: emails, uploads, copies to a USB stick, printing. It searches for patterns, such as card numbers, or for the labels that you know from data handling. Then it warns, asks for a reason, or stops the transfer.\n\nDLP is good against accidents, and many leaks are accidents. It is weaker against somebody who plans ahead, for example by photographing the screen. And if its rules are too strict, people look for ways around it.\n\n## When somebody is already inside: decoys\n\nA **decoy** is something that looks valuable and has no real use. Because no one has a reason to touch it, any touch is worth a look.\n\n- A **honeypot** is a whole system that is only pretending, for example a server named \"archive\". Several together form a **honeynet**.\n- A **honeyfile** is a document that nobody needs, with a tempting name.\n- A **honeytoken** is a piece of false data, such as a password, a key or an account that is used nowhere.\n\nDecoys don't keep anyone out. They tell you that somebody is in, often sooner than anything else. There are false alarms, for example from a backup program or a curious colleague, but few. Two rules matter. A decoy must never lead to anything real. And keep the list of decoys away from the places that an attacker would search.\n\n## Worked example\n\nA foundation receives a message from its bank, so it seems. DMARC says \"pass\". The domain has one letter too many, and it really belongs to the fraudsters. An employee clicks. The web filter doesn't know the page yet, and she types her password.\n\nTwo days later, an alert arrives. Somebody has used her account to open a file named \"Emergency passwords\". It is a honeyfile. The passwords in it work nowhere.\n\nThe team ends her sessions, changes her password and looks at what else was opened. The stranger had begun to upload the list of donors. DLP had stopped it, because the list was labeled Confidential. The first two tools had reached their limits. The other two still worked.",
+   "items": [
+    {
+     "id": "aegis.secplus.email-data-decoys::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a message has passed every technical check of its sender. Is it safe to do what it says?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "No, the domain can be real and still be the wrong one"
+      },
+      {
+       "letter": "B",
+       "text": "Yes, the checks prove that the message is honest"
+      },
+      {
+       "letter": "C",
+       "text": "Yes, as long as it has no attachment or link"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.email-data-decoys::gate",
+     "bank": "gate",
+     "prompt": "Which tool is made for each case? Each case names the moment that matters.\n• Sender check (DMARC): a message arrives with a forged address of an existing domain.\n• Web filter: someone inside opens a site that is known to be bad or not allowed.\n• Data loss prevention: protected data is about to leave.\n• Decoy: somebody touches a thing that nobody has a reason to use.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Data loss prevention",
+      "Decoy",
+      "Sender check (DMARC)",
+      "Web filter"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A document called \"Board salaries\" contains invented numbers. It has just been opened from the reception computer"
+      },
+      {
+       "n": 2,
+       "text": "A nurse attaches the wrong table to an email to a friend. It holds 300 patients' insurance numbers"
+      },
+      {
+       "n": 3,
+       "text": "A stranger writes the mayor's real address into the \"From\" line. The town has never allowed the stranger's server to send for it"
+      },
+      {
+       "n": 4,
+       "text": "An engineer copies the drawings of an unreleased motor to a USB stick, on the last day before leaving for a competitor"
+      },
+      {
+       "n": 5,
+       "text": "At his desk, an employee clicks on a link in a text message. Hundreds of people reported the page behind it yesterday"
+      },
+      {
+       "n": 6,
+       "text": "At work, somebody searches for a free font. The first result leads to a page that has been spreading malware for a month"
+      },
+      {
+       "n": 7,
+       "text": "Customers of a savings bank get mail from exactly the bank's own address. It was sent from a rented computer abroad, without the bank's signature"
+      },
+      {
+       "n": 8,
+       "text": "No program uses the server \"payments-2\", and no employee has heard of it. Tonight someone looks through its folders"
+      },
+      {
+       "n": 9,
+       "text": "On a school computer, a pupil types the address of a betting site"
+      },
+      {
+       "n": 10,
+       "text": "The account \"admin-old\" belongs to nobody and opens nothing. At 3:12, someone tries to sign in with it"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Write the short names: the public list of servers that may send mail for a domain is ______. The digital signature on a message is ______. The rule that says what to do when neither matches the \"From\" address is ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d7.classify",
+     "bank": "APPLICATION",
+     "prompt": "Which kind of decoy is it?\n• Honeypot: a system that is only pretending.\n• Honeyfile: a document that nobody needs.\n• Honeytoken: a piece of false data, such as a password, a key or an account.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Honeyfile",
+      "Honeypot",
+      "Honeytoken"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "\"Merger plan, final version.docx\", in which every sentence is invented"
+      },
+      {
+       "n": 2,
+       "text": "A cloud key in an old settings page. It opens nothing, and its use raises an alarm"
+      },
+      {
+       "n": 3,
+       "text": "A customer record for a person who doesn't exist, with an email address that is watched"
+      },
+      {
+       "n": 4,
+       "text": "A machine that looks like a badly protected database server, and serves nobody"
+      },
+      {
+       "n": 5,
+       "text": "A pretend control system for a water pump, connected to no pump"
+      },
+      {
+       "n": 6,
+       "text": "A spreadsheet with a tempting title on a shared drive, which sends an alert when it is opened"
+      },
+      {
+       "n": 7,
+       "text": "A user name and password in a script. No system accepts them"
+      },
+      {
+       "n": 8,
+       "text": "A web shop that sells nothing and records every visitor's moves"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.email-data-decoys::aegis.secplus.email-data-decoys.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a manager wants to ignore an alert, because \"it was only a decoy, and nothing real was touched.\" Explain what a decoy is, why such an alert deserves quick attention, and one harmless reason that should still be checked.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.email-data-decoys::hint0",
+     "for": "gate",
+     "text": "Draw a line for the edge of the company. Mark on which side of the line the case starts, and what would cross it next if nobody did anything."
+    },
+    {
+     "id": "aegis.secplus.email-data-decoys::hint1",
+     "for": "gate",
+     "text": "Imagine that you do this job by hand, without any tool. What would you have to keep in front of you all day to notice this case?"
+    }
+   ],
+   "explanation": [
+    "The checks answer one narrow question: does this message really come from the domain that it names? They don't ask whether you should trust that domain.",
+    "They look at where the message came from, not at what it wants.",
+    "A message without an attachment can still ask for a password or a payment."
+   ]
+  },
+  {
+   "module": "quiz",
+   "title": "Section quiz",
+   "reading": "(uses the five lessons above)",
+   "hints": [],
+   "items": [
+    {
+     "id": "quiz::1",
+     "bank": "quiz",
+     "prompt": "A QR code on a poster leads to a page that asks for your work password. What is the safest reaction?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Type it in, because a printed poster is hard to fake"
+      },
+      {
+       "letter": "B",
+       "text": "Scan the code again with another phone"
+      },
+      {
+       "letter": "C",
+       "text": "Type an old password first, to test the page"
+      },
+      {
+       "letter": "D",
+       "text": "Close the page and report the poster"
+      }
+     ]
+    },
+    {
+     "id": "quiz::2",
+     "bank": "quiz",
+     "prompt": "A supplier is hacked, and the attacker uses its account in your network. Which measure limits the harm most?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The account reaches only the system that the supplier maintains"
+      },
+      {
+       "letter": "B",
+       "text": "The supplier has a good reputation"
+      },
+      {
+       "letter": "C",
+       "text": "Your staff know how to recognize phishing"
+      },
+      {
+       "letter": "D",
+       "text": "The supplier's updates are signed"
+      }
+     ]
+    },
+    {
+     "id": "quiz::3",
+     "bank": "quiz",
+     "prompt": "A flaw is being used by attackers, and its maker has no fix yet. What should you do first?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Wait for the fix, because nothing else helps"
+      },
+      {
+       "letter": "B",
+       "text": "Install all older updates again"
+      },
+      {
+       "letter": "C",
+       "text": "Reduce who can reach the system, or switch off the part with the flaw"
+      },
+      {
+       "letter": "D",
+       "text": "Change every employee's password"
+      }
+     ]
+    },
+    {
+     "id": "quiz::4",
+     "bank": "quiz",
+     "prompt": "A password for the payroll database stood in a program's code. It has been taken out of the newest version. What is still missing?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Nothing, the password is gone"
+      },
+      {
+       "letter": "B",
+       "text": "The password must be cancelled and replaced"
+      },
+      {
+       "letter": "C",
+       "text": "The code must be renamed"
+      },
+      {
+       "letter": "D",
+       "text": "The developer must install updates"
+      }
+     ]
+    },
+    {
+     "id": "quiz::5",
+     "bank": "quiz",
+     "prompt": "Which list stops a harmful program that nobody has ever seen before?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "An allow list"
+      },
+      {
+       "letter": "B",
+       "text": "A block list"
+      },
+      {
+       "letter": "C",
+       "text": "A list of known malware"
+      },
+      {
+       "letter": "D",
+       "text": "A list of open ports"
+      }
+     ]
+    },
+    {
+     "id": "quiz::6",
+     "bank": "quiz",
+     "prompt": "An employee's private phone has a separate, managed work area. The employee leaves the company. What should the company erase?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The whole phone"
+      },
+      {
+       "letter": "B",
+       "text": "Nothing, because the phone is private"
+      },
+      {
+       "letter": "C",
+       "text": "Only the separate work area"
+      },
+      {
+       "letter": "D",
+       "text": "Only the employee's contacts"
+      }
+     ]
+    },
+    {
+     "id": "quiz::7",
+     "bank": "quiz",
+     "prompt": "A message passes DMARC, and its domain is one letter different from your bank's. What does the pass tell you?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The bank sent the message"
+      },
+      {
+       "letter": "B",
+       "text": "The message has no harmful link"
+      },
+      {
+       "letter": "C",
+       "text": "The domain is on no block list"
+      },
+      {
+       "letter": "D",
+       "text": "The message comes from that similar domain"
+      }
+     ]
+    },
+    {
+     "id": "quiz::8",
+     "bank": "quiz",
+     "prompt": "An alert says that somebody opened a honeyfile. Why should you look at it quickly?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The file holds your most important data"
+      },
+      {
+       "letter": "B",
+       "text": "Nobody has a reason to open it, so an attacker may be inside"
+      },
+      {
+       "letter": "C",
+       "text": "A honeyfile spreads malware"
+      },
+      {
+       "letter": "D",
+       "text": "The file will soon be deleted"
+      }
+     ]
+    },
+    {
+     "id": "quiz::9",
+     "bank": "quiz",
+     "prompt": "A laptop has every update, but the network lets it reach only the internet. What is the most likely reason?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Its protection is out of date"
+      },
+      {
+       "letter": "B",
+       "text": "The network doesn't know the laptop as one of its own"
+      },
+      {
+       "letter": "C",
+       "text": "The update server is switched off"
+      },
+      {
+       "letter": "D",
+       "text": "Someone has reported it as stolen"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

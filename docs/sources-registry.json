@@ -1,6 +1,6 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.7.0",
+  "registry_version": "1.8.0",
   "last_reviewed": "2026-12-27",
   "sources": [
     {
@@ -24,7 +24,8 @@
       "license": "Public domain (US Government work)",
       "domains": [
         "cc.d1.principles",
-        "cc.d3.access-controls"
+        "cc.d3.access-controls",
+        "aegis.security-plus"
       ],
       "notes": "Control families reference — technical / administrative / physical control classification."
     },
@@ -388,7 +389,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d5.security-ops"
+        "cc.d5.security-ops",
+        "aegis.security-plus"
       ],
       "notes": "Final April 2022. Patching as preventive maintenance."
     },
@@ -676,7 +678,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d4.network-security"
+        "cc.d4.network-security",
+        "aegis.security-plus"
       ],
       "notes": "Layered perimeter, DMZ, grouping similar systems, deny by default, firewalls from different makers. Read as the March 2022 edition."
     },
@@ -748,7 +751,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d4.network-security"
+        "cc.d4.network-security",
+        "aegis.security-plus"
       ],
       "notes": "August 2020. Tenets, policy engine, administrator and enforcement point."
     },
@@ -978,7 +982,7 @@
       "domains": [
         "aegis.security-plus"
       ],
-      "notes": "CWE-22 path traversal was read. Paraphrase."
+      "notes": "CWE-22 path traversal and CWE-367 race condition were read. Paraphrase."
     },
     {
       "id": "cisa-number-matching",
@@ -1015,6 +1019,162 @@
         "aegis.security-plus"
       ],
       "notes": "Session cookies, hijacking, ending a session on the server, HTTP Strict Transport Security."
+    },
+    {
+      "id": "nist-sp800-161r1",
+      "title": "NIST SP 800-161 Rev. 1 — Cybersecurity Supply Chain Risk Management Practices",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Updated 1 Nov 2024. Landing page and the first part were read: reduced visibility into suppliers, controls belong in contracts."
+    },
+    {
+      "id": "cisa-lotl",
+      "title": "Identifying and Mitigating Living Off the Land Techniques (CISA, NSA, FBI and partners)",
+      "publisher": "CISA and partners",
+      "url": "https://cisa.gov/resources-tools/resources/identifying-and-mitigating-living-land-techniques",
+      "tier": "A",
+      "license": "Public guidance (joint government publication); paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "February 2024. Read as the copy on media.defense.gov. Native tools, baselines, central logs."
+    },
+    {
+      "id": "nist-sp1334",
+      "title": "NIST SP 1334 — Reducing the Cybersecurity Risks of Portable Storage Media in OT Environments",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/news/2025/cyber-risks-of-portable-storage-media-in-ot",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "2025. Use only media the organization provides, disable unneeded USB ports."
+    },
+    {
+      "id": "nsa-cloud-data",
+      "title": "NSA and CISA — Secure Data in the Cloud",
+      "publisher": "NSA / CISA",
+      "url": "https://media.defense.gov/2024/Mar/07/2003407862/-1/-1/0/CSI-CloudTop10-Secure-Data.PDF",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "March 2024. Public object storage blocked by default with exceptions; data loss prevention."
+    },
+    {
+      "id": "owasp-secrets",
+      "title": "OWASP Secrets Management Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "tier": "B",
+      "license": "Creative Commons Attribution-ShareAlike",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Secrets in code; revoke first, then rotate, then remove, history included."
+    },
+    {
+      "id": "nist-sp800-124r2",
+      "title": "NIST SP 800-124 Rev. 2 — Guidelines for Managing the Security of Mobile Devices in the Enterprise",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/124/r2/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "May 2023. Device management, separate work area, full and work-only erasing and its limits, jailbreaking, sideloading."
+    },
+    {
+      "id": "nist-sp800-167",
+      "title": "NIST SP 800-167 — Guide to Application Whitelisting",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/167/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "October 2015, still listed as final on 10 Dec 2026. Use for ideas; AEGIS says allow list and block list."
+    },
+    {
+      "id": "ietf-rfc2865",
+      "title": "RFC 2865 — Remote Authentication Dial In User Service (RADIUS)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc2865",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "June 2000. Access server asks, central server decides. A draft on its insecure uses is open: do not teach the draft."
+    },
+    {
+      "id": "ietf-rfc8907",
+      "title": "RFC 8907 — The TACACS+ Protocol",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc8907",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Device administration; checking and recording each command."
+    },
+    {
+      "id": "ietf-rfc9887",
+      "title": "RFC 9887 — TACACS+ over TLS 1.3",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9887",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "December 2025. Updates RFC 8907; the old obfuscation is weak."
+    },
+    {
+      "id": "nist-sp800-177r1",
+      "title": "NIST SP 800-177 Rev. 1 — Trustworthy Email",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/177/r1/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "February 2019. SPF and DKIM. For how DMARC works now, use RFC 9989."
+    },
+    {
+      "id": "ietf-rfc9989",
+      "title": "RFC 9989 — Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9989/",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "May 2026. Obsoletes RFC 7489. Protects the exact domain only; a pass does not mean safe."
+    },
+    {
+      "id": "cisa-decoys",
+      "title": "CISA — Releases Guidance on Cyber Decoy Strategies (bulletin)",
+      "publisher": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42aff90",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "16 September 2026. What decoys are and why they help. The guide it announces could not be opened, so it is not cited."
     }
   ],
   "restricted_do_not_source": [

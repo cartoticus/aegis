@@ -1,0 +1,199 @@
+{
+  "id": "aegis.secplus.network-access-control",
+  "version": "1.0.0",
+  "domain": "Beyond the CC",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.network-hardware",
+    "isc2.cc.wireless-security"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nsa-network-infrastructure",
+      "nist-sp800-207",
+      "ietf-rfc2865",
+      "ietf-rfc8907",
+      "ietf-rfc9887",
+      "mitre-attack"
+    ]
+  },
+  "content": {
+    "title": "Network Access Control: Who May Plug In?",
+    "prequestion": {
+      "prompt": "Before reading: a visitor connects a laptop by cable to a free network socket in your meeting room. Are they on your internal network?",
+      "options": [
+        "No, a stranger's laptop needs a password first",
+        "No, a network socket is off until someone calls IT",
+        "Often yes, unless something checks devices first",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "By itself, a socket doesn't ask who you are. Many networks trust whatever is plugged in.",
+      "why_not": [
+        "That is true only if somebody has set up such a check. A plain socket doesn't ask.",
+        "Some offices do that, and it is a good habit. But a socket that leads to a switch often works at once.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## The socket that asks no questions\n\nWi-Fi usually asks for something before it lets you in. A network socket in the wall often doesn't. Whoever plugs in is inside, and that includes a visitor, a cleaner or a small box that somebody leaves behind a plant.\n\n**Network access control**, or **NAC**, puts a check in front of every way in. It asks up to three questions:\n\n1. **Who are you?** Is this a known device, and who is using it?\n2. **Are you healthy?** Are the updates installed and is the protection switched on?\n3. **Where may you go?** The answer isn't only yes or no. It can be *this* network and not *that* one.\n\n## Three parts that work together\n\nThe standard for the first question is called **802.1X**. Three parts take part:\n\n- the **device** that wants to get in\n- the **switch or access point**, which keeps the way closed and lets only the sign-in through\n- a **central server**, which knows the accounts and certificates, and decides.\n\nThink of a club. The guest is the device, the doorman is the switch, and the manager with the guest list is the server. The doorman doesn't know the list. He asks, and does what he is told.\n\nThe strongest version uses a **certificate** on each device, because a certificate is hard to copy. It is more work to set up.\n\n## RADIUS and TACACS+\n\nThe doorman and the manager need a common language. There are two well-known ones, and they are mainly used for different jobs:\n\n- **RADIUS** mainly answers: *may this user or device join the network?* It is the usual partner of 802.1X.\n- **TACACS+** mainly answers: *may this administrator sign in to this router, and may they type this command?* It can check and record every single command.\n\nBoth are old, and by themselves they protect their messages only weakly. Current advice is to run them inside an encrypted connection. For TACACS+, a standard for that appeared in December 2025.\n\n## The simple way, and its weakness\n\n**Port security** is a function of the switch: a socket accepts only certain hardware addresses, also called MAC addresses. It is easy to understand, and it stops the honest mistake. But a device tells others its own address, and anyone can make a laptop use a different one. An attacker reads the address on the sticker of a printer and copies it. So port security is a small extra and not a proof of identity.\n\n## Is it healthy?\n\nA known device can still be a danger, for example a laptop that spent six months in a drawer. With a **health check**, NAC looks at its state. If something is missing, the device goes to a **repair network**, sometimes called *quarantine*. There it can reach the update server and little else. When it is healthy, it may move on.\n\nA healthy device isn't automatically welcome, though. A visitor's laptop can be in perfect order, and it still has no business in your staff network. That is what a **guest network** is for: it leads to the internet and to nothing else.\n\n## The page before the internet\n\nIn a hotel, a web page often appears before you can go online. This is a **captive portal**. It may ask for a room number, or only for a click on \"I agree\". It is good for guests and rules of use. It doesn't make the connection secure, and it says little about who you are.\n\n## Worked example\n\nA museum has sockets in the exhibition rooms. One night, somebody connects a small computer to one of them and copies the staff files.\n\nThe technician first allows only the hardware addresses of the museum's own screens. A week later a tester gets in anyway: the address was printed on the back of a screen.\n\nSo the museum moves to 802.1X. Each of its devices gets a certificate. Now an unknown device in any socket reaches the guest network and nothing else. One old projector can't use certificates. It gets a network of its own, in which it can reach a single server."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Every company device has a company certificate, and no other device has one. The company checks every device with these five rules. Go through them in order, and use the FIRST one that fits.\n1. The device is reported as stolen: no access.\n2. The device has no company certificate: guest network.\n3. Its updates or its protection are not in order: repair network.\n4. A staff member has signed in on it: staff network.\n5. Anything else: no access.\nIf a case doesn't mention a problem with updates or protection, there is none. Apply the rules as written. Where does each device go?",
+    "hints": [
+      "For each device, write down four facts before you choose: stolen or not, company device or not, in order or not, staff member signed in or not. Only then read the rules again.",
+      "Imagine that a machine makes this decision, and it can read only what the rules ask about. Tell it each case in as few words as you can."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Staff network": [
+          "A company laptop with everything in order. An assistant signs in on her first day",
+          "A company tablet comes back from repair with all updates and its protection on. One of the company's own drivers signs in on it in the warehouse"
+        ],
+        "Guest network": [
+          "A visitor brings a brand-new laptop. All its updates are installed, and it has never been in this building",
+          "The director uses her own private phone. It is in perfect order, and she signs in with her staff account",
+          "A consultant's laptop, which belongs to her own firm, hasn't been updated for a year"
+        ],
+        "Repair network": [
+          "The director signs in on her company laptop. She has clicked on \"later\" for eight weeks, so four updates are missing",
+          "On a company computer the virus protection is switched off. Nobody has signed in yet"
+        ],
+        "No access": [
+          "A company phone was reported as stolen on Friday. Today someone signs in on it with the right password",
+          "On a company laptop with everything in order, somebody types five wrong passwords and gives up",
+          "A company tablet lacks three updates. Its user reported it as stolen this morning"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Staff network, Guest network, Repair network, No access}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw a building with a reception, a meeting room, an office and a store room. Mark every place where a device could join the network, by cable or by radio. Draw three networks in different colors: staff, guest and repair. Then follow three devices from the door to the network they should reach: a visitor's laptop, an employee's laptop that is out of date, and an old printer that can't show a certificate.",
+    "calibration_question": "Before checking against the reading: at which place did you trust a device because of where it was, and not because of what it could prove?",
+    "accessible_equivalent": "Describe the building aloud, name each place where a device could join, and tell the path of the same three devices."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.network-access-control.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the sentences: the standard for checking a device before a switch lets it in is called 802.______. The protocol that checks an administrator's sign-in to a router, and every command, is ______. The web page that appears before a guest can go online is a captive ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "1x",
+            "1 x",
+            "1-x",
+            "802.1x"
+          ],
+          [
+            "tacacs+",
+            "tacacs",
+            "tacacs plus"
+          ],
+          [
+            "portal",
+            "portals"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "802.1X keeps the socket closed until the server says yes, TACACS+ controls administrators, and a captive portal greets guests."
+    },
+    {
+      "id": "aegis.secplus.network-access-control.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 8
+      },
+      "prompt": "Which question does each check answer?\n• Who are you?\n• Are you healthy?\n• Where may you go?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Who are you?": [
+            "The laptop shows a certificate that the company put on it",
+            "A server compares a name and a password with its accounts",
+            "The switch compares the device's hardware address with a list, although that is weak proof"
+          ],
+          "Are you healthy?": [
+            "NAC compares the version of the system with the newest one",
+            "The scanner for harmful programs reports that it is running",
+            "The laptop reports that its disk is encrypted"
+          ],
+          "Where may you go?": [
+            "A supplier's tablet reaches only the page for deliveries",
+            "The coffee machine may talk to its maker, but not to the office computers"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Who are you?, Are you healthy?, Where may you go?}; scored identically as bucket_assignment.",
+      "explanation": "Identity, state and permission are three different things. A device can pass one check and fail the next."
+    },
+    {
+      "id": "aegis.secplus.network-access-control.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a visitor says, \"My laptop is brand-new and has every update. Why can't I use your network?\" Explain which question the laptop has answered and which it hasn't, why a known hardware address would be weak proof, and what the visitor can have instead.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "healthy",
+          "who",
+          "known",
+          "address",
+          "copy",
+          "certificate",
+          "guest",
+          "internet"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The laptop is healthy, but that doesn't show who it belongs to. The network lets in only devices that are known, for example by a certificate. A hardware address is weak proof, because anyone can copy it. The visitor can use the guest network, which leads only to the internet."
+    }
+  ]
+}

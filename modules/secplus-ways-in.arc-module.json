@@ -1,0 +1,194 @@
+{
+  "id": "aegis.secplus.ways-in",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.security-awareness"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mitre-attack",
+      "cisa-lotl",
+      "nist-sp1334",
+      "nist-sp800-161r1",
+      "nist-sp800-53r5"
+    ]
+  },
+  "content": {
+    "title": "Ways In: From a Parcel Label to a Supplier",
+    "prequestion": {
+      "prompt": "Before reading: you find a USB stick marked \"Salaries\" in the car park. You own an old laptop that is never online. Is it safe to look at the stick there?",
+      "options": [
+        "Yes, an offline laptop can't be harmed",
+        "Yes, if a virus scan runs first",
+        "No, hand it in without plugging it in",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The label is there to make you curious. Hand it to the people who can examine it safely.",
+      "why_not": [
+        "The laptop itself can be infected, and the next stick that you use there carries the problem further.",
+        "A scan mostly finds what is already known. And some sticks aren't storage at all: they pretend to be a keyboard and type commands.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## The first step\n\nBefore an attacker can do anything, they need a way in. Ask one question about any incident: **what was the first step?** What happened later can look the same in every case.\n\n## Something you receive\n\nEmail is the classic way, but text messages, chat tools and paper work too.\n\n- An **attachment** can hold more than text. A document may contain a **macro**, a small program that runs if you allow it. That is why a file that asks you to \"enable content\" deserves suspicion.\n- A **QR code** is a link that you can't read. Phishing with such codes is called **quishing**. It moves you from a protected work computer to your own phone, and a sticker on a poster is enough.\n\n## Something you browse\n\n- A **browser extension** can often read every page that you open. Install few, and check what they are allowed to do.\n- In a **watering hole** attack, the attacker doesn't chase the victims. They infect a site that those people visit anyway, and wait.\n\nAn up-to-date browser makes the second one much harder. For the first, choose carefully, or let the organization decide which extensions are allowed.\n\n## A door for working from outside\n\nRemote desktops, VPNs and support tools exist to let people in from outside. If such a door faces the whole internet, strangers try the handle day and night. Close the doors that nobody needs. Protect the others with a second proof besides the password, and install their updates quickly.\n\n## Somebody you trust\n\nIn a **supply chain attack**, the attacker breaks into one company to reach its customers. There are two main routes:\n\n- **The product:** harmful code is slipped into an update, into a small free component that many programs use, or into a device while it is being made. The signature can still be valid, because a signature proves who signed the update. It doesn't prove that nobody was inside the maker's workshop.\n- **The access:** a supplier has an account in your network, for maintenance or support. Whoever takes over the supplier has that account too.\n\nYou can't inspect every supplier's office. You can limit the harm. Know which suppliers you depend on. Give each one only the access that the job needs, and only while it is needed. Agree in the contract that they tell you quickly about a break-in. Keep a list of the components in your software, so that you know within minutes whether a bad one is among them.\n\n## Something you plug in or stand next to\n\nA **USB** device may carry malware, or it may only look like a stick and really be a keyboard that types commands. Use the ones that your organization hands out, and switch off USB ports that nobody needs. **Bluetooth** usually reaches some metres, and **NFC** a few centimetres. An attacker has to be near, but a device that accepts every request makes it easy. Turn off what you don't use, and refuse connections that you didn't start.\n\n## Once inside: no new tools needed\n\nMany attackers bring almost nothing with them. They use the administration tools that are already on the computer. This is called **living off the land**. No strange file appears, and each command looks like ordinary work. To notice it, you have to know what is normal: who uses these tools, when, and from where. Detailed logs, kept somewhere else, make that comparison possible. An alert at an unusual hour is a good start.\n\n## Worked example\n\nA dental practice finds that its appointment system sends patient lists to a stranger. The staff are asked about odd emails. There were none.\n\nThe technician goes back to the first step. The system was fine until Tuesday evening, when it installed an update. The update came from the maker, with a valid signature. On Thursday the maker reports that somebody had been in its network for a month.\n\nNo training would have stopped this. Two other things helped. The appointment system could reach only one server in the practice, so nothing else was touched. And the contract said that the maker must report a break-in within two days."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Sort each case by the attacker's first step, and ignore what happens later.\n• Message or code: someone receives a file or a link, or scans a printed code.\n• Browser: someone visits a site as usual, or adds something to the browser.\n• Remote access: a service that lets staff in from outside is used directly.\n• Supplier: the attacker first takes over a company or a maker that the victim depends on.",
+    "hints": [
+      "Tell each case backwards: what had to happen just before that? Stop when nothing earlier is mentioned.",
+      "Imagine that you may put one camera anywhere, to film the moment when things first went wrong. Where would it stand, and who would be in the picture?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Message or code": [
+          "A flyer on the windscreen promises free parking. The driver points her phone at the square on it and types in her card number",
+          "The payroll clerk opens a job application. It says that the text will appear once she allows the content, and she does",
+          "\"Here are the photos from the party\", somebody writes in the team chat. Behind the link, a page asks for the company password"
+        ],
+        "Browser": [
+          "A designer adds a button to her browser that saves pictures from any page. It also reads the bank pages that she opens",
+          "Pilots like to check one small weather site. For a week it infects everyone who looks at the forecast"
+        ],
+        "Remote access": [
+          "The owner of a shop can control the cash register from home. A stranger finds the same sign-in on the internet and guesses the password",
+          "An old VPN device hasn't been updated for a year. An attacker uses a known flaw in it and is in the office network"
+        ],
+        "Supplier": [
+          "New cash registers arrive from the factory with a hidden program on them. Someone had tampered with them on the production line",
+          "A volunteer looks after a free component that thousands of apps contain. Her account is stolen, and the next version copies passwords",
+          "Thieves break into a lift company. With its maintenance account, they then sign in to the networks of forty hotels"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Message or code, Browser, Remote access, Supplier}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw your home or workplace as a house. Give it a letterbox (messages), a window (the browser), a back door (remote access), a delivery entrance (suppliers) and a wall socket (things that are plugged in). Beside each, write one real thing that comes in there, and one thing that would limit the harm if it were bad.",
+    "calibration_question": "Before checking against the reading: at which entrance did you write \"be careful\" instead of something that still works on a bad day?",
+    "accessible_equivalent": "Describe the same five entrances aloud, with one real example and one limit on the harm for each."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.ways-in.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: infecting a site that the victims visit anyway is a watering ______ attack. Phishing with QR codes is called ______. Using the administration tools that are already on a computer is called living off the ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "hole",
+            "holes",
+            "watering hole"
+          ],
+          [
+            "quishing",
+            "qr phishing",
+            "qr code phishing"
+          ],
+          [
+            "land"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The attacker waits at the watering hole, hides the link in a quishing code, and needs no tools of their own when living off the land."
+    },
+    {
+      "id": "aegis.secplus.ways-in.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A company that maintains your heating system has an account in your network. Select everything that limits the harm if that company is hacked.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The account reaches only the heating controls",
+          "The account is switched on for the visit and off afterwards",
+          "The contract says that they must report a break-in within a day",
+          "Your team gets an alert when the account signs in at an unusual hour"
+        ],
+        "distractors": [
+          "The company has worked for you for twenty years",
+          "The account's password is written in the contract",
+          "The technicians share one account, so that nobody is locked out",
+          "The company's website uses HTTPS",
+          "The company's updates have a valid signature",
+          "Your staff learn to recognize phishing emails",
+          "The company promises never to be hacked",
+          "The account has administrator rights, so that repairs are quick"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "Limited reach, limited time, quick news and an alert all still work after the supplier has been hacked. Trust, promises and signatures don't."
+    },
+    {
+      "id": "aegis.secplus.ways-in.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague says, \"The update had a valid signature, so it can't be harmful.\" Explain what the signature proves, how a supply chain attack can get around it, and two things that limit the harm.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "signature",
+          "maker",
+          "update",
+          "inside",
+          "access",
+          "limit",
+          "contract",
+          "supplier"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The signature proves that the maker signed the update and that it wasn't changed on its way. If the attacker was already inside the maker's network, the harmful code is signed too. Limit what the program and the supplier's account can access, and agree in the contract that the supplier reports a break-in quickly."
+    }
+  ]
+}

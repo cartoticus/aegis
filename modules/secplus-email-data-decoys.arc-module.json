@@ -1,0 +1,192 @@
+{
+  "id": "aegis.secplus.email-data-decoys",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.security-awareness",
+    "isc2.cc.data-handling"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-177r1",
+      "ietf-rfc9989",
+      "nsa-cloud-data",
+      "cisa-decoys",
+      "nist-sp800-53r5"
+    ]
+  },
+  "content": {
+    "title": "Email Checks, Data Filters and Decoys",
+    "prequestion": {
+      "prompt": "Before reading: a message has passed every technical check of its sender. Is it safe to do what it says?",
+      "options": [
+        "No, the domain can be real and still be the wrong one",
+        "Yes, the checks prove that the message is honest",
+        "Yes, as long as it has no attachment or link",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The checks answer one narrow question: does this message really come from the domain that it names? They don't ask whether you should trust that domain.",
+      "why_not": [
+        null,
+        "They look at where the message came from, not at what it wants.",
+        "A message without an attachment can still ask for a password or a payment.",
+        null
+      ]
+    },
+    "reading_markdown": "## Four tools, four moments\n\nA stranger writes to you. You click on something. Files leave the building. Somebody walks through your network at night. Each moment has its own tool, and none of them can replace another.\n\n## When a message arrives: is the sender's domain real?\n\nEmail was designed without any proof of the sender. Anyone can write any address into the \"From\" line. Three checks now work together:\n\n- **SPF** is a public list of the servers that may send mail for a domain.\n- **DKIM** is a digital signature on the message. It shows that a domain signed it, and that the signed parts weren't changed on the way.\n- **DMARC** connects the two with the \"From\" address that you see. If neither check matches that domain, DMARC tells the receiver what the domain's owner wants: do nothing, treat it as suspicious, or refuse it. Receivers can also send reports to the owner.\n\nOwners often start with \"do nothing\", read the reports, repair their own forgotten mail systems, and only then ask for refusal.\n\nKnow the limit. If the owner asks for refusal, DMARC stops a stranger who forges **that exact domain**. It doesn't stop a similar domain that the stranger bought, such as one with an extra letter. It doesn't check the friendly name beside the address. And it doesn't help if the real mailbox was taken over. A pass means \"this really comes from that domain\". It doesn't mean \"this is safe\".\n\n## When you go somewhere: the web filter\n\nA **web filter** checks which sites people open. It blocks addresses that are known to be harmful, and kinds of sites that the organization doesn't allow. It helps right after the click, when somebody has already believed the message. Like every list, it doesn't know the site that was made this morning.\n\n## When data leaves: data loss prevention\n\n**Data loss prevention**, or **DLP**, looks at what goes *out*: emails, uploads, copies to a USB stick, printing. It searches for patterns, such as card numbers, or for the labels that you know from data handling. Then it warns, asks for a reason, or stops the transfer.\n\nDLP is good against accidents, and many leaks are accidents. It is weaker against somebody who plans ahead, for example by photographing the screen. And if its rules are too strict, people look for ways around it.\n\n## When somebody is already inside: decoys\n\nA **decoy** is something that looks valuable and has no real use. Because no one has a reason to touch it, any touch is worth a look.\n\n- A **honeypot** is a whole system that is only pretending, for example a server named \"archive\". Several together form a **honeynet**.\n- A **honeyfile** is a document that nobody needs, with a tempting name.\n- A **honeytoken** is a piece of false data, such as a password, a key or an account that is used nowhere.\n\nDecoys don't keep anyone out. They tell you that somebody is in, often sooner than anything else. There are false alarms, for example from a backup program or a curious colleague, but few. Two rules matter. A decoy must never lead to anything real. And keep the list of decoys away from the places that an attacker would search.\n\n## Worked example\n\nA foundation receives a message from its bank, so it seems. DMARC says \"pass\". The domain has one letter too many, and it really belongs to the fraudsters. An employee clicks. The web filter doesn't know the page yet, and she types her password.\n\nTwo days later, an alert arrives. Somebody has used her account to open a file named \"Emergency passwords\". It is a honeyfile. The passwords in it work nowhere.\n\nThe team ends her sessions, changes her password and looks at what else was opened. The stranger had begun to upload the list of donors. DLP had stopped it, because the list was labeled Confidential. The first two tools had reached their limits. The other two still worked."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Which tool is made for each case? Each case names the moment that matters.\n• Sender check (DMARC): a message arrives with a forged address of an existing domain.\n• Web filter: someone inside opens a site that is known to be bad or not allowed.\n• Data loss prevention: protected data is about to leave.\n• Decoy: somebody touches a thing that nobody has a reason to use.",
+    "hints": [
+      "Draw a line for the edge of the company. Mark on which side of the line the case starts, and what would cross it next if nobody did anything.",
+      "Imagine that you do this job by hand, without any tool. What would you have to keep in front of you all day to notice this case?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Sender check (DMARC)": [
+          "Customers of a savings bank get mail from exactly the bank's own address. It was sent from a rented computer abroad, without the bank's signature",
+          "A stranger writes the mayor's real address into the \"From\" line. The town has never allowed the stranger's server to send for it"
+        ],
+        "Web filter": [
+          "An employee types the address from a text message into his work computer. Hundreds of people reported the page behind it yesterday",
+          "On a school computer, a pupil types the address of a betting site",
+          "At work, somebody searches for a free font. The first result leads to a page that has been spreading malware for a month"
+        ],
+        "Data loss prevention": [
+          "A nurse attaches the wrong table to an email to a friend. It holds 300 patients' insurance numbers",
+          "An engineer copies the drawings of an unreleased motor to a USB stick, on the last day before leaving for a competitor"
+        ],
+        "Decoy": [
+          "The account \"admin-old\" belongs to nobody and opens nothing. At 3:12, someone tries to sign in with it",
+          "No program uses the server \"payments-2\", and no employee has heard of it. Tonight someone looks through its folders",
+          "A document called \"Board salaries\" contains invented numbers. It has just been opened from the reception computer"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Sender check (DMARC), Web filter, Data loss prevention, Decoy}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, draw a timeline with five points: a message arrives, someone clicks, someone types a password, a stranger looks around inside, data leaves. Under each point, write which tool from the reading could act there and one way in which it could fail. Then mark the point where your own workplace or home has nothing at all.",
+    "calibration_question": "Before checking against the reading: did you write that a passed sender check means the message is safe? At which point does a tool help even though all the earlier ones have failed?",
+    "accessible_equivalent": "Tell the same five steps aloud, naming the tool that could act at each, one way in which it could fail, and the step that has no protection at all."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.email-data-decoys.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Write the short names: the public list of servers that may send mail for a domain is ______. The digital signature on a message is ______. The rule that says what to do when neither matches the \"From\" address is ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "spf"
+          ],
+          [
+            "dkim"
+          ],
+          [
+            "dmarc"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "SPF lists servers, DKIM signs messages, and DMARC connects both with the address that you see."
+    },
+    {
+      "id": "aegis.secplus.email-data-decoys.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 8
+      },
+      "prompt": "Which kind of decoy is it?\n• Honeypot: a system that is only pretending.\n• Honeyfile: a document that nobody needs.\n• Honeytoken: a piece of false data, such as a password, a key or an account.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Honeypot": [
+            "A machine that looks like a badly protected database server, and serves nobody",
+            "A pretend control system for a water pump, connected to no pump",
+            "A web shop that sells nothing and records every visitor's moves"
+          ],
+          "Honeyfile": [
+            "\"Merger plan, final version.docx\", in which every sentence is invented",
+            "A spreadsheet with a tempting title on a shared drive, which sends an alert when it is opened"
+          ],
+          "Honeytoken": [
+            "A cloud key in an old settings page. It opens nothing, and its use raises an alarm",
+            "A customer record for a person who doesn't exist, with an email address that is watched",
+            "A user name and password in a script. No system accepts them"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Honeypot, Honeyfile, Honeytoken}; scored identically as bucket_assignment.",
+      "explanation": "All three work the same way: nobody has a reason to touch them. They differ in what is pretending: a system, a document or a piece of data."
+    },
+    {
+      "id": "aegis.secplus.email-data-decoys.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a manager wants to ignore an alert, because \"it was only a decoy, and nothing real was touched.\" Explain what a decoy is, why such an alert deserves quick attention, and one harmless reason that should still be checked.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "decoy",
+          "nobody",
+          "reason",
+          "touch",
+          "inside",
+          "real",
+          "alarm",
+          "backup"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A decoy looks valuable, but nobody has a reason to use it. If somebody touches it, they may already be inside, looking for something real. So check quickly. There can be a false alarm, for example when a backup program reads every file."
+    }
+  ]
+}
