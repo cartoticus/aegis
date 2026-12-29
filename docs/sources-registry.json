@@ -1,6 +1,6 @@
 {
   "$schema_note": "Companion database to CONTENT-SOURCING-GUIDELINES.md. Each entry is referenced by ID from a module's provenance.sources array. Seed list — verify URLs and expand per-domain before relying on it at scale. 'domains' uses the same dag_branch-style codes as arc-module_schema.json.",
-  "registry_version": "1.9.0",
+  "registry_version": "1.10.0",
   "last_reviewed": "2026-12-27",
   "sources": [
     {
@@ -345,7 +345,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d3.access-controls"
+        "cc.d3.access-controls",
+        "aegis.security-plus"
       ],
       "notes": "Protecting privileged accounts: separate accounts, MFA, least privilege and auditing."
     },
@@ -381,7 +382,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d5.security-ops"
+        "cc.d5.security-ops",
+        "aegis.security-plus"
       ],
       "notes": "Final August 2011, updated October 2019. Baselines, drift monitoring and change control."
     },
@@ -490,7 +492,8 @@
       "tier": "A",
       "license": "Public domain (US Government work)",
       "domains": [
-        "cc.d4.network-security"
+        "cc.d4.network-security",
+        "aegis.security-plus"
       ],
       "notes": "August 2018. NSA alone is accepted as Tier A (Wayne, 23 Dec 2026)."
     },
@@ -1311,6 +1314,162 @@
         "aegis.security-plus"
       ],
       "notes": "Permission before capturing; what a computer on a switch can see; port mirroring."
+    },
+    {
+      "id": "first-cvss4",
+      "title": "Common Vulnerability Scoring System version 4.0: Specification Document",
+      "publisher": "FIRST",
+      "url": "https://www.first.org/cvss/v4.0/specification-document",
+      "tier": "B",
+      "license": "FIRST; free to use, name FIRST as the owner, and publish the vector with any real score",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Accepted as Tier B by the owner on 28 Dec 2026. Severity, not risk; metric groups; rating scale. The lessons use invented scores only."
+    },
+    {
+      "id": "cisa-bod-26-04",
+      "title": "Binding Operational Directive 26-04 (bulletin)",
+      "publisher": "CISA",
+      "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "June 2026. Ranks by exposure, known attacks, ease of automation and impact; harmonizes BOD 19-02 and BOD 22-01. Only the bulletin was read. Teach the idea, not the deadlines."
+    },
+    {
+      "id": "nist-nvd",
+      "title": "National Vulnerability Database: update on operations",
+      "publisher": "NIST",
+      "url": "https://nist.gov/itl/nvd",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Since 15 April 2026 NIST completes entries for some flaws first, and many stay without its own score."
+    },
+    {
+      "id": "nist-sp800-216",
+      "title": "NIST SP 800-216 — Recommendations for Federal Vulnerability Disclosure Guidelines",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/216/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Final May 2023. Only the landing page was read: receiving reports, handling them, telling others about the fix."
+    },
+    {
+      "id": "cisa-bod-20-01",
+      "title": "Binding Operational Directive 20-01 — Develop and Publish a Vulnerability Disclosure Policy",
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/binding-operational-directive-20-01",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "What a policy says, what a useful report holds, and how a bug bounty differs."
+    },
+    {
+      "id": "nist-sp800-63c4",
+      "title": "NIST SP 800-63C-4 — Digital Identity Guidelines: Federation and Assertions",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/C/4/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "Final 2025. Identity provider, relying party, assertion; SAML and OpenID Connect as examples."
+    },
+    {
+      "id": "ietf-rfc6749",
+      "title": "RFC 6749 — The OAuth 2.0 Authorization Framework",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc6749",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "October 2012, updated by RFC 9700. Limited access without the password; access token and scope."
+    },
+    {
+      "id": "ietf-rfc9700",
+      "title": "RFC 9700 — Best Current Practice for OAuth 2.0 Security",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9700",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "January 2025. OAuth protects access to services, and is the basis of sign-in with OpenID Connect."
+    },
+    {
+      "id": "ietf-rfc4511",
+      "title": "RFC 4511 — Lightweight Directory Access Protocol (LDAP): The Protocol",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc4511",
+      "tier": "B",
+      "license": "IETF Trust; paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "June 2006. Searching a directory, and checking a password with bind."
+    },
+    {
+      "id": "ms-emergency-access",
+      "title": "Manage emergency access accounts in Microsoft Entra ID",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access",
+      "tier": "C",
+      "license": "Vendor documentation; paraphrase only",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "At least two accounts, independent of federation, strongly protected, every use raises an alert, tested regularly."
+    },
+    {
+      "id": "nsa-cisa-cicd",
+      "title": "Defending Continuous Integration/Continuous Delivery (CI/CD) Environments (NSA and CISA)",
+      "publisher": "NSA and CISA",
+      "url": "https://media.defense.gov/2023/Jun/28/2003249466/-1/-1/0/CSI_DEFENDING_CI_CD_ENVIRONMENTS.PDF",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "June 2023. What a pipeline is, threats to it, secrets, least privilege, second reviewer, signing."
+    },
+    {
+      "id": "nist-sp800-204d",
+      "title": "NIST SP 800-204D — Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines",
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/204/d/final",
+      "tier": "A",
+      "license": "Public domain (US Government work)",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "February 2024. Stages of a pipeline, checks before release, infrastructure as code, comparing running systems with the approved state."
+    },
+    {
+      "id": "asd-siem-soar",
+      "title": "Implementing SIEM and SOAR Platforms: Practitioner Guidance (ASD, CISA and partners)",
+      "publisher": "Australian Signals Directorate, CISA and partners",
+      "url": "https://www.cisa.gov/resources-tools/resources/guidance-siem-and-soar-implementation",
+      "tier": "A",
+      "license": "Public guidance (joint government publication); paraphrase",
+      "domains": [
+        "aegis.security-plus"
+      ],
+      "notes": "May 2025. What SOAR and playbooks are; wrong automatic responses disrupt normal work; it does not replace people. The text was read at cyber.gov.au."
     }
   ],
   "restricted_do_not_source": [

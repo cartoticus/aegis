@@ -1,0 +1,185 @@
+{
+  "id": "aegis.secplus.passkeys",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "aegis.secplus.account-attacks"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-63b4",
+      "cisa-number-matching",
+      "owasp-authentication"
+    ]
+  },
+  "content": {
+    "title": "Passkeys and Second Factors: What Does the Thief Get?",
+    "prequestion": {
+      "prompt": "Before reading: you make a passkey for a website. Which part of it does the website keep?",
+      "options": [
+        "The whole passkey, like a password",
+        "A part that only checks sign-ins",
+        "A picture of your fingerprint",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A passkey has two parts. The website keeps the public part, which can only check a sign-in. The private part stays on your side.",
+      "why_not": [
+        "A password has to be sent to the site each time. The private part of a passkey is never sent.",
+        null,
+        "Your fingerprint only unlocks the passkey on your own device. The website never gets it.",
+        null
+      ]
+    },
+    "reading_markdown": "## Ask what the thief gets\n\nYou know that a second proof makes a stolen password much less useful. But second proofs are not all equal. To compare them, imagine that something went wrong, and ask: **what does the thief have now, and is it enough?**\n\n## Codes: good, but they can be passed on\n\nMany accounts ask for a **one-time code** after the password. It comes from an app, a small device or a text message, and it is valid for a short time.\n\nThat stops a thief who has only the password. But you *type* the code, and you can type it into the wrong page. A fake page can pass on the password and the code to the real site at once, while the code is still valid. The site can't see the difference.\n\nText messages have one more weakness. A criminal may trick the phone company, so that it moves your number to the criminal's SIM card (**SIM swapping**). Then the codes go to the criminal. A code by text is still better than no second proof.\n\n## Passkeys: tied to one address\n\nA **passkey** is a pair of keys. The **private key** stays with you, protected by your device. The website gets only the **public key**. When you sign in, the site sends a new puzzle each time, and your device solves it with the private key. The site checks the answer with the public key.\n\nThis has two effects:\n\n- **A fake page gets nothing.** The device remembers for which address each passkey was made. At another address, it doesn't offer it. You don't have to notice the trick yourself.\n- **There is little to steal at the website.** From the public key, nobody can work out the private one.\n\nYou unlock the passkey with a fingerprint, your face or a PIN. This check happens *on your device*. The website doesn't get your fingerprint.\n\nA sign-in method that can't be passed on by a fake page is called **phishing-resistant**. Passkeys are one kind. A **security key**, a small device that you plug in or hold to your phone, can work in the same way. The common standard behind both is called **FIDO2**.\n\n## Copied or fixed\n\nSome passkeys are **synced**: copied, encrypted, to your other devices through an account, for example with the maker of your phone. If you lose the phone, you still have them. But this account now guards all of them, so it needs strong protection itself.\n\nOthers are **device-bound**: they never leave one security key or one computer. That is safer against copying. But if you lose it, it is gone. So register two, and keep one at home.\n\n## Password managers\n\nFor all the sites that still want a password, use a **password manager**. It makes a long, different password for each site and remembers it. It usually fills it in only at the right address. If it offers nothing, that is a warning. But you can still copy the password by hand into the wrong page.\n\n## The back door: recovery\n\nWhat happens if you lose everything? Then the site must have another way to let you in: a list of **backup codes**, a link by email, a call to the help desk. **An account is only as safe as its easiest way in.** A thief who can't beat the passkey tries the way for people who have lost theirs.\n\n- If you add a passkey but the old password still works, the password is still a way in. Remove it if the site lets you.\n- Print backup codes and keep them like money. Each works once. If you make a new list, the old one stops working.\n- Protect the mailbox to which the links go at least as well as the account itself.\n- A help desk needs a fixed way to check a caller. A friendly voice and a birthday aren't enough.\n- The site should tell the owner whenever somebody recovers the account or adds a new passkey.\n\nAnd no sign-in method helps against everything. Malware on your computer can take over a session *after* you have signed in.\n\n## Worked example\n\nA sports club keeps its money in an online account. Three people have access. Each has a password, and codes from an app.\n\nOne evening, the treasurer, Lena, gets a message with a link: \"Your account will be closed.\" The page looks right. She types the password, and her phone shows the code. She hesitates. Her password manager had offered nothing, and she had copied the password by hand. She closes the page and doesn't type the code.\n\nWhat does the thief have? The password, but no code. It isn't enough today. But it could be enough tomorrow, together with a code from another trick, so she changes it at once.\n\nThe club then sets up a passkey for each of the three, and turns off the sign-in by password. Lena asks one more question: \"What if I lose my phone?\" The account would send a link to the club's old mailbox. Its password is on a note in the kitchen. They fix that too."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Something has gone wrong. What does the thief have? Look only at the facts that are given.\n• Can sign in now: the thief can get in with what they have, by any way that the site offers.\n• Still needs something else: what the thief has is a real part of a way in, but another part is missing.\n• Has nothing usable: what the thief has is no part of any way in, now or later.",
+    "hints": [
+      "For each case, write down every way in that the site offers. For each way, list what is needed, and tick what the thief has.",
+      "Put yourself in the thief's place and go through the sign-in step by step. At which step, if any, do you have to stop? What would you need there?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Can sign in now": [
+          "Nele enters her password and the code from her app on a fake page. It sends both to the real site two seconds later",
+          "A thief knows Paul's password and has a photo of his backup codes, none of them used. The site accepts the password with either an app code or a backup code",
+          "A shop asks only for a password, and sends a link for a new one by email. The thief can read Omar's mailbox",
+          "Mia's passkeys are synced through her phone account. The thief has got into that account and added his own phone, and all passkeys have arrived on it"
+        ],
+        "Still needs something else": [
+          "The pharmacy's site always asks for a password and a security key. The thief has read Ida's password on a note under her keyboard",
+          "A security key is stolen from Ben's jacket. The site asks for his password first, and then for the key",
+          "A thief takes Eva's phone with her passkeys. The phone is locked, and each passkey works only after her PIN"
+        ],
+        "Has nothing usable": [
+          "On a copy of the library's page, Rosa taps \"Sign in with a passkey\". Her phone says that it has none for this page, and she gives up",
+          "Attackers copy the complete customer list of a shop where people sign in only with passkeys. It contains customer numbers and public keys",
+          "The thief finds a paper with five backup codes in Jan's bin. Jan has used all five during a long trip"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Can sign in now, Still needs something else, Has nothing usable}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Away from the screen, choose your most important account. Draw every way into it: the usual sign-in, the second proof, and each way for people who have lost something. Mark the easiest one for a stranger. Then write one change that would make exactly this way harder.",
+    "calibration_question": "Before checking against the reading: did you draw the recovery ways at once, or only after you had finished the front door?",
+    "accessible_equivalent": "List aloud every way into the account, say which one is the easiest for a stranger, and name one change that makes it harder."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.passkeys.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: when you make a passkey, the website gets only the ______ key. A sign-in method that a fake page can't pass on is called ______-resistant. A passkey that is copied to your other devices is called ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "public"
+          ],
+          [
+            "phishing"
+          ],
+          [
+            "synced",
+            "syncable",
+            "syncing"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "The site has the public key, and the private key stays protected on your side. That makes passkeys phishing-resistant, whether they are synced or bound to one device."
+    },
+    {
+      "id": "aegis.secplus.passkeys.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "Somebody signs in on a fake page. Sort the methods: can the page pass this proof on to the real site?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "It can be passed on": [
+            "A number that a small device on a key ring shows, and that you type",
+            "A password that you have used for years",
+            "A code that arrives by text message",
+            "A code from a printed list"
+          ],
+          "It can't be passed on": [
+            "A FIDO2 security key that you plug in and touch",
+            "A passkey on your phone that you unlock with your face"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {It can be passed on, It can't be passed on}; scored identically as bucket_assignment.",
+      "explanation": "Whatever you can read and type, you can also type into the wrong page. A passkey or a security key answers only the address for which it was made."
+    },
+    {
+      "id": "aegis.secplus.passkeys.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a friend now uses passkeys for everything and says, \"Nobody can get into my accounts any more.\" Explain what passkeys stop, and name two ways in that remain.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "fake",
+          "address",
+          "recovery",
+          "email",
+          "backup",
+          "malware",
+          "session",
+          "help"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "A passkey answers only the real address, so a fake page gets nothing. But a thief may use the recovery: backup codes, a link by email, or a friendly call to the help desk. And malware can take over a session after the sign-in."
+    }
+  ]
+}

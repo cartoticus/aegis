@@ -1,0 +1,194 @@
+{
+  "id": "aegis.secplus.automation",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.d5.system-hardening",
+    "isc2.cc.d2.incident-response"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nsa-cisa-cicd",
+      "nist-sp800-204d",
+      "nist-sp800-128",
+      "asd-siem-soar",
+      "cisa-iam-admins"
+    ]
+  },
+  "content": {
+    "title": "Automation: Fast, Also When It Is Wrong",
+    "prequestion": {
+      "prompt": "Before reading: a tested script has set up 200 servers without a mistake. Is this safer than setting them up by hand?",
+      "options": [
+        "Yes, and it needs no more attention",
+        "No, only people notice mistakes",
+        "Usually yes, but its next mistake may be made 200 times",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A script does the same thing each time. That is its strength, and also its danger.",
+      "why_not": [
+        "The world around it changes: a new version, a new name, an expired password. A script that worked yesterday can do harm tomorrow.",
+        "By hand, people forget steps and get tired. And after the 40th server, it is easy to overlook something.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Why let a machine do it?\n\nSome work comes back every day, and it is always the same. People find it boring, so they skip steps. **Automation** means that a program does the work by fixed instructions. It is fast, it does the same thing each time, and it leaves a record. And people have time for what needs thinking.\n\nIn security, four jobs are common.\n\n## 1. Setting things up on request\n\nSomeone asks for an account or a server, and a program builds it from an approved pattern. The approval can still come from a person. The *building* needs nobody.\n\nFor servers, the pattern can be a file that describes what is wanted. This is called **infrastructure as code**. The next server is built from the same file, so it is the same as the last one.\n\n## 2. Keeping things as approved\n\nYou know the baseline, and how systems drift away from it. A program can compare every system with its baseline, every hour. It can report the difference, or put the setting back by itself.\n\nIf a setting *should* change, change the baseline. Otherwise the program will undo your work again and again.\n\n## 3. Checking software before it goes out\n\nTeams that write software often use a **pipeline**: a chain of automatic steps that a change passes on its way to the users. **CI/CD** is the usual short name, for *continuous integration* and *continuous delivery* (or *deployment*).\n\nAt each step, the change can be stopped: a test may fail, or a scan may find a danger in the program's own code or in a part that others wrote. Often, a second person has to approve the change too. What passes should be signed, so that you notice if somebody swaps it later.\n\nThe pipeline itself is a valuable target. Whoever controls it can deliver harmful software to all users, with a correct signature.\n\n## 4. Responding by a fixed plan\n\nWhen an alert comes in, some first steps are always the same. **SOAR** stands for *security orchestration, automation and response*. It connects the security tools with each other, and carries out a written plan, a **playbook**: look up the address, block it, lock the account, open a ticket.\n\n**Orchestration** is the \"connecting\" part. One tool's result starts the next tool. The programs talk to each other through an **API**, an entrance made for programs instead of people.\n\nIf the plan is wrong, ordinary work is taken for an attack, and people are cut off. So begin with steps that do little harm and are easy to undo. A SOAR platform doesn't replace the people who respond to incidents. It saves them the routine.\n\n## What can go wrong\n\n- **One mistake, everywhere.** A person changes one server wrongly. A script changes them all.\n- **Keys lying around.** A script needs an account. If its password stands in the script, everybody who can read the script has it.\n- **Too much power.** Scripts often get full rights, because that is easier.\n- **Nobody knows it any more.** Its author has left. It still runs every night, and nobody dares to touch it.\n- **Everything depends on one tool.** If it stops, can you still do the work by hand?\n\n## Guardrails\n\nA **guardrail** limits the harm that automation can do.\n\n- Try a change on a few systems first, and then on more. Do it when somebody is there to look at the result.\n- Let it stop by itself when too much fails or changes.\n- Give its account only the rights that this job needs. Keep its password in a **secrets manager**, not in the script.\n- Ask a person before a step that can't be undone.\n- Record what it does. Make sure that more than one person knows how to stop it.\n\n## Is it worth it?\n\nBuilding takes time, and so does looking after it. A job that is done twice a year, and is different each time, is better done by hand with a good checklist. A job that is done forty times a day is a good candidate. And every automation needs an **owner**: a person who updates it, reads its messages, and switches it off one day.\n\n## Worked example\n\nA bus company has 60 ticket machines. A technician writes a script that installs a new price list each month. In spring, everything goes well. In June, the maker changes the format of the file. The script reads the prices wrongly, and at seven in the morning, all 60 machines sell tickets for 0.00.\n\nThe script did exactly what it was told. What was missing? The technician changes several things. The script now refuses a price of zero, or one that is very different from last month's. It changes two machines first, and a person buys a ticket at each before it goes on. And a colleague knows where the \"stop\" is, because in June the technician was on holiday.\n\nAnd the script now runs on a working morning, when someone is there to look. They discuss whether to go back to doing it by hand. No: by hand it took two days a month, and there were always one or two wrong prices."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "What is the automation doing? Choose the job that fits.\n• Set up on request: something new is created because somebody asked for it.\n• Put back as approved: a system no longer matches its approved settings, and this is corrected.\n• Check before release: new software has to pass before users get it.\n• Respond to an alert: there are signs of an attack, and first steps follow at once.",
+    "hints": [
+      "For each case, find the moment at which the automation starts to work. What happened just before?",
+      "Imagine that the automation is broken today. What would people notice first, and what would somebody have to do by hand instead?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Set up on request": [
+          "A manager asks for a mailbox for a new nurse and approves it. Ten minutes later, the mailbox is there",
+          "A team fills in a form. By lunchtime, it has three empty servers, built from the standard pattern"
+        ],
+        "Put back as approved": [
+          "For a quick test, someone turns off logging on a server. Twenty minutes later, it is on again, and nobody has touched it",
+          "Each morning, the screen lock on the reading room computers is set to five minutes again, whatever visitors have chosen",
+          "A technician opens a port on one of the shop's routers without telling anyone. The next comparison closes it"
+        ],
+        "Check before release": [
+          "A programmer sends a small change to the shop's app. It isn't built into the app, because a scan has found a bank card number in it",
+          "On a test phone, a program taps every button in the museum's new app. One button does nothing, so visitors keep the app that they have",
+          "A new version of a game takes four seconds to start, and the team allows two. The players don't get it"
+        ],
+        "Respond to an alert": [
+          "A laptop contacts an address used by criminals. Within a minute, it is cut off from the network and the person on duty is called",
+          "An employee reports a harmful message. A program finds the same message in 240 other mailboxes and removes it"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Set up on request, Put back as approved, Check before release, Respond to an alert}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Away from the screen, choose something that already runs by itself at home, such as a heating timer, a standing payment or an alarm clock. Write down what it does well, what happened or could happen when the world around it changed, how you would notice, and who knows how to stop it.",
+    "calibration_question": "Before checking against the reading: could you say how you would notice a mistake, or did you only write that you would?",
+    "accessible_equivalent": "Say aloud what runs by itself, what it does well, what goes wrong when things change, how you would notice, and who can stop it."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.automation.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: the chain of automatic steps that a software change passes on its way to the users is called a ______. The written plan that a SOAR platform carries out is called a ______. An entrance made for programs instead of people is called an ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "pipeline",
+            "ci/cd pipeline",
+            "cicd pipeline"
+          ],
+          [
+            "playbook",
+            "runbook"
+          ],
+          [
+            "api",
+            "application programming interface"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "A pipeline checks and delivers software, a playbook is the fixed plan for an alert, and tools talk to each other through APIs."
+    },
+    {
+      "id": "aegis.secplus.automation.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A new script will change the settings of 300 cash registers. Pick everything that limits the damage if the script has a fault.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Start with three registers and check them",
+          "Let it stop after the second error",
+          "Give its account the right to change these settings, and no other right",
+          "Tell two colleagues how to stop it"
+        ],
+        "distractors": [
+          "Translate its messages into two languages",
+          "Let it repeat a failed step until it works",
+          "Give it the administrator's account",
+          "Write a longer description at the top of the script",
+          "Start with all 300 at the same moment",
+          "Use a faster computer to run it",
+          "Measure how many hours it saves"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "A small start, a stop, few rights, and people who can step in all keep a fault small. Repeating a wrong step makes it worse, and full rights let a fault reach everything. A good description, two languages, a fast computer and a count of the hours are useful, but none of them stops a fault."
+    },
+    {
+      "id": "aegis.secplus.automation.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a script has run every night for three years, and its author has left. Explain why somebody must own it. Name what the owner looks after, and what can go wrong without one.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "owner",
+          "stop",
+          "password",
+          "rights",
+          "changes",
+          "update",
+          "messages",
+          "fails"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The world around the script changes. An owner updates it, reads its messages, renews its password, keeps its rights small, and can stop it. Without one, it fails unnoticed, or does harm on every system, and nobody dares to touch it."
+    }
+  ]
+}

@@ -1,0 +1,870 @@
+{
+ "instructions": "see prompt",
+ "modules": [
+  {
+   "module": "aegis.secplus.scoring-findings",
+   "title": "Scoring Findings: Which Flaw First?",
+   "reading": "## Hundreds of findings, one afternoon\n\nA scan of a small company can report hundreds of weaknesses. Nobody can fix them all today. So the useful question isn't \"is this bad?\" but **\"which one first?\"**\n\n## A name for each flaw\n\nWhen a flaw in a product becomes public, it usually gets a number such as CVE-2026-12345. **CVE** stands for *Common Vulnerabilities and Exposures*. The number says nothing about how bad the flaw is. It makes sure that the scanner, the maker and you are all talking about the same one.\n\n## A score for how bad it is\n\n**CVSS**, the *Common Vulnerability Scoring System*, gives a flaw a number from 0 to 10. It belongs to an organization called FIRST. The numbers have names:\n\n- 0.1 to 3.9: **Low**\n- 4.0 to 6.9: **Medium**\n- 7.0 to 8.9: **High**\n- 9.0 to 10: **Critical**\n\nThe number that you usually see is the *base* score. It looks at the flaw alone: can it be used from far away, does it need a password, how much damage can it do? So it doesn't change from one company to the next.\n\nFIRST itself says that this is **severity, not risk**. You can make the score fit better by adding two things: what attackers are doing now, and what the system means to you. Many people skip this step.\n\nSome flaws have no score yet. And two experts can judge the same flaw differently, so you may find two scores for it. The *National Vulnerability Database* in the United States adds details to many entries, but since 2026 it no longer does so quickly for all of them. **No score doesn't mean no danger.**\n\n## Three questions that a score can't answer\n\n**1. Is anyone using it?** Only some flaws are ever used in real attacks. The American agency CISA keeps a public list of those that are: the **Known Exploited Vulnerabilities** catalog, or **KEV**. A flaw on this list has been used in a real attack. The list isn't complete: a maker or the police may know of attacks before it does. That is different from a researcher who shows in a laboratory that it could be done.\n\n**2. Can attackers reach it?** A system that answers the whole internet is found within hours. One that can be reached only inside the building needs a first step. That is a delay, not a wall.\n\n**3. What would it cost you?** A flaw in the system that runs your business matters more than the same flaw in a photo page.\n\nAn organization should write down how it combines the answers, *before* the next scan. Then two people come to the same result, and nobody has to argue on a Friday evening. Public rules change: for the civilian agencies of the US government, CISA replaced fixed time limits in 2026 with a system that looks at questions like these.\n\n## When you can't fix it now\n\nSometimes there is no patch, or a machine can't be stopped. Then lower the risk in another way: switch the affected function off, or let fewer systems reach it. This is a **compensating control**. Write down the exception, who accepted it, and the day on which you'll look again.\n\nAfter a fix, **scan again**. It isn't enough that somebody says it is done.\n\nA scan makes mistakes too. A **false positive** is a finding that isn't really there. A **false negative** is a flaw that the scan missed, for example because it couldn't sign in to the system. So if a finding disappears without any fix, be suspicious.\n\n## Clouds have wrong settings\n\nIn the cloud, many holes aren't faults in a program. Somebody chose a setting that opens too much, such as storage that everybody may read. Such a hole has no CVE number. Tools can compare cloud settings with a list of safe ones, again and again, because settings change every day.\n\n## When a stranger finds it\n\nWhat if someone outside finds a flaw in *your* system? Make it easy to tell you. A **vulnerability disclosure policy** says what people may test, where to send a report, and what will happen next. A useful report says where the flaw is, how to repeat it, what could happen, and how to reach the person who found it.\n\nIf you find a flaw in someone else's product, tell the maker first, and agree on a date for publishing it. This is **coordinated disclosure**. It gives the maker time for a fix.\n\nWith a **bug bounty**, the organization also pays for useful reports. That brings more reports, good and bad ones, so somebody must have time to read them.\n\n## Worked example\n\nA theater's weekly scan shows three findings. The theater has a simple order: first what attackers are using, then what the internet can reach, then the rest.\n\nThe highest score, 9.1, belongs to the machine that moves the stage curtain. It is only connected to one laptop, and no attacks are known. The second, 8.0, is in the ticket shop on the internet, again without known attacks. The third is only a 6.4. It is in the program that opens PDF files on the office computers. But it was added to CISA's catalog on Tuesday.\n\nSo the 6.4 comes first: somebody has already attacked others with it, and strangers send PDF files to the office every day. Then the ticket shop. The curtain waits for the summer break, with a note that says who decided this. Sorted by score, the order would have been the opposite.",
+   "items": [
+    {
+     "id": "aegis.secplus.scoring-findings::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a flaw with the score 9.6 out of 10 is in the machine that cuts the office lawn. It has no network. A flaw with the score 7.5 is in your online shop, and attackers are using it. Which do you fix first?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The 7.5 in the shop"
+      },
+      {
+       "letter": "B",
+       "text": "The 9.6, because the number is higher"
+      },
+      {
+       "letter": "C",
+       "text": "Both at the same time, because both numbers are high"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.scoring-findings::gate",
+     "bank": "gate",
+     "prompt": "A clinic has written this rule for its findings.\n1. Attackers are known to use the flaw, and the system can be reached from the internet: fix it today.\n2. Attackers are known to use the flaw, but the system can't be reached from the internet: fix it this week.\n3. No attacks are known, but the system can be reached from the internet, and there are patients whom the clinic can't treat without it: fix it this week.\n4. Everything else: fix it with the next regular update.\n\nWhen must each finding be fixed?",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Next regular update",
+      "This week",
+      "Today"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "Score 4.8. The server through which doctors on duty open records from home. Without it, they can't treat patients at night. No attacks are known"
+      },
+      {
+       "n": 2,
+       "text": "Score 5.9. The server through which staff connect from home. Its maker reports that companies were broken into through this flaw"
+      },
+      {
+       "n": 3,
+       "text": "Score 6.5. The screen in the waiting room, which can be reached only inside the building. At two hotels, attackers used the flaw to get further into the network"
+      },
+      {
+       "n": 4,
+       "text": "Score 7.2. The page where patients book their visits from home. The flaw is in CISA's KEV catalog"
+      },
+      {
+       "n": 5,
+       "text": "Score 8.1. The public page with the photos of the summer party. Criminals are using the flaw to change pages like it"
+      },
+      {
+       "n": 6,
+       "text": "Score 8.8. The public page with the clinic's history. No attacks are known"
+      },
+      {
+       "n": 7,
+       "text": "Score 9.1. The page where patients send their test results from home. Without it, doctors can't treat them. A researcher has shown the flaw in a laboratory, and no attacks are known"
+      },
+      {
+       "n": 8,
+       "text": "Score 9.4. The server with the X-ray pictures, which can be reached only inside the building. Without it, doctors can't treat patients. No attacks are known"
+      },
+      {
+       "n": 9,
+       "text": "Score 9.8. The server with the patient records, which can be reached only inside the building. The flaw is in CISA's KEV catalog"
+      },
+      {
+       "n": 10,
+       "text": "Score 9.9. The device that weighs the babies, which is not connected to anything. The flaw was described in a newspaper, and no attacks are known"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the short names: a public flaw gets a number as its name, a ______ number. The system that scores flaws from 0 to 10 is called ______. CISA's list of flaws that are used in real attacks is called the ______ catalog.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "You have found a flaw in a program that many shops use. Pick everything that belongs in your first message to its maker.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A full copy of the program's customer list, to show that it works"
+      },
+      {
+       "letter": "B",
+       "text": "A link to your public post with all the details"
+      },
+      {
+       "letter": "C",
+       "text": "A list of all the shops that should stop using it"
+      },
+      {
+       "letter": "D",
+       "text": "How the maker can reach you"
+      },
+      {
+       "letter": "E",
+       "text": "The CVSS scores of all the other flaws you know"
+      },
+      {
+       "letter": "F",
+       "text": "The name and version of the program"
+      },
+      {
+       "letter": "G",
+       "text": "The name of a colleague who may have caused the flaw"
+      },
+      {
+       "letter": "H",
+       "text": "The names of companies that you believe were attacked, without proof"
+      },
+      {
+       "letter": "I",
+       "text": "The names of shops where you tried it without asking"
+      },
+      {
+       "letter": "J",
+       "text": "The steps to make the problem appear again"
+      },
+      {
+       "letter": "K",
+       "text": "What an attacker could do with it"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: explain to a manager why the finding with the highest score isn't always fixed first. Name what the score describes, and three questions that it can't answer.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.scoring-findings::hint0",
+     "for": "gate",
+     "text": "For each finding, note two things before you look at the rule: has a real attack been seen, and who can reach the system? Look at whether the clinic can treat patients without it only if the rule asks for that."
+    },
+    {
+     "id": "aegis.secplus.scoring-findings::hint1",
+     "for": "gate",
+     "text": "Which of the numbers and facts that you were given does the rule never mention? Cross them out, so that they can't pull you in the wrong direction."
+    }
+   ],
+   "explanation": [
+    "The score describes the flaw. It doesn't know where your computers are, or what attackers are doing this week.",
+    "The score doesn't say that the machine stands alone in the garden. That changes a lot.",
+    "If you have time for both, good. Usually there are hundreds of findings, and somebody has to choose."
+   ]
+  },
+  {
+   "module": "aegis.secplus.single-sign-on",
+   "title": "Single Sign-On: Who Vouches for You?",
+   "reading": "## One door instead of thirty\n\nThirty programs with thirty passwords lead to weak passwords, and to accounts that nobody closes. With **single sign-on** (**SSO**), you prove once who you are, and the other programs accept it.\n\nBehind this, there are three different jobs. They are easy to mix up.\n\n## Job 1: Look it up in the directory\n\nAn organization keeps a **directory**: a list of its people, computers and groups. Programs ask it questions, such as \"what is Ana's phone number?\" or \"is she in the group *Finance*?\" **LDAP**, the *Lightweight Directory Access Protocol*, is a common language for this. Many programs also let it check a password.\n\nThe directory belongs to the organization, and mostly its own programs ask it.\n\nLooking somebody up is not yet single sign-on. For that, a program must also believe that you have signed in already. This is the second job.\n\n## Job 2: Vouch for someone at another organization\n\nTo *vouch* for a person means to say: \"I know who this is, and you can rely on it.\"\n\nNow you want to use a website of a *different* organization. It doesn't know you, and you don't want one more password there. So the two agree: \"If your own organization says who you are, that is enough for us.\" This is **federation**.\n\n- The side that checks you is the **identity provider**.\n- The side that trusts it is the **relying party**, also called the service provider.\n- What travels between them is an **assertion**: a signed statement such as \"this is Ana, she signed in at 9:02\".\n\nTwo common languages for it are **SAML**, often used between companies, and **OpenID Connect**, often used on websites and phones. The same languages also connect programs *inside* one organization to its sign-in service. The website never sees your password.\n\n## Job 3: Let an app act for you\n\nSometimes the question isn't *who are you?* but *may this app do something for you?* For example, a travel app wants to read the bookings in your mailbox. You could give it your password, but then it could do everything, for ever.\n\n**OAuth** solves this. You sign in at the mail service yourself and agree to what the app may do, such as \"read messages\". The app gets an **access token**, a key for that and nothing more: it can't send mail or change your password. The choices are often broad, so read them. You can take the permission back later and keep your password.\n\nOAuth alone gives **permission**. It isn't meant to prove who you are. OpenID Connect was built on top of it to add that part. That is why the two look so similar on the screen: with both, a window asks you to agree.\n\nRead that window. Some attackers don't want your password at all. They offer a harmless-looking app and hope that you allow it to read your mail.\n\n## One door is also one weak point\n\n- **Whoever gets in is in everywhere.** So the account needs the strongest sign-in that you have, and the provider's systems need quick updates and close watching.\n- **If the door is stuck, everybody waits.** When the identity provider is down, people can't sign in to anything behind it. So there should be a second server that can take over.\n- **Keep a way in for emergencies.** Microsoft, for example, advises two **emergency accounts** that don't depend on the usual sign-in. They are strongly protected and used by nobody in daily work. Every use raises an alarm, and somebody tests them regularly.\n\nThere is a big advantage too. When someone leaves, you close *one* account, and new sign-ins stop everywhere. Three things may stay open, though: sessions that have already started, permissions that apps received earlier, and accounts that a program keeps for itself. Check all three.\n\n## More than a name\n\nThe provider can also look at the circumstances. **Rules** can say: no sign-in to the payroll at night, a second proof from an unknown computer, nothing from a device without updates. Some rights are given only for an hour, when they are needed (*just in time*). The rules apply at one place, and so to every program behind it.\n\n## Worked example\n\nA choir uses a website for its sheet music. So far, each singer had a separate password there. Two former members could still download everything.\n\nThe choir belongs to a town music school, and the website supports OpenID Connect. Now a singer chooses \"Sign in with the music school\", signs in on the school's page, and returns to the music. That is federation. The website needs no new passwords any more.\n\nThe website also asks whether it may enter rehearsals in the singer's own online calendar. That is a separate question, and some singers say no. They can still sign in. Who you are is one question, and what an app may do for you is another.\n\nIn June, a singer leaves the school. The office closes her school account, and from then on she can't sign in to the website. The librarian ends her open session there too, and she takes back the calendar permission herself. Then he looks into the site's own list of users, and finds one old account with a password, from before the change. He removes it.",
+   "items": [
+    {
+     "id": "aegis.secplus.single-sign-on::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a small online shop offers a button \"Sign in with\" and the name of your email provider. You use it. Does the shop get your email password?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, it needs the password to check who you are"
+      },
+      {
+       "letter": "B",
+       "text": "Yes, but only in encrypted form"
+      },
+      {
+       "letter": "C",
+       "text": "No, it gets a signed statement about you"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.single-sign-on::gate",
+     "bank": "gate",
+     "prompt": "Read what happens, not what it is called. Which job is it?\n• Look it up in the directory: a program asks its own organization's list about people or groups.\n• Vouch for someone at another organization: one organization tells another who a person is.\n• Let an app act for you: a person allows a program to use certain data or functions.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Let an app act for you",
+      "Look it up in the directory",
+      "Vouch for someone at another organization"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A bookshop's website learns from your phone company that you are the customer with the number 4471. It learns nothing else, and it can't do anything in your phone account"
+      },
+      {
+       "n": 2,
+       "text": "A driver opens a supermarket's delivery system with the account that he has at his transport firm. The supermarket has never given him a password"
+      },
+      {
+       "n": 3,
+       "text": "A firm that sells safety courses never asks its students for a password. It asks each student's employer whether this is really the person"
+      },
+      {
+       "n": 4,
+       "text": "A lamp in the living room turns red when you get an email from your boss. The lamp maker's service can look at the names of senders, and at nothing else"
+      },
+      {
+       "n": 5,
+       "text": "A ministry and a city run a common project website. The ministry's staff open it with their ministry accounts, and the city's staff with their city accounts"
+      },
+      {
+       "n": 6,
+       "text": "A print shop's website collects the pictures of one album from your online storage. It can't open the other albums"
+      },
+      {
+       "n": 7,
+       "text": "A program that prints address labels fetches the addresses from your online address book. It couldn't do so before you clicked \"Agree\""
+      },
+      {
+       "n": 8,
+       "text": "The meeting room door has a screen. It shows \"Booked by Ivo Lang, Purchasing\", although Ivo typed only his staff number"
+      },
+      {
+       "n": 9,
+       "text": "The new copier shows the names of all employees, so that each can send a scan to a colleague"
+      },
+      {
+       "n": 10,
+       "text": "You type \"Mar\" in the address line, and the office mail program suggests Maria Costa, Room 14"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: two organizations agree that one accepts the other's statement about who a person is. This agreement is called ______. The side that checks you is the identity ______. The signed statement is called an ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "A company puts all its programs behind one sign-in. Pick everything that makes an attack on this sign-in harder, or helps when it is attacked or fails.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A cheaper contract for the programs behind the sign-in"
+      },
+      {
+       "letter": "B",
+       "text": "A second sign-in server that takes over"
+      },
+      {
+       "letter": "C",
+       "text": "A weekly backup of the canteen menu program"
+      },
+      {
+       "letter": "D",
+       "text": "An alert when somebody gets the right to manage the sign-in"
+      },
+      {
+       "letter": "E",
+       "text": "An emergency account that the help desk uses every day"
+      },
+      {
+       "letter": "F",
+       "text": "One shared password for all the people who manage it"
+      },
+      {
+       "letter": "G",
+       "text": "Security keys for the people who manage the sign-in"
+      },
+      {
+       "letter": "H",
+       "text": "The logos of all programs on the sign-in page"
+      },
+      {
+       "letter": "I",
+       "text": "The same security key for the whole team"
+      },
+      {
+       "letter": "J",
+       "text": "Two emergency accounts that raise an alarm when used"
+      },
+      {
+       "letter": "K",
+       "text": "Updates for the sign-in server only once a year"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a colleague says, \"We closed her account, so she is out of everything.\" Explain why this is mostly true with single sign-on, and name three things that may still be open.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.single-sign-on::hint0",
+     "for": "gate",
+     "text": "For each case, draw two circles and an arrow: who gives something, and who receives it? Then write on the arrow what exactly is handed over."
+    },
+    {
+     "id": "aegis.secplus.single-sign-on::hint1",
+     "for": "gate",
+     "text": "Imagine that this step is taken away. What exactly could the program no longer do? Write the answer down before you look at the three jobs again."
+    }
+   ],
+   "explanation": [
+    "You enter the password only on the provider's own page. The provider then tells the shop, with a signature, who you are.",
+    "The shop doesn't check your password. It trusts the provider to do that, and checks only the provider's signature.",
+    "It doesn't get the password in any form. It doesn't need it, and so nobody can steal it there."
+   ]
+  },
+  {
+   "module": "aegis.secplus.passkeys",
+   "title": "Passkeys and Second Factors: What Does the Thief Get?",
+   "reading": "## Ask what the thief gets\n\nYou know that a second proof makes a stolen password much less useful. But second proofs are not all equal. To compare them, imagine that something went wrong, and ask: **what does the thief have now, and is it enough?**\n\n## Codes: good, but they can be passed on\n\nMany accounts ask for a **one-time code** after the password. It comes from an app, a small device or a text message, and it is valid for a short time.\n\nThat stops a thief who has only the password. But you *type* the code, and you can type it into the wrong page. A fake page can pass on the password and the code to the real site at once, while the code is still valid. The site can't see the difference.\n\nText messages have one more weakness. A criminal may trick the phone company, so that it moves your number to the criminal's SIM card (**SIM swapping**). Then the codes go to the criminal. A code by text is still better than no second proof.\n\n## Passkeys: tied to one address\n\nA **passkey** is a pair of keys. The **private key** stays with you, protected by your device. The website gets only the **public key**. When you sign in, the site sends a new puzzle each time, and your device solves it with the private key. The site checks the answer with the public key.\n\nThis has two effects:\n\n- **A fake page gets nothing.** The device remembers for which address each passkey was made. At another address, it doesn't offer it. You don't have to notice the trick yourself.\n- **There is little to steal at the website.** From the public key, nobody can work out the private one.\n\nYou unlock the passkey with a fingerprint, your face or a PIN. This check happens *on your device*. The website doesn't get your fingerprint.\n\nA sign-in method that can't be passed on by a fake page is called **phishing-resistant**. Passkeys are one kind. A **security key**, a small device that you plug in or hold to your phone, can work in the same way. The common standard behind both is called **FIDO2**.\n\n## Copied or fixed\n\nSome passkeys are **synced**: copied, encrypted, to your other devices through an account, for example with the maker of your phone. If you lose the phone, you still have them. But this account now guards all of them, so it needs strong protection itself.\n\nOthers are **device-bound**: they never leave one security key or one computer. That is safer against copying. But if you lose it, it is gone. So register two, and keep one at home.\n\n## Password managers\n\nFor all the sites that still want a password, use a **password manager**. It makes a long, different password for each site and remembers it. It usually fills it in only at the right address. If it offers nothing, that is a warning. But you can still copy the password by hand into the wrong page.\n\n## The back door: recovery\n\nWhat happens if you lose everything? Then the site must have another way to let you in: a list of **backup codes**, a link by email, a call to the help desk. **An account is only as safe as its easiest way in.** A thief who can't beat the passkey tries the way for people who have lost theirs.\n\n- If you add a passkey but the old password still works, the password is still a way in. Remove it if the site lets you.\n- Print backup codes and keep them like money. Each works once. If you make a new list, the old one stops working.\n- Protect the mailbox to which the links go at least as well as the account itself.\n- A help desk needs a fixed way to check a caller. A friendly voice and a birthday aren't enough.\n- The site should tell the owner whenever somebody recovers the account or adds a new passkey.\n\nAnd no sign-in method helps against everything. Malware on your computer can take over a session *after* you have signed in.\n\n## Worked example\n\nA sports club keeps its money in an online account. Three people have access. Each has a password, and codes from an app.\n\nOne evening, the treasurer, Lena, gets a message with a link: \"Your account will be closed.\" The page looks right. She types the password, and her phone shows the code. She hesitates. Her password manager had offered nothing, and she had copied the password by hand. She closes the page and doesn't type the code.\n\nWhat does the thief have? The password, but no code. It isn't enough today. But it could be enough tomorrow, together with a code from another trick, so she changes it at once.\n\nThe club then sets up a passkey for each of the three, and turns off the sign-in by password. Lena asks one more question: \"What if I lose my phone?\" The account would send a link to the club's old mailbox. Its password is on a note in the kitchen. They fix that too.",
+   "items": [
+    {
+     "id": "aegis.secplus.passkeys::guess",
+     "bank": "guess",
+     "prompt": "Before reading: you make a passkey for a website. Which part of it does the website keep?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The whole passkey, like a password"
+      },
+      {
+       "letter": "B",
+       "text": "A part that only checks sign-ins"
+      },
+      {
+       "letter": "C",
+       "text": "A picture of your fingerprint"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.passkeys::gate",
+     "bank": "gate",
+     "prompt": "Something has gone wrong. What does the thief have? Look only at the facts that are given.\n• Can sign in now: the thief can get in with what he has, by any way that the site offers.\n• Still needs something else: what the thief has is a real part of a way in, but another part is missing.\n• Has nothing usable: what the thief has is no part of any way in, now or later.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Can sign in now",
+      "Has nothing usable",
+      "Still needs something else"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A security key is stolen from Ben's jacket. The site asks for his password first, and then for the key"
+      },
+      {
+       "n": 2,
+       "text": "A shop asks only for a password, and sends a link for a new one by email. The thief can read Omar's mailbox"
+      },
+      {
+       "n": 3,
+       "text": "A thief knows Paul's password and has a photo of his backup codes, none of them used. The site accepts the password with either an app code or a backup code"
+      },
+      {
+       "n": 4,
+       "text": "A thief takes Eva's phone with her passkeys. The phone is locked, and each passkey works only after her PIN"
+      },
+      {
+       "n": 5,
+       "text": "Attackers copy the complete customer list of a shop where people sign in only with passkeys. It contains their names and public keys"
+      },
+      {
+       "n": 6,
+       "text": "Mia's passkeys are synced through her phone account. The thief has got into that account and added his own phone, and all passkeys have arrived on it, ready to use"
+      },
+      {
+       "n": 7,
+       "text": "Nele enters her password and the code from her app on a fake page. It sends both to the real site two seconds later"
+      },
+      {
+       "n": 8,
+       "text": "On a copy of the library's page, Rosa taps \"Sign in with a passkey\". Her phone says that it has none for this page, and she gives up"
+      },
+      {
+       "n": 9,
+       "text": "The pharmacy's site always asks for a password and a security key. The thief has read Ida's password on a note under her keyboard"
+      },
+      {
+       "n": 10,
+       "text": "The thief finds a paper with five backup codes in Jan's bin. Jan has used all five during a long trip"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.passkeys::aegis.secplus.passkeys.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: when you make a passkey, the website gets only the ______ key. A sign-in method that a fake page can't pass on is called ______-resistant. A passkey that is copied to your other devices is called ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.passkeys::aegis.secplus.passkeys.d7.classify",
+     "bank": "APPLICATION",
+     "prompt": "Somebody signs in on a fake page. Sort the methods: can the page pass this proof on to the real site?",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "It can be passed on",
+      "It can't be passed on"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A code from a printed list"
+      },
+      {
+       "n": 2,
+       "text": "A code that arrives by text message"
+      },
+      {
+       "n": 3,
+       "text": "A FIDO2 security key that you plug in and touch"
+      },
+      {
+       "n": 4,
+       "text": "A number that a small device on a key ring shows, and that you type"
+      },
+      {
+       "n": 5,
+       "text": "A passkey on your phone that you unlock with your face"
+      },
+      {
+       "n": 6,
+       "text": "A password that you have used for years"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.passkeys::aegis.secplus.passkeys.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a friend now uses passkeys for everything and says, \"Nobody can get into my accounts any more.\" Explain what passkeys stop, and name two ways in that remain.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.passkeys::hint0",
+     "for": "gate",
+     "text": "For each case, write down every way in that the site offers. For each way, list what is needed, and tick what the thief has."
+    },
+    {
+     "id": "aegis.secplus.passkeys::hint1",
+     "for": "gate",
+     "text": "Put yourself in the thief's place and go through the sign-in step by step. At which step, if any, do you have to stop? What would you need there?"
+    }
+   ],
+   "explanation": [
+    "A passkey has two parts. The website keeps the public part, which can only check a sign-in. The private part stays on your side.",
+    "A password has to be sent to the site each time. The private part of a passkey is never sent.",
+    "Your fingerprint only unlocks the passkey on your own device. The website never gets it."
+   ]
+  },
+  {
+   "module": "aegis.secplus.automation",
+   "title": "Automation: Fast, Also When It Is Wrong",
+   "reading": "## Why let a machine do it?\n\nSome work comes back every day, and it is always the same. People find it boring, so they skip steps. **Automation** means that a program does the work by fixed instructions. It is fast, it does the same thing each time, and it leaves a record. And people have time for what needs thinking.\n\nIt is used in security mainly for four jobs.\n\n## 1. Setting things up on request\n\nSomeone asks for an account or a server, and a program builds it from an approved pattern. The approval can still come from a person. The *building* needs nobody.\n\nFor servers, the pattern can be a file that describes what is wanted. This is called **infrastructure as code**. The next server is built from the same file, so it is the same as the last one.\n\n## 2. Keeping things as approved\n\nYou know the baseline, and how systems drift away from it. A program can compare every system with its baseline, every hour. It can report the difference, or put the setting back by itself.\n\nIf a setting *should* change, change the baseline. Otherwise the program will undo your work again and again.\n\n## 3. Checking software before it goes out\n\nTeams that write software often use a **pipeline**: a chain of automatic steps that a change passes on its way to the users. **CI/CD** is the usual short name, for *continuous integration* and *continuous delivery* (or *deployment*).\n\nAt each step, the change can be stopped: a test may fail, or a scan may find a danger in the program's own code or in a part that others wrote. Often, a second person has to approve the change too. What passes should be signed, so that you notice if somebody swaps it later.\n\nThe pipeline itself is a valuable target. Whoever controls it can deliver harmful software to all users, with a correct signature.\n\n## 4. Responding by a fixed plan\n\nWhen an alert comes in, some first steps are always the same. **SOAR** stands for *security orchestration, automation and response*. It connects the security tools with each other, and carries out a written plan, a **playbook**: look up the address, block it, lock the account, open a ticket.\n\n**Orchestration** is the \"connecting\" part. One tool's result starts the next tool. The programs talk to each other through an **API**, an entrance made for programs instead of people.\n\nIf the plan is wrong, ordinary work is taken for an attack, and people are cut off. So begin with steps that do little harm and are easy to undo. A SOAR platform doesn't replace the people who respond to incidents. It saves them the routine.\n\n## What can go wrong\n\n- **One mistake, everywhere.** A person changes one server wrongly. A script changes them all.\n- **Keys lying around.** A script needs an account. If its password stands in the script, everybody who can read the script has it.\n- **Too much power.** Scripts often get full rights, because that is easier.\n- **Nobody knows it any more.** Its author has left. It still runs every night, and nobody dares to touch it.\n- **Everything depends on one tool.** If it stops, can you still do the work by hand?\n\n## Guardrails\n\nA **guardrail** limits the harm that automation can do.\n\n- Try a change on a few systems first, and then on more. Do it when somebody is there to look at the result.\n- Let it stop by itself when too much fails or changes.\n- Give its account only the rights that this job needs. Keep its password in a **secrets manager**, not in the script.\n- Ask a person before a step that can't be undone.\n- Record what it does. Make sure that more than one person knows how to stop it.\n\n## Is it worth it?\n\nBuilding takes time, and so does looking after it. A job that is done twice a year, and is different each time, is better done by hand with a good checklist. A job that is done forty times a day is a good candidate. And every automation needs an **owner**: a person who updates it, reads its messages, and switches it off one day.\n\n## Worked example\n\nA bus company has 60 ticket machines. A technician writes a script that installs a new price list each month. In spring, everything goes well. In June, the maker changes the format of the file. The script reads the prices wrongly, and at seven in the morning, all 60 machines sell tickets for 0.00.\n\nThe script did exactly what it was told. What was missing? The technician changes several things. The script now refuses a price of zero, or one that is very different from last month's. It changes two machines first, and a person buys a ticket at each before it goes on. And a colleague knows where the \"stop\" is, because in June the technician was on holiday.\n\nAnd the script now runs on a working morning, when someone is there to look. They discuss whether to go back to doing it by hand. No: by hand it took two days a month, and there were always one or two wrong prices.",
+   "items": [
+    {
+     "id": "aegis.secplus.automation::guess",
+     "bank": "guess",
+     "prompt": "Before reading: a tested script has set up 200 servers without a mistake. Is this safer than setting them up by hand?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Yes, and it needs no more attention"
+      },
+      {
+       "letter": "B",
+       "text": "No, only people notice mistakes"
+      },
+      {
+       "letter": "C",
+       "text": "Usually yes, but its next mistake may be made 200 times"
+      },
+      {
+       "letter": "D",
+       "text": "Not sure"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.automation::gate",
+     "bank": "gate",
+     "prompt": "What is the automation doing? Choose the job that fits.\n• Set up on request: something new is created because somebody asked for it.\n• Put back as approved: a system no longer matches its approved settings, and this is corrected.\n• Check before release: new software has to pass before users get it.\n• Respond to an alert: there are signs of an attack, and first steps follow at once.",
+     "kind": "CLASSIFY",
+     "buckets": [
+      "Check before release",
+      "Put back as approved",
+      "Respond to an alert",
+      "Set up on request"
+     ],
+     "statements": [
+      {
+       "n": 1,
+       "text": "A laptop contacts an address used by criminals. Within a minute, it is cut off from the network and the person on duty is called"
+      },
+      {
+       "n": 2,
+       "text": "A manager asks for a mailbox for a new nurse and approves it. Ten minutes later, the mailbox is there"
+      },
+      {
+       "n": 3,
+       "text": "A new version of a game takes four seconds to start, and the team allows two. The players don't get it"
+      },
+      {
+       "n": 4,
+       "text": "A programmer sends a small change to the shop's app. It isn't accepted, because no colleague has looked at it yet"
+      },
+      {
+       "n": 5,
+       "text": "A team fills in a form. By lunchtime, it has three empty servers, built from the standard pattern"
+      },
+      {
+       "n": 6,
+       "text": "A technician opens a port on one of the shop's routers without telling anyone. The next comparison closes it"
+      },
+      {
+       "n": 7,
+       "text": "An employee reports a harmful message. A program finds the same message in 240 other mailboxes and removes it"
+      },
+      {
+       "n": 8,
+       "text": "Each morning, the screen lock on the reading room computers is set to five minutes again, whatever visitors have chosen"
+      },
+      {
+       "n": 9,
+       "text": "For a quick test, someone turns off logging on a server. Twenty minutes later, it is on again, and nobody has touched it"
+      },
+      {
+       "n": 10,
+       "text": "On a test phone, a program taps every button in the museum's new app. One button does nothing, so visitors keep the app that they have"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.automation::aegis.secplus.automation.d1.cloze",
+     "bank": "RECOGNITION",
+     "prompt": "Complete the terms: the chain of automatic steps that a software change passes on its way to the users is called a ______. The written plan that a SOAR platform carries out is called a ______. An entrance made for programs instead of people is called an ______.",
+     "kind": "CLOZE",
+     "blanks": [
+      "Blank 1",
+      "Blank 2",
+      "Blank 3"
+     ]
+    },
+    {
+     "id": "aegis.secplus.automation::aegis.secplus.automation.d7.constructset",
+     "bank": "APPLICATION",
+     "prompt": "A new script will change the settings of 300 cash registers. Pick everything that limits the damage if the script has a fault.",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Give it the administrator's account"
+      },
+      {
+       "letter": "B",
+       "text": "Give its account the right to change these settings, and no other right"
+      },
+      {
+       "letter": "C",
+       "text": "Let it repeat a failed step until it works"
+      },
+      {
+       "letter": "D",
+       "text": "Let it stop after the second error"
+      },
+      {
+       "letter": "E",
+       "text": "Measure how many hours it saves"
+      },
+      {
+       "letter": "F",
+       "text": "Start with all 300 at the same moment"
+      },
+      {
+       "letter": "G",
+       "text": "Start with three registers and check them"
+      },
+      {
+       "letter": "H",
+       "text": "Tell two colleagues how to stop it"
+      },
+      {
+       "letter": "I",
+       "text": "Translate its messages into two languages"
+      },
+      {
+       "letter": "J",
+       "text": "Use a faster computer to run it"
+      },
+      {
+       "letter": "K",
+       "text": "Write a longer description at the top of the script"
+      }
+     ]
+    },
+    {
+     "id": "aegis.secplus.automation::aegis.secplus.automation.d30.freerecall",
+     "bank": "GENERATIVE",
+     "prompt": "Without notes: a script has run every night for three years, and its author has left. Explain why somebody must own it. Name what the owner looks after, and what can go wrong without one.",
+     "kind": "RECALL"
+    }
+   ],
+   "hints": [
+    {
+     "id": "aegis.secplus.automation::hint0",
+     "for": "gate",
+     "text": "For each case, find the moment at which the automation starts to work. What happened just before?"
+    },
+    {
+     "id": "aegis.secplus.automation::hint1",
+     "for": "gate",
+     "text": "Imagine that the automation is broken today. What would people notice first, and what would somebody have to do by hand instead?"
+    }
+   ],
+   "explanation": [
+    "A script does the same thing each time. That is its strength, and also its danger.",
+    "The world around it changes: a new version, a new name, an expired password. A script that worked yesterday can do harm tomorrow.",
+    "By hand, people forget steps and get tired. And after the 40th server, it is easy to overlook something."
+   ]
+  },
+  {
+   "module": "quiz",
+   "title": "Section quiz",
+   "reading": "(uses the four lessons above)",
+   "hints": [],
+   "items": [
+    {
+     "id": "quiz::1",
+     "bank": "quiz",
+     "prompt": "A new flaw has the number CVE-2026-31415. What does this number tell you?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "How dangerous the flaw is"
+      },
+      {
+       "letter": "B",
+       "text": "Which flaw people are talking about"
+      },
+      {
+       "letter": "C",
+       "text": "How many systems have it"
+      },
+      {
+       "letter": "D",
+       "text": "When it must be fixed"
+      }
+     ]
+    },
+    {
+     "id": "quiz::2",
+     "bank": "quiz",
+     "prompt": "Two flaws have the same CVSS base score. One is in CISA's KEV catalog. What does that add?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Attackers have really used it"
+      },
+      {
+       "letter": "B",
+       "text": "It is easier to repair"
+      },
+      {
+       "letter": "C",
+       "text": "Its score will be raised soon"
+      },
+      {
+       "letter": "D",
+       "text": "Many of your systems have it"
+      }
+     ]
+    },
+    {
+     "id": "quiz::3",
+     "bank": "quiz",
+     "prompt": "A stranger writes to you about a flaw in your website and asks where to send the details. What should you have had ready?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The rules of engagement for a penetration test"
+      },
+      {
+       "letter": "B",
+       "text": "A bug bounty with high payments"
+      },
+      {
+       "letter": "C",
+       "text": "A vulnerability disclosure policy"
+      },
+      {
+       "letter": "D",
+       "text": "A list of all CVE numbers of the website"
+      }
+     ]
+    },
+    {
+     "id": "quiz::4",
+     "bank": "quiz",
+     "prompt": "A photo website lets you sign in through your employer. Which side checks your password?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Your employer"
+      },
+      {
+       "letter": "B",
+       "text": "The photo website"
+      },
+      {
+       "letter": "C",
+       "text": "Both, one after the other"
+      },
+      {
+       "letter": "D",
+       "text": "Your phone company"
+      }
+     ]
+    },
+    {
+     "id": "quiz::5",
+     "bank": "quiz",
+     "prompt": "You allowed a birthday card app to read your online address book, and now you change your mind. Which step takes its permission away?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Take back the permission at the address book service"
+      },
+      {
+       "letter": "B",
+       "text": "Delete the app from your phone"
+      },
+      {
+       "letter": "C",
+       "text": "Sign out of the app"
+      },
+      {
+       "letter": "D",
+       "text": "Turn off the app's notifications"
+      }
+     ]
+    },
+    {
+     "id": "quiz::6",
+     "bank": "quiz",
+     "prompt": "All programs of a school depend on one sign-in service, and it is down. What helps to get in and repair it?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "The usual administrator account with a security key"
+      },
+      {
+       "letter": "B",
+       "text": "An emergency account outside this service"
+      },
+      {
+       "letter": "C",
+       "text": "A new password for the usual administrator account"
+      },
+      {
+       "letter": "D",
+       "text": "A backup of the user list"
+      }
+     ]
+    },
+    {
+     "id": "quiz::7",
+     "bank": "quiz",
+     "prompt": "A website offers four ways for the second proof. Which one can a fake page NOT pass on to the real site?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "A number by text message"
+      },
+      {
+       "letter": "B",
+       "text": "A code from an app"
+      },
+      {
+       "letter": "C",
+       "text": "A FIDO2 security key"
+      },
+      {
+       "letter": "D",
+       "text": "A word from a printed list"
+      }
+     ]
+    },
+    {
+     "id": "quiz::8",
+     "bank": "quiz",
+     "prompt": "A nightly script puts all servers back to their approved settings. Your approved change is gone every morning. What do you do?",
+     "kind": "SELECT",
+     "options": [
+      {
+       "letter": "A",
+       "text": "Make the change again every morning"
+      },
+      {
+       "letter": "B",
+       "text": "Turn the script off for good"
+      },
+      {
+       "letter": "C",
+       "text": "Give your own account more rights"
+      },
+      {
+       "letter": "D",
+       "text": "Update the approved settings that the script uses"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

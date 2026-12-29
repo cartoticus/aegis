@@ -76,7 +76,9 @@ const KEYS8 = { sp_malware: 'aegis.secplus.malware', sp_network_attacks: 'aegis.
 const KEYS9 = { sp_ways_in: 'aegis.secplus.ways-in', sp_weaknesses: 'aegis.secplus.weaknesses', sp_devices: 'aegis.secplus.device-protection', d4_9: 'aegis.secplus.network-access-control', sp_email_data: 'aegis.secplus.email-data-decoys' };
 /* v1.19.0: watching and investigating. Packet analysis stands in Beyond the CC. */
 const KEYS10 = { sp_monitoring: 'aegis.secplus.monitoring-tools', sp_records: 'aegis.secplus.records-and-hunting', sp_evidence: 'aegis.secplus.evidence', d4_7: 'aegis.secplus.packet-analysis' };
-const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7, ...KEYS8, ...KEYS9, ...KEYS10 };
+/* v1.20.0: fixing, signing in and automating */
+const KEYS11 = { sp_scoring: 'aegis.secplus.scoring-findings', sp_single_signon: 'aegis.secplus.single-sign-on', sp_passkeys: 'aegis.secplus.passkeys', sp_automation: 'aegis.secplus.automation' };
+const LATER = { ...KEYS3, ...KEYS4, ...KEYS5, ...KEYS6, ...KEYS7, ...KEYS8, ...KEYS9, ...KEYS10, ...KEYS11 };
 const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_metrics: 'isc2.cc.d1.risk-lifecycle', cc_identity_lifecycle: P2.lp,
   cc_shared_responsibility: KEYS4.cc_cloud_models, cc_asset_lifecycle: KEYS3.d5_3, d2_1: KEYS3.d2_5, d3_2: 'isc2.cc.d1.control-types',
   d4_3: KEYS6.d4_0, d4_5: KEYS6.d4_2, d4_6: KEYS3.d5_4, d4_11: KEYS6.d4_5, cc_embedded: KEYS6.d4_5, cc_defense_in_depth: 'isc2.cc.d1.control-types',
@@ -84,7 +86,8 @@ const NEEDS = { d2_4: P2.ir, d3_4: P2.lp, cc_grc: 'isc2.cc.d1.governance', cc_me
   ai_agents: [P2.lp, KEYS7.ai_attacks], ai_offense_defense: P2.sa, ai_risk: 'isc2.cc.d1.risk-lifecycle',
   sp_malware: 'isc2.cc.d1.cia-triad', sp_network_attacks: KEYS6.d4_2, sp_web_attacks: KEYS6.d4_2, sp_account_attacks: P2.log,
   sp_ways_in: P2.sa, sp_weaknesses: KEYS3.d5_3, sp_devices: [KEYS3.d5_3, KEYS8.sp_malware], d4_9: ['isc2.cc.network-hardware', KEYS6.cc_wireless], sp_email_data: [P2.sa, 'isc2.cc.data-handling'],
-  sp_monitoring: P2.log, sp_records: [KEYS10.sp_monitoring, 'isc2.cc.d2.triage-escalation'], sp_evidence: P2.ir, d4_7: [KEYS6.d4_2, KEYS3.d5_4] };
+  sp_monitoring: P2.log, sp_records: [KEYS10.sp_monitoring, 'isc2.cc.d2.triage-escalation'], sp_evidence: P2.ir, d4_7: [KEYS6.d4_2, KEYS3.d5_4],
+  sp_scoring: ['isc2.cc.security-testing', 'isc2.cc.d5.system-hardening'], sp_single_signon: 'isc2.cc.identity-lifecycle', sp_passkeys: 'aegis.secplus.account-attacks', sp_automation: ['isc2.cc.d5.system-hardening', P2.ir] };
 const needsOf = key => [].concat(NEEDS[key] || []);
 const D1 = ['isc2.cc.d1.cia-triad', 'isc2.cc.d1.authn-nonrep-privacy', 'isc2.cc.d1.control-types',
   'isc2.cc.d1.code-of-ethics', 'isc2.cc.d1.risk-lifecycle', 'isc2.cc.d1.governance'];
@@ -200,7 +203,7 @@ const cont = async page => { if (!await tap(page, '#arcNext', 'Continue after a 
     ok(`P0: ${k} maps to ${id}`, c.map[k] === id, c.map[k]);
     ok(`P0: ${id} loaded`, c.ids.includes(id));
   }
-  ok('P0: arcAllModuleIds sees all 59', c.all.length === 59 && c.ids.length === 59, String(c.all.length));
+  ok('P0: arcAllModuleIds sees all 63', c.all.length === 63 && c.ids.length === 63, String(c.all.length));
   ok('P0: arcDomain1ModuleIds is exactly the six D1 modules', JSON.stringify(c.d1) === JSON.stringify(D1), JSON.stringify(c.d1));
   const btns = await page.$$eval('#domPanels .arc-btn', bs => bs.map(b => b.dataset.arc));
   for (const id of Object.values({ ...KEYS, ...LATER })) ok(`P0: ARC button rendered for ${id}`, btns.includes(id));
@@ -546,7 +549,7 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
   }
   // sorting gates: exactly one miss is allowed, two are not
   for (const id of [K.d2_4, K.d3_4, K.d3_5, K.d5_4, K.cc_grc, K.cc_cloud_models, K.cc_shared_responsibility, K.cc_threat_intel, K.cc_security_testing, K.cc_asset_lifecycle, K.d2_0, K.d3_0, K.d3_2, K.d5_0,
-    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk, ...Object.values(KEYS8), ...Object.values(KEYS9), ...Object.values(KEYS10).filter(id => id !== KEYS10.sp_evidence)]) {
+    K.d4_0, K.d4_3, K.d4_5, K.d4_6, K.cc_wireless, K.cc_embedded, K.ai_attacks, K.ai_data_output, K.ai_offense_defense, K.ai_risk, ...Object.values(KEYS8), ...Object.values(KEYS9), ...Object.values(KEYS10).filter(id => id !== KEYS10.sp_evidence), ...Object.values(KEYS11)]) {
     const s = id.split('.').pop(), g = await at(id), good = perfect(g), names = Object.keys(g.validation_payload.buckets), items = Object.keys(good);
     ok(`P10 ${s}: at least three categories, so naming a mix-up gives nothing away`, names.length >= 3);
     const miss = n => Object.fromEntries(items.map((x, i) => [x, i < n ? names[(names.indexOf(good[x]) + 1) % names.length] : good[x]]));
@@ -602,6 +605,26 @@ for (const [key, id] of Object.entries({ ...KEYS, ...LATER })) {
       const x = await submitGate(page, a);
       ok(`P10 recovery: systems ${i + 1} and ${i + 2} swapped fails`, /not yet/i.test(x.text) && await st(page, K.d2_1) === 'PHASE_2_GATE', x.text);
     }
+  }
+  // scoring: every answer is worked out from the clinic's four written rules
+  {
+    const g = await at(K.sp_scoring), b = g.validation_payload.buckets, all = Object.entries(b).flatMap(([k, v]) => v.map(x => [k, x]));
+    const rules = g.prompt.split('\n').filter(l => /^\d\./.test(l));
+    ok('P10 scoring: the four rules stand in the prompt', rules.length === 4 && /known to use.* and the system can be reached.*today/.test(rules[0]) && /known to use.* but the system can't be reached.*this week/.test(rules[1]) && /No attacks are known, but the system can be reached.* can't treat without it.*this week/.test(rules[2]) && /Everything else.*next regular update/.test(rules[3]), rules.join(' / '));
+    const facts = x => ({ attacked: /KEV catalog|were broken into|Criminals are using|attackers used/.test(x), quiet: /no attacks are known/i.test(x), open: /from home|public page/.test(x), shut: /only inside the building|not connected to anything/.test(x), vital: /can't treat/.test(x) });
+    const f = all.map(([k, x]) => [k, x, facts(x)]);
+    ok('P10 scoring: each finding says whether it is attacked and whether it can be reached, and never both ways', f.length === 10 && f.every(([, , y]) => y.attacked !== y.quiet && y.open !== y.shut), JSON.stringify(f.filter(([, , y]) => y.attacked === y.quiet || y.open === y.shut)));
+    const due = y => y.attacked ? (y.open ? 'Today' : 'This week') : y.open && y.vital ? 'This week' : 'Next regular update';
+    ok('P10 scoring: the rules give every answer of the key', f.every(([k, , y]) => due(y) === k), f.filter(([k, , y]) => due(y) !== k).map(x => x[1]).join(' | '));
+    ok('P10 scoring: each of the rules decides at least one finding', new Set(f.map(([, , y]) => y.attacked ? (y.open ? 1 : 2) : y.open && y.vital ? 3 : 4)).size === 4);
+    // the trap: the score. Sorted by score alone, the most urgent would be others
+    const score = x => +x.match(/^Score (\d+\.\d)/)[1], byScore = f.slice().sort((p, q) => score(q[1]) - score(p[1]));
+    ok('P10 scoring: the three highest scores are not the three for today', byScore.slice(0, 3).every(([k]) => k !== 'Today'), byScore.slice(0, 3).map(x => x[0]).join());
+    const wrong = {}; byScore.forEach(([, x], i) => { const k = i < 3 ? 'Today' : i < 7 ? 'This week' : 'Next regular update'; wrong[x] = k; });
+    await at(K.sp_scoring); const r = await submitGate(page, wrong);
+    ok('P10 scoring: sorting by score fails', /not yet/i.test(r.text) && await st(page, K.sp_scoring) === 'PHASE_2_GATE', r.text);
+    await at(K.sp_scoring); await submitGate(page, perfect(g));
+    ok('P10 scoring: the answers from the rules pass', await st(page, K.sp_scoring) === 'PHASE_3_SYNTHESIS');
   }
   // evidence: the moment at which each source is lost, worked out from the facts in the prompt
   {

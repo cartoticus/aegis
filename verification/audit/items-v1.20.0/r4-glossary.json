@@ -1,0 +1,162 @@
+{
+ "cve": {
+  "term": "CVE",
+  "also": [
+   "common vulnerabilities and exposures"
+  ],
+  "definition": "Common Vulnerabilities and Exposures — a public list that gives each publicly known flaw in a product its own number. The number itself is also called a CVE.",
+  "why": "Everybody can be sure that they mean the same flaw. The number says nothing about how bad it is.",
+  "example": "CVE-2026-12345 in a scan report and in the maker's update notes."
+ },
+ "cvss": {
+  "term": "CVSS",
+  "also": [
+   "common vulnerability scoring system"
+  ],
+  "definition": "Common Vulnerability Scoring System — gives a flaw a severity from 0 to 10. It is owned by FIRST.",
+  "why": "It describes the flaw, not your risk. Your risk depends on your systems and on what attackers do.",
+  "example": "A 9.1 in a scan report, shown in red with the word Critical."
+ },
+ "kev": {
+  "term": "KEV Catalog",
+  "also": [
+   "known exploited vulnerabilities",
+   "KEV"
+  ],
+  "definition": "CISA's public list of flaws that have been used in real attacks.",
+  "why": "It shows what attackers do, not only what they could do. It isn't complete.",
+  "example": "A daily check that compares a company's open findings with the list."
+ },
+ "compensatingcontrol": {
+  "term": "Compensating Control",
+  "also": [
+   "compensating controls"
+  ],
+  "definition": "Another protection that lowers a risk when the proper one isn't possible.",
+  "why": "It buys time, but it should be written down and looked at again.",
+  "example": "An old machine that can't be updated, so only one computer may reach it."
+ },
+ "vdp": {
+  "term": "Vulnerability Disclosure Policy",
+  "also": [
+   "VDP"
+  ],
+  "definition": "A public page that says how outsiders may look for flaws in your systems and where to report them.",
+  "why": "People who find a flaw know that a report is welcome.",
+  "example": "A page with an address for reports and the promise of an answer within five days."
+ },
+ "bugbounty": {
+  "term": "Bug Bounty",
+  "also": [
+   "bug bounties"
+  ],
+  "definition": "A program in which an organization pays people who report useful flaws.",
+  "why": "It brings more reports. Somebody must have the time to check them.",
+  "example": "A company that pays a student for a flaw in its shop."
+ },
+ "ldap": {
+  "term": "LDAP",
+  "also": [
+   "lightweight directory access protocol"
+  ],
+  "definition": "Lightweight Directory Access Protocol — a language in which programs ask an organization's directory about people, computers and groups.",
+  "why": "One list can serve many programs.",
+  "example": "A program that asks whether a person belongs to the group Finance."
+ },
+ "federation": {
+  "term": "Federation",
+  "also": [
+   "identity federation"
+  ],
+  "definition": "An agreement in which one organization accepts another one's statement about who a person is.",
+  "why": "People need no extra password, and the website has none to lose.",
+  "example": "A website for teachers that lets each one sign in through their own school."
+ },
+ "identityprovider": {
+  "term": "Identity Provider",
+  "also": [
+   "identity providers",
+   "IdP"
+  ],
+  "definition": "The service that checks who you are and tells other services.",
+  "why": "If it is broken into or fails, everything behind it is affected.",
+  "example": "A school's sign-in page that is used for twenty programs."
+ },
+ "saml": {
+  "term": "SAML",
+  "also": [
+   "security assertion markup language"
+  ],
+  "definition": "Security Assertion Markup Language — a standard for signed statements about users, often between companies.",
+  "why": "A program can trust a sign-in that happened somewhere else.",
+  "example": "A signed message that says: this is Ana, she signed in at 9:02."
+ },
+ "oidc": {
+  "term": "OpenID Connect",
+  "also": [
+   "OIDC"
+  ],
+  "definition": "A standard for signing in through another service. It is built on top of OAuth.",
+  "why": "It adds what OAuth alone doesn't give: who the user is.",
+  "example": "A button \"Sign in with\" and the name of a provider."
+ },
+ "oauth": {
+  "term": "OAuth",
+  "also": [],
+  "definition": "A standard for giving an app limited permission without giving it your password.",
+  "why": "You can take the permission back. But read what you agree to, because attackers use such windows too.",
+  "example": "A sports app that may add your training to your calendar, and nothing else."
+ },
+ "passkey": {
+  "term": "Passkey",
+  "also": [
+   "passkeys"
+  ],
+  "definition": "A pair of keys instead of a password. The private one is protected on your side, and the website gets only the public one.",
+  "why": "It works only at the real address, so a fake page can't use it.",
+  "example": "Signing in to a shop by unlocking your phone with your face."
+ },
+ "securitykey": {
+  "term": "Security Key",
+  "also": [
+   "security keys"
+  ],
+  "definition": "A small device, often on USB, that you plug in or hold to your phone as a proof when you sign in.",
+  "why": "With the FIDO2 standard, a fake page can't pass its answer on. Register two, in case one is lost.",
+  "example": "An administrator who plugs in the device and touches it to sign in."
+ },
+ "simswapping": {
+  "term": "SIM Swapping",
+  "also": [
+   "SIM swap"
+  ],
+  "definition": "A trick in which a criminal gets the phone company to move your number to the criminal's SIM card.",
+  "why": "Codes by text message then go to the criminal.",
+  "example": "A phone that suddenly has no signal, while someone else receives the bank's codes."
+ },
+ "cicd": {
+  "term": "CI/CD",
+  "also": [],
+  "definition": "Continuous integration and continuous delivery or deployment — automatic steps that build, test and deliver software. The chain is called a pipeline.",
+  "why": "A faulty change can be stopped before users get it. But whoever controls the chain controls the software.",
+  "example": "A program that is built and tested again after every small change."
+ },
+ "soar": {
+  "term": "SOAR",
+  "also": [
+   "security orchestration, automation and response"
+  ],
+  "definition": "Security orchestration, automation and response — connects security tools and carries out fixed first steps after an alert.",
+  "why": "It is fast. But if the plan is wrong, the harm is fast too. Start with steps that are easy to undo.",
+  "example": "A tool that looks up a suspicious address, blocks it and opens a ticket."
+ },
+ "api": {
+  "term": "API",
+  "also": [
+   "application programming interface"
+  ],
+  "definition": "Application programming interface — an entrance to a program that is made for other programs.",
+  "why": "It lets tools work together. It needs protection like any other entrance.",
+  "example": "A weather app that fetches the forecast from a service."
+ }
+}

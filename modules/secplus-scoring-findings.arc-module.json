@@ -1,0 +1,193 @@
+{
+  "id": "aegis.secplus.scoring-findings",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.security-testing",
+    "isc2.cc.d5.system-hardening"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "first-cvss4",
+      "cisa-bod-26-04",
+      "nist-nvd",
+      "nist-sp800-216",
+      "cisa-bod-20-01",
+      "nsa-cloud-security-basics"
+    ]
+  },
+  "content": {
+    "title": "Scoring Findings: Which Flaw First?",
+    "prequestion": {
+      "prompt": "Before reading: a flaw with the score 9.6 out of 10 is in the machine that cuts the office lawn. It has no network. A flaw with the score 7.5 is in your online shop, and attackers are using it. Which do you fix first?",
+      "options": [
+        "The 7.5 in the shop",
+        "The 9.6, because the number is higher",
+        "Both at the same time, because both numbers are high",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The score describes the flaw. It doesn't know where your computers are, or what attackers are doing this week.",
+      "why_not": [
+        null,
+        "The score doesn't say that the machine stands alone in the garden. That changes a lot.",
+        "If you have time for both, good. Usually there are hundreds of findings, and somebody has to choose.",
+        null
+      ]
+    },
+    "reading_markdown": "## Hundreds of findings, one afternoon\n\nA scan of a small company can report hundreds of weaknesses. Nobody can fix them all today. So the useful question isn't \"is this bad?\" but **\"which one first?\"**\n\n## A name for each flaw\n\nWhen a flaw in a product becomes public, it usually gets a number such as CVE-2026-12345. **CVE** stands for *Common Vulnerabilities and Exposures*. The number says nothing about how bad the flaw is. It makes sure that the scanner, the maker and you are all talking about the same one.\n\n## A score for how bad it is\n\n**CVSS**, the *Common Vulnerability Scoring System*, gives a flaw a number from 0 to 10. It belongs to an organization called FIRST. The numbers have names (and 0 means *None*):\n\n- 0.1 to 3.9: **Low**\n- 4.0 to 6.9: **Medium**\n- 7.0 to 8.9: **High**\n- 9.0 to 10: **Critical**\n\nThe number that you usually see is the *base* score. It looks at the flaw alone: can it be used from far away, does it need a password, how much damage can it do? So it doesn't change from one company to the next.\n\nFIRST itself says that this is **severity, not risk**. You can make the score fit better by adding two things: what attackers are doing now, and what the system means to you. Many people skip this step.\n\nSome flaws have no score yet. And two experts can judge the same flaw differently, so you may find two scores for it. The *National Vulnerability Database* in the United States adds details to many entries. But it takes the most urgent ones first, and others may wait for a long time. **No score doesn't mean no danger.**\n\n## Three questions that a score can't answer\n\n**1. Is anyone using it?** Only some flaws are ever used in real attacks. The American agency CISA keeps a public list of those that are: the **Known Exploited Vulnerabilities** catalog, or **KEV**. A flaw on this list has been used in a real attack. The list isn't complete: a maker or the police may know of attacks before it does. That is different from a researcher who shows in a laboratory that it could be done.\n\n**2. Can attackers reach it?** A system that answers the whole internet, such as a page that people open from home, is found within hours. One that can be reached only inside the building needs a first step. That is a delay, not a wall.\n\n**3. What would it cost you?** A flaw in the system that runs your business matters more than the same flaw in a photo page.\n\nAn organization should write down how it combines the answers, *before* the next scan. Then two people come to the same result, and nobody has to argue on a Friday evening. Public rules do this too. In 2026, CISA gave the civilian agencies of the US government new rules, and they look at questions like these.\n\n## When you can't fix it now\n\nSometimes there is no patch, or a machine can't be stopped. Then lower the risk in another way: switch the affected function off, or let fewer systems reach it. This is a **compensating control**. Write down the exception, who accepted it, and the day on which you'll look again.\n\nAfter a fix, **scan again**. It isn't enough that somebody says it is done.\n\nA scan makes mistakes too. A **false positive** is a finding that isn't really there. A **false negative** is a flaw that the scan missed, for example because it couldn't sign in to the system. So if a finding disappears without any fix, be suspicious.\n\n## Clouds have wrong settings\n\nIn the cloud, many holes aren't faults in a program. Somebody chose a setting that opens too much, such as storage that everybody may read. Such a hole has no CVE number. Tools can compare cloud settings with a list of safe ones, again and again, because settings change every day.\n\n## When a stranger finds it\n\nWhat if someone outside finds a flaw in *your* system? Make it easy to tell you. A **vulnerability disclosure policy** says what people may test, where to send a report, and what will happen next. A useful report says in which program and version the flaw is, how to repeat it, what could happen, and how to reach the person who found it.\n\nIf you find a flaw in someone else's product, tell the maker first, and agree on a date for publishing it. This is **coordinated disclosure**. It gives the maker time for a fix.\n\nWith a **bug bounty**, the organization also pays for useful reports. That brings more reports, good and bad ones, so somebody must have time to read them.\n\n## Worked example\n\nA theater's weekly scan shows three findings. The theater has a simple order: first what attackers are using, then what the internet can reach, then the rest.\n\nThe highest score, 9.1, belongs to the machine that moves the stage curtain. It is only connected to one laptop, and no attacks are known. The second, 8.0, is in the ticket shop on the internet, again without known attacks. The third is only a 6.4. It is in the program that opens PDF files on the office computers. But it was added to CISA's catalog on Tuesday.\n\nSo the 6.4 comes first: somebody has already attacked others with it, and strangers send PDF files to the office every day. Then the ticket shop. The curtain waits for the summer break, with a note that says who decided this. Sorted by score, the order would have been the opposite."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "A clinic has written this rule for its findings.\n1. Attackers are known to use the flaw, and the system can be reached from the internet: fix it today.\n2. Attackers are known to use the flaw, but the system can't be reached from the internet: fix it this week.\n3. No attacks are known, but the system can be reached from the internet, and there are patients whom the clinic can't treat without it: fix it this week.\n4. Everything else: fix it with the next regular update.\n\nWhen must each finding be fixed?",
+    "hints": [
+      "For each finding, note two things before you look at the rule: has a real attack been seen, and who can reach the system? Look at whether the clinic can treat patients without it only if the rule asks for that.",
+      "Which of the numbers and facts that you were given does the rule never mention? Cross them out, so that they can't pull you in the wrong direction."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Today": [
+          "Score 7.2. The page where patients book their visits from home. The flaw is in CISA's KEV catalog",
+          "Score 5.9. The server through which staff connect from home. Its maker reports that companies were broken into through this flaw",
+          "Score 8.1. The public page with the photos of the summer party. Criminals are using the flaw to change pages like it"
+        ],
+        "This week": [
+          "Score 9.8. The server with the patient records, which can be reached only inside the building. The flaw is in CISA's KEV catalog",
+          "Score 6.5. The screen in the waiting room, which can be reached only inside the building. At two hotels, attackers used the flaw to get further into the network",
+          "Score 9.1. The page where patients send their test results from home. Without it, doctors can't treat them. A researcher has shown the flaw in a laboratory, and no attacks are known",
+          "Score 4.8. The server through which doctors on duty open records from home. Without it, they can't treat patients at night. No attacks are known"
+        ],
+        "Next regular update": [
+          "Score 9.9. The device that weighs the babies, which is not connected to anything. The flaw was described in a newspaper, and no attacks are known",
+          "Score 9.4. The server with the X-ray pictures, which can be reached only inside the building. Without it, doctors can't treat patients. No attacks are known",
+          "Score 8.8. The public page with the clinic's history. No attacks are known"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Today, This week, Next regular update}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Away from the screen, write down five things at home that need to be repaired. Give each a number from 0 to 10 for how broken it is. Then put them in the order in which you will really repair them. For each one that moved, say which fact moved it.",
+    "calibration_question": "Before checking against the reading: did you write down the facts that moved something, or only a feeling that it was more urgent?",
+    "accessible_equivalent": "Name the five repairs aloud with their numbers. Then say the order in which you will do them, and the fact that moved each one."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.scoring-findings.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the short names: a public flaw gets a number as its name, a ______ number. The system that scores flaws from 0 to 10 is called ______. CISA's list of flaws that are used in real attacks is called the ______ catalog.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "cve",
+            "cve id",
+            "common vulnerabilities and exposures"
+          ],
+          [
+            "cvss",
+            "common vulnerability scoring system"
+          ],
+          [
+            "kev",
+            "known exploited vulnerabilities"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "CVE is the name, CVSS is the severity, and the KEV catalog shows what attackers really use."
+    },
+    {
+      "id": "aegis.secplus.scoring-findings.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "You have found a flaw in a program that many shops use. Pick everything that belongs in your first message to its maker.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The name and version of the program",
+          "The steps to make the problem appear again",
+          "What an attacker could do with it",
+          "How the maker can reach you"
+        ],
+        "distractors": [
+          "The names of shops where you tried it without asking",
+          "A full copy of the program's customer list, to show that it works",
+          "A link to your public post with all the details",
+          "The names of companies that you believe were attacked, without proof",
+          "The CVSS scores of all the other flaws you know",
+          "A list of all the shops that should stop using it",
+          "The name of a colleague who may have caused the flaw"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "The maker needs to find the flaw, repeat it, and ask you questions. Testing other people's shops, copying their data or demanding money can be a crime. Publishing everything first helps attackers before there is a fix. Whose mistake it was doesn't help the maker to repair it."
+    },
+    {
+      "id": "aegis.secplus.scoring-findings.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain to a manager why the finding with the highest score isn't always fixed first. Name what the score describes, and three questions that it can't answer.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "severity",
+          "risk",
+          "attackers",
+          "internet",
+          "reach",
+          "important",
+          "using",
+          "flaw"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The base score gives the severity of the flaw, which is the same for everybody. It doesn't give your risk. Ask whether attackers are using it, whether they can reach the system from the internet, and how important the system is to you."
+    }
+  ]
+}

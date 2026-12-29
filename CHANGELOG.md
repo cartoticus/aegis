@@ -2,6 +2,14 @@
 
 Generated from the in-app **What’s New** list in `index.html` (`npm run changelog`). Edit it there, not here.
 
+## v1.20.0 — Dec 2026
+
+- **Four more Security+ topics:** which flaw to fix first, single sign-on, passkeys and second factors, and automation. The section now has fifteen.
+- **Your CC readiness does not change.** None of these four topics is on the CC exam outline.
+- The Security+ Topics quiz has eight new questions. None of them appears in the mixed CC exam.
+- The glossary has 18 new terms, such as CVSS, federation, passkey and SOAR. They are left out of the vocabulary part of your readiness.
+- The Security+ map on the Cert Map is rated again: 8 objectives mostly, 13 partly and 6 only a little covered. Managing vulnerabilities, and identity and access, move up to mostly, and automation moves up to partly.
+
 ## v1.19.0 — Dec 2026
 
 - **Three more Security+ topics:** monitoring tools, choosing the right record and hunting for threats, and evidence. The section now has eleven, in three groups with headings.

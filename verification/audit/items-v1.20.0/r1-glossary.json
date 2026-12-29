@@ -1,0 +1,157 @@
+{
+ "cve": {
+  "term": "CVE",
+  "also": [
+   "common vulnerabilities and exposures"
+  ],
+  "definition": "Common Vulnerabilities and Exposures — a public list that gives each known flaw a number of its own.",
+  "why": "Everybody can be sure that they mean the same flaw. The number says nothing about how bad it is.",
+  "example": "CVE-2026-12345 in a scan report and in the maker's update notes."
+ },
+ "cvss": {
+  "term": "CVSS",
+  "also": [
+   "common vulnerability scoring system"
+  ],
+  "definition": "Common Vulnerability Scoring System — gives a flaw a severity from 0 to 10. It is owned by FIRST.",
+  "why": "It describes the flaw, not your risk. That depends on your systems and on what attackers do.",
+  "example": "A 9.8 on a computer without a network may wait. A 7.5 under attack may not."
+ },
+ "kev": {
+  "term": "KEV Catalog",
+  "also": [
+   "known exploited vulnerabilities"
+  ],
+  "definition": "CISA's public list of flaws that have been used in real attacks.",
+  "why": "It shows what attackers do, not only what they could do.",
+  "example": "A medium flaw that is fixed first because it was added to the list on Tuesday."
+ },
+ "compensatingcontrol": {
+  "term": "Compensating Control",
+  "also": [
+   "compensating controls"
+  ],
+  "definition": "Another protection that lowers a risk when the proper one isn't possible.",
+  "why": "It buys time, but it should be written down and looked at again.",
+  "example": "A machine without updates that only one computer may reach."
+ },
+ "vdp": {
+  "term": "Vulnerability Disclosure Policy",
+  "also": [],
+  "definition": "A public page that says how outsiders may look for flaws in your systems and where to report them.",
+  "why": "People who find a flaw know that a report is welcome.",
+  "example": "A page with an address for reports and the promise of an answer within five days."
+ },
+ "bugbounty": {
+  "term": "Bug Bounty",
+  "also": [
+   "bug bounties"
+  ],
+  "definition": "A program in which an organization pays people who report useful flaws.",
+  "why": "It brings more reports. Somebody must have the time to check them.",
+  "example": "A company that pays a student for a flaw in its shop."
+ },
+ "ldap": {
+  "term": "LDAP",
+  "also": [
+   "lightweight directory access protocol"
+  ],
+  "definition": "Lightweight Directory Access Protocol — a language in which programs ask an organization's directory about people, computers and groups.",
+  "why": "One list can serve many programs.",
+  "example": "An intranet page that asks whether a user belongs to the group Finance."
+ },
+ "federation": {
+  "term": "Federation",
+  "also": [
+   "identity federation"
+  ],
+  "definition": "An agreement in which one organization accepts another one's statement about who a person is.",
+  "why": "People need no extra password, and the website has none to lose.",
+  "example": "Students who open a publisher's website with their university account."
+ },
+ "identityprovider": {
+  "term": "Identity Provider",
+  "also": [
+   "identity providers",
+   "IdP"
+  ],
+  "definition": "The service that checks who you are and tells other services.",
+  "why": "If it is broken into or fails, everything behind it is affected.",
+  "example": "A school's sign-in page that is used for twenty programs."
+ },
+ "saml": {
+  "term": "SAML",
+  "also": [
+   "security assertion markup language"
+  ],
+  "definition": "Security Assertion Markup Language — a standard for signed statements about users, often between companies.",
+  "why": "A program can trust a sign-in that happened somewhere else.",
+  "example": "A travel portal that employees open with their company account."
+ },
+ "oidc": {
+  "term": "OpenID Connect",
+  "also": [
+   "OIDC"
+  ],
+  "definition": "A standard for signing in through another service. It is built on top of OAuth.",
+  "why": "It adds what OAuth alone doesn't give: who the user is.",
+  "example": "A button \"Sign in with\" and the name of a provider."
+ },
+ "oauth": {
+  "term": "OAuth",
+  "also": [],
+  "definition": "A standard for giving an app limited permission without giving it your password.",
+  "why": "You can take the permission back. But read what you agree to, because attackers use such windows too.",
+  "example": "A print shop that may read one photo album."
+ },
+ "passkey": {
+  "term": "Passkey",
+  "also": [
+   "passkeys"
+  ],
+  "definition": "A pair of keys instead of a password. The private one is protected on your side, and the website gets only the public one.",
+  "why": "It answers only the real address, so a fake page gets nothing.",
+  "example": "Signing in to your bank with a look at your phone."
+ },
+ "securitykey": {
+  "term": "Security Key",
+  "also": [
+   "security keys"
+  ],
+  "definition": "A small device that proves who you are when you plug it in or hold it to your phone.",
+  "why": "A fake page can't pass its answer on. Register two, in case one is lost.",
+  "example": "A key on a key ring that an administrator touches to sign in."
+ },
+ "simswapping": {
+  "term": "SIM Swapping",
+  "also": [
+   "SIM swap"
+  ],
+  "definition": "A trick in which a criminal gets the phone company to move your number to another card.",
+  "why": "Codes by text message then go to the criminal.",
+  "example": "A phone that suddenly has no signal, while someone else receives the bank's codes."
+ },
+ "cicd": {
+  "term": "CI/CD",
+  "also": [],
+  "definition": "Continuous integration and continuous delivery or deployment — automatic steps that build, test and deliver software. The chain is called a pipeline.",
+  "why": "A faulty change can be stopped before users get it. But whoever controls the chain controls the software.",
+  "example": "A change that is refused because a test fails."
+ },
+ "soar": {
+  "term": "SOAR",
+  "also": [],
+  "definition": "Security orchestration, automation and response — connects security tools and carries out fixed first steps after an alert.",
+  "why": "It is fast, also when the plan is wrong. Start with steps that are easy to undo.",
+  "example": "A laptop that is cut off from the network one minute after an alert."
+ },
+ "api": {
+  "term": "API",
+  "also": [
+   "application programming interface"
+  ],
+  "definition": "Application programming interface — an entrance to a program that is made for other programs.",
+  "why": "It lets tools work together. It needs protection like any other entrance.",
+  "example": "A weather app that fetches the forecast from a service."
+ }
+}

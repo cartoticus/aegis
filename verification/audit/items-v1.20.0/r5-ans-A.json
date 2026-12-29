@@ -1,0 +1,423 @@
+{
+ "reviewer": "A",
+ "items": {
+  "aegis.secplus.scoring-findings::guess": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; gives away no gate answer."
+  },
+  "aegis.secplus.scoring-findings::gate": {
+   "answer": {
+    "1": "This week",
+    "2": "Today",
+    "3": "This week",
+    "4": "Today",
+    "5": "Today",
+    "6": "Next regular update",
+    "7": "This week",
+    "8": "Next regular update",
+    "9": "This week",
+    "10": "Next regular update"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "The rule fixes one answer each. It is mostly careful rule-following: only 4 and 9 (KEV) and 7 (lab proof) need the lesson. In the lesson, I cannot confirm the claim about CISA's new 2026 rules without a source; please check it. No repetition of the patching/baseline topic beyond the setting."
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d1.cloze": {
+   "answer": [
+    "CVE",
+    "CVSS",
+    "KEV"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d7.constructset": {
+   "answer": [
+    "D",
+    "F",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d30.freerecall": {
+   "answer": "The CVSS base score describes how severe the flaw itself is: whether it can be used from far away, whether it needs a password, and how much damage it can do. It is the same for every company, so it is not our risk. It can't tell us three things. Are attackers really using the flaw, for example is it in CISA's KEV catalog? Can attackers reach our system, for example from the internet? And what would it cost us if this system failed? So a medium flaw that is under attack in our online shop can come before a critical one in a machine without a network.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.single-sign-on::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; gives away no gate answer."
+  },
+  "aegis.secplus.single-sign-on::gate": {
+   "answer": {
+    "1": "Vouch for someone at another organization",
+    "2": "Vouch for someone at another organization",
+    "3": "Vouch for someone at another organization",
+    "4": "Let an app act for you",
+    "5": "Vouch for someone at another organization",
+    "6": "Let an app act for you",
+    "7": "Let an app act for you",
+    "8": "Look it up in the directory",
+    "9": "Look it up in the directory",
+    "10": "Look it up in the directory"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit on 10: a mail program may also suggest names from earlier mails or private contacts; 'Room 14' points to the staff directory, but 'from the staff list' would settle it. The lesson prepares for all ten."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d1.cloze": {
+   "answer": [
+    "federation",
+    "provider",
+    "assertion"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Blank 3: the lesson also gives 'ID token'; 'an' fits both, so accept 'ID token' as well."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "G",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "D is right but the lesson supports it only through 'close watching'."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d30.freerecall": {
+   "answer": "With single sign-on, all programs rely on one identity provider. If her account there is closed, she can't sign in again to any program behind it, so your sentence is mostly true. But three things may stay open. First, sessions that had already started may go on until somebody ends them. Second, apps that she allowed to use her data may still have their permission, because they use an access token and not her password. Third, some programs may keep their own local account with a separate password. So we should end her sessions, take back the app permissions, and look for old accounts in each program.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::guess": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear. It prepares gate statement 5 slightly, as the lesson does, but does not give it away."
+  },
+  "aegis.secplus.passkeys::gate": {
+   "answer": {
+    "1": "Still needs something else",
+    "2": "Can sign in now",
+    "3": "Can sign in now",
+    "4": "Still needs something else",
+    "5": "Has nothing usable",
+    "6": "Can sign in now",
+    "7": "Can sign in now",
+    "8": "Has nothing usable",
+    "9": "Still needs something else",
+    "10": "Has nothing usable"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Nit on 5: a customer number could be read as a user name, and so as a 'part' of a way in; 'names and public keys' or a remark that sign-in needs no number would close this. Statement 7 is near the lesson's fake-page paragraph but still needs applying. Not a repeat of MFA fatigue or stolen sessions."
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d1.cloze": {
+   "answer": [
+    "public",
+    "phishing",
+    "synced"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d7.classify": {
+   "answer": {
+    "1": "It can be passed on",
+    "2": "It can be passed on",
+    "3": "It can't be passed on",
+    "4": "It can be passed on",
+    "5": "It can't be passed on",
+    "6": "It can be passed on"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d30.freerecall": {
+   "answer": "Passkeys stop phishing very well. Your device offers a passkey only at the address for which it was made, so a fake page gets nothing that it could pass on. And the website keeps only the public key, so a thief who copies its data can't sign in with it. But other ways in remain. A thief can use account recovery, for example by reading the mailbox that receives the link or by tricking the help desk. If the old password still works, that is a way in too. And malware on your computer can take over a session after you have signed in. An account is only as safe as its easiest way in.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; gives away no gate answer."
+  },
+  "aegis.secplus.automation::gate": {
+   "answer": {
+    "1": "Respond to an alert",
+    "2": "Set up on request",
+    "3": "Check before release",
+    "4": "Check before release",
+    "5": "Set up on request",
+    "6": "Put back as approved",
+    "7": "Respond to an alert",
+    "8": "Put back as approved",
+    "9": "Put back as approved",
+    "10": "Check before release"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "No second answer is defensible, but the gate is easy: the four definitions in the prompt are enough to sort all ten without the lesson, and the lesson's harder part (what goes wrong, guardrails, ownership) is not tested here. Job 2 builds on baselines and guardrails touch on limits for agents, but the topic is not a mere repeat."
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d1.cloze": {
+   "answer": [
+    "pipeline",
+    "playbook",
+    "API"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "G",
+    "H"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d30.freerecall": {
+   "answer": "A script does exactly what it was told, but the world around it changes: a file format, a server name or a password. Somebody must notice this. The owner updates the script, reads its messages, checks that its account has only the rights it needs, keeps its password safe, knows how to stop it, and switches it off when it is no longer needed. Without an owner, the script may fail for weeks and nobody sees it, or it may repeat one mistake on every system. Nobody dares to touch it, and an account with too many rights stays open for an attacker.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::2": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::6": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation nit: 'used only in an emergency' leaves out the regular tests that the lesson asks for."
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::8": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.scoring-findings::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a sorting method; the learner must still judge each fact."
+  },
+  "aegis.secplus.scoring-findings::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Points clearly at the score as the distractor in all ten statements, though the learner must find that out and still apply the rule."
+  },
+  "aegis.secplus.single-sign-on::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good method: what is handed over separates a statement about a person, an entry and a permission."
+  },
+  "aegis.secplus.single-sign-on::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Helpful, but 'this step' is vague because the statements don't name a step; a beginner may not know what to take away."
+  },
+  "aegis.secplus.passkeys::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Strong method, especially for statements 2, 3 and 10."
+  },
+  "aegis.secplus.passkeys::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Overlaps with the first hint, but walking through the steps is a different way to work."
+  },
+  "aegis.secplus.automation::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The trigger separates request, drift, new version and alert; the learner must still find it."
+  },
+  "aegis.secplus.automation::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Useful second view, less direct than the first hint."
+  }
+ },
+ "glossary": {
+  "cve": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "cvss": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "kev": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "compensatingcontrol": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "vdp": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "bugbounty": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "ldap": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "federation": {
+   "severity": "LOW",
+   "note": "The example has the same pattern as single-sign-on gate statement 5 (each person signs in through their own organization), but does not name that case."
+  },
+  "identityprovider": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "saml": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "oidc": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "oauth": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "passkey": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "securitykey": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "simswapping": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "cicd": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "soar": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "api": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

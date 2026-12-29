@@ -373,6 +373,21 @@ const FAULTS = [
   ['SR8a', 'the evidence topic is missing from the map', OUT, sub('sp_monitoring sp_records sp_evidence d4_7', 'sp_monitoring sp_records d4_7')],
   ['SR8b', 'the map calls incident response mostly covered', OUT, sub("'Incident response','Partly'", "'Incident response','Mostly'")],
   ['SR9',  'the lines of a drawing run together', OUT, sub("out.push(esc(raw)+'\\n')", 'out.push(esc(raw))')],
+  // v1.20.0: fixing, signing in and automating
+  ['ST1a', 'scoring no longer waits for security testing', P2S, sub('"isc2.cc.security-testing",\n    ', ''), 'modules/secplus-scoring-findings.arc-module.json'],
+  ['ST1b', 'single sign-on no longer waits for the identity lifecycle', P2S, sub('"isc2.cc.identity-lifecycle"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-single-sign-on.arc-module.json'],
+  ['ST1c', 'passkeys no longer waits for stolen accounts', P2S, sub('"aegis.secplus.account-attacks"', '"isc2.cc.d1.cia-triad"'), 'modules/secplus-passkeys.arc-module.json'],
+  ['ST1d', 'automation no longer waits for incident response', P2S, sub(',\n    "isc2.cc.d2.incident-response"', ''), 'modules/secplus-automation.arc-module.json'],
+  ['ST2a', 'one answer of the scoring gate follows the score, not the rule', P2S, moveItem('This week', 'Today', 'patient records'), 'modules/secplus-scoring-findings.arc-module.json'],
+  ['ST2b', 'a finding in the scoring gate no longer says whether it is attacked', P2S, sub("The public page with the clinic's history. No attacks are known", "The public page with the clinic's history"), 'modules/secplus-scoring-findings.arc-module.json'],
+  ['ST2c', 'a rule of the clinic changes, and the key does not', P2S, sub("but the system can't be reached from the internet: fix it this week", "but the system can't be reached from the internet: fix it today"), 'modules/secplus-scoring-findings.arc-module.json'],
+  ['ST3',  'the passkeys gate allows two mistakes', P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/secplus-passkeys.arc-module.json'],
+  ['ST4',  'the automation reading is not connected', OUT, sub("sp_automation:'aegis.secplus.automation'", "sp_automatic:'aegis.secplus.automation'")],
+  ['ST5',  'the new heading stands above the wrong topic', OUT, sub("sp_scoring:'Fixing, signing in and automating'", "sp_passkeys:'Fixing, signing in and automating'")],
+  ['ST6',  'a new term counts in the vocabulary share', OUT, sub("cve:{t:'CVE',aka:['common vulnerabilities and exposures'],d:'secplus'", "cve:{t:'CVE',aka:['common vulnerabilities and exposures'],d:'d5'")],
+  ['ST7',  'a new question lands in the mixed CC exam', OUT, sub("{d:'secplus',q:'A new flaw has the number", "{d:'secops',q:'A new flaw has the number")],
+  ['ST8a', 'the passkeys topic is missing from the map', OUT, sub('sp_account_attacks sp_single_signon sp_passkeys', 'sp_account_attacks sp_single_signon')],
+  ['ST8b', 'the map calls automation mostly covered', OUT, sub("'Automation','Partly'", "'Automation','Mostly'")],
   ['SP11', 'a sorting gate allows two mistakes',    P2S, sub('"min_correct": 9', '"min_correct": 8'), 'modules/secplus-web-attacks.arc-module.json'],
 ];
 

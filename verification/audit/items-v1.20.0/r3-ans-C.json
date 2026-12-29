@@ -1,0 +1,423 @@
+{
+ "reviewer": "C",
+ "items": {
+  "aegis.secplus.scoring-findings::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.scoring-findings::gate": {
+   "answer": {
+    "1": "This week",
+    "2": "Today",
+    "3": "This week",
+    "4": "Today",
+    "5": "Today",
+    "6": "Next regular update",
+    "7": "This week",
+    "8": "Next regular update",
+    "9": "This week",
+    "10": "Next regular update"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "Gate items are all decidable from the rule. Lesson: 'CISA keeps a public list of those that are [used in attacks]' reads as if KEV were complete. It never says that a flaw missing from KEV may still be exploited, yet statements 2, 3 and 5 rely on evidence from other sources; add one sentence. The claims about NVD and CISA changes in 2026 fit what I recall but I could not check them here."
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d1.cloze": {
+   "answer": [
+    "CVE",
+    "CVSS",
+    "KEV"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d7.constructset": {
+   "answer": [
+    "D",
+    "F",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d30.freerecall": {
+   "answer": "The score describes the flaw itself: how easily it could be used and how much damage it could do. It is the same for every company, so it shows severity, not our risk. It can't tell us three things. Is anybody using the flaw in real attacks, for example is it in CISA's KEV catalog? Can attackers reach the system, especially from the internet? And what would it cost us if this system failed or its data were stolen? A medium flaw that criminals already use on our public web shop can therefore be more urgent than a critical one on a machine without a network.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.single-sign-on::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Nit: explanation 2 says the shop 'checks only the provider's signature'; a real relying party also checks that the statement was made for it and has not expired."
+  },
+  "aegis.secplus.single-sign-on::gate": {
+   "answer": {
+    "1": "Vouch for someone at another organization",
+    "2": "Vouch for someone at another organization",
+    "3": "Vouch for someone at another organization",
+    "4": "Let an app act for you",
+    "5": "Vouch for someone at another organization",
+    "6": "Let an app act for you",
+    "7": "Look it up in the directory",
+    "8": "Look it up in the directory",
+    "9": "Let an app act for you",
+    "10": "Look it up in the directory"
+   },
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "All three 'act for you' statements carry a consent word (4 'You have allowed', 6 'Agree', 9 'With your permission') that matches the definition's 'a person allows', and no other statement grants a permission, so that bucket can be word-matched. Lesson: SSO is introduced as one sign-in for an organization's own thirty programs, but SAML/OpenID Connect are described only for a DIFFERENT organization; a beginner may conclude that internal SSO is LDAP. Add that internal programs commonly use the same languages. Worked example: 'the calendar permission is taken back' does not say by whom; it is the singer's own calendar, so only she (or the website giving up its token) can do it."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d1.cloze": {
+   "answer": [
+    "federation",
+    "provider",
+    "assertion"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "H",
+    "J"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d30.freerecall": {
+   "answer": "With single sign-on, all the connected programs rely on one central account. When it is closed, she can't start a new sign-in at any of them, so the colleague is mostly right. But some things can stay open. Sessions that had already started may continue until they end, so I would end them. Apps that she allowed earlier may still hold access tokens, so I would take those permissions back. And some programs keep their own local accounts with separate passwords, which the central account doesn't control. I would look through their user lists and remove hers. Shared passwords she knew should be changed too.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Explanation 2: 'That would be like a password... With a passkey, only your side has it': 'it' has no clear referent (the whole passkey? the private part?) and seems to contradict that the site keeps the public part. Say 'only your side has the private part'."
+  },
+  "aegis.secplus.passkeys::gate": {
+   "answer": {
+    "1": "Still needs something else",
+    "2": "Can sign in now",
+    "3": "Can sign in now",
+    "4": "Still needs something else",
+    "5": "Has nothing usable",
+    "6": "Can sign in now",
+    "7": "Can sign in now",
+    "8": "Has nothing usable",
+    "9": "Still needs something else",
+    "10": "Has nothing usable"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Statements are decidable as written. The lesson's technical claims (address binding, public/private key, local unlock, synced versus device-bound, FIDO2) are correct. Some overlap with earlier MFA/stolen-session material, but the 'what is still missing' and recovery angle is new."
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d1.cloze": {
+   "answer": [
+    "public",
+    "phishing",
+    "synced"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d7.classify": {
+   "answer": {
+    "1": "It can be passed on",
+    "2": "It can be passed on",
+    "3": "It can't be passed on",
+    "4": "It can be passed on",
+    "5": "It can't be passed on",
+    "6": "It can be passed on"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d30.freerecall": {
+   "answer": "Passkeys stop fake sign-in pages, because the device offers a passkey only at the address for which it was made. They also make a stolen customer list nearly useless, since the website keeps only the public key. But other ways in remain. First, recovery: if the site sends a link by email, whoever controls the mailbox can get in, and a help desk can be tricked as well. An old password that still works is a similar back door. Second, malware on the computer can take over a session after the sign-in. If the passkeys are synced, the account that copies them also needs strong protection.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::gate": {
+   "answer": {
+    "1": "Respond to an alert",
+    "2": "Set up on request",
+    "3": "Check before release",
+    "4": "Check before release",
+    "5": "Set up on request",
+    "6": "Put back as approved",
+    "7": "Respond to an alert",
+    "8": "Put back as approved",
+    "9": "Put back as approved",
+    "10": "Check before release"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "'Put back as approved' (6, 8, 9) largely repeats baseline and drift knowledge already tested; the other three jobs are new. Lesson nit: the worked example says the technician 'adds three things', lists three, then the next paragraph adds a fourth (runs on a working morning); a careful reader will recount."
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d1.cloze": {
+   "answer": [
+    "pipeline",
+    "playbook",
+    "API"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "G",
+    "H"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d30.freerecall": {
+   "answer": "A script doesn't look after itself, and the systems around it change. An owner updates it when a file format, a program or a password changes, reads its messages, checks that its account has only the rights it needs, knows how to stop it, and switches it off when it is no longer needed. Without an owner, it may fail for weeks and nobody notices, or do the wrong thing on every system at once. Its powerful account and old password may be stolen. In an emergency nobody understands it or dares to stop it. So a second person should also know how it works.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "The answer is sound. The made-up number CVE-2026-31415 has a normal format and may be assigned to a real product; not checked."
+  },
+  "quiz::2": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::3": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::4": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::5": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "MED",
+   "note": "A is clearly the intended and best answer, but 'for certain' overclaims: with OAuth, revoking consent stops new tokens, while an already issued self-contained access token can work until it expires, often about an hour, and data already copied stays with the app. Ask 'What ends its access?' or 'Which step takes the permission away?' The explanation has the same gap: it warns about tokens on the maker's servers after deleting the app, but not that a token already issued may briefly outlive the revocation."
+  },
+  "quiz::6": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "C is best, but the explanation has to add 'of the FIDO2 kind': some hardware keys also type one-time codes, which can be passed on. Write 'A FIDO2 security key' in the option."
+  },
+  "quiz::8": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.scoring-findings::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner extract attack status and reachability before using the rule; still requires reading each case."
+  },
+  "aegis.secplus.scoring-findings::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes the learner discover that the score is irrelevant without saying so."
+  },
+  "aegis.secplus.single-sign-on::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "The drawing method works for all ten cases."
+  },
+  "aegis.secplus.single-sign-on::hint1": {
+   "verdict": "RESTATES",
+   "leak": "LOW",
+   "note": "The three questions are the three bucket definitions of the prompt in other words and in question form; adds little for a stuck learner."
+  },
+  "aegis.secplus.passkeys::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good listing method. 'Ways for people who have forgotten something' nudges toward statement 2, but the lesson teaches this already."
+  },
+  "aegis.secplus.passkeys::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Helps separate 'now' from 'still needs'. Small risk on 5, 8 and 10: 'What would you need there?' always has an answer, so a learner may choose 'Still needs something else' when the thief holds no part at all. Add 'Does what you have help at any step?'"
+  },
+  "aegis.secplus.automation::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Looking for the trigger separates the four jobs well."
+  },
+  "aegis.secplus.automation::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A different angle (what would be missing); useful, somewhat abstract."
+  }
+ },
+ "glossary": {
+  "cve": {
+   "severity": "LOW",
+   "note": "CVE-2026-12345 (also used in the lesson) has the form of an ordinary CVE number and may belong to a real product; I could not check. An obvious placeholder such as CVE-2026-XXXXX would be safer."
+  },
+  "cvss": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "kev": {
+   "severity": "LOW",
+   "note": "Reads as if complete. Add that a flaw missing from the list may still be exploited."
+  },
+  "compensatingcontrol": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "vdp": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "bugbounty": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "ldap": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "federation": {
+   "severity": "LOW",
+   "note": "The example is about borrowing physical books, so it doesn't show a sign-in; a website example would match the lesson better."
+  },
+  "identityprovider": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "saml": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "oidc": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "oauth": {
+   "severity": "NONE",
+   "note": "Correct. Optional: 'and nothing else' holds only if the granted scope is that narrow; the lesson rightly says scopes are often broad."
+  },
+  "passkey": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "securitykey": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "simswapping": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "cicd": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "soar": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "api": {
+   "severity": "NONE",
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "items": {
+  "aegis.secplus.scoring-findings::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.scoring-findings::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "This week",
+    "2": "Today",
+    "3": "This week",
+    "4": "Today",
+    "5": "Today",
+    "6": "Next regular update",
+    "7": "This week",
+    "8": "Next regular update",
+    "9": "This week",
+    "10": "Next regular update"
+   }
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "cve",
+     "cve id",
+     "common vulnerabilities and exposures"
+    ],
+    [
+     "cvss",
+     "common vulnerability scoring system"
+    ],
+    [
+     "kev",
+     "known exploited vulnerabilities"
+    ]
+   ]
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "D",
+    "F",
+    "J",
+    "K"
+   ]
+  },
+  "aegis.secplus.single-sign-on::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.single-sign-on::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Vouch for someone at another organization",
+    "2": "Vouch for someone at another organization",
+    "3": "Vouch for someone at another organization",
+    "4": "Let an app act for you",
+    "5": "Vouch for someone at another organization",
+    "6": "Let an app act for you",
+    "7": "Look it up in the directory",
+    "8": "Look it up in the directory",
+    "9": "Let an app act for you",
+    "10": "Look it up in the directory"
+   }
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "federation",
+     "identity federation",
+     "federated identity"
+    ],
+    [
+     "provider"
+    ],
+    [
+     "assertion",
+     "id token"
+    ]
+   ]
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "B",
+    "D",
+    "H",
+    "J"
+   ]
+  },
+  "aegis.secplus.passkeys::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.passkeys::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Still needs something else",
+    "2": "Can sign in now",
+    "3": "Can sign in now",
+    "4": "Still needs something else",
+    "5": "Has nothing usable",
+    "6": "Can sign in now",
+    "7": "Can sign in now",
+    "8": "Has nothing usable",
+    "9": "Still needs something else",
+    "10": "Has nothing usable"
+   }
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "public"
+    ],
+    [
+     "phishing"
+    ],
+    [
+     "synced",
+     "syncable",
+     "syncing"
+    ]
+   ]
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d7.classify": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "It can be passed on",
+    "2": "It can be passed on",
+    "3": "It can't be passed on",
+    "4": "It can be passed on",
+    "5": "It can't be passed on",
+    "6": "It can be passed on"
+   }
+  },
+  "aegis.secplus.automation::guess": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "aegis.secplus.automation::gate": {
+   "kind": "CLASSIFY",
+   "answer": {
+    "1": "Respond to an alert",
+    "2": "Set up on request",
+    "3": "Check before release",
+    "4": "Check before release",
+    "5": "Set up on request",
+    "6": "Put back as approved",
+    "7": "Respond to an alert",
+    "8": "Put back as approved",
+    "9": "Put back as approved",
+    "10": "Check before release"
+   }
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d1.cloze": {
+   "kind": "CLOZE",
+   "accept": [
+    [
+     "pipeline",
+     "ci/cd pipeline",
+     "cicd pipeline"
+    ],
+    [
+     "playbook",
+     "runbook"
+    ],
+    [
+     "api",
+     "application programming interface"
+    ]
+   ]
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d7.constructset": {
+   "kind": "SELECT",
+   "answer": [
+    "B",
+    "D",
+    "G",
+    "H"
+   ]
+  },
+  "quiz::1": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::2": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::3": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::4": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::5": {
+   "kind": "SELECT",
+   "answer": [
+    "A"
+   ]
+  },
+  "quiz::6": {
+   "kind": "SELECT",
+   "answer": [
+    "B"
+   ]
+  },
+  "quiz::7": {
+   "kind": "SELECT",
+   "answer": [
+    "C"
+   ]
+  },
+  "quiz::8": {
+   "kind": "SELECT",
+   "answer": [
+    "D"
+   ]
+  }
+ },
+ "recall": {
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d30.freerecall": {
+   "required_keywords": [
+    "severity",
+    "risk",
+    "attackers",
+    "internet",
+    "reach",
+    "important",
+    "using",
+    "flaw"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d30.freerecall": {
+   "required_keywords": [
+    "one",
+    "provider",
+    "session",
+    "token",
+    "own",
+    "password",
+    "programs",
+    "sign"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d30.freerecall": {
+   "required_keywords": [
+    "fake",
+    "address",
+    "recovery",
+    "email",
+    "backup",
+    "malware",
+    "session",
+    "help"
+   ],
+   "min_correct": 5
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d30.freerecall": {
+   "required_keywords": [
+    "owner",
+    "stop",
+    "password",
+    "rights",
+    "changes",
+    "update",
+    "messages",
+    "fails"
+   ],
+   "min_correct": 5
+  }
+ }
+}

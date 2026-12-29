@@ -18,8 +18,8 @@ It's an installable **Progressive Web App**: add it to your phone's home screen 
 full-screen and **offline**. No build step, no runtime dependencies, no accounts. Progress
 saves on the device.
 
-AEGIS teaches to the ISC2 CC outline. Of the 27 Security+ objectives (SY0-801), it covers 6 mostly,
-14 partly and 7 only a little, so don't rely on it alone for that exam. The Security+ card on the
+AEGIS teaches to the ISC2 CC outline. Of the 27 Security+ objectives (SY0-801), it covers 8 mostly,
+13 partly and 6 only a little, so don't rely on it alone for that exam. The Security+ card on the
 Cert Map shows what is covered and what is missing.
 
 **Live:** <https://cartoticus.github.io/aegis/>
@@ -29,7 +29,7 @@ Cert Map shows what is covered and what is missing.
 ## Features
 
 - **In-app lessons** — plain-language explanations with diagrams and worked examples.
-- **ARC learning mode (beta, 59 of 66 topics: every topic on the CC outline, AI security, the Security+ topics, network access control, and packet analysis)** — switch it on under **Progress**. Each objective runs
+- **ARC learning mode (beta, 63 of 70 topics: every topic on the CC outline, AI security, the Security+ topics, network access control, and packet analysis)** — switch it on under **Progress**. Each objective runs
   a five-phase loop: a question before you read, the reading, a **gate you have to pass**, a
   paper exercise away from the screen, then spaced retrieval scheduled by **FSRS-6**. You record
   your confidence *before* seeing the answer, and there's a 24-hour wait before the first review.
@@ -38,13 +38,14 @@ Cert Map shows what is covered and what is missing.
   back sooner. Mastering a glossary term files a card automatically.
 - **AI Security section** — five topics on attacks against AI, unreliable output, AI agents, deepfakes and AI
   risk. The CC outline does not list them, so they never count toward CC readiness.
-- **Security+ Topics section** — eleven topics: malware, network attacks, web attacks, stolen accounts, ways in,
-  kinds of weakness, device protection, email, data and decoys, monitoring tools, records and threat hunting, and evidence. These fill gaps for Security+ SY0-801, and never count toward CC readiness either.
+- **Security+ Topics section** — fifteen topics: malware, network attacks, web attacks, stolen accounts, ways in,
+  kinds of weakness, device protection, email, data and decoys, monitoring tools, records and threat hunting, evidence,
+  which flaw to fix first, single sign-on, passkeys, and automation. These fill gaps for Security+ SY0-801, and never count toward CC readiness either.
 - **7 hands-on trainers** — SOC terminal, subnet/CIDR, incident-response simulator,
   least-privilege workshop, phishing triage, ethics tribunal, and a mixed exam bank.
 - **Per-domain quizzes** with a real **80% pass gate**.
 - **Code of Ethics gate** — offensive trainers unlock only after you accept the four canons.
-- **Glossary** — ~170 terms and acronyms, auto-highlighted in lessons (hover on desktop, tap on touch).
+- **Glossary** — ~185 terms and acronyms, auto-highlighted in lessons (hover on desktop, tap on touch).
 - **Certification map + outline currency check** — flags when a newer exam outline is listed.
 - **Phone-first** — tested from 300px to 1280px, touch and mouse.
 

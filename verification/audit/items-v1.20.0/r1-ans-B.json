@@ -1,0 +1,423 @@
+{
+ "reviewer": "B",
+ "items": {
+  "aegis.secplus.scoring-findings::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear; it gives away no gate answer."
+  },
+  "aegis.secplus.scoring-findings::gate": {
+   "answer": {
+    "1": "This month",
+    "2": "Today",
+    "3": "This month",
+    "4": "Today",
+    "5": "Today",
+    "6": "Next regular update",
+    "7": "This month",
+    "8": "Next regular update",
+    "9": "Next regular update",
+    "10": "This month"
+   },
+   "confidence": 5,
+   "flag": "FACTUAL",
+   "severity": "LOW",
+   "note": "Items: all ten follow from the rule. Small doubt in 1: patients can't be treated 'at night' only, while the rule says simply 'can't treat patients without it'. 'Answers the internet' / 'answers only inside the building' is a strange use of 'answer' for a second-language reader; one explaining sentence would help. Lesson: it says the base score 'is the same for everybody', and then 'the maker's score differs from someone else's'; read literally these contradict. Also '0 to 10' but the names begin at 0.1 (0.0 = None is missing). 'A finding is closed when the scan no longer shows it' ignores scans that miss things. I could not check from my own knowledge the two 2026 statements (NVD, CISA time limits). The theater example uses similar logic but does not hand over a gate case. Some overlap with patching, but choosing the order is new."
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d1.cloze": {
+   "answer": [
+    "CVE",
+    "CVSS",
+    "KEV"
+   ],
+   "confidence": 4,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Blank 1: 'the number that gives a public flaw its name is a ___' is twisted; 'a CVE number' or 'CVE ID' is also natural and should be accepted."
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d7.constructset": {
+   "answer": [
+    "E",
+    "G",
+    "J",
+    "K"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d30.freerecall": {
+   "answer": "The score describes how bad the flaw itself is: how easily it can be used and how much damage it can do. That is severity, not the risk for our company, and it is the same number for everyone. It can't tell us three things. Are attackers really using this flaw now? Can they reach our system, for example from the internet? And what would it cost us if this system failed or was broken into? A medium flaw that criminals already use on our public shop can therefore be more urgent than a critical flaw on a test computer without a network.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.single-sign-on::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation 2, 'The shop doesn't check you at all', is slightly too strong: the shop still checks the signed statement. No gate answer is given away."
+  },
+  "aegis.secplus.single-sign-on::gate": {
+   "answer": {
+    "1": "Vouch for someone at another organization",
+    "2": "Vouch for someone at another organization",
+    "3": "Vouch for someone at another organization",
+    "4": "Let an app act for you",
+    "5": "Vouch for someone at another organization",
+    "6": "Let an app act for you",
+    "7": "Look it up in the directory",
+    "8": "Let an app act for you",
+    "9": "Look it up in the directory",
+    "10": "Look it up in the directory"
+   },
+   "confidence": 4,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "'Vouch' is a rare word for a second-language reader; it is in the title, a heading and a bucket but is never explained directly. Statement 3: the visible event is closing an account, so a beginner may look for a 'leaver' answer; the bucket must be found from the last half-sentence. Statement 6 is about removing a permission, although the bucket says 'Let an app act'; still only one fit. Lesson: 'So it needs a second one that can take over': 'one' is unclear (second provider? second server?). 'permission is something else than identity' is not natural English. The part about leavers repeats joiner-mover-leaver a little; the three jobs are new."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d1.cloze": {
+   "answer": [
+    "federation",
+    "provider",
+    "assertion"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Blank 1: 'single sign-on' is a wrong but understandable answer, because the lesson defines SSO as proving who you are once and other programs accepting it. 'another one's statement' is hard to read."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d7.constructset": {
+   "answer": [
+    "B",
+    "C",
+    "H",
+    "J"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "C: an alert about an app that may read mail is about permission (OAuth), not clearly about the sign-in being attacked or failing; a careful literal reader might leave it out. H prevents an attack more than it 'limits the damage'."
+  },
+  "aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d30.freerecall": {
+   "answer": "With single sign-on, the programs don't check her themselves. They trust the identity provider. When we close her one account there, she can't start a new sign-in at any program behind it, also not at websites of other companies that trust us. But two things can stay open. A session that she started before may continue until it ends, so I would end her open sessions. And some programs keep their own accounts with their own password, perhaps from before the change. I would look at the user list of each program and remove what I find there.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation is true. Its first sentence (no passkey for a different address) is almost the same case as gate statement 1, so that statement is nearly free, but the lesson says the same."
+  },
+  "aegis.secplus.passkeys::gate": {
+   "answer": {
+    "1": "Has nothing usable",
+    "2": "Still needs something else",
+    "3": "Can sign in now",
+    "4": "Can sign in now",
+    "5": "Still needs something else",
+    "6": "Has nothing usable",
+    "7": "Can sign in now",
+    "8": "Can sign in now",
+    "9": "Still needs something else",
+    "10": "Has nothing usable"
+   },
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "LOW",
+   "note": "Statement 3: literally, the thief does not yet have 'everything that the site asks for' (the password); he must first ask for a link, so a literal learner may choose 'Still needs something else'. Suggest 'has, or can get by himself, everything'. Statement 5: the site asks for the passkey, the phone asks for the PIN; the bucket text speaks only of what the site asks. Statement 10: one must work out that the list in the bin is the old one. Lesson: 'moving your number to another card' does not say SIM card, I first thought of a bank card; 'talk the company into' is an idiom. Statement 9 is close to Lena's case and 10 to the backup code rule, but not the same. Little overlap with MFA fatigue / stolen sessions."
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d1.cloze": {
+   "answer": [
+    "public",
+    "phishing",
+    "synced"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d7.classify": {
+   "answer": {
+    "1": "It can be passed on",
+    "2": "It can be passed on",
+    "3": "It can be passed on",
+    "4": "It can't be passed on",
+    "5": "It can't be passed on",
+    "6": "It can be passed on"
+   },
+   "confidence": 5,
+   "flag": "UNCLEAR",
+   "severity": "LOW",
+   "note": "Statement 6: 'A word that you have known for years' is a riddle for 'password'; I had to guess. Every item with a code or word that you type goes one way, so it is easy, but that is the concept."
+  },
+  "aegis.secplus.passkeys::aegis.secplus.passkeys.d30.freerecall": {
+   "answer": "Passkeys stop fake pages. The device offers the passkey only at the address for which it was made, so a copy of the site gets nothing. A break-in at the website doesn't help much either, because the site has only the public key. But other ways in remain. The first is recovery: a thief may use a link sent to a badly protected mailbox, stolen backup codes, or a friendly call to the help desk. The second is malware on the computer, which can take over the session after the sign-in. If the passkeys are synced, the account that copies them must be well protected too.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::guess": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Explanation is true and clear, and gives away no gate answer."
+  },
+  "aegis.secplus.automation::gate": {
+   "answer": {
+    "1": "Check before release",
+    "2": "Respond to an alert",
+    "3": "Check before release",
+    "4": "Set up on request",
+    "5": "Put back as approved",
+    "6": "Respond to an alert",
+    "7": "Put back as approved",
+    "8": "Put back as approved",
+    "9": "Check before release",
+    "10": "Set up on request"
+   },
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Statement 10: nobody literally 'asks'; the staff office only 'enters' the nurse, so the word 'request' must be read widely. Statements 1, 3 and 9 are the three examples of the lesson's pipeline part (known flaw in a borrowed part, secret in the code, failed test) in the same meaning, so they are close to recognition. 'A password stands in one line' and 'hands in a change' are not natural or clear for a learner; use 'is written in'. Lesson: 'the maker changes the form of the file' should be 'format'. 'One point on which all depends' is hard to read. Overlap: 5, 7, 8 repeat baselines and drift, 10 repeats joiner, 2 and 6 touch incident response; sorting by automation job is new, but the gate does not test the guardrails, which are the new main idea of the lesson."
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d1.cloze": {
+   "answer": [
+    "pipeline",
+    "playbook",
+    "API"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d7.constructset": {
+   "answer": [
+    "B",
+    "D",
+    "G",
+    "H"
+   ],
+   "confidence": 4,
+   "flag": "AMBIGUOUS",
+   "severity": "MED",
+   "note": "E is defensible: at night no customers are buying, so a fault hurts fewer people and there is time to repair it before opening; changing systems outside working hours is normal practice. The lesson never says that night is bad. Make E clearly wrong, for example 'Run it at night, when nobody can see its messages'."
+  },
+  "aegis.secplus.automation::aegis.secplus.automation.d30.freerecall": {
+   "answer": "A script does what it was told, but the world around it changes: a file gets a new format, a password expires, a server gets a new name. Without an owner, nobody notices, and one mistake can be repeated on every system each night. Nobody dares to change it or knows how to stop it. Perhaps it also still has too many rights, or a password written inside it. The owner updates the script, reads its messages, checks its rights and where its password is kept, makes sure that a second person can stop it, and switches it off when it is no longer needed.",
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  },
+  "quiz::1": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Explanation: 'How severe it is, is a matter for the CVSS score, and how urgent it is depends...' is hard to read; use two short sentences."
+  },
+  "quiz::2": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "B ('gone out of business') and C are not believable, so little knowledge is needed."
+  },
+  "quiz::3": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "B ('a higher CVSS score') and D make no sense as something to 'have ready'; also 'asks where to send' almost repeats the lesson's definition."
+  },
+  "quiz::4": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": "Nearly the same question as the lesson's guess question."
+  },
+  "quiz::5": {
+   "answer": [
+    "A"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "LOW",
+   "note": "C and D are not serious, and ', which is enough' in B signals that it is wrong."
+  },
+  "quiz::6": {
+   "answer": [
+    "B"
+   ],
+   "confidence": 5,
+   "flag": "GIVEAWAY",
+   "severity": "MED",
+   "note": "Only B speaks about getting in without the service. A, C and D have nothing to do with the problem; 'flow record' is not in these lessons. Add a believable wrong option, such as an emergency account that signs in through the same service."
+  },
+  "quiz::7": {
+   "answer": [
+    "C"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "LOW",
+   "note": "Very close to the passkeys review drill. Explanation: 'answers only the address' is a strange phrase; 'works only at the address' is clearer."
+  },
+  "quiz::8": {
+   "answer": [
+    "D"
+   ],
+   "confidence": 5,
+   "flag": "CLEAN",
+   "severity": "NONE",
+   "note": ""
+  }
+ },
+ "hints": {
+  "aegis.secplus.scoring-findings::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Gives a working order. 'The third fact' is not named, so a literal reader asks which one; it means whether patients can be treated without the system."
+  },
+  "aegis.secplus.scoring-findings::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Makes me see by myself that the score is not in the rule. Good."
+  },
+  "aegis.secplus.single-sign-on::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "Good for vouch against app. 'The receiving side' is unclear for the directory cases (7, 9, 10), where I don't see who receives."
+  },
+  "aegis.secplus.single-sign-on::hint1": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Counting organizations finds the directory cases (7, 9, 10) almost without understanding; the second question separates the other two."
+  },
+  "aegis.secplus.passkeys::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "LOW",
+   "note": "A clear method. In statement 5 the phone, not the site, asks for the PIN, so the written list can miss it."
+  },
+  "aegis.secplus.passkeys::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "'Will it still do so tomorrow?' can push statement 8 away from 'Can sign in now', because the app code is dead tomorrow although the thief gets in now. It only helps for statement 10. Suggest 'does the real site accept it now, or has it stopped accepting it?'"
+  },
+  "aegis.secplus.automation::hint0": {
+   "verdict": "CHANGES_APPROACH",
+   "leak": "MED",
+   "note": "Useful question, but the four words match the four buckets one to one, so it is partly the bucket list again."
+  },
+  "aegis.secplus.automation::hint1": {
+   "verdict": "MISLEADS",
+   "leak": "LOW",
+   "note": "Three groups of people for four buckets: the alert cases (2, 6) have no group, so a literal reader may put them under 'everybody who depends on a setting'. The sentence is also long and hard to read."
+  }
+ },
+ "glossary": {
+  "cve": {
+   "severity": "LOW",
+   "note": "Here CVE is the list; in the lesson and the review drill the number 'is a CVE'. Say that both uses exist."
+  },
+  "kev": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "compensatingcontrol": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "vdp": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "bugbounty": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "identityprovider": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "saml": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "oidc": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "simswapping": {
+   "severity": "LOW",
+   "note": "'Another card' should say 'another SIM card'; a beginner can think of a bank card."
+  },
+  "api": {
+   "severity": "NONE",
+   "note": ""
+  },
+  "cvss": {
+   "severity": "LOW",
+   "note": "The example is nearly the scoring guess question (asked before the reading); no gate case is given away."
+  },
+  "passkey": {
+   "severity": "LOW",
+   "note": "'It answers only the real address' is hard: what does a passkey answer? Better: 'It works only at the real address'. 'With a look at your phone' can mean only looking at the screen, not face recognition."
+  },
+  "securitykey": {
+   "severity": "LOW",
+   "note": "It proves that you hold the key, not by itself 'who you are'."
+  },
+  "cicd": {
+   "severity": "MED",
+   "note": "Near giveaway: a change refused because a test fails is close to automation gate statements 3 (refused) and 9 (failed tests)."
+  },
+  "federation": {
+   "severity": "HIGH",
+   "note": "Gate giveaway: the example (students open a publisher's website with their university account) is the same case as single-sign-on gate statement 5. Use another example."
+  },
+  "oauth": {
+   "severity": "HIGH",
+   "note": "Gate giveaway: 'a print shop that may read one photo album' is the same case as single-sign-on gate statement 4. Use another example."
+  },
+  "soar": {
+   "severity": "HIGH",
+   "note": "Gate giveaway: 'a laptop that is cut off from the network one minute after an alert' is the same case as automation gate statement 2. Also 'It is fast, also when the plan is wrong' should be 'even when'."
+  },
+  "ldap": {
+   "severity": "MED",
+   "note": "Near giveaway: an intranet page that asks about membership of a group is almost single-sign-on gate statement 7 (company web pages, group 'Managers')."
+  }
+ }
+}

@@ -1,0 +1,38 @@
+PASS  aegis.secplus.scoring-findings::guess          A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.scoring-findings::gate           A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d7.constructset A✓ B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=LOW
+PASS  aegis.secplus.single-sign-on::guess            A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.single-sign-on::gate             A✓ B✓(UNCLEAR) C✓(FACTUAL) H✓ sev=LOW
+PASS  aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d7.constructset A✓ B✓ C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=MED
+PASS  aegis.secplus.passkeys::guess                  A✓ B✓(UNCLEAR) C✓(UNCLEAR) H✓(UNCLEAR) sev=LOW
+PASS  aegis.secplus.passkeys::gate                   A✓(AMBIGUOUS) B✓(AMBIGUOUS) C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=MED
+PASS  aegis.secplus.passkeys::aegis.secplus.passkeys.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.passkeys::aegis.secplus.passkeys.d7.classify A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.automation::guess                A✓(GIVEAWAY) B✓ C✓(GIVEAWAY) H✓(GIVEAWAY) sev=LOW
+PASS  aegis.secplus.automation::gate                 A✓(AMBIGUOUS) B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  aegis.secplus.automation::aegis.secplus.automation.d1.cloze A✓ B✓ C✓ H✓ sev=NONE
+PASS  aegis.secplus.automation::aegis.secplus.automation.d7.constructset A✓ B✓ C✓ H✓(GIVEAWAY) sev=LOW
+PASS  quiz::1                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::2                                        A✓ B✓ C✓(AMBIGUOUS) H✓(AMBIGUOUS) sev=LOW
+PASS  quiz::3                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::4                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::5                                        A✓ B✓ C✓ H✓ sev=NONE
+PASS  quiz::6                                        A✓ B✓(UNCLEAR) C✓ H✓(UNCLEAR) sev=LOW
+PASS  quiz::7                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  quiz::8                                        A✓ B✓ C✓ H✓ sev=LOW
+PASS  aegis.secplus.scoring-findings::aegis.secplus.scoring-findings.d30.freerecall A7/8 B6/8 C7/8 H7/8
+PASS  aegis.secplus.single-sign-on::aegis.secplus.single-sign-on.d30.freerecall A5/8 B6/8 C6/8 H5/8
+PASS  aegis.secplus.passkeys::aegis.secplus.passkeys.d30.freerecall A6/8 B6/8 C7/8 H6/8
+PASS  aegis.secplus.automation::aegis.secplus.automation.d30.freerecall A7/8 B6/8 C6/8 H6/8
+PASS  aegis.secplus.scoring-findings::hint0          CCC/LOW
+PASS  aegis.secplus.scoring-findings::hint1          CCC/LOW
+FAIL  aegis.secplus.single-sign-on::hint0            RCR/MED
+FAIL  aegis.secplus.single-sign-on::hint1            MMM/LOW
+PASS  aegis.secplus.passkeys::hint0                  CCC/LOW
+PASS  aegis.secplus.passkeys::hint1                  CCC/LOW
+PASS  aegis.secplus.automation::hint0                CCC/LOW
+PASS  aegis.secplus.automation::hint1                CCC/LOW
+
+NOT YET

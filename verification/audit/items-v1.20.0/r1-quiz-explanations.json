@@ -1,0 +1,10 @@
+{
+ "quiz::1": "A <b>CVE</b> number is a name, so that everybody means the same flaw. How severe it is, is a matter for the CVSS score, and how urgent it is depends on your systems and on what attackers do.",
+ "quiz::2": "The <b>KEV</b> catalog lists flaws that have been used in real attacks. The base score looks only at the flaw itself.",
+ "quiz::3": "A <b>vulnerability disclosure policy</b> says what people may test, where to send a report, and what happens next. Without one, some finders stay silent, or publish at once.",
+ "quiz::4": "In a <b>federation</b>, the identity provider checks you and sends a signed <b>assertion</b>. The website never sees your password.",
+ "quiz::5": "With <b>OAuth</b>, the app holds an access token from the mail service. Take the permission back there. If you only delete the app, its maker's servers may still hold a valid token.",
+ "quiz::6": "An <b>emergency account</b> works without the usual sign-in. It is strongly protected, used only in an emergency, and each use raises an alarm.",
+ "quiz::7": "A <b>security key</b>, like a passkey, answers only the address for which it was made. Any code that you type can also be typed into the wrong page.",
+ "quiz::8": "The script does what it should: it compares with the <b>baseline</b>. If a setting should change, change the baseline, and the script will keep the new setting everywhere."
+}

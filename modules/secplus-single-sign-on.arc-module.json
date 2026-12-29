@@ -1,0 +1,191 @@
+{
+  "id": "aegis.secplus.single-sign-on",
+  "version": "1.0.0",
+  "domain": "Security+ Topics",
+  "dag_branch": "aegis.security-plus",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "isc2.cc.identity-lifecycle"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "hybrid",
+    "generator_id": "arc-aegis-secplus/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nist-sp800-63c4",
+      "ietf-rfc6749",
+      "ietf-rfc9700",
+      "ietf-rfc4511",
+      "cisa-iam-admins",
+      "ms-emergency-access"
+    ]
+  },
+  "content": {
+    "title": "Single Sign-On: Who Vouches for You?",
+    "prequestion": {
+      "prompt": "Before reading: a small online shop offers a button \"Sign in with\" and the name of your email provider. You use it. Does the shop get your email password?",
+      "options": [
+        "Yes, it needs the password to check who you are",
+        "Yes, but only in encrypted form",
+        "No, it gets a signed statement about you",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "You enter the password only on the provider's own page. The provider then tells the shop, with a signature, who you are.",
+      "why_not": [
+        "The shop doesn't check your password. It trusts the provider to do that, and checks the provider's signature.",
+        "It doesn't get the password in any form. It doesn't need it, and so nobody can steal it there.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## One door instead of thirty\n\nThirty programs with thirty passwords lead to weak passwords, and to accounts that nobody closes. With **single sign-on** (**SSO**), you prove once who you are, and the other programs accept it.\n\nBehind this, there are three different jobs. They are easy to mix up.\n\n## Job 1: Look it up in the directory\n\nAn organization keeps a **directory**: a list of its people, computers and groups. Programs ask it questions, such as \"what is Ana's phone number?\" or \"is she in the group *Finance*?\" **LDAP**, the *Lightweight Directory Access Protocol*, is a common language for this. Many programs also let it check a password.\n\nThe directory belongs to the organization, and mostly its own programs ask it.\n\nLooking somebody up is not yet single sign-on. For that, a program must also believe that you have signed in already. This is the second job.\n\n## Job 2: Vouch for someone at another organization\n\nTo *vouch* for a person means to say: \"I know who this is, and you can rely on it.\"\n\nNow you want to use a website of a *different* organization. It doesn't know you, and you don't want one more password there. So the two agree: \"If your own organization says who you are, that is enough for us.\" This is **federation**.\n\n- The side that checks you is the **identity provider**.\n- The side that trusts it is the **relying party**, also called the service provider.\n- What travels between them is an **assertion**: a signed statement such as \"this is Ana, she signed in at 9:02\". (OpenID Connect calls it an *ID token*.)\n\nTwo common languages for it are **SAML**, often used between companies, and **OpenID Connect**, often used on websites and phones. The same languages also connect programs *inside* one organization to its sign-in service. The website never sees your password.\n\n## Job 3: Let an app act for you\n\nSometimes the question isn't *who are you?* but *may this app do something for you?* For example, a travel app wants to read the bookings in your mailbox. You could give it your password, but then it could do everything, for ever.\n\n**OAuth** solves this. You sign in at the mail service yourself and agree to what the app may do, such as \"read messages\". The app gets an **access token**, a key for that and nothing more: it can't send mail or change your password. The choices are often broad, so read them. You can take the permission back later and keep your password.\n\nOAuth alone gives **permission**. It isn't meant to prove who you are. OpenID Connect was built on top of it to add that part. That is why the two look so similar on the screen: with both, a window asks you to agree.\n\nRead that window. Some attackers don't want your password at all. They offer a harmless-looking app and hope that you allow it to read your mail.\n\n## One door is also one weak point\n\n- **Whoever gets in is in everywhere.** So the account needs the strongest sign-in that you have, and the provider's systems need quick updates and close watching.\n- **If the door is stuck, everybody waits.** When the identity provider is down, people can't sign in to anything behind it. So there should be a second server that can take over.\n- **Keep a way in for emergencies.** Microsoft, for example, advises two **emergency accounts** that don't depend on the usual sign-in. They are strongly protected and used by nobody in daily work. Every use raises an alarm, and somebody tests them regularly.\n\nThere is a big advantage too. When someone leaves, you close *one* account, and new sign-ins stop at every program behind it. Three things may stay open, though: sessions that have already started, permissions that apps received earlier, and accounts that a program keeps for itself. Check all three.\n\n## More than a name\n\nThe provider can also look at the circumstances. **Rules** can say: no sign-in to the payroll at night, a second proof from an unknown computer, nothing from a device without updates. Some rights are given only for an hour, when they are needed (*just in time*). The rules apply at one place, and so to every program behind it.\n\n## Worked example\n\nA choir uses a website for its sheet music. So far, each singer had a separate password there. Two former members could still download everything.\n\nThe choir belongs to a town music school, and the website supports OpenID Connect. Now a singer chooses \"Sign in with the music school\", signs in on the school's page, and returns to the music. That is federation. The website needs no new passwords any more.\n\nThe website also asks whether it may enter rehearsals in the singer's own online calendar. That is a separate question, and some singers say no. They can still sign in. Who you are is one question, and what an app may do for you is another.\n\nIn June, a singer leaves the school. The office closes her school account, and from then on she can't sign in to the website. The librarian ends her open session there too, and she takes back the calendar permission herself. Then the librarian looks into the site's own list of users, and finds one old account with a password, from before the change. That one goes too."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Read what happens, not what it is called. Which job is it?\n• Look it up in the directory: a program asks its own organization's list about people or groups.\n• Vouch for someone at another organization: one organization tells another who a person is.\n• Let an app act for you: a person allows a program to use certain data or functions.",
+    "hints": [
+      "For each case, draw two circles and an arrow: who gives something, and who receives it? Then write on the arrow what exactly is handed over.",
+      "Imagine that this step is taken away. What exactly could the program no longer do? Write the answer down before you look at the three jobs again."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Look it up in the directory": [
+          "You type \"Mar\" in the address line, and the office mail program suggests Maria Costa, Room 14",
+          "The meeting room door has a screen. It shows \"Booked by Ivo Lang, Purchasing\", although Ivo typed only his staff number",
+          "The new copier shows the names of all employees, so that each can send a scan to a colleague"
+        ],
+        "Vouch for someone at another organization": [
+          "A ministry and a city run a common project website. The ministry's staff open it with their ministry accounts, and the city's staff with their city accounts",
+          "A driver opens a supermarket's delivery system with the account that he has at his transport firm. The supermarket has never given him a password",
+          "A firm that sells safety courses never asks its students for a password. It asks each student's employer whether this is really the person",
+          "A bookshop's website learns from your phone company that you are the customer with the number 4471. It learns nothing else, and it can't do anything in your phone account"
+        ],
+        "Let an app act for you": [
+          "A print shop's website collects the pictures of one album from your online storage. It can't open the other albums",
+          "A lamp in the living room turns red when you get an email from your boss. The lamp maker's service can look at the names of senders, and at nothing else",
+          "A program that prints address labels fetches the addresses from your online address book. It couldn't do so before you clicked \"Agree\""
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-navigable list pairing each item with one of {Look it up in the directory, Vouch for someone at another organization, Let an app act for you}; scored identically as bucket_assignment."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Away from the screen, draw three small scenes with people instead of programs: someone looks up a name in a staff list, someone brings a letter from their own organization to another one, and someone gives a neighbor a key for the garden shed only. Write under each what the other side learns, and what it may do.",
+    "calibration_question": "Before checking against the reading: in which scene did you first write \"proves who you are\" although it only gives permission?",
+    "accessible_equivalent": "Describe the three scenes aloud. For each, say what the other side learns and what it may do."
+  },
+  "drills": [
+    {
+      "id": "aegis.secplus.single-sign-on.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 2,
+        "item_count": 3
+      },
+      "prompt": "Complete the terms: two organizations agree that one accepts the other's statement about who a person is. This agreement is called ______. The side that checks you is the identity ______. The signed statement is called an ______.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "federation",
+            "identity federation",
+            "federated identity"
+          ],
+          [
+            "provider"
+          ],
+          [
+            "assertion",
+            "id token"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled text fields with screen-reader labels; scored identically as correct_slot_ratio.",
+      "explanation": "In a federation, the identity provider checks the person and sends an assertion. The relying party trusts it."
+    },
+    {
+      "id": "aegis.secplus.single-sign-on.d7.constructset",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A company puts all its programs behind one sign-in. Pick everything that makes an attack on this sign-in harder, or helps when it is attacked or fails.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A second sign-in server that takes over",
+          "Security keys for the people who manage the sign-in",
+          "Two emergency accounts that raise an alarm when used",
+          "An alert when somebody gets the right to manage the sign-in"
+        ],
+        "distractors": [
+          "A cheaper contract for the programs behind the sign-in",
+          "The logos of all programs on the sign-in page",
+          "An emergency account that the help desk uses every day",
+          "Updates for the sign-in server only once a year",
+          "One shared password for all the people who manage it",
+          "The same security key for the whole team",
+          "A weekly backup of the canteen menu program"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Multi-select list with screen-reader labels; scored identically as set_f1, where every wrong pick lowers the score as much as a missed one.",
+      "explanation": "The sign-in must be hard to steal, able to fail without stopping everyone, and watched. Shared passwords and late updates make a theft easier. Prices, logos and the backup of one small program don't protect the sign-in. An emergency account in daily use is an ordinary account with too much power, and a shared key hides who used it."
+    },
+    {
+      "id": "aegis.secplus.single-sign-on.d30.freerecall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a colleague says, \"We closed her account, so she is out of everything.\" Explain why this is mostly true with single sign-on, and name three things that may still be open.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "programs",
+          "sign",
+          "started",
+          "permission",
+          "own",
+          "password",
+          "new",
+          "account"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Spoken response transcribed via speech-to-text and scored on the same keyword set.",
+      "explanation": "The programs trust one identity provider, so closing one account stops new sign-ins everywhere. But sessions that have already started may go on, apps may still hold a permission, and a program may keep its own account with its own password."
+    }
+  ]
+}

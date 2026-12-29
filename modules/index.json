@@ -2,7 +2,7 @@
   "corpus_version": "1.0.0",
   "spec_version": "4.4.0",
   "domain": "cc",
-  "generated_for": "AEGIS 1.19.0",
+  "generated_for": "AEGIS 1.20.0",
   "modules": [
     {
       "file": "d1-00-cia-triad.arc-module.json",
@@ -536,6 +536,44 @@
       "prerequisites": [
         "isc2.cc.core-protocols",
         "isc2.cc.d5.encryption-fundamentals"
+      ]
+    },
+    {
+      "file": "secplus-scoring-findings.arc-module.json",
+      "id": "aegis.secplus.scoring-findings",
+      "title": "Scoring Findings: Which Flaw First?",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.security-testing",
+        "isc2.cc.d5.system-hardening"
+      ]
+    },
+    {
+      "file": "secplus-single-sign-on.arc-module.json",
+      "id": "aegis.secplus.single-sign-on",
+      "title": "Single Sign-On: Who Vouches for You?",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.identity-lifecycle"
+      ]
+    },
+    {
+      "file": "secplus-passkeys.arc-module.json",
+      "id": "aegis.secplus.passkeys",
+      "title": "Passkeys and Second Factors: What Does the Thief Get?",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "aegis.secplus.account-attacks"
+      ]
+    },
+    {
+      "file": "secplus-automation.arc-module.json",
+      "id": "aegis.secplus.automation",
+      "title": "Automation: Fast, Also When It Is Wrong",
+      "dag_branch": "aegis.security-plus",
+      "prerequisites": [
+        "isc2.cc.d5.system-hardening",
+        "isc2.cc.d2.incident-response"
       ]
     }
   ]

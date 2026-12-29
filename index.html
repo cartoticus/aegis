@@ -690,7 +690,7 @@ li.hidden{display:none}
         </svg>
         <div class="wordmark">
           <span class="name">AE<b>GIS</b></span>
-          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.19.0</span>
+          <span class="sub"><span class="sub-tag">ISC2-Aligned · </span>v1.20.0</span>
         </div>
       </div>
       <div class="top-spacer"></div>
@@ -1001,7 +1001,7 @@ li.hidden{display:none}
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div style="max-width:560px">
         <h4 style="font-size:14px">ARC learning mode <span class="pill gold">beta</span></h4>
-        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics, the eleven Security+ topics, Network Access Control and Packet Analysis have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 0">Every topic on the CC outline: all of Domain 1 and 35 more. The five AI Security topics, the fifteen Security+ topics, Network Access Control and Packet Analysis have it too. Replaces the &ldquo;mark complete&rdquo; click with a validated gate: you read, you prove it, you wait a day, then you retrieve it on a schedule. Your existing progress is untouched either way, and reading stays open whether or not you clear a gate.</p>
         <div class="mono" id="arcStatus" style="font-size:11px;color:var(--muted-2);margin-top:9px"></div>
         <a href="#" id="explainerLink" style="display:inline-block;font-size:12.5px;margin-top:9px">How progress works: reading, gates &amp; mastery →</a>
       </div>
@@ -1103,8 +1103,15 @@ const KEY='aegis.state.v1';
 /* ============================================================
    VERSION + CHANGELOG (drives the "What's new" screen)
    ============================================================ */
-const APP_VERSION='1.19.0';
+const APP_VERSION='1.20.0';
 const CHANGELOG=[
+ {v:'1.20.0',date:'Dec 2026',items:[
+   '<b>Four more Security+ topics:</b> which flaw to fix first, single sign-on, passkeys and second factors, and automation. The section now has fifteen.',
+   '<b>Your CC readiness does not change.</b> None of these four topics is on the CC exam outline.',
+   'The Security+ Topics quiz has eight new questions. None of them appears in the mixed CC exam.',
+   'The glossary has 18 new terms, such as CVSS, federation, passkey and SOAR. They are left out of the vocabulary part of your readiness.',
+   'The Security+ map on the Cert Map is rated again: 8 objectives mostly, 13 partly and 6 only a little covered. Managing vulnerabilities, and identity and access, move up to mostly, and automation moves up to partly.',
+ ]},
  {v:'1.19.0',date:'Dec 2026',items:[
    '<b>Three more Security+ topics:</b> monitoring tools, choosing the right record and hunting for threats, and evidence. The section now has eleven, in three groups with headings.',
    '<b>Packet Analysis has a lesson.</b> It stays where it was, in Beyond the CC, and a tick you gave it stays too.',
@@ -2044,8 +2051,12 @@ const SECPLUS_TOPICS={id:'secplus',code:null,name:'Security+ Topics',quiz:'secpl
      ['sp_email_data','Email checks, data filters and decoys: DMARC, DLP, honeypots','i'],
      ['sp_monitoring','Monitoring tools: syslog, SNMP, flow records, agents, dashboards','i'],
      ['sp_records','Choosing the right log, metadata, and threat hunting','i'],
-     ['sp_evidence','Evidence: what to collect first, exact copies, custody, root cause','i']],
-   groups:{sp_malware:'Attacks and weaknesses',sp_devices:'Protection',sp_monitoring:'Watching and investigating'},
+     ['sp_evidence','Evidence: what to collect first, exact copies, custody, root cause','i'],
+     ['sp_scoring','Which flaw first: CVE, CVSS, known attacks, disclosure','i'],
+     ['sp_single_signon','Single sign-on: directories, federation, OAuth','i'],
+     ['sp_passkeys','Passkeys, one-time codes, and account recovery','i'],
+     ['sp_automation','Automation: pipelines, SOAR playbooks, guardrails','i']],
+   groups:{sp_malware:'Attacks and weaknesses',sp_devices:'Protection',sp_monitoring:'Watching and investigating',sp_scoring:'Fixing, signing in and automating'},
    res:[['READ','OWASP Top 10:2025'],['READ','MITRE ATT&CK']],
    scope:'The CC exam outline does not list these topics, so they do not count toward your CC readiness. If you study only for the CC, you can skip them. They fill gaps for Security+ SY0-801, but they do not cover that exam by themselves.'};
 const AREAS=[...DOMAINS,BEYOND,AI_SECURITY,SECPLUS_TOPICS];
@@ -2127,6 +2138,10 @@ const ARC_OBJECTIVE_MAP={
   sp_monitoring:'aegis.secplus.monitoring-tools',
   sp_records:'aegis.secplus.records-and-hunting',
   sp_evidence:'aegis.secplus.evidence',
+  sp_scoring:'aegis.secplus.scoring-findings',
+  sp_single_signon:'aegis.secplus.single-sign-on',
+  sp_passkeys:'aegis.secplus.passkeys',
+  sp_automation:'aegis.secplus.automation',
   d4_7:'aegis.secplus.packet-analysis',
   d4_9:'aegis.secplus.network-access-control',
 };
@@ -2412,7 +2427,7 @@ const SECPLUS_MAP=[
   ['1.1','Core ideas and kinds of control','Mostly','d1_0 d1_1 d1_2 d3_1 d4_11 cc_defense_in_depth','Operational and directive controls, and accounting, the third A in AAA'],
   ['1.2','Managing change safely','Little','d5_3 cc_asset_lifecycle','Change boards, maintenance windows, side effects such as downtime and restarts, version control'],
   ['1.3','Cryptography','Partly','d5_4 d1_1 cc_asset_lifecycle','Certificates and who issues them, key escrow, levels of encryption, hiding data by other means'],
-  ['2.1','Describing threats and weaknesses','Partly','d1_4 cc_threat_intel cc_security_testing d5_3','CVE names and CVSS scores'],
+  ['2.1','Describing threats and weaknesses','Partly','d1_4 cc_threat_intel cc_security_testing d5_3 sp_scoring','The life cycle of a threat, threat feeds, kinds of intelligence source'],
   ['2.2','Who attacks, and why','Partly','cc_threat_intel','Terrorists, competitors and unskilled attackers, and motives such as revenge'],
   ['2.3','Ways in','Partly','d5_1 cc_wireless cc_embedded d3_2 d4_6 sp_account_attacks sp_ways_in sp_web_attacks','Skilled attackers who stay for months, virtual network devices, PDF files, attacks on password managers and biometrics'],
   ['2.4','Kinds of weakness','Partly','d5_3 cc_asset_lifecycle d4_2 cc_wireless cc_identity_lifecycle cc_embedded ai_attacks sp_web_attacks sp_weaknesses','Weak handling of errors in code, weak algorithms and short keys, flaws in sign-in providers and operating systems'],
@@ -2424,10 +2439,10 @@ const SECPLUS_MAP=[
   ['3.4','Resilience and recovery','Partly','d2_0 d2_1 d2_2 d2_5','Load balancing, clusters, backup power, capacity, MTTR and MTBF'],
   ['4.1','Protective tools and settings','Partly','d4_5 d5_3 d5_2 d3_5 cc_security_testing sp_web_attacks sp_devices sp_email_data d4_9','Combined and layer 7 firewalls, request limits, secure cookies, scanning code for secrets, protection built into operating systems'],
   ['4.2','Looking after assets','Mostly','cc_asset_lifecycle d5_0','Formal purchasing steps'],
-  ['4.3','Managing vulnerabilities','Partly','cc_security_testing d5_3','Severity scores, cloud configuration checks, bug bounties, disclosure'],
+  ['4.3','Managing vulnerabilities','Mostly','cc_security_testing d5_3 sp_scoring cc_asset_lifecycle','Managing IP addresses, reading a penetration test report, reporting inside the organization'],
   ['4.4','Monitoring and alerts','Mostly','d5_2 d2_4 d4_5 cc_security_testing sp_monitoring sp_records d4_7 sp_devices sp_email_data','Orchestration, network management systems, archiving old records'],
-  ['4.5','Identity and access','Partly','cc_identity_lifecycle d3_1 d3_4 d3_5 d1_1 d5_1 sp_account_attacks','Single sign-on, federation and their protocols, how passkeys work, rule-based access'],
-  ['4.6','Automation','Little','ai_agents ai_offense_defense','Automation outside AI: what it is used for, linking tools together, pipelines, costs and risks'],
+  ['4.5','Identity and access','Mostly','cc_identity_lifecycle d3_1 d3_4 d3_5 d1_1 d5_1 sp_account_attacks sp_single_signon sp_passkeys','Rule-based and time-based access as models, checking the identity of new people, watching for leaked passwords'],
+  ['4.6','Automation','Partly','ai_agents ai_offense_defense sp_automation d5_3','Predictive analysis, chatbots, automated tickets, designing the process'],
   ['4.7','Incident response','Partly','d2_3 d2_4 d5_0 sp_records sp_evidence','Training and practice runs, advisories, negotiation, rules on whom to notify, the report afterwards'],
   ['4.8','Evidence for investigations','Mostly','d5_2 d2_3 d2_4 d3_2 sp_monitoring sp_records sp_evidence d4_7','Techniques for searching logs, snapshots, communication and audit logs'],
   ['5.1','Policies and plans','Partly','d1_5 d5_3 d5_0 d2_0 d2_1 d2_3','Common policies such as acceptable use, own devices and clean desk'],
@@ -2755,7 +2770,31 @@ const QUIZ=[
    e:'A <b>legal hold</b> tells the organization to keep whatever could matter, even if it would normally be deleted.'},
   {d:'beyond',q:'A computer sends the same small encrypted message to an unknown address every sixty seconds. What can a capture show you?',
    o:['The text of the messages','The name of the person at the computer','The address and the regular rhythm','The file from which the program was started'],a:2,
-   e:'Encryption hides the text, but not the address or the times. A steady rhythm to an unknown address is a good reason to look at that computer.'}
+   e:'Encryption hides the text, but not the address or the times. A steady rhythm to an unknown address is a good reason to look at that computer.'},
+  {d:'secplus',q:'A new flaw has the number CVE-2026-31415. What does this number tell you?',
+   o:['How dangerous the flaw is','Which flaw people are talking about','How many systems have it','When it must be fixed'],a:1,
+   e:'A <b>CVE</b> number is a name, so that everybody means the same flaw. The CVSS score says how severe the flaw is. How urgent it is for you depends on your systems and on what attackers do.'},
+  {d:'secplus',q:'Two flaws have the same CVSS base score. One is in CISA\'s KEV catalog. What does that add?',
+   o:['Attackers have really used it','It is easier to repair','Its score will be raised soon','Many of your systems have it'],a:0,
+   e:'The <b>KEV</b> catalog lists flaws that have been used in real attacks. The base score looks only at the flaw itself.'},
+  {d:'secplus',q:'A stranger writes to you about a flaw in your website and asks where to send the details. What should already be there?',
+   o:['The rules of engagement for a penetration test','A bug bounty with high payments','A vulnerability disclosure policy','A list of all CVE numbers of the website'],a:2,
+   e:'A <b>vulnerability disclosure policy</b> says what people may test, where to send a report, and what happens next. Without one, some finders stay silent, or publish at once. Paying for reports is possible, but not necessary.'},
+  {d:'secplus',q:'A photo website lets you sign in through your employer. Which side checks your password?',
+   o:['Your employer','The photo website','Both, one after the other','Your phone company'],a:0,
+   e:'In a <b>federation</b>, the <b>identity provider</b> checks the password, here your employer. The photo website is the relying party. It gets only a signed statement about you.'},
+  {d:'secplus',q:'You allowed a birthday card app to read your online address book, and now you change your mind. Which step takes its permission away?',
+   o:['Remove the app in the settings of the address book service','Delete the app from your phone','Sign out of the app','Turn off the app\'s notifications'],a:0,
+   e:'With <b>OAuth</b>, the app holds an access token from the address book service. So the app must be removed there. If you only delete the app, its maker\'s servers may still hold a valid token. Even after the right step, a token may work for a short time until it expires, and the app\'s maker keeps the addresses that it has already copied.'},
+  {d:'secplus',q:'All programs of a school depend on one sign-in service, and it is down. What helps to get in and repair it?',
+   o:['The usual administrator account with a security key','An emergency account outside this service','A new password for the usual administrator account','A backup of the user list'],a:1,
+   e:'An <b>emergency account</b> works without the usual sign-in. The usual administrator account doesn\'t, however well it is protected. The emergency account is strongly protected, used only in an emergency, and each use raises an alarm.'},
+  {d:'secplus',q:'A website offers four ways for the second proof. Which one can a fake page NOT pass on to the real site?',
+   o:['A number by text message','A code from an app','A FIDO2 security key','A word from a printed list'],a:2,
+   e:'A <b>FIDO2 security key</b> is like a passkey: it works only at the address for which it was made. Any code that you type can also be typed into the wrong page.'},
+  {d:'secplus',q:'A nightly script puts all servers back to their approved settings. Your approved change is gone every morning. What do you do?',
+   o:['Make the change again every morning','Turn the script off for good','Give your own account more rights','Update the approved settings that the script uses'],a:3,
+   e:'The script does what it should: it compares with the <b>baseline</b>. If a setting should change, change the baseline, and the script will keep the new setting everywhere.'}
 ];
 
 const IR_TREE={
@@ -3738,7 +3777,25 @@ const GLOSSARY={
  chainofcustody:{t:'Chain of Custody',aka:[],d:'secplus',def:`A written record of who had a piece of evidence, when, and why.`,why:`If there is a gap, it is hard to show that nobody changed the evidence.`,ex:`A form that two people sign when a sealed phone is given to a laboratory.`},
  legalhold:{t:'Legal Hold',aka:['litigation hold'],d:'secplus',def:`An order to keep data that may matter in a legal dispute or investigation.`,why:`Automatic deletion must stop for that data.`,ex:`A company that keeps all mail about a building project, because the customer has gone to court.`},
  ediscovery:{t:'E-Discovery',aka:['ediscovery'],d:'secplus',def:`Finding, collecting and handing over the electronic data that a legal case asks for.`,why:`It is much easier if you know where your data is.`,ex:`A search for every message about one contract.`},
- rootcause:{t:'Root Cause',aka:['root cause analysis'],d:'secplus',def:`The deeper reason for an incident. If you remove it, the same thing can't easily happen again. There can be more than one.`,why:`If you stop at the first reason, or at a person, the same thing can happen again.`,ex:`Not "she clicked the link" but "every user could install programs".`}
+ rootcause:{t:'Root Cause',aka:['root cause analysis'],d:'secplus',def:`The deeper reason for an incident. If you remove it, the same thing can't easily happen again. There can be more than one.`,why:`If you stop at the first reason, or at a person, the same thing can happen again.`,ex:`Not "she clicked the link" but "every user could install programs".`},
+ cve:{t:'CVE',aka:['common vulnerabilities and exposures'],d:'secplus',def:`Common Vulnerabilities and Exposures — a public list that gives publicly known flaws in products a number of their own. The number itself is also called a CVE.`,why:`Everybody can be sure that they mean the same flaw. The number says nothing about how bad it is.`,ex:`CVE-2026-12345 in a scan report and in the maker's update notes.`},
+ cvss:{t:'CVSS',aka:['common vulnerability scoring system'],d:'secplus',def:`Common Vulnerability Scoring System — gives a flaw a severity from 0 to 10. It is owned by FIRST.`,why:`It describes the flaw, not your risk. Your risk depends on your systems and on what attackers do.`,ex:`A 9.1 in a scan report, shown in red with the word Critical.`},
+ kev:{t:'KEV Catalog',aka:['known exploited vulnerabilities','KEV'],d:'secplus',def:`CISA's public list of flaws that have been used in real attacks.`,why:`It shows what attackers do, not only what they could do. It isn't complete.`,ex:`A daily check that compares a company's open findings with the list.`},
+ compensatingcontrol:{t:'Compensating Control',aka:['compensating controls'],d:'secplus',def:`Another protection that lowers a risk when the usual one isn't possible.`,why:`It buys time, but it should be written down and looked at again.`,ex:`An old machine that can't be updated, so only one computer may reach it.`},
+ vdp:{t:'Vulnerability Disclosure Policy',aka:['VDP'],d:'secplus',def:`A public page that says how outsiders may look for flaws in your systems and where to report them.`,why:`People who find a flaw know that a report is welcome.`,ex:`A page with an address for reports and the promise of an answer within five days.`},
+ bugbounty:{t:'Bug Bounty',aka:['bug bounties'],d:'secplus',def:`A program in which an organization pays people who report useful flaws.`,why:`It brings more reports. Somebody must have the time to check them.`,ex:`A company that pays a student for a flaw in its shop.`},
+ ldap:{t:'LDAP',aka:['lightweight directory access protocol'],d:'secplus',def:`Lightweight Directory Access Protocol — a standard way for programs to ask an organization's directory, its list of people, computers and groups.`,why:`One list can serve many programs.`,ex:`A program that asks whether a person belongs to the group Finance.`},
+ federation:{t:'Federation',aka:['identity federation'],d:'secplus',def:`An agreement in which one organization accepts another one's statement about who a person is.`,why:`People need no extra password, and the website has none to lose.`,ex:`A website for teachers that lets each one sign in through their own school.`},
+ identityprovider:{t:'Identity Provider',aka:['identity providers','IdP'],d:'secplus',def:`The service that checks who you are and tells other services.`,why:`If it is broken into or fails, everything behind it is affected.`,ex:`A school's sign-in page that is used for twenty programs.`},
+ saml:{t:'SAML',aka:['security assertion markup language'],d:'secplus',def:`Security Assertion Markup Language — a standard for signed statements about users, often between companies.`,why:`A program can trust a sign-in that happened somewhere else.`,ex:`A signed message that says: this is Ana, she signed in at 9:02.`},
+ oidc:{t:'OpenID Connect',aka:['OIDC'],d:'secplus',def:`A standard for signing in through another service. It is built on top of OAuth.`,why:`It adds what OAuth alone doesn't give: who the user is.`,ex:`A button "Sign in with" and the name of a provider.`},
+ oauth:{t:'OAuth',aka:[],d:'secplus',def:`A standard for giving an app limited permission without giving it your password.`,why:`You can take the permission back. But read what you agree to, because attackers offer such apps too.`,ex:`A sports app that may add your training to your calendar, and nothing else.`},
+ passkey:{t:'Passkey',aka:['passkeys'],d:'secplus',def:`A pair of keys instead of a password. The private one is protected on your side, and the website gets only the public one.`,why:`It works only at the real address, so a fake page can't use it.`,ex:`Signing in to a shop by unlocking your phone with your face.`},
+ securitykey:{t:'Security Key',aka:['security keys'],d:'secplus',def:`A small device, often on USB, that you plug in or hold to your phone as a proof when you sign in.`,why:`With the FIDO2 standard, a fake page can't pass its answer on. Register two, in case one is lost.`,ex:`An administrator who plugs in the device and touches it to sign in.`},
+ simswapping:{t:'SIM Swapping',aka:['SIM swap'],d:'secplus',def:`A trick in which a criminal gets the phone company to move your number to the criminal's SIM card.`,why:`Codes by text message then go to the criminal.`,ex:`A phone that suddenly has no signal, while someone else receives the bank's codes.`},
+ cicd:{t:'CI/CD',aka:[],d:'secplus',def:`Continuous integration and continuous delivery or deployment — automatic steps that build, test and deliver software. The chain is called a pipeline.`,why:`A faulty change can be stopped before users get it. But whoever controls the chain controls the software.`,ex:`A program that is built and tested again after every small change.`},
+ soar:{t:'SOAR',aka:['security orchestration, automation and response'],d:'secplus',def:`Security orchestration, automation and response — connects security tools and carries out fixed first steps after an alert.`,why:`It is fast. But if the plan is wrong, the harm is fast too. Start with steps that are easy to undo.`,ex:`A tool that looks up a suspicious address, blocks it and opens a ticket.`},
+ api:{t:'API',aka:['application programming interface'],d:'secplus',def:`Application programming interface — an entrance to a program that is made for other programs.`,why:`It lets tools work together. It needs protection like any other entrance.`,ex:`A weather app that fetches the forecast from a service.`}
 };
 
 let GLOSS_RE=null; const GLOSS_LOOKUP={};
@@ -4875,7 +4932,7 @@ const EXPLAINER_HTML=`<span class="l-eyebrow">How progress works</span><h3>Readi
   <h4>Guess before you read</h4>
   <p>With <b>ARC learning mode</b> on, a topic opens on one quick question, whether you use <b>Learn ›</b> or <b>ARC ›</b>. You then see the answer and why your guess did or didn't fit, and the reading follows. It is never scored, and "Not sure" always lets you carry on.</p>
   <h4>A gate is proof</h4>
-  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics, the eleven Security+ topics, Network Access Control and Packet Analysis), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
+  <p>With <b>ARC learning mode</b> on (Progress tab; all 41 objectives on the CC outline, the five AI Security topics, the fifteen Security+ topics, Network Access Control and Packet Analysis), each objective ends in a <b>gate</b>: a short task you have to get right, with your confidence recorded before you see the answer. Clearing it means you understood it today. There is no "mark complete" button in that path. The <b>ARC ›</b> button opens the module's status page: what is next, where you are, what you got wrong and any terms you missed. Until you pass a gate it names only the ideas to go back over, because the gate asks the same questions again.</p>
   <h4>Why there is a 24-hour wait</h4>
   <p>After a gate, the module consolidates for a day before its first review. Recalling something after a night's sleep is what builds long-term memory. Repeating it the same afternoon mostly measures short-term memory, so nothing you do can shorten the wait. Other objectives, the glossary and the Range stay open meanwhile.</p>
   <h4>Mastery is retention</h4>
