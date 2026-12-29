@@ -14,7 +14,8 @@
  *   FAULT_FAST=1 npm run test:faults   # stop each suite at its first failed check
  *
  * FAULT_FAST gives the same verdict sooner: a suite that prints one ✗ can only
- * end in failure. It leaves out how many checks noticed the fault.
+ * end in failure. It leaves out how many checks noticed the fault, and shows the
+ * first one, so that you can see that the fault was noticed for the right reason.
  *
  * When you add a fix, add its fault here. Patterns must match exactly; a pattern
  * that no longer matches is reported as BROKEN (the fix moved — update the fault).
@@ -426,7 +427,7 @@ await Promise.all(Array.from({ length: Math.min(POOL, todo.length) }, async (_, 
     results.push(r);
     const tag = { CAUGHT: 'CAUGHT ', ESCAPED: 'ESCAPED', BROKEN: 'BROKEN ' }[r.status];
     console.log(`${tag}  ${r.id.padEnd(3)} ${r.name}${r.status === 'CAUGHT' ? `  (${r.n} check${r.n === 1 ? '' : 's'})` : ''}`);
-    if (r.status !== 'CAUGHT' && (r.detail || r.first)) console.log('         ' + String(r.detail || r.first).slice(0, 160));
+    if ((r.status !== 'CAUGHT' || process.env.FAULT_FAST) && (r.detail || r.first)) console.log('         ' + String(r.detail || r.first).slice(0, 160));
   }
 }));
 

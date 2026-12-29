@@ -32,7 +32,7 @@ const server = createServer((req, res) => {
 const BASE = `http://127.0.0.1:${PORT}/`;
 
 let pass = 0, fail = 0; const fails = [];
-const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d !== undefined ? ` — ${String(d).slice(0, 260)}` : '')); } };
+const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d !== undefined ? ` — ${String(d).slice(0, 260)}` : '')); if (process.env.FAULT_FAST) console.log('  ✗ ' + fails.at(-1)); } };
 const browser = await chromium.launch();
 const errors = [];
 const CIA = 'isc2.cc.d1.cia-triad', IR = 'isc2.cc.d2.incident-response', LP = 'isc2.cc.d3.least-privilege',

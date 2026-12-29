@@ -79,7 +79,7 @@ const server = createServer((req, res) => {
 }).listen(PORT);
 const BASE = `http://127.0.0.1:${PORT}/`;
 let pass = 0, fail = 0; const fails = [];
-const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d !== undefined && d !== '' ? ` — ${typeof d === 'string' ? d : JSON.stringify(d)}` : '')); } };
+const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d !== undefined && d !== '' ? ` — ${typeof d === 'string' ? d : JSON.stringify(d)}` : '')); if (process.env.FAULT_FAST) console.log('  ✗ ' + fails.at(-1)); } };
 /* One section that cannot go on must not hide what the others found. */
 const part = async f => { try { await f(); } catch (e) { ok('a section ran to its end', false, String(e.message).split('\n')[0]); } };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

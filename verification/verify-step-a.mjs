@@ -39,7 +39,7 @@ const server = createServer((req, res) => {
 const BASE = `http://127.0.0.1:${PORT}/`;
 
 let pass = 0, fail = 0; const fails = [];
-const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d ? ` — ${d}` : '')); } };
+const ok = (n, c, d) => { if (c) pass++; else { fail++; fails.push(n + (d ? ` — ${d}` : '')); if (process.env.FAULT_FAST) console.log('  ✗ ' + fails.at(-1)); } };
 /* Click a learner-facing control only if it exists: a missing control must show
    up as a named failed assertion, not as a click timeout that aborts the suite. */
 const tap = async (page, sel, name) => {
