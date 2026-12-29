@@ -318,7 +318,7 @@ const FAULTS = [
   ['SM10', 'the missing line is gone',              OUT, sub('<p class="sm-miss"><b>Missing:</b> ${o.missing}.</p>', '')],
   ['SM11', 'topic names run off a phone',           OUT, sub('.sm-topics button{max-width:100%;', '.sm-topics button{white-space:nowrap;flex:none;')],
   ['SM12', 'Escape does not close the map',         OUT, sub("if(e.key==='Escape'&&$('#secmapOverlay')", "if(e.key==='F9'&&$('#secmapOverlay')")],
-  ['SM13', 'the README says "not checked" again',   OUT, sub('it covers 6 mostly,', 'it has not yet been checked,'), 'README.md'],
+  ['SM13', 'the README says "not checked" again',   OUT, s => s.replace(/it covers \d+ mostly,/, 'it has not yet been checked,'), 'README.md'],
   ['SM14', 'a link opens the first domain',         OUT, sub('selectDomain(AREAS.indexOf(areaOfTopic(key)));', 'selectDomain(0);')],
   ['SM15', 'an exam weight is wrong',               OUT, sub('[16,24,19,27,14]', '[12,22,18,28,20]')],
   ['SM16', 'ARC states are not shown',              OUT, sub('${topicName(k)}${secmapState(k)}', '${topicName(k)}')],

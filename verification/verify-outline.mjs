@@ -339,7 +339,7 @@ await part(async () => {
   if (process.argv.includes('--write-baseline')) { writeFileSync(BASELINE, html); console.log('baseline written'); }
   const want = readFileSync(BASELINE, 'utf8');
   let i = 0; while (i < want.length && want[i] === html[i]) i++;
-  ok('B: ARC off, the Domains page is exactly the pinned v1.19.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
+  ok('B: ARC off, the Domains page is exactly the pinned v1.20.0 page', html === want, `differs at ${i}: ${html.slice(i, i + 80)}`);
 });
 
 /* ══ V. A v1.11.0 save: only the sums change, and only as promised ══════════ */
